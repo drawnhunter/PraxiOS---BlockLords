@@ -1,0 +1,27 @@
+2026-11-29 — BlockLords 0.3.0-alpha.1 Produktivnachweis (ohne IP-Adressen oder Zugangsdaten)
+
+Code-Commit: 943e929b861414921b80398618611e55cc8e8d5f
+GitHub-CI: 46316012910, success auf exakt diesem Commit.
+Prerelease: v0.3.0-alpha.1; Tag und Release zeigen auf 943e929b861414921b80398618611e55cc8e8d5f.
+SHA256 von dist, öffentlichem Download und Produktiv-JAR: a206f2b096c4414e5ed1e182ed5cfe1a5b23e09cd6467fcc7d2f3213ff6019be
+
+Vor Deployment:
+- Frischer Live-Snapshot per JDBC `VACUUM INTO`, lokal erneut geprüft: Integrität ok, zwei Dörfer, Schema V10.
+- alpha.2-JAR und Config separat gesichert; alpha.2-SHA256 58ede46ac8abf7bdc61c0fdc10ef600fb14bc92a3d238340c73e93726810f5e5.
+- `/bl admin backup` wurde aufgerufen, erzeugte aber keine nachweisbare Datei oder Fehlermeldung. Deshalb wurde ausschließlich der bereits vorhandene Online-VACUUM-INTO-Helfer verwendet; kein Deployment ohne erfolgreichen Snapshot.
+- Upload als `BlockLords.jar.uploading`; Remote-SHA256 vor dem Dateiwechsel exakt a206f2b096c4414e5ed1e182ed5cfe1a5b23e09cd6467fcc7d2f3213ff6019be.
+- Ein Spieler war zu Beginn online und erhielt 60 Sekunden vorher eine Ingame-Ankündigung. Beim technischen Nachweis war anschließend niemand online.
+- alpha.2 als `BlockLords-0.2.10-alpha.2.jar.bak-20261129-v030` deaktiviert erhalten; neues JAR aktiviert und kontrollierter Panel-Neustart bestätigt.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.3.0-alpha.1 wird geladen; Aktivierung auf Paper 26.3/Java 25.0.5.1 mit zwei Dörfern.
+- `V11__chunk_claims.sql` tatsächlich angewendet; Silberbrück exakt 39 und Nebelbrück exakt 41 MIGRATION-Chunks.
+- `/bl admin list`: Silberbrück Level 4 ACTIVE, Nebelbrück Level 2 ACTIVE.
+- `version BlockLords`: 0.3.0-alpha.1.
+- `/bl claim`, `/bl map`, `/bl plot`, `/bl chat`, `/bl members`, `/bl invitations` und `/bl production` per echten RCON-Antworten registriert; Spielerzwang erwartungsgemäß.
+- TPS 20,0/20,0/20,0; keine BlockLords-Exceptions oder unerwarteten BlockLords-Warnungen. Bekannte JNA-/Termux- und Essentials-Meldungen sind kein neuer BlockLords-Fehler.
+- `manual-v030-postdeploy.db` beziehungsweise lokaler verifizierter Postsnapshot: Integrität ok, Foreign-Key-Prüfung leer, zwei Dörfer, Schema V11 und exakt 80 MIGRATION-Chunks.
+- Landherren, Dorfpositionen, Mitglieder, Einladungen und Chat-Auswahl sind gegenüber dem frischen Pre-Snapshot unverändert. Keine rückwirkenden Parzellen und keine manuellen Claims durch den Agenten.
+- Keine Bau-, Mitglieder-, Chat-Auswahl-, Karten- oder Parzellen-Testaktionen mit Live-Daten durch den Agenten.
+
+Die sichtbare Java-/Mehrspielerabnahme durch Alexander steht in einem neuen Bus-Thema aus und wird zusätzlich vollständig im Chat geliefert. #235/#238/#239 bleiben geschlossen; Bedrock ist zurückgestellt.
