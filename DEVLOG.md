@@ -599,9 +599,15 @@
 - Chat-Tests prüfen echte Menü-Klicks, Befehle, ungültige/fremde Auswahl, Fallbacks, Reopen-Persistenz, Reset, Mitgliedschaftsverlust, Rollenwechsel und tatsächliches `AsyncChatEvent` mit Erhalt des bisherigen Renderers. Ein echter V9-Teststand mit offener Einladung migriert ohne Verlust auf V10.
 - Vollständiger Java-21-Clean-Build erfolgreich in 2m 19s: **121 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `58ede46ac8abf7bdc61c0fdc10ef600fb14bc92a3d238340c73e93726810f5e5`; Build und Dist sind hashgleich.
 - Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit gesichertem V9-Ausgangssnapshot: alpha.2 aktiviert, V10 tatsächlich migriert, `/bl chat` und alle Mitgliederbefehle registriert. Selftest `PASTE-3fe9d167` mit **99 Blöcken in 3519 ms**, mehr als 32 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler; sauberer Shutdown mit Exitcode 0. TPS 20,0/20,0/20,0. Lokale V9-/V10-Snapshots jeweils Integrität `ok`. Details in `verifier/runs/2026-11-29-v14-server.log`.
+
 ### Release und Produktivdeployment
 
 - GitHub-CI `46298072544` für Commit `0b7e262` erfolgreich; Prerelease `v0.2.10-alpha.2`, Tag auf dem geprüften Code-Commit, öffentlicher Download und Produktiv-JAR hashgeprüft (`58ede46a…f5e5`).
 - alpha.1-JAR, Config und Pre-Snapshot gesichert (`ok`, zwei Dörfer, V9). alpha.1 bleibt als `BlockLords-0.2.10-alpha.1.jar.bak-20261129-v02102` erhalten; Upload zunächst `.uploading`, Remote-Hash und Panel-Neustart.
 - Auf Paper 26.3/Java 25 wird ausschließlich 0.2.10-alpha.2 geladen; V9→V10 migriert, Silberbrück Level 4 und Nebelbrück Level 2 aktiv. `/bl chat` und alle Mitgliederbefehle per echter RCON-Antwort registriert, TPS 20,0/20,1/20,1 und keine unerwarteten BlockLords-Fehler. `postdeploy-v02102-verified.db` bestätigt Integrität `ok`, zwei Dörfer, V10 sowie unveränderte Landherr-/Dorfzuordnung, Mitgliedszeilen und Einladung. Details in `verifier/runs/2026-11-29-v14-production.log`.
-- Die neue Java-Abnahme erhält ein separates Bus-Thema und eine vollständige Checkliste direkt im Chat. Keine menschliche Chat-/Golem-Sichtabnahme wird durch MockBukkit behauptet; #235/#238 bleiben geschlossen, Bedrock zurückgestellt, persönliche Parzellen folgen separat.
+- Die Java-Abnahme wurde in **Bus #239** mit einer vollständigen Checkliste direkt im Chat geführt. Keine menschliche Chat-/Golem-Sichtabnahme wurde durch MockBukkit behauptet; #235/#238 bleiben geschlossen, Bedrock zurückgestellt, persönliche Parzellen folgen separat.
+
+### Live-Abnahme
+
+- Alexander hat mehrere Tests quer durch die neue Version durchgeführt und meldet keine Fehler: **„Sehr Gut. Damit kann der Nächste schritt gemacht werden.“** Damit ist 0.2.10-alpha.2 bestätigt und **#239 geschlossen**.
+- Das Kurzfeedback wird nicht in erfundene Einzelnachweise aufgeschlüsselt. Die technischen Nachweise bleiben in `verifier/runs/2026-11-29-v14-server.log` und `v14-production.log`; die Bestätigung steht in `verifier/runs/2026-11-29-v14-acceptance.log`. Der nächste separate Schritt ist die Planung persönlicher Parzellen.

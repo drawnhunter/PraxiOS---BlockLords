@@ -1,0 +1,12 @@
+2026-11-29 — BlockLords 0.2.10-alpha.2 Live-Abnahme
+
+Alexander hat mehrere Tests quer durch die neue Version durchgeführt und meldet ausdrücklich:
+- „konnte keine fehler feststellen“
+- „erwarte auch keine witeren Fehler“
+- „Seht Gut. Damit kann der Nächste schritt gemacht werden.“
+
+Damit ist 0.2.10-alpha.2 durch Alexander abgenommen. Bus #239 wird geschlossen.
+
+Die Kurzbestätigung wird nicht in erfundene Einzelnachweise für jedes Menü oder jede Aktion aufgeschlüsselt. Die konkreten automatisierten Nachweise bleiben in `2026-11-29-v14-server.log` und die Produktivprüfung in `2026-11-29-v14-production.log` dokumentiert.
+
+#235 und #238 bleiben geschlossen. Bedrock bleibt zurückgestellt. Der nächste separate Konzeptschritt ist die Planung persönlicher Parzellen.
