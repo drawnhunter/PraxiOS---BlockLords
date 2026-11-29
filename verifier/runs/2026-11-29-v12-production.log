@@ -1,0 +1,19 @@
+2026-11-29 — BlockLords 0.2.9-alpha.4 Produktivnachweis (ohne IP-Adressen oder Zugangsdaten)
+
+Commit: fd0b2f8aa24d9a0d53b721d76f671d2733f7784b
+GitHub-CI: 46274529603, success.
+Prerelease: v0.2.9-alpha.4; Tag zeigt auf fd0b2f8aa24d9a0d53b721d76f671d2733f7784b.
+SHA256 von dist, öffentlichem Download und Produktiv-JAR: 671c775dc4081f56f41b665278890ab6c438a6c8c6d5676f7e01a0eb602803fd
+
+Vor Deployment: alpha.3-JAR und Config gesichert; `manual-v0294-predeploy.db` mit Integrität `ok`, zwei Dörfern und Schema V8. alpha.3 zusätzlich als `BlockLords-0.2.9-alpha.3.jar.bak-20261129-v0294` erhalten.
+Upload zunächst als `.uploading`, Remote-Hash geprüft, dann Dateiwechsel und von Alexander freigegebener Panel-Neustart.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.2.9-alpha.4 wird geladen; Aktivierung mit zwei Dörfern.
+- `/bl admin list`: Silberbrück Level 4 ACTIVE, Nebelbrück Level 2 ACTIVE.
+- `/bl immigration` und `/bl production` registriert; RCON-Spielerzwang erwartungsgemäß.
+- TPS 20,1/20,1/20,1; keine unerwarteten BlockLords-Warnungen oder Fehler.
+- `postdeploy-v0294-verified.db`: Integrität `ok`, zwei Dörfer, Schema V8.
+- Keine Bau- oder Spielaktionen zur Veränderung des Live-Dorfes während des technischen Checks.
+
+Offen in #235: Lex’ Java-Sichtprüfung des Zyklus-Buches und der Ressourcen-Detailmenüs. Bedrock ist von Alexander mittelfristig zurückgestellt und wird nicht als visuell abgenommen behauptet. Erst nach Java-Bestätigung #235 schließen und mit dem Konzept fortfahren.

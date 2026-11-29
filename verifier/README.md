@@ -77,3 +77,4 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Datei: `verifier/v12/acceptance.md`
 - Zweck: Zyklusinfo als echtes Java-Item und erklärendes Detailmenü für jede Produktionsressource; Bedrock-Abnahme zurückgestellt.
 - Prüfungen: Zyklus-Buch, Detailwerte und Zurück-Navigation, Nahrung ohne echtes NPC-Backen, Smaragd-Chance, vollständiger Build und Paper-/FAWE-Lauf.
+- Laufprotokolle: `verifier/runs/2026-11-29-v12-server.log` und `2026-11-29-v12-production.log`; 90 Tests ohne Failure/Error/Skip, CI `46274529603`, Release-/Produktiv-Hash und konsistente V8-Snapshots geprüft. Java-Sichtprüfung in #235 offen.
