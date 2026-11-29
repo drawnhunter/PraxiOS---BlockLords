@@ -1,6 +1,7 @@
 package eu.praxios.blocklords.database;
 
 import eu.praxios.blocklords.model.ClaimRegion;
+import eu.praxios.blocklords.model.MemberInvitation;
 import eu.praxios.blocklords.model.Mission;
 import eu.praxios.blocklords.model.MissionDefinition;
 import eu.praxios.blocklords.model.MissionType;
@@ -229,8 +230,56 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(9, schemaVersion);
+            assertEquals(10, schemaVersion);
         }
+    }
+
+    @Test
+    void v9DatabaseUpgradesToChatPreferencesWithoutChangingInvitations() throws Exception {
+        try (Database database = new Database(temp.resolve("v9-chat-upgrade.db"))) {
+            applyV9(database);
+            UUID owner = UUID.randomUUID();
+            UUID invited = UUID.randomUUID();
+            VillageRepository villages = new VillageRepository(database);
+            Village village = villages.createVillage("Chatbestand", owner,
+                    new ClaimRegion(UUID.randomUUID(), 0, 64, 0, 48), 4, 20, false, 21);
+            var members = new eu.praxios.blocklords.repository.MemberRepository(database);
+            var invitation = members.invite(village.id(), invited, owner, Role.BUERGER, 1_000L);
+
+            new MigrationRunner(database, Logger.getLogger("test")).migrate();
+
+            assertTrue(columnExists(database, "player_chat_preferences", "village_id"));
+            assertEquals(MemberInvitation.Status.PENDING, members.byId(invitation.id()).orElseThrow().status());
+            assertEquals(invitation.villageId(), members.byId(invitation.id()).orElseThrow().villageId());
+            assertEquals(Role.BUERGER, members.byId(invitation.id()).orElseThrow().role());
+            assertEquals(1, members.pendingForPlayer(invited).size());
+            assertEquals(Role.LANDHERR, villages.findAllMembers().get(village.id()).get(owner));
+            assertTrue(new eu.praxios.blocklords.repository.ChatPreferenceRepository(database).findAll().isEmpty());
+            int schemaVersion = database.read(connection -> {
+                try (Statement statement = connection.createStatement();
+                     var result = statement.executeQuery("SELECT MAX(version) FROM schema_migrations")) {
+                    result.next();
+                    return result.getInt(1);
+                }
+            });
+            assertEquals(10, schemaVersion);
+        }
+    }
+
+    private void applyV9(Database database) throws Exception {
+        applyV8(database);
+        database.inTransaction(connection -> {
+            for (String sql : loadStatements("V9__member_invitations.sql")) {
+                try (Statement statement = connection.createStatement()) {
+                    statement.execute(sql);
+                }
+            }
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "INSERT INTO schema_migrations(version, name, applied_at) VALUES (9, 'V9__member_invitations.sql', 1)")) {
+                statement.executeUpdate();
+            }
+            return null;
+        });
     }
 
     private void applyV8(Database database) throws Exception {

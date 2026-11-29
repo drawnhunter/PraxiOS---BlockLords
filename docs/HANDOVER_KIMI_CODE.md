@@ -68,12 +68,12 @@ Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produkt
 - `BlockLords.java`: Plugin-Lebenszyklus, Start, Migration, Verkabelung, Backup, Reload, Diagnose.
 - `config/BlockLordsConfig.java`: vollständige Validierung der `config.yml`.
 - `database/Database.java`: kontrollierte SQLite-Verbindung, Transaktionen, WAL, Backups.
-- `database/MigrationRunner.java`: explizit versionierte Migrationen V1–V9.
-- `model/`: Dorf, ClaimRegion, Rollen, Einladungen, Altparzellen, Baupläne, Baustellen, Bewohner, Ressourcen, Missionen und Snapshots.
+- `database/MigrationRunner.java`: explizit versionierte Migrationen V1–V10.
+- `model/`: Dorf, ClaimRegion, Rollen, Einladungen, Chat-Auswahl, Altparzellen, Baupläne, Baustellen, Bewohner, Ressourcen, Missionen und Snapshots.
 - `repository/`: SQLite-Zugriffe und Transaktionen; keine versteckte zweite Wahrheit für Kistenmaterial.
-- `service/`: Gründung, Schutz, Bau, FAWE, Produktion, Forschung, Bewohner, Missionen, Mitglieder, Hotbar-Session, Audit und Logging.
+- `service/`: Gründung, Schutz, Bau, FAWE, Produktion, Forschung, Bewohner, Missionen, Mitglieder, Chat-Auswahl, Hotbar-Session, Audit und Logging.
 - `ui/`: Chest-GUI, Aktionsmenüs, Floodgate-Formulare und Menü-Listener.
-- `listener/`: Glocke, Schutz, Kiste, Hotbar, Bewohner-Lebenszyklus und Besitzer-Tracking.
+- `listener/`: Glocke, Schutz, Kiste, Hotbar, Bewohner-Lebenszyklus, Chat-Prefix und Besitzer-Tracking.
 
 ### 4.2 Threading- und Persistenzregeln
 
@@ -94,8 +94,9 @@ SQLite verwendet WAL, `foreign_keys=ON`, `busy_timeout=5000` und kontrollierte T
 | **V7** | Missionsangebote, Fortschrittsereignisse, eindeutige Verknüpfungen und Erst-XP-Zuordnungen |
 | **V8** | Einwanderungszustände und Kandidaten sowie strukturierte Produktionsberichte mit geplanten und akzeptierten Erträgen |
 | **V9** | Persistente Dorfeinladungen mit Opt-in, Rollen, Status und Entscheidungszeitpunkten; keine automatische Mitgliedschaft |
+| **V10** | Persistente, bewusst gewählte Chat-Dörfer; keine automatische Änderung durch Ortswechsel |
 
-Bei neuen Migrationen niemals bereits veröffentlichte SQL-Versionen nachträglich verändern. Neue Regeln kommen in V10 usw. Die bisherigen Dateien bleiben reproduzierbar. Besondere Schutzregeln, Claims, Zustimmungen und Audit brauchen Transaktionen und Tests, keine nachträglichen Datenbank-Hacks.
+Bei neuen Migrationen niemals bereits veröffentlichte SQL-Versionen nachträglich verändern. Neue Regeln kommen in V11 usw. Die bisherigen Dateien bleiben reproduzierbar. Besondere Schutzregeln, Claims, Zustimmungen und Audit brauchen Transaktionen und Tests, keine nachträglichen Datenbank-Hacks.
 
 ## 5. Aktuelle Spielmechaniken
 
@@ -184,6 +185,7 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.2.9-alpha.3** | Scan-sicherer Retry, Netto-Bilanz und Arbeitszyklus-Erklärung für alle Ressourcen |
 | **0.2.9-alpha.4** | Sichtbares Zyklus-Buch und Ressourcen-Detailmenüs; produktiv deployed und von Alexander bestätigt, #235 geschlossen, Bedrock zurückgestellt |
 | **0.2.10-alpha.1** | Persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9 |
+| **0.2.10-alpha.2** | Bürger-/Gefolgsmann-Baurechte, Golemheilung, Zielspielernachricht, Bürger-Aliase und festes Chat-Dorf mit V10 |
 | **Danach** | Persönliche Parzellen separat; Schematic-Loader, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 

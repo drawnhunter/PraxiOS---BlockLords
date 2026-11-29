@@ -47,7 +47,7 @@ public final class MemberCommand {
 
     private void invite(Player player, String[] args) {
         if (args.length < 3) {
-            Msg.error(player, "Verwendung: /bl invite <OnlineSpieler> <BURGER|ASYL>");
+            Msg.error(player, "Verwendung: /bl invite <OnlineSpieler> <BURGER|BUERGER|ASYL>");
             return;
         }
         Village village = currentVillage(player);
@@ -79,7 +79,7 @@ public final class MemberCommand {
 
     private void role(Player player, String[] args) {
         if (args.length < 4) {
-            Msg.error(player, "Verwendung: /bl role <Dorf-ID> <Spieler> <ASYL|BUERGER|GEFOLGSMANN> [confirm]");
+            Msg.error(player, "Verwendung: /bl role <Dorf-ID> <Spieler> <ASYL|BUERGER|BURGER|GEFOLGSMANN> [confirm]");
             return;
         }
         Long villageId = parseId(player, args[1]);
@@ -149,8 +149,10 @@ public final class MemberCommand {
     }
 
     private Role parseRole(Player player, String value) {
+        String normalized = value.toUpperCase(Locale.ROOT).replace("Ü", "UE");
+        if (normalized.equals("BURGER")) normalized = "BUERGER";
         try {
-            return Role.valueOf(value.toUpperCase(Locale.ROOT));
+            return Role.valueOf(normalized);
         } catch (IllegalArgumentException exception) {
             Msg.error(player, "Unbekannte Rolle: " + value);
             return null;

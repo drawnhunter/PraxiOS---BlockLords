@@ -24,7 +24,8 @@ public final class MigrationRunner {
             "V6__resident_loss_and_chest_locations.sql",
             "V7__missions.sql",
             "V8__immigration_and_production_reports.sql",
-            "V9__member_invitations.sql");
+            "V9__member_invitations.sql",
+            "V10__chat_preferences.sql");
     private final Database database;
     private final Logger logger;
 

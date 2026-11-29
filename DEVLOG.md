@@ -581,3 +581,22 @@
 - Die Beförderung zum Gefolgsmann durch HazeHunter und ChinyBois Austritt sind durch `AUDIT-afa37849` und `AUDIT-ca23ed07` belegt. Keine BlockLords-Exceptions oder unerwarteten Pluginwarnungen in dieser Runde.
 - Alexander schließt die Testrunde mit „Fertig“ ab; ChinyBoi bewertet den Rest als passend und die Update-Runde als „Sehr Nice“. **#238 wird mit diesem tatsächlich getesteten Umfang geschlossen.** Ablehnen, Widerruf, Landherr-Entfernung und Offline-Hinweis wurden nicht separat live ausgeführt und bleiben durch die automatisierten Tests abgedeckt. Details in `verifier/runs/2026-11-29-v13-acceptance.log`.
 - Folgewünsche für eine neue Runde: Bürger-Baurechte und Golemheilung, Zielspielernachricht bei Rollenwechsel, `BURGER`-Alias zur bestehenden `BUERGER`-Eingabe sowie separat zu entwerfende LuckPerms-/Chat-Integration mit eindeutiger Mehr-Dorf-Regel.
+
+
+## 2026-11-29 — 0.2.10-alpha.2, Bürgerrechte und Chat-Dorf
+
+### Implementiert
+
+- **Gezielte Schutzrechte:** Landherr, Gefolgsmann und Bürger können bauen und normal interagieren; Asyl/Fremde bleiben eingeschränkt. Altparzellen, geschützte Container sowie Villager-/Dekorationsschutz bleiben getrennt. Eisengolem-Heilung und Villager-Handel verwenden die normalen Vanilla-Events.
+- **Mitglieder-UX:** Der online befindliche Zielspieler erhält nach bestätigtem Rollenwechsel Dorf und neue Rolle. `BURGER`, `BUERGER` und `BÜRGER` werden erkannt; Hilfe und Tab-Vervollständigung sind ergänzt.
+- **V10-Chat-Dorf:** `/bl chat`, `/bl chat <Dorf-ID>`, `/bl chat auto` und der Dorfmenü-Eintrag **Chat-Dorf** verwenden persistente, mitgliedschaftsgeprüfte Auswahlen. Fallbacks nutzen eindeutiges eigenes Dorf, Hauptmitgliedschaft oder einziges Asyl-Dorf; Mehrdeutigkeit rät nichts.
+- **Paper-Chat-Prefix:** `[Dorf][Rang]` ergänzt den bisherigen `AsyncChatEvent`-Renderer. Rollen kommen aus dem aktuellen Cache, keine Wahl durch Ortswechsel, keine veralteten Prefixe nach Mitgliedschaftsverlust und keine Datenbankabfrage pro Nachricht. `chat.prefix-enabled` ist standardmäßig aktiv und kann deaktiviert werden. Keine neue Abhängigkeit oder LuckPerms-Gruppensynchronisation.
+
+### Verifikation
+
+- Gezielte Schutztests prüfen reale Block-/Entity-Events einschließlich `IronGolemMock`, Villager-Handel versus Schaden, Dekoration, Altparzellen, Container und Explosionen.
+- Mitglieder-Regressionen prüfen weiterhin Rechte, Bestätigungen und Besitzschutz sowie die neue Zielnachricht und alle Bürger-Schreibweisen.
+- Chat-Tests prüfen echte Menü-Klicks, Befehle, ungültige/fremde Auswahl, Fallbacks, Reopen-Persistenz, Reset, Mitgliedschaftsverlust, Rollenwechsel und tatsächliches `AsyncChatEvent` mit Erhalt des bisherigen Renderers. Ein echter V9-Teststand mit offener Einladung migriert ohne Verlust auf V10.
+- Vollständiger Java-21-Clean-Build erfolgreich in 2m 19s: **121 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `58ede46ac8abf7bdc61c0fdc10ef600fb14bc92a3d238340c73e93726810f5e5`; Build und Dist sind hashgleich.
+- Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit gesichertem V9-Ausgangssnapshot: alpha.2 aktiviert, V10 tatsächlich migriert, `/bl chat` und alle Mitgliederbefehle registriert. Selftest `PASTE-3fe9d167` mit **99 Blöcken in 3519 ms**, mehr als 32 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler; sauberer Shutdown mit Exitcode 0. TPS 20,0/20,0/20,0. Lokale V9-/V10-Snapshots jeweils Integrität `ok`. Details in `verifier/runs/2026-11-29-v14-server.log`.
+- Release und Produktivdeployment werden nachfolgend ergänzt. Die neue Live-Abnahme erhält ein separates Bus-Thema und eine vollständige Checkliste direkt im Chat.

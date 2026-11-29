@@ -87,3 +87,10 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Laufprotokoll: `verifier/runs/2026-11-29-v13-server.log`; 103 Tests ohne Failure/Error/Skip, finaler V8→V9-Paper-Lauf, alle Mitgliederbefehle, `PASTE-1b76089d` mit 99 Blöcken in 14825 ms und sauberer Shutdown mit Exitcode 0.
 - Produktivnachweis: `verifier/runs/2026-11-29-v13-production.log`; CI `46285873738` grün, Release-/Download-/Produktiv-Hash identisch, V8→V9 mit Integrität `ok`, beiden Dörfern und unveränderten Landherr-/Mitgliedszuordnungen.
 - Live-Abnahme: `verifier/runs/2026-11-29-v13-acceptance.log`; echter Java-Kernablauf mit Alexander und ChinyBoi für Einladung/Annahme, Mitgliederliste, Rollenwechsel und Austritt bestätigt. #238 geschlossen. Ablehnen, Widerruf, Landherr-Entfernung und Offline-Hinweis bleiben automatisiert geprüft, aber nicht separat live belegt. Bedrock zurückgestellt; Folgewünsche werden separat geplant.
+
+## v14 — 2026-11-29
+
+- Datei: `verifier/v14/acceptance.md`
+- Zweck: Bürger-Baurechte, Eisengolem-Heilung, Rollen-Zielnachricht, Bürger-Aliase und persistentes Chat-Dorf mit Paper-Prefix.
+- Prüfungen: differenzierter Schutz, echte Entity-/Chat-Events, V9→V10 ohne Datenverlust, Auswahl/Fallbacks, Persistenz, Rechte-/Rollenwechsel, vollständiger Build und Paper-/FAWE-Lauf.
+- Laufprotokoll: `verifier/runs/2026-11-29-v14-server.log`; 121 Tests ohne Failure/Error/Skip, V9→V10 auf echtem Paper, alle Mitglieder-/Chat-Befehle, `PASTE-3fe9d167` mit 99 Blöcken in 3519 ms und sauberer Shutdown mit Exitcode 0. Keine menschliche Chat-/Golem-Abnahme durch MockBukkit behauptet.

@@ -51,6 +51,7 @@ public final class BlockLordsConfig {
     private final String logLevel;
     private final long actionTimeoutTicks;
     private final boolean debug;
+    private final boolean chatPrefixEnabled;
 
     public BlockLordsConfig(FileConfiguration config) {
         radius = positive(config, "claims.radius-blocks", 1, 256);
@@ -78,6 +79,7 @@ public final class BlockLordsConfig {
         }
         backupRetention = positive(config, "database.backup-retention", 1, 100);
         bedrockForms = config.getBoolean("ui.use-bedrock-forms", true);
+        chatPrefixEnabled = config.getBoolean("chat.prefix-enabled", true);
         scanCacheMillis = positive(config, "ui.scan-cache-seconds", 10, 3600) * 1000L;
         chunksPerTick = positive(config, "ui.chunks-per-tick", 1, 16);
         storageBaseCapacity = positive(config, "economy.storage-base-capacity", 1, 100_000_000);
@@ -195,4 +197,5 @@ public final class BlockLordsConfig {
     public String logLevel() { return logLevel; }
     public long actionTimeoutTicks() { return actionTimeoutTicks; }
     public boolean debug() { return debug; }
+    public boolean chatPrefixEnabled() { return chatPrefixEnabled; }
 }

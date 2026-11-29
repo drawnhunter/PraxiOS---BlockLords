@@ -81,6 +81,10 @@ public final class MemberService {
             audit.log(actor, "MEMBER_ROLE_CHANGED", "Dorf #" + village.id() + " · " + displayName(targetId)
                     + " → " + updated.displayName());
             Msg.success(actor, displayName(targetId) + " ist nun " + updated.displayName() + ".");
+            Player target = Bukkit.getPlayer(targetId);
+            if (target != null) {
+                Msg.info(target, "Deine Rolle in '" + village.name() + "' ist nun " + updated.displayName() + ".");
+            }
         }, reopened);
     }
 

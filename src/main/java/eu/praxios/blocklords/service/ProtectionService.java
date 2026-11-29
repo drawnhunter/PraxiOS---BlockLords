@@ -24,7 +24,7 @@ public final class ProtectionService {
     }
 
     public boolean canBuild(Player player, Location location) {
-        return allowed(player, location, true);
+        return allowed(player, location, false);
     }
 
     public boolean canInteract(Player player, Location location) {
@@ -32,10 +32,14 @@ public final class ProtectionService {
     }
 
     public boolean canOpenContainer(Player player, Location location) {
-        return allowed(player, location, false);
+        return allowed(player, location, true);
     }
 
-    private boolean allowed(Player player, Location location, boolean build) {
+    public boolean canManageVillageObjects(Player player, Location location) {
+        return allowed(player, location, true);
+    }
+
+    private boolean allowed(Player player, Location location, boolean landlordOnly) {
         if (hasBypass(player)) return true;
         Optional<LegacyPlot> legacy = villages.legacyAt(location);
         if (legacy.isPresent()) {
@@ -43,8 +47,8 @@ public final class ProtectionService {
         }
         Optional<Village> village = villages.at(location);
         if (village.isEmpty()) return true;
-        // Weitere delegierte Bereiche und Rollen folgen mit Phase 2, nicht als versteckter Vollzugriff.
-        return villages.role(village.get().id(), player.getUniqueId()) == Role.LANDHERR;
+        Role role = villages.role(village.get().id(), player.getUniqueId());
+        return role == Role.LANDHERR || (!landlordOnly && (role == Role.GEFOLGSMANN || role == Role.BUERGER));
     }
 
     public boolean isProtected(Location location) {

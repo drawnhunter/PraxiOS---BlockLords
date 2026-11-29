@@ -125,35 +125,43 @@ class MemberServiceTest {
     void commandsResolveVillageIdInsteadOfInvitationId() throws Exception {
         PlayerMock earlierInvite = server.addPlayer();
         members.invite(owner, village, earlierInvite.getUniqueId(), Role.ASYL, () -> { });
-        members.invite(owner, village, target.getUniqueId(), Role.BUERGER, () -> { });
+        MemberCommand commands = new MemberCommand(members, villages, ui);
+        commands.handle(owner, new String[]{"invite", target.getName(), "BURGER"});
         await(() -> memberRepository.pendingForPlayer(target.getUniqueId()).size() == 1);
         assertNotEquals(village.id(), memberRepository.pendingForPlayer(target.getUniqueId()).getFirst().id());
-        MemberCommand commands = new MemberCommand(members, villages, ui);
 
         commands.handle(target, new String[]{"accept", Long.toString(village.id())});
         await(() -> villages.role(village.id(), target.getUniqueId()) == Role.BUERGER);
         assertTrue(memberRepository.pendingForPlayer(target.getUniqueId()).isEmpty());
 
         PlayerMock declining = server.addPlayer();
-        members.invite(owner, village, declining.getUniqueId(), Role.ASYL, () -> { });
+        commands.handle(owner, new String[]{"invite", declining.getName(), "BUERGER"});
         await(() -> memberRepository.pendingForPlayer(declining.getUniqueId()).size() == 1);
         commands.handle(declining, new String[]{"decline", Long.toString(village.id())});
         await(() -> memberRepository.pendingForPlayer(declining.getUniqueId()).isEmpty());
         assertNull(villages.role(village.id(), declining.getUniqueId()));
+
+        PlayerMock umlaut = server.addPlayer();
+        commands.handle(owner, new String[]{"invite", umlaut.getName(), "BÜRGER"});
+        await(() -> memberRepository.pendingForPlayer(umlaut.getUniqueId()).size() == 1);
+        assertEquals(Role.BUERGER, memberRepository.pendingForPlayer(umlaut.getUniqueId()).getFirst().role());
     }
 
     @Test
     void onlyLandlordManagesAndRoleChangeNeedsConfirmation() throws Exception {
         join(target, Role.BUERGER);
         drainMessages(owner);
+        drainMessages(target);
         members.changeRole(owner, village, target.getUniqueId(), Role.GEFOLGSMANN, false, () -> { });
         assertEquals(Role.BUERGER, villages.role(village.id(), target.getUniqueId()));
         assertTrue(messageContains(owner, "Bitte bestätige"));
 
         members.changeRole(target, village, owner.getUniqueId(), Role.ASYL, true, () -> { });
         assertEquals(Role.LANDHERR, villages.role(village.id(), owner.getUniqueId()));
+        drainMessages(target);
         members.changeRole(owner, village, target.getUniqueId(), Role.GEFOLGSMANN, true, () -> { });
         await(() -> villages.role(village.id(), target.getUniqueId()) == Role.GEFOLGSMANN);
+        await(() -> messageContains(target, "Deine Rolle in 'Mitgliederdorf' ist nun Gefolgsmann."));
         MissionService missions = new MissionService(() -> settings, new MissionRepository(database, villageRepository),
                 villages, tasks, new AuditService(new AuditRepository(database), tasks,
                 new LogService(Logger.getLogger("test"), () -> settings)));

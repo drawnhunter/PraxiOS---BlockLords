@@ -1,0 +1,22 @@
+2026-11-29 — BlockLords 0.2.10-alpha.2 echter Paper-/FAWE-Lauf
+
+Build: Java 21, `./gradlew clean build --no-daemon`, BUILD SUCCESSFUL in 2m 19s.
+Testsuite: 121 Tests, 0 Failures, 0 Errors, 0 Skipped. Enthalten sind reale Mitglieder-/Chat-Befehlstests, Schutz- und Entity-Events, AsyncChatEvent, Chat-Persistenz sowie V9→V10 mit bestehendem Dorf und offener Einladung.
+JAR-SHA256: 58ede46ac8abf7bdc61c0fdc10ef600fb14bc92a3d238340c73e93726810f5e5. build/libs, dist und lokales Testserver-JAR sind hashgleich.
+
+Server: Paper 1.21.11 Build 132, Java 21.0.13.1, FAWE 2.16.3+44adc13.
+Ausgangszustand: gesicherter lokaler V9-Snapshot, Integrität ok, keine registrierten Dörfer. Der separate MigrationUpgradeTest prüft V9→V10 mit Dorf, Landherr und pending Einladung ohne Datenverlust.
+BlockLords 0.2.10-alpha.2 aktiviert; `V10__chat_preferences.sql` tatsächlich angewendet. Start 96,265 s ohne Pluginfehler.
+
+Echte RCON-Aufrufe:
+- `bl admin list` → „Noch keine Dörfer registriert.“
+- `bl chat`, `bl members`, `bl invitations`, `bl invite`, `bl accept`, `bl decline`, `bl role`, `bl remove`, `bl leave` → registriert; ohne Spieler verständlich abgelehnt.
+- `bl production` → registriert; ohne Spieler verständlich abgelehnt.
+- `bl admin selftest RATHAUS 0 210 0` → echter FAWE-Baupfad.
+- `tps` → 20,0/20,0/20,0.
+
+FAWE: PASTE-3fe9d167, CHUNK_CHECK 1/1, QUEUED 99 Blöcke, FLUSH_DONE, SUCCESS mit 99 Blöcken in 3519 ms.
+Nach SUCCESS mehr als 32 Sekunden gewartet: kein LATE_FAILURE_IGNORED, kein LATE_SUCCESS_IGNORED und kein neuer BlockLords-Fehler.
+Shutdown per RCON `stop`: BlockLords und FAWE deaktiviert, alle Dimensionen gespeichert, Java-Prozess Exitcode 0.
+
+Keine menschliche Sichtabnahme von Chat-Prefix oder Golemheilung wird durch diesen Lauf behauptet.

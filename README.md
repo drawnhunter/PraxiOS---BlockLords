@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.6**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.2.10-alpha.1 (Phase 2)
+## Aktueller Stand: 0.2.10-alpha.2 (Phase 2)
 
 Enthalten:
 
@@ -32,6 +32,14 @@ Enthalten:
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen sind ein separater weiterer Phase-2-Schritt. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.2.10-alpha.2 (Bürgerrechte und Chat-Dorf)
+
+- **Bauen als Mitglied:** Bürger und Gefolgsleute können im Dorf bauen und normal interagieren; Eisengolem-Heilung und Villager-Handel sind erlaubt. Asyl, fremde Altparzellen, geschützte Container sowie Villager-/Dekorationsschutz bleiben getrennt geregelt.
+- **Mitglieder-Rückmeldung:** Auch der Zielspieler wird nach einem Rollenwechsel benachrichtigt. `BURGER`, `BUERGER` und `BÜRGER` werden akzeptiert; Hilfe und Tab-Vervollständigung sind ergänzt.
+- **Festes Chat-Dorf:** `/bl chat`, `/bl chat <Dorf-ID>`, `/bl chat auto` und der Menüpunkt **Chat-Dorf** wählen persistent ein eigenes/mitgliedschaftlich verfügbares Dorf. Kein automatischer Wechsel durch Bewegung.
+- **Chat-Prefix:** `[Dorf][Rang]` ergänzt den bisherigen Paper-Chat-Renderer, nutzt aktuelle Rollen und ignoriert ungültige Auswahlen nach Mitgliedschaftsverlust. Eindeutige automatische Fallbacks und `chat.prefix-enabled` sind enthalten.
+- **Migration V10:** Speichert nur die Chat-Dorfwahl. Keine neue Abhängigkeit, keine LuckPerms-Gruppensynchronisation und keine Behauptung einer Bedrock-Sichtabnahme.
 
 ### Neuerungen in 0.2.10-alpha.1 (Mitgliederverwaltung)
 

@@ -2,6 +2,7 @@ package eu.praxios.blocklords;
 
 import eu.praxios.blocklords.command.BlockLordsCommand;
 import eu.praxios.blocklords.command.EconomyCommand;
+import eu.praxios.blocklords.command.ChatCommand;
 import eu.praxios.blocklords.command.MemberCommand;
 import eu.praxios.blocklords.config.BlockLordsConfig;
 import eu.praxios.blocklords.database.Database;
@@ -107,8 +108,12 @@ public final class BlockLords extends JavaPlugin {
             immigration = new ImmigrationService(this, this::settings, immigrationRepository, villages, residents,
                     workers, storage, scanner, tasks, audit);
             MemberService members = new MemberService(this, memberRepository, villages, tasks, audit);
+            ChatPreferenceService chatPreferences = new ChatPreferenceService(this,
+                    new ChatPreferenceRepository(database), villages, tasks);
+            chatPreferences.loadInitial();
             UiService ui = new UiService(this::settings, villages, founding, scanner, tasks,
-                    construction, storage, workers, research, residents, placement, missions, immigration, production, members);
+                    construction, storage, workers, research, residents, placement, missions, immigration, production, members,
+                    chatPreferences);
             founding.setQuestUpdateHandler(ui::handleQuestUpdate);
 
             getServer().getPluginManager().registerEvents(new BellListener(ui, founding, villages, residents), this);
@@ -121,11 +126,13 @@ public final class BlockLords extends JavaPlugin {
             getServer().getPluginManager().registerEvents(new PlacementModeListener(placement), this);
             getServer().getPluginManager().registerEvents(new ResidentLifecycleListener(residents, workers, immigration), this);
             getServer().getPluginManager().registerEvents(new PlayerLifecycleListener(founding, decay, production, villages, this, missions, members), this);
+            getServer().getPluginManager().registerEvents(new ChatListener(this::settings, chatPreferences), this);
 
             EconomyCommand economy = new EconomyCommand(villages, construction, storage, workers, research, ui, placement, missions, immigration);
             MemberCommand memberCommand = new MemberCommand(members, villages, ui);
+            ChatCommand chatCommand = new ChatCommand(chatPreferences, ui);
             BlockLordsCommand executor = new BlockLordsCommand(this, villages, founding, ui, protection, alt, audit,
-                    tasks, villageRepository, decay, economy, guide, memberCommand);
+                    tasks, villageRepository, decay, economy, guide, memberCommand, chatCommand);
             PluginCommand command = getCommand("blocklords");
             if (command == null) {
                 throw new IllegalStateException("Befehl 'blocklords' fehlt in plugin.yml");

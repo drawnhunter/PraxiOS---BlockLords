@@ -48,7 +48,7 @@ public final class MemberUiService {
         List<UiAction> footer = new ArrayList<>();
         if (manage) {
             footer.add(UiAction.of(Material.WRITABLE_BOOK, "Einladen per Befehl", () -> { },
-                    "/bl invite <OnlineSpieler> <BURGER|ASYL>", "Gefolgsmann wird nach der Aufnahme als Rolle gesetzt."));
+                    "/bl invite <OnlineSpieler> <BURGER|BUERGER|ASYL>", "Gefolgsmann wird nach der Aufnahme als Rolle gesetzt."));
             footer.add(UiAction.of(Material.PAPER, "Offene Einladungen", () -> openVillageInvitations(player, village, 0)));
         }
         Role ownRole = villages.role(village.id(), player.getUniqueId());

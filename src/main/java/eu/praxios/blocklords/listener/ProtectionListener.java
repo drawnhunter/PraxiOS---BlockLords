@@ -64,8 +64,14 @@ public final class ProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteractEntity(PlayerInteractEntityEvent event) {
-        if (!(event.getRightClicked() instanceof Player)
-                && !protection.canInteract(event.getPlayer(), event.getRightClicked().getLocation())) {
+        Entity entity = event.getRightClicked();
+        if (entity instanceof Player) return;
+        boolean allowed = switch (entity.getType()) {
+            case ARMOR_STAND, ITEM_FRAME, GLOW_ITEM_FRAME, PAINTING, LEASH_KNOT ->
+                    protection.canManageVillageObjects(event.getPlayer(), entity.getLocation());
+            default -> protection.canInteract(event.getPlayer(), entity.getLocation());
+        };
+        if (!allowed) {
             event.setCancelled(true);
             protection.deny(event.getPlayer(), "Dieses Dorfobjekt ist geschützt.");
         }
@@ -73,7 +79,7 @@ public final class ProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onArmorStand(PlayerArmorStandManipulateEvent event) {
-        if (!protection.canInteract(event.getPlayer(), event.getRightClicked().getLocation())) {
+        if (!protection.canManageVillageObjects(event.getPlayer(), event.getRightClicked().getLocation())) {
             event.setCancelled(true);
             protection.deny(event.getPlayer(), "Dieser Armor Stand ist geschützt.");
         }
@@ -84,7 +90,7 @@ public final class ProtectionListener implements Listener {
         if (event.getEntity() instanceof Player || !isProtectedEntity(event.getEntity())
                 || !protection.isProtected(event.getEntity().getLocation())) return;
         if (event.getDamager() instanceof Player player) {
-            if (!protection.canInteract(player, event.getEntity().getLocation())) {
+            if (!protection.canManageVillageObjects(player, event.getEntity().getLocation())) {
                 event.setCancelled(true);
                 protection.deny(player, "Dieses Dorfobjekt ist geschützt.");
             }
@@ -104,7 +110,7 @@ public final class ProtectionListener implements Listener {
     public void onHangingBreak(HangingBreakByEntityEvent event) {
         if (!protection.isProtected(event.getEntity().getLocation())) return;
         if (event.getRemover() instanceof Player player) {
-            if (!protection.canBuild(player, event.getEntity().getLocation())) {
+            if (!protection.canManageVillageObjects(player, event.getEntity().getLocation())) {
                 event.setCancelled(true);
                 protection.deny(player, "Dieses Dorfobjekt ist geschützt.");
             }

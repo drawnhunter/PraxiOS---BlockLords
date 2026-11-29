@@ -42,11 +42,13 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
     private final EconomyCommand economy;
     private final GuideItemService guide;
     private final MemberCommand memberCommand;
+    private final ChatCommand chatCommand;
 
     public BlockLordsCommand(BlockLords plugin, VillageService villages, FoundingService founding, UiService ui,
                              ProtectionService protection, AltSelectionService alt, AuditService audit,
                              TaskRunner tasks, VillageRepository villageRepository, DecayService decay,
-                             EconomyCommand economy, GuideItemService guide, MemberCommand memberCommand) {
+                             EconomyCommand economy, GuideItemService guide, MemberCommand memberCommand,
+                             ChatCommand chatCommand) {
         this.plugin = plugin;
         this.villages = villages;
         this.founding = founding;
@@ -60,6 +62,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
         this.economy = economy;
         this.guide = guide;
         this.memberCommand = memberCommand;
+        this.chatCommand = chatCommand;
     }
 
     @Override
@@ -85,6 +88,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
             case "found" -> found(sender, args);
             case "build", "storage", "workers", "research", "missions", "immigration", "production", "level" -> economy.handle(sender, args);
             case "members", "invitations", "invite", "accept", "decline", "role", "remove", "leave" -> memberCommand.handle(sender, args);
+            case "chat" -> chatCommand.handle(sender, args);
             case "admin" -> admin(sender, args);
             default -> help(sender);
         }
@@ -351,9 +355,9 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
     }
 
     private void help(CommandSender sender) {
-        Msg.info(sender, "/bl menu · /bl info · /bl quest · /bl found <Name>");
+        Msg.info(sender, "/bl menu · /bl info · /bl quest · /bl found <Name> · /bl chat [Dorf-ID|auto]");
         Msg.plain(sender, "/bl storage · /bl build · /bl workers · /bl research · /bl missions · /bl immigration · /bl production · /bl level");
-        Msg.plain(sender, "/bl members · /bl invitations · /bl invite <Spieler> <BURGER|ASYL> · /bl accept|decline <ID> · /bl role|remove|leave");
+        Msg.plain(sender, "/bl members · /bl invitations · /bl invite <Spieler> <BURGER|BUERGER|ASYL> · /bl accept|decline <Dorf-ID> · /bl role|remove|leave");
         if (sender.hasPermission("blocklords.admin")) adminHelp(sender);
     }
 
@@ -365,7 +369,12 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (args.length == 1) return filter(List.of("menu", "info", "quest", "found", "build", "storage", "workers", "research", "missions", "immigration", "production", "level", "admin"), args[0]);
+        if (args.length == 1) return filter(List.of("menu", "info", "quest", "found", "build", "storage", "workers", "research",
+                "missions", "immigration", "production", "level", "members", "invitations", "invite", "accept", "decline",
+                "role", "remove", "leave", "chat", "admin"), args[0]);
+        if (args.length == 2 && args[0].equalsIgnoreCase("chat")) {
+            return filter(List.of("auto"), args[1]);
+        }
         if (args.length == 2 && args[0].equalsIgnoreCase("missions")) {
             return filter(List.of("list", "accept", "replace", "pin"), args[1]);
         }
@@ -374,6 +383,17 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("immigration")) {
             return filter(List.of("list", "accept", "reject"), args[1]);
+        }
+        if (args.length == 3 && args[0].equalsIgnoreCase("invite")) {
+            return filter(List.of("BURGER", "BUERGER", "ASYL"), args[2]);
+        }
+        if (args.length == 4 && args[0].equalsIgnoreCase("role")) {
+            return filter(List.of("ASYL", "BUERGER", "BURGER", "GEFOLGSMANN"), args[3]);
+        }
+        if ((args.length == 5 && args[0].equalsIgnoreCase("role"))
+                || (args.length == 4 && args[0].equalsIgnoreCase("remove"))
+                || (args.length == 3 && args[0].equalsIgnoreCase("leave"))) {
+            return filter(List.of("confirm"), args[args.length - 1]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("blocklords.admin")) {
             return filter(List.of("list", "reload", "backup", "decay", "audit", "auditselftest", "itemtest", "bypass", "selftest", "tp", "disband", "transfer", "alt"), args[1]);
@@ -385,6 +405,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
     }
 
     private List<String> filter(List<String> values, String prefix) {
-        return values.stream().filter(value -> value.startsWith(prefix.toLowerCase(Locale.ROOT))).toList();
+        return values.stream().filter(value -> value.toLowerCase(Locale.ROOT)
+                .startsWith(prefix.toLowerCase(Locale.ROOT))).toList();
     }
 }

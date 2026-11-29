@@ -77,4 +77,7 @@ logging:
   level: INFO
   action-timeout-seconds: 20
 
+chat:
+  prefix-enabled: true
+
 debug: false
