@@ -49,6 +49,7 @@ public final class MemberService {
                 audit.log(player, "MEMBER_INVITE_ACCEPTED", "Dorf #" + village.id() + " · Einladung #" + invitation.id()
                         + " · " + invitation.role().displayName());
                 Msg.success(player, "Du bist nun " + invitation.role().displayName() + " von '" + village.name() + "'.");
+                auditReactivated(player, village.id(), player.getUniqueId());
             });
         }, reopened);
     }
@@ -77,6 +78,7 @@ public final class MemberService {
                     + displayName(targetId) + " " + role.name() + " confirm");
             return;
         }
+        Role previous = villages.role(village.id(), targetId);
         submit(actor, () -> repository.changeRole(village.id(), targetId, role), updated -> {
             audit.log(actor, "MEMBER_ROLE_CHANGED", "Dorf #" + village.id() + " · " + displayName(targetId)
                     + " → " + updated.displayName());
@@ -85,6 +87,7 @@ public final class MemberService {
             if (target != null) {
                 Msg.info(target, "Deine Rolle in '" + village.name() + "' ist nun " + updated.displayName() + ".");
             }
+            if (previous == Role.ASYL && updated != Role.ASYL) auditReactivated(actor, village.id(), targetId);
         }, reopened);
     }
 
@@ -140,6 +143,13 @@ public final class MemberService {
                 Msg.info(player, "Du hast " + invitations.size() + " offene Dorfeinladungen · /bl invitations");
             }
         });
+    }
+
+    private void auditReactivated(Player actor, long villageId, UUID playerId) {
+        villages.personalPlots(villageId).stream()
+                .filter(plot -> plot.owner().equals(playerId)
+                        && plot.status() == eu.praxios.blocklords.model.PersonalPlot.Status.ASSIGNED)
+                .forEach(plot -> audit.log(actor, "PLOT_REACTIVATED", "Parzelle #" + plot.id() + " · Dorf #" + villageId));
     }
 
     private boolean canManage(Player player, Village village) {

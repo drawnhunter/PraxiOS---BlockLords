@@ -63,7 +63,7 @@ class ProtectionServiceTest {
         villages.loadInitial();
         protection = new ProtectionService(villages, null);
         inside = new Location(world, 1, 64, 1);
-        outside = new Location(world, 50, 64, 50);
+        outside = new Location(world, 200, 64, 200);
     }
 
     @AfterEach

@@ -1,6 +1,7 @@
 package eu.praxios.blocklords.service;
 
 import eu.praxios.blocklords.config.BlockLordsConfig;
+import eu.praxios.blocklords.model.ChunkKey;
 import eu.praxios.blocklords.model.ClaimRegion;
 import eu.praxios.blocklords.model.Village;
 import eu.praxios.blocklords.model.VillageStats;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.function.LongSupplier;
@@ -31,19 +33,23 @@ public final class VillageScanner implements VillageScanGateway {
     private final Supplier<BlockLordsConfig> config;
     private final TaskRunner tasks;
     private final LongSupplier clock;
+    private final VillageService villages;
     private final Map<Long, VillageStats> cache = new ConcurrentHashMap<>();
     private final Map<Long, List<Consumer<VillageStats>>> callbacks = new ConcurrentHashMap<>();
     private final Map<Long, BukkitRunnable> running = new ConcurrentHashMap<>();
 
-    public VillageScanner(JavaPlugin plugin, Supplier<BlockLordsConfig> config, TaskRunner tasks) {
-        this(plugin, config, tasks, System::currentTimeMillis);
+    public VillageScanner(JavaPlugin plugin, Supplier<BlockLordsConfig> config, TaskRunner tasks,
+                          VillageService villages) {
+        this(plugin, config, tasks, System::currentTimeMillis, villages);
     }
 
-    public VillageScanner(JavaPlugin plugin, Supplier<BlockLordsConfig> config, TaskRunner tasks, LongSupplier clock) {
+    public VillageScanner(JavaPlugin plugin, Supplier<BlockLordsConfig> config, TaskRunner tasks, LongSupplier clock,
+                          VillageService villages) {
         this.plugin = plugin;
         this.config = config;
         this.tasks = tasks;
         this.clock = clock;
+        this.villages = villages;
     }
 
     @Override
@@ -93,15 +99,12 @@ public final class VillageScanner implements VillageScanGateway {
                 if (index[0] < positions.size()) return;
 
                 running.remove(village.id());
-                int villagers = (int) world.getNearbyEntities(new BoundingBox(
-                                village.region().bellX() - village.region().radius(), world.getMinHeight(),
-                                village.region().bellZ() - village.region().radius(),
-                                village.region().bellX() + village.region().radius() + 1, world.getMaxHeight(),
-                                village.region().bellZ() + village.region().radius() + 1)).stream()
+                int villagers = (int) world.getNearbyEntities(villageBounds(village, world, positions)).stream()
                         .filter(entity -> entity instanceof Villager)
-                        .filter(entity -> village.region().contains(world.getUID(), entity.getLocation().getX(), entity.getLocation().getZ()))
+                        .filter(entity -> villages.contains(village.id(), world.getUID(),
+                                entity.getLocation().getX(), entity.getLocation().getZ()))
                         .count();
-                tasks.scan(() -> countBeds(snapshots, world.getMinHeight(), world.getMaxHeight(), village.region()), bedScan -> {
+                tasks.scan(() -> countBeds(snapshots, world.getMinHeight(), world.getMaxHeight(), village.region().world()), bedScan -> {
                     VillageStats stats = new VillageStats(villagers, bedScan.count(), loaded[0], positions.size(),
                             clock.getAsLong(), bedScan.locations());
                     cache.put(village.id(), stats);
@@ -128,7 +131,7 @@ public final class VillageScanner implements VillageScanGateway {
                 + " geladene Chunks" + (stats.complete() ? "." : " (Ergebnis unvollständig).")));
     }
 
-    private BedScan countBeds(List<SnapshotWithPosition> snapshots, int minHeight, int maxHeight, ClaimRegion region) {
+    private BedScan countBeds(List<SnapshotWithPosition> snapshots, int minHeight, int maxHeight, UUID world) {
         int count = 0;
         List<eu.praxios.blocklords.model.BlockLink> locations = new ArrayList<>();
         for (SnapshotWithPosition entry : snapshots) {
@@ -137,10 +140,9 @@ public final class VillageScanner implements VillageScanGateway {
                 for (int z = 0; z < 16; z++) {
                     int worldX = entry.position().x() * 16 + x;
                     int worldZ = entry.position().z() * 16 + z;
-                    if (!region.contains(region.world(), worldX, worldZ)) continue;
                     for (int y = minHeight; y < maxHeight; y++) {
                         if (Tag.BEDS.isTagged(snapshot.getBlockType(x, y, z))) {
-                            locations.add(new eu.praxios.blocklords.model.BlockLink(region.world(), worldX, y, worldZ));
+                            locations.add(new eu.praxios.blocklords.model.BlockLink(world, worldX, y, worldZ));
                             count++;
                         }
                     }
@@ -150,18 +152,21 @@ public final class VillageScanner implements VillageScanGateway {
         return new BedScan(count / 2, locations);
     }
 
-    private List<ChunkPosition> chunkPositions(Village village) {
-        List<ChunkPosition> positions = new ArrayList<>();
-        int minX = Math.floorDiv(village.region().bellX() - village.region().radius(), 16);
-        int maxX = Math.floorDiv(village.region().bellX() + village.region().radius(), 16);
-        int minZ = Math.floorDiv(village.region().bellZ() - village.region().radius(), 16);
-        int maxZ = Math.floorDiv(village.region().bellZ() + village.region().radius(), 16);
-        for (int x = minX; x <= maxX; x++) {
-            for (int z = minZ; z <= maxZ; z++) {
-                positions.add(new ChunkPosition(x, z));
-            }
+    private BoundingBox villageBounds(Village village, World world, List<ChunkPosition> positions) {
+        if (positions.isEmpty()) {
+            return new BoundingBox(village.region().bellX(), world.getMinHeight(), village.region().bellZ(),
+                    village.region().bellX() + 1, world.getMaxHeight(), village.region().bellZ() + 1);
         }
-        return positions;
+        int minX = positions.stream().mapToInt(position -> position.x() * 16).min().orElseThrow();
+        int minZ = positions.stream().mapToInt(position -> position.z() * 16).min().orElseThrow();
+        int maxX = positions.stream().mapToInt(position -> position.x() * 16 + 16).max().orElseThrow();
+        int maxZ = positions.stream().mapToInt(position -> position.z() * 16 + 16).max().orElseThrow();
+        return new BoundingBox(minX, world.getMinHeight(), minZ, maxX, world.getMaxHeight(), maxZ);
+    }
+
+    private List<ChunkPosition> chunkPositions(Village village) {
+        return villages.claimedChunks(village.id()).stream()
+                .map(chunk -> new ChunkPosition(chunk.chunkX(), chunk.chunkZ())).toList();
     }
 
     public void close() {

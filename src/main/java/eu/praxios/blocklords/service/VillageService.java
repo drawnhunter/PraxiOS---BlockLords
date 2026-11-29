@@ -1,10 +1,15 @@
 package eu.praxios.blocklords.service;
 
+import eu.praxios.blocklords.model.ChunkKey;
+import eu.praxios.blocklords.model.ClaimedChunk;
 import eu.praxios.blocklords.model.LegacyPlot;
+import eu.praxios.blocklords.model.PersonalPlot;
 import eu.praxios.blocklords.model.Role;
 import eu.praxios.blocklords.model.Village;
 import eu.praxios.blocklords.model.VillageStatus;
+import eu.praxios.blocklords.repository.ChunkClaimRepository;
 import eu.praxios.blocklords.repository.LegacyRepository;
+import eu.praxios.blocklords.repository.PersonalPlotRepository;
 import eu.praxios.blocklords.repository.VillageRepository;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -23,21 +28,35 @@ public final class VillageService {
     private final VillageRepository villages;
     private final LegacyRepository legacy;
     private final TaskRunner tasks;
+    private final ChunkClaimRepository chunks;
+    private final PersonalPlotRepository personalPlots;
     private volatile Map<Long, Village> villageCache = Map.of();
     private volatile Map<Long, Map<UUID, Role>> memberCache = Map.of();
     private volatile List<LegacyPlot> legacyCache = List.of();
+    private volatile Map<ChunkKey, Long> chunkCache = Map.of();
+    private volatile Map<ChunkKey, PersonalPlot> personalPlotCache = Map.of();
     private final Map<String, Long> activityThrottle = new ConcurrentHashMap<>();
 
     public VillageService(VillageRepository villages, LegacyRepository legacy, TaskRunner tasks) {
+        this(villages, legacy, tasks, new ChunkClaimRepository(villages.database()),
+                new PersonalPlotRepository(villages.database()));
+    }
+
+    public VillageService(VillageRepository villages, LegacyRepository legacy, TaskRunner tasks,
+                          ChunkClaimRepository chunks, PersonalPlotRepository personalPlots) {
         this.villages = villages;
         this.legacy = legacy;
         this.tasks = tasks;
+        this.chunks = chunks;
+        this.personalPlots = personalPlots;
     }
 
     public void loadInitial() throws Exception {
         villageCache = index(villages.findAll());
         memberCache = copyMembers(villages.findAllMembers());
         legacyCache = List.copyOf(legacy.findAll());
+        chunkCache = indexChunks(chunks.findAll());
+        personalPlotCache = indexPersonalPlots(personalPlots.findRetained());
     }
 
     public void refresh() {
@@ -45,10 +64,13 @@ public final class VillageService {
     }
 
     public void refresh(Runnable completed) {
-        tasks.database(() -> new Snapshot(villages.findAll(), villages.findAllMembers(), legacy.findAll()), snapshot -> {
+        tasks.database(() -> new Snapshot(villages.findAll(), villages.findAllMembers(), legacy.findAll(),
+                chunks.findAll(), personalPlots.findRetained()), snapshot -> {
             villageCache = index(snapshot.villages());
             memberCache = copyMembers(snapshot.members());
             legacyCache = List.copyOf(snapshot.legacy());
+            chunkCache = indexChunks(snapshot.chunks());
+            personalPlotCache = indexPersonalPlots(snapshot.personalPlots());
             completed.run();
         }, error -> {
             throw new IllegalStateException("Dorf-Cache konnte nicht aktualisiert werden", error);
@@ -69,10 +91,43 @@ public final class VillageService {
 
     public Optional<Village> at(Location location) {
         if (location.getWorld() == null) return Optional.empty();
-        UUID world = location.getWorld().getUID();
-        return villageCache.values().stream()
-                .filter(village -> village.region().contains(world, location.getX(), location.getZ()))
-                .findFirst();
+        Long villageId = chunkCache.get(ChunkKey.at(location));
+        return villageId == null ? Optional.empty() : byId(villageId);
+    }
+
+    public boolean contains(long villageId, UUID world, double x, double z) {
+        return Long.valueOf(villageId).equals(chunkCache.get(ChunkKey.of(world,
+                (int) Math.floor(x), (int) Math.floor(z))));
+    }
+
+    public List<ChunkKey> claimedChunks(long villageId) {
+        return chunkCache.entrySet().stream().filter(entry -> entry.getValue() == villageId).map(Map.Entry::getKey)
+                .sorted(java.util.Comparator.comparing(ChunkKey::chunkX).thenComparing(ChunkKey::chunkZ)).toList();
+    }
+
+    public Long villageId(ChunkKey chunk) {
+        return chunkCache.get(chunk);
+    }
+
+    public long chunkCount(long villageId) {
+        return chunkCache.values().stream().filter(id -> id == villageId).count();
+    }
+
+    public Optional<PersonalPlot> personalAt(Location location) {
+        if (location.getWorld() == null) return Optional.empty();
+        return Optional.ofNullable(personalPlotCache.get(ChunkKey.at(location)));
+    }
+
+    public List<PersonalPlot> personalPlots() {
+        return List.copyOf(personalPlotCache.values());
+    }
+
+    public List<PersonalPlot> personalPlots(long villageId) {
+        return personalPlotCache.values().stream().filter(plot -> plot.villageId() == villageId).toList();
+    }
+
+    public Optional<PersonalPlot> personalPlot(long id) {
+        return personalPlotCache.values().stream().filter(plot -> plot.id() == id).findFirst();
     }
 
     public Optional<Village> atBell(Block block) {
@@ -127,6 +182,7 @@ public final class VillageService {
         Map<Long, Map<UUID, Role>> members = new HashMap<>(memberCache);
         members.put(village.id(), Map.of(village.owner(), Role.LANDHERR));
         memberCache = copyMembers(members);
+        refresh();
     }
 
     public void markActivity(Village village, UUID player) {
@@ -169,17 +225,32 @@ public final class VillageService {
         return Map.copyOf(indexed);
     }
 
+    private static Map<ChunkKey, Long> indexChunks(List<ClaimedChunk> claimed) {
+        Map<ChunkKey, Long> indexed = new HashMap<>();
+        for (ClaimedChunk chunk : claimed) indexed.put(chunk.key(), chunk.villageId());
+        return Map.copyOf(indexed);
+    }
+
+    private static Map<ChunkKey, PersonalPlot> indexPersonalPlots(List<PersonalPlot> plots) {
+        Map<ChunkKey, PersonalPlot> indexed = new HashMap<>();
+        for (PersonalPlot plot : plots) indexed.put(plot.key(), plot);
+        return Map.copyOf(indexed);
+    }
+
     private static Map<Long, Map<UUID, Role>> copyMembers(Map<Long, Map<UUID, Role>> source) {
         Map<Long, Map<UUID, Role>> result = new HashMap<>();
         source.forEach((id, members) -> result.put(id, Map.copyOf(members)));
         return Map.copyOf(result);
     }
 
-    private record Snapshot(List<Village> villages, Map<Long, Map<UUID, Role>> members, List<LegacyPlot> legacy) {
+    private record Snapshot(List<Village> villages, Map<Long, Map<UUID, Role>> members, List<LegacyPlot> legacy,
+                            List<ClaimedChunk> chunks, List<PersonalPlot> personalPlots) {
         private Snapshot {
             villages = new ArrayList<>(villages);
             members = new HashMap<>(members);
             legacy = new ArrayList<>(legacy);
+            chunks = new ArrayList<>(chunks);
+            personalPlots = new ArrayList<>(personalPlots);
         }
     }
 }

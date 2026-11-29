@@ -259,7 +259,7 @@ public final class ConstructionService {
         Block block = player.getWorld().getBlockAt(preview.location().x() + rotated[0],
                 preview.location().y() + entrance.y(), preview.location().z() + rotated[1]);
         if (!block.getWorld().getUID().equals(preview.location().world())
-                || !village.region().contains(block.getWorld().getUID(), block.getX(), block.getZ())) {
+                || !villages.contains(village.id(), block.getWorld().getUID(), block.getX(), block.getZ())) {
             Msg.error(player, "Die Kiste im hinteren Innenraum würde den Dorf-Claim verlassen.");
             return null;
         }
@@ -546,8 +546,13 @@ public final class ConstructionService {
             int[] rotated = rotate(offset.x(), offset.z(), location.rotation());
             Block block = Objects.requireNonNull(player.getWorld()).getBlockAt(location.x() + rotated[0],
                     location.y() + offset.y(), location.z() + rotated[1]);
-            if (!block.getWorld().getUID().equals(location.world()) || !village.region().contains(location.world(), block.getX(), block.getZ())) {
+            if (!block.getWorld().getUID().equals(location.world()) || !villages.contains(village.id(), location.world(), block.getX(), block.getZ())) {
                 Msg.error(player, "Der Bauplan würde den Dorf-Claim verlassen.");
+                return null;
+            }
+            if (villages.personalAt(block.getLocation())
+                    .filter(plot -> !plot.owner().equals(player.getUniqueId())).isPresent()) {
+                Msg.error(player, "Der Bauplan würde eine persönliche Parzelle eines anderen Spielers schneiden.");
                 return null;
             }
             if (!block.getType().isAir() && !isReplaceableGrass(block.getType())
@@ -771,12 +776,7 @@ public final class ConstructionService {
     }
 
     private static int[] rotate(int x, int z, int rotation) {
-        return switch (((rotation % 360) + 360) % 360) {
-            case 90 -> new int[]{-z, x};
-            case 180 -> new int[]{-x, -z};
-            case 270 -> new int[]{z, -x};
-            default -> new int[]{x, z};
-        };
+        return ChunkGeometry.rotate(x, z, rotation);
     }
 
     private record PreviewSession(long villageId, BlueprintType type, BuildLocation location, Map<Block, BlockData> original) {

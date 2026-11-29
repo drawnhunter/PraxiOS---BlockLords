@@ -611,3 +611,25 @@
 
 - Alexander hat mehrere Tests quer durch die neue Version durchgeführt und meldet keine Fehler: **„Sehr Gut. Damit kann der Nächste schritt gemacht werden.“** Damit ist 0.2.10-alpha.2 bestätigt und **#239 geschlossen**.
 - Das Kurzfeedback wird nicht in erfundene Einzelnachweise aufgeschlüsselt. Die technischen Nachweise bleiben in `verifier/runs/2026-11-29-v14-server.log` und `v14-production.log`; die Bestätigung steht in `verifier/runs/2026-11-29-v14-acceptance.log`. Der nächste separate Schritt ist die Planung persönlicher Parzellen.
+
+
+## 2026-11-29 — 0.3.0-alpha.1, Chunk-Claims und persönliche Parzellen
+
+### Implementiert
+
+- **Konzept v0.7 und V11:** Chunks sind die kleinste Claim-Einheit, 16×16 Blöcke bei voller Höhe. `village_chunks` ist global eindeutig; `personal_plots` speichert zugewiesene Chunks ohne Löschkaskade persönlicher Historie.
+- **Start und Altbestand:** Neue Gründung schreibt Dorf, Landherr und 49 Start-Chunks atomar. Die bestehende Zylinderfläche wird vollständig auf berührte Chunks übernommen; Konflikte brechen ab, statt fremde Dörfer zu überschreiben. Keine rückwirkenden Parzellen oder Kosten.
+- **Manuelle Expansion:** `/bl claim`, `/bl map` und die Java-7×7-Karte verwenden denselben Service. Nur Landherr und orthogonale Verbindung; Preview nennt Limit und Preis. Level begrenzen den Bestand bis 256 Chunks, Smaragdkosten steigen mit der Expansion. Vorrat und neuer Chunk werden atomar geschrieben.
+- **Persönliche Chunk-Parzellen:** `/bl plot`, `/bl plot list`, `/bl plot assign <Spieler> [confirm]` und `/bl plot release <ID> confirm` sowie Dorfmenü **Parzellen**. Nur geclaimte freie Chunks ohne Glocke, Altbesitz, fremden Blockbesitz oder Gebäude-/Baustellenkollision.
+- **Rechte und Lebenszyklus:** Besitzerrechte ohne automatischen Privatzugriff anderer Mitglieder, sieben Tage Abholzugriff ohne Baurecht, kontrollierte Freigabe ohne physische Löschung, atomare Rejoin-/Downgrade-/Austrittsübergänge und Audit. `sameZone` schützt private Grenzen; FAWE schneidet keine fremde Parzelle. Transfer verändert Besitz nicht; Dorfauflösung mit nicht freigegebenen Parzellen wird verweigert.
+- **Keine automatischen Gebäude-/Blockclaims:** Erkundungsquests, nahe Gründungen und Türme bleiben als spätere Chunk-Punktquellen im Konzept vorgesehen, aber nicht als fertige Mechanik behauptet.
+
+### Verifikation
+
+- Gezielte Tests belegen negative Chunk-Koordinaten, 49 Start-Chunks, V10→V11-Vollabdeckung, idempotente Wiederholung und Kollisionsabbruch ohne Datenverlust.
+- Echte Befehls-/Karten-Klicks prüfen Bestätigung, Buchung, Doppelklick, Verbindung, Fremdbesitz, Limit und steigende Kosten ohne Teilbuchung.
+- Parzellen-Tests umfassen echte Zuweisung, Besitzer-/Fremdrechte, Container, private Zone, Abholfrist, Rejoin, Fristablauf, Freigabe, Menübestätigung, FAWE-Vorschau und sicher verweigerte Dorfauflösung.
+- Vollständiger Java-21-Clean-Build erfolgreich in 6m 48s: **135 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `a206f2b096c4414e5ed1e182ed5cfe1a5b23e09cd6467fcc7d2f3213ff6019be`; Build, `dist/` und isoliertes Testserver-JAR sind hashgleich. Das Fat-JAR enthält V11, JDBC sowie Linux-aarch64- und Android-Natives.
+- Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit echtem V10-Snapshot: alpha.1 aktiviert, V11 tatsächlich migriert, Silberbrück exakt 39 und Nebelbrück exakt 41 MIGRATION-Chunks. `/bl claim`, `/bl map`, `/bl plot` und bisherige Befehle registriert. Selftest `PASTE-730359ca` mit **99 Blöcken in 9071 ms**, danach 32 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler; sauberer Shutdown mit Exitcode 0. Details in `verifier/runs/2026-11-29-v15-server.log`.
+- Der verifizierte V11-Postsnapshot hat Integrität `ok`, keine Foreign-Key-Verletzung, exakt 80 Chunks, keine neuen Parzellen und keine manuellen Claims. Sämtliche V10-Fachtabellen einschließlich Dörfer, Landherren, Mitglieder, Einladungen, Chat-Auswahl, Lager, Bewohner, Missionen und Produktionsdaten sind zeilenidentisch erhalten.
+- Release und Produktivdeployment werden nachfolgend ergänzt. Die neue Abnahme erhält ein separates Bus-Thema und die vollständige Checkliste direkt im Chat.

@@ -78,7 +78,7 @@ class ImmigrationServiceTest {
         villages = new VillageService(villageRepository, new LegacyRepository(database), tasks);
         villages.loadInitial();
         residentRepository = new ResidentRepository(database);
-        scanner = new VillageScanner(plugin, () -> settings, tasks);
+        scanner = new VillageScanner(plugin, () -> settings, tasks, villages);
         residents = new ResidentService(plugin, () -> settings, residentRepository, villages, tasks, audit, scanner);
         residents.loadInitial(villages.all());
         storageRepository = new StorageRepository(database);

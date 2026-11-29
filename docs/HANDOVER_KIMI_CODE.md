@@ -14,7 +14,7 @@
 
 BlockLords ist ein kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfplugin für den PraxiOS-Familien-SMP. Das Ziel ist kein generisches Claim-Plugin, sondern ein nachvollziehbares Dorfleben: Spieler gründen Dörfer, bauen gemeinsam, registrieren Bewohner, weisen Berufe zu und entwickeln später freiwillige Wettkämpfe und Diplomatie. Die wichtigste aktuelle Arbeitsregel lautet: **Bestehende Live-Fehler zuerst, neue Systeme erst nach stabiler Abnahme.** Alexander entscheidet über Spielregeln, Prioritäten und Go/No-Go. Brix entwickelt, testet, veröffentlicht, deployed und wertet die Konsole aus; Alexander übernimmt die spielerische Abnahme. Axon ist für diese Arbeit nicht mehr erforderlich.
 
-Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat diese Java-Umsetzung bestätigt; **#235 ist geschlossen**. Die 0.2.10-alpha.1 ergänzte persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9; der Java-Kernablauf wurde mit Alexander und ChinyBoi bestätigt und **#238 geschlossen**. Nicht separat live ausgeführte Ablehnung, Widerruf, Landherr-Entfernung und Offline-Hinweis bleiben automatisiert geprüft. Die aktuelle 0.2.10-alpha.2 ergänzt differenzierte Bürger-/Gefolgsmann-Baurechte, Golemheilung, Zielspielernachricht, Bürger-Aliase und das persistente Chat-Dorf mit V10; die Version wurde von Alexander bestätigt und **#239 geschlossen**. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.6; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
+Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat diese Java-Umsetzung bestätigt; **#235 ist geschlossen**. Die 0.2.10-alpha.1 ergänzte persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9; der Java-Kernablauf wurde mit Alexander und ChinyBoi bestätigt und **#238 geschlossen**. Nicht separat live ausgeführte Ablehnung, Widerruf, Landherr-Entfernung und Offline-Hinweis bleiben automatisiert geprüft. Die aktuelle Produktivversion 0.2.10-alpha.2 ergänzt differenzierte Bürger-/Gefolgsmann-Baurechte, Golemheilung, Zielspielernachricht, Bürger-Aliase und das persistente Chat-Dorf mit V10; die Version wurde von Alexander bestätigt und **#239 geschlossen**. In Prüfung ist 0.3.0-alpha.1 mit V11, 49 Start-Chunks, manueller Expansion und persönlichen Chunk-Parzellen; ihre Produktivabnahme steht noch aus. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.7; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
 
 ## 2. Verbindliche Designentscheidungen
 
@@ -69,11 +69,11 @@ Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produkt
 - `BlockLords.java`: Plugin-Lebenszyklus, Start, Migration, Verkabelung, Backup, Reload, Diagnose.
 - `config/BlockLordsConfig.java`: vollständige Validierung der `config.yml`.
 - `database/Database.java`: kontrollierte SQLite-Verbindung, Transaktionen, WAL, Backups.
-- `database/MigrationRunner.java`: explizit versionierte Migrationen V1–V10.
-- `model/`: Dorf, ClaimRegion, Rollen, Einladungen, Chat-Auswahl, Altparzellen, Baupläne, Baustellen, Bewohner, Ressourcen, Missionen und Snapshots.
+- `database/MigrationRunner.java`: explizit versionierte Migrationen V1–V11.
+- `model/`: Dorf, ClaimRegion, ChunkKey, ClaimedChunk, PersonalPlot, Rollen, Einladungen, Chat-Auswahl, Altparzellen, Baupläne, Baustellen, Bewohner, Ressourcen, Missionen und Snapshots.
 - `repository/`: SQLite-Zugriffe und Transaktionen; keine versteckte zweite Wahrheit für Kistenmaterial.
-- `service/`: Gründung, Schutz, Bau, FAWE, Produktion, Forschung, Bewohner, Missionen, Mitglieder, Chat-Auswahl, Hotbar-Session, Audit und Logging.
-- `ui/`: Chest-GUI, Aktionsmenüs, Floodgate-Formulare und Menü-Listener.
+- `service/`: Gründung, Chunk-Claims, persönliche Parzellen, Schutz, Bau, FAWE, Produktion, Forschung, Bewohner, Missionen, Mitglieder, Chat-Auswahl, Hotbar-Session, Audit und Logging.
+- `ui/`: Chest-GUI, Aktionsmenüs, Chunk-Karte, Parzellenverwaltung, Floodgate-Formulare und Menü-Listener.
 - `listener/`: Glocke, Schutz, Kiste, Hotbar, Bewohner-Lebenszyklus, Chat-Prefix und Besitzer-Tracking.
 
 ### 4.2 Threading- und Persistenzregeln
@@ -96,14 +96,17 @@ SQLite verwendet WAL, `foreign_keys=ON`, `busy_timeout=5000` und kontrollierte T
 | **V8** | Einwanderungszustände und Kandidaten sowie strukturierte Produktionsberichte mit geplanten und akzeptierten Erträgen |
 | **V9** | Persistente Dorfeinladungen mit Opt-in, Rollen, Status und Entscheidungszeitpunkten; keine automatische Mitgliedschaft |
 | **V10** | Persistente, bewusst gewählte Chat-Dörfer; keine automatische Änderung durch Ortswechsel |
+| **V11** | Global eindeutige Village-Chunks und persönliche Chunk-Parzellen mit Zustand und Abholfrist |
 
-Bei neuen Migrationen niemals bereits veröffentlichte SQL-Versionen nachträglich verändern. Neue Regeln kommen in V11 usw. Die bisherigen Dateien bleiben reproduzierbar. Besondere Schutzregeln, Claims, Zustimmungen und Audit brauchen Transaktionen und Tests, keine nachträglichen Datenbank-Hacks.
+Bei neuen Migrationen niemals bereits veröffentlichte SQL-Versionen nachträglich verändern. Neue Regeln kommen in V12 usw. Die bisherigen Dateien bleiben reproduzierbar. Besondere Schutzregeln, Claims, Zustimmungen und Audit brauchen Transaktionen und Tests, keine nachträglichen Datenbank-Hacks.
 
 ## 5. Aktuelle Spielmechaniken
 
 ### 5.1 Gründung und Schutz
 
-Die Gründungsquest verlangt Bett, Nahrungsquelle und Arbeitsblock und gibt genau einmal das Starterpaket aus. Die erste Gründung ist kostenlos, Folgedörfer sind derzeit gesperrt. Claim ist ein eigener Zylinder um die Glocke, Start-Radius 48, volle Höhe. Altbesitz wird nicht rückwirkend erraten: Admins registrieren Altparzellen; neue Blockplatzierungen werden danach ereignisbasiert zugeordnet. Schutz umfasst Blöcke, Container, Entities, Explosionen, Feuer, Kolben, Flüssigkeiten, Hoppers, Eimer und Mob-Griefing. Der Kampfschutz gilt gezielt für Villager und dekorative Objekte, nicht pauschal für Zombies oder Golems.
+Die Gründungsquest verlangt Bett, Nahrungsquelle und Arbeitsblock und gibt genau einmal das Starterpaket aus. Die erste Gründung ist kostenlos, Folgedörfer sind derzeit gesperrt. Neue Dörfer erhalten in 0.3.0-alpha.1 atomar 49 quadratische Chunks (7×7) um den Glocken-Chunk bei voller Höhe. Der Altbestand wird ohne Verkleinerung aus allen vom bisherigen Zylinder berührten Chunks migriert. `/bl claim` und `/bl map` erlauben nur dem Landherr manuelle, orthogonal angeschlossene Erweiterungen nach Bestätigung; Level-Limits und steigende Smaragdkosten werden atomar mit dem neuen Chunk gebucht. Ein unsicheres Unclaimen und automatische Block-/Gebäude-Claims gibt es nicht.
+
+Persönliche Parzellen sind zugewiesene, bereits geclaimte Chunks. `/bl plot` und das Dorfmenü verwalten Zuweisung und Freigabe; Glocke, Altbesitz, fremder Blockbesitz sowie Gebäude-/Baustellen-Footprints bleiben ausgenommen. Nur der Besitzer mit passender Mitgliedschaft erhält Privatrechte. Nach Mitgliedschaftsende gelten sieben Tage Abholzugriff ohne Baurecht; Rejoin reaktiviert. Die bestätigte Freigabe erfolgt erst nach Fristablauf und löscht weder Inhalte noch Besitzdaten. Altbesitz wird nicht rückwirkend erraten: Admins registrieren Altparzellen; neue Blockplatzierungen werden danach ereignisbasiert zugeordnet. Schutz umfasst Blöcke, Container, Entities, Explosionen, Feuer, Kolben, Flüssigkeiten, Hoppers, Eimer und Mob-Griefing. Private Zonengrenzen gelten auch für FAWE, Kolben, Flüssigkeiten und Hopper. Der Kampfschutz gilt gezielt für Villager und dekorative Objekte, nicht pauschal für Zombies oder Golems.
 
 `/bl admin tp <Dorf-ID>` sucht in der Nähe der Glocke einen sicheren Stand mit festem Boden, passierbaren Fuß-/Kopfblöcken und scheitert verständlich, wenn keiner gefunden wird. `/bl admin auditselftest` schreibt und liest eine eindeutige Probe; `/bl admin itemtest` prüft ItemStack-NBT auf dem laufenden Server.
 
@@ -131,7 +134,7 @@ Die Inventar-Session speichert Inventar, Rüstung, Offhand/Extras und Slot in SQ
 
 | Datei | Inhalt |
 |---|---|
-| `KONZEPT.md` | Verbindliche Spielvision und bestätigte Entscheidungen, v0.6 |
+| `KONZEPT.md` | Verbindliche Spielvision und bestätigte Entscheidungen, v0.7 |
 | `DEVLOG.md` | Vollständiger Änderungs- und Verifizierungsverlauf |
 | `docs/BAU_REVAMP_RESEARCH.md` | Ghost-Preview, Baustellenkiste, Schematics, Fortschritt, NPC-Bau, Diagnose |
 | `docs/UPDATE_RESEARCH_HOTBAR_SCHEMATICS_NPC.md` | Hotbar-Sicherheit, Schematic-Quellen, Mobian, NPC-/Quest-Roadmap |
@@ -160,7 +163,7 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 - Der Java-Kernablauf der 0.2.10-Mitgliederverwaltung wurde mit Alexander und ChinyBoi bestätigt; #238 ist geschlossen. Ablehnen, Widerruf, Landherr-Entfernung und Offline-Hinweis wurden nicht separat live ausgeführt, sondern sind automatisiert geprüft.
 - In 0.2.10-alpha.2 sind Bürger-/Gefolgsmann-Baurechte, Eisengolem-Heilung, Zielspielernachricht, Bürger-Aliase und `[Stadt][Rang]<Name>` mit bewusst gewähltem Chat-Dorf enthalten. Keine LuckPerms-Gruppensynchronisation; die Version wurde von Alexander bestätigt und #239 ist geschlossen.
 - Mehr-Dorf-Claims sind weiterhin gesperrt; die Fortschrittsprüfung ist vorbereitet.
-- Einladungen, Mitgliederliste, Rollenwechsel, Widerruf, Austritt und Entfernung sind mit V9/V10 implementiert. Persönliche Parzellen und feinere private/delegierte Containerrechte sind ausdrücklich noch nicht enthalten; der bisherige Containerschutz bleibt erhalten.
+- Einladungen, Mitgliederliste, Rollenwechsel, Widerruf, Austritt und Entfernung sind mit V9/V10 implementiert. 0.3.0-alpha.1 ergänzt persönliche Chunk-Parzellen mit V11, privatem Containerzugriff und Abholzyklus; eine beliebig konfigurierbare delegierte Rechte-Matrix ist weiterhin nicht enthalten. Die sichtbare Mehrspieler- und Lebenszyklusabnahme erfolgt manuell.
 - Einwanderung und die ausführliche Produktionsbilanz sind bereits implementiert. Bedrock bleibt auf Alexanders Entscheidung mittelfristig zurückgestellt und wird nicht als visuell abgenommen behauptet.
 - Physische Schematic-Dateien und Herkunftsakte bleiben ein separater späterer Ausbau; die aktuellen Baupläne werden in der Mitgliederverwaltung nicht verändert.
 - Arbeiter-Laufwege bleiben Vanilla-/NPC-Ambiente; Bauhütte und Builder-NPC sind nicht implementiert.
@@ -187,7 +190,8 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.2.9-alpha.4** | Sichtbares Zyklus-Buch und Ressourcen-Detailmenüs; produktiv deployed und von Alexander bestätigt, #235 geschlossen, Bedrock zurückgestellt |
 | **0.2.10-alpha.1** | Persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9 |
 | **0.2.10-alpha.2** | Bürger-/Gefolgsmann-Baurechte, Golemheilung, Zielspielernachricht, Bürger-Aliase und festes Chat-Dorf mit V10 |
-| **Danach** | Persönliche Parzellen separat; Schematic-Loader, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen |
+| **0.3.0-alpha.1** | 49 Start-Chunks, sichere Alt-Migration, manuelle Expansion mit Kosten und persönliche Chunk-Parzellen mit V11; aktuell in technischer Prüfung |
+| **Danach** | Spielerische Abnahme der Chunk-Claims/Parzellen; danach Schematic-Loader, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
 Kolonien bleiben Verwaltungssektionen mit gemeinsamer Dorf-XP, Lager und Konto, keine zweite Wirtschaft. Gründung ist explizit und nie automatisch bei Deko-Glocken. Fremde Claims dürfen nicht geschnitten werden. Haupt- und Kolonie-Glocken brauchen getrennte Auflösungsregeln.
@@ -222,25 +226,25 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Eigener Verifier
 
-- Aktuelle Kriterien: `verifier/v14/acceptance.md`; `verifier/v1/` bis `verifier/v13/` bleiben historisch erhalten.
-- Build-/Testskript: `verifier/v14/check.sh`; echte Protokolle unter `verifier/runs/`.
+- Aktuelle Kriterien: `verifier/v15/acceptance.md`; `verifier/v1/` bis `verifier/v14/` bleiben historisch erhalten.
+- Build-/Testskript: `verifier/v15/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
-- Die aktuelle alpha.2 ist mit **121 Tests ohne Fehler oder Skip** geprüft: V9→V10, differenzierte Bürgerrechte, Golem-Interaktion, Rollen-Zielnachricht, Bürger-Aliase, Befehle, Chat-Dorfwahl, Persistenz, Renderer-Erhalt und Paper-/FAWE-Lauf. MockBukkit ist keine menschliche Chat-/Golem-Sichtabnahme; alpha.1 wurde separat live mit zwei Spielern bewertet (#238).
+- 0.3.0-alpha.1 hat den Java-21-Clean-Build mit **135 Tests ohne Failure, Error oder Skip** und `git diff --check` bestanden. Geprüft sind 49 Start-Chunks, negative Koordinaten, sichere V10→V11-Migration, Kartenbestätigung, Kostenatomarität, Parzellenrechte/-lebenszyklus, Schutzgrenzen und FAWE-Vorschau. Der echte Paper-/FAWE-Lauf mit dem realen V10-Snapshot ist erfolgreich: 39/41 MIGRATION-Chunks, V10-Fachtabellen zeilenidentisch, `PASTE-730359ca` mit 99 Blöcken in 9071 ms und Exitcode 0. Das Produktivdeployment wird erst nach seinem tatsächlichen Abschluss ergänzt. MockBukkit ist keine sichtbare Karten-, Chat- oder Mehrspielerabnahme.
 
 ### Live-Abnahme auf dem OnePlus
 
-Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v14/acceptance.md`:
+Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v15/acceptance.md`:
 
-1. Als Bürger bauen und einen Eisengolem mit Eisen heilen; als Asyl/Fremder bleiben diese Aktionen eingeschränkt.
-2. Fremde Altparzelle, geschützte Container, Villager-Schaden und dekorative Objekte bleiben geschützt; Villager-Handel bleibt möglich.
-3. Beim Rollenwechsel erhalten Landherr und Zielspieler jeweils eine Nachricht.
-4. Einladungen mit `BURGER`, `BUERGER` und `BÜRGER` sowie die Tab-Vervollständigung prüfen.
-5. `/bl chat`, `/bl chat <Dorf-ID>`, `/bl chat auto` und Dorfmenü → **Chat-Dorf** prüfen; `[Dorf][Rang]<Name>` erscheint ohne neuen Plugin-Chatfehler.
-6. Mehrere Mitgliedschaften bewusst wählen; kein Ortswechsel darf den Prefix automatisch verändern.
-7. Rollenwechsel aktualisiert die nächste Nachricht; Austritt/Entfernung erzeugt keinen veralteten Prefix und löscht keine Besitzdaten.
-8. Auswahl bleibt nach Neustart erhalten; automatische Fallbacks folgen `verifier/v14/acceptance.md`. Die vollständige Checkliste wurde auch direkt im Chat geliefert; #239 wurde nach Alexanders Bestätigung geschlossen.
+1. Neue Gründung beziehungsweise Bestand prüfen: 7×7-Chunks, keine fremde Überschreibung und keine fehlende alte Schutzfläche.
+2. `/bl map` am Dorfrand öffnen und `/bl claim` verwenden: Verbindung, Vorschau, Limit, Preis und Bestätigung prüfen. Smaragde werden genau einmal abgebucht.
+3. Nicht angrenzender, fremder oder bereits geclaimter Chunk wird ohne Buchung abgelehnt; fehlende Smaragde erzeugen keinen Teil-Claim.
+4. Landherr weist einen freien geclaimten Chunk als Parzelle zu. Besitzer kann bauen und eigene Container verwenden; andere Mitglieder bleiben ausgeschlossen.
+5. Glocke, Altparzelle, fremder Blockbesitz und Gebäude-/Baustellen-Footprints dürfen nicht zugewiesen oder durch FAWE überschrieben werden.
+6. Nach Austritt/Entfernung kann der frühere Besitzer seine Inhalte während der Frist ohne Bau-/Abbaurecht erreichen. Kein automatisches Löschen nach Fristablauf.
+7. Rejoin reaktiviert die Parzelle ohne neue Zuweisung. Erst nach Frist und erneuter Bestätigung wird freigegeben; Besitzdaten und physische Inhalte bleiben erhalten.
+8. Neustart erhält Chunks, Parzellen, Chat-Auswahl und bisherige Spielregeln. Kein Ortswechsel verändert die Chat-Dorfwahl.
 
-#230, #233, #234, **#235**, **#238** und **#239** sind abgenommen und geschlossen. Für 0.2.10-alpha.1 sind Einladung/Annahme, Mitgliederliste, Rollenwechsel und Austritt mit zwei echten Spielern belegt; die übrigen Fälle bleiben automatisiert geprüft und sind im v13-Abnahmeprotokoll ausgewiesen. 0.2.10-alpha.2 wurde von Alexander nach seinen Quer-Tests bestätigt. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
+#230, #233, #234, **#235**, **#238** und **#239** sind abgenommen und geschlossen. Für 0.2.10-alpha.1 sind Einladung/Annahme, Mitgliederliste, Rollenwechsel und Austritt mit zwei echten Spielern belegt; die übrigen Fälle bleiben automatisiert geprüft und sind im v13-Abnahmeprotokoll ausgewiesen. 0.2.10-alpha.2 wurde von Alexander nach seinen Quer-Tests bestätigt. Für 0.3.0-alpha.1 erhält die neue Java-Abnahme ein separates Bus-Thema und die vollständige Checkliste direkt im Chat; das Thema bleibt bis zur Bestätigung offen. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
 
 ## 10. Rollen- und Sicherheitsregeln
 
@@ -254,6 +258,6 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
 3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
-4. Erst danach den nächsten abgestimmten Phase-2-Schritt beginnen. Nach der Abnahme der Mitgliederverwaltung werden persönliche Parzellen separat geplant; keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
+4. Für 0.3.0-alpha.1 zuerst die verbliebene technische Verifikation, Veröffentlichung und Alexanders Java-Abnahme abschließen. Erst danach den nächsten abgestimmten Phase-2-Schritt beginnen; keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.

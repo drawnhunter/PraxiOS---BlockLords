@@ -15,9 +15,11 @@ import java.util.UUID;
 
 public final class MemberRepository {
     private final Database database;
+    private final PersonalPlotRepository personalPlots;
 
     public MemberRepository(Database database) {
         this.database = database;
+        this.personalPlots = new PersonalPlotRepository(database);
     }
 
     public Optional<MemberInvitation> byId(long invitationId) throws Exception {
@@ -90,6 +92,9 @@ public final class MemberRepository {
                 statement.setLong(4, now);
                 statement.executeUpdate();
             }
+            if (invitation.role() != Role.ASYL) {
+                personalPlots.reactivate(connection, invitation.villageId(), playerId);
+            }
             updateStatus(connection, invitationId, MemberInvitation.Status.ACCEPTED, now);
             return copyWithStatus(invitation, MemberInvitation.Status.ACCEPTED, now);
         });
@@ -141,6 +146,11 @@ public final class MemberRepository {
                 statement.setString(3, playerId.toString());
                 statement.executeUpdate();
             }
+            if (newRole == Role.ASYL) {
+                personalPlots.markFormer(connection, villageId, playerId, System.currentTimeMillis());
+            } else {
+                personalPlots.reactivate(connection, villageId, playerId);
+            }
             return newRole;
         });
     }
@@ -158,6 +168,7 @@ public final class MemberRepository {
                 statement.setString(2, playerId.toString());
                 if (statement.executeUpdate() != 1) throw new IllegalStateException("Mitgliedschaft konnte nicht entfernt werden.");
             }
+            personalPlots.markFormer(connection, villageId, playerId, System.currentTimeMillis());
             return current;
         });
     }

@@ -96,3 +96,10 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Laufprotokoll: `verifier/runs/2026-11-29-v14-server.log`; 121 Tests ohne Failure/Error/Skip, V9→V10 auf echtem Paper, alle Mitglieder-/Chat-Befehle, `PASTE-3fe9d167` mit 99 Blöcken in 3519 ms und sauberer Shutdown mit Exitcode 0. Keine menschliche Chat-/Golem-Abnahme durch MockBukkit behauptet.
 - Produktivnachweis: `verifier/runs/2026-11-29-v14-production.log`; CI `46298072544` grün, Release-/Download-/Produktiv-Hash identisch, V9→V10 mit Integrität `ok`, beiden Dörfern und unveränderten Landherr-/Mitglieds-/Einladungsdaten.
 - Live-Abnahme: `verifier/runs/2026-11-29-v14-acceptance.log`; Alexander hat nach Tests quer durch die Version keine Fehler festgestellt und alpha.2 ausdrücklich bestätigt. #239 geschlossen; #235/#238 bleiben geschlossen, Bedrock zurückgestellt. Persönliche Parzellen werden separat geplant.
+
+## v15 — 2026-11-29
+
+- Datei: `verifier/v15/acceptance.md`
+- Zweck: Vollständig chunkbasierte Dorfregionen, manuelle Expansion mit Level-Limits/Smaragdkosten sowie persönliche Chunk-Parzellen mit Abholfrist.
+- Prüfungen: V10→V11 ohne Schutzverlust, 49 Start-Chunks, Karte/Befehl, atomare Kosten, Kollisionen, Privatrechte, Abholfrist, Rejoin, Freigabe, FAWE-/Altbesitz-Schutz und Paper-Lauf.
+- Laufprotokoll: `verifier/runs/2026-11-29-v15-server.log`; 135 Tests ohne Failure/Error/Skip, echter V10-Snapshot mit exakt 39/41 MIGRATION-Chunks und zeilenidentisch erhaltenen V10-Fachtabellen, `PASTE-730359ca` mit 99 Blöcken in 9071 ms, 32 Sekunden ohne spätes Ergebnis und sauberer Shutdown mit Exitcode 0. Keine sichtbare Karten-/Parzellen-/Mehrspielerabnahme durch MockBukkit behauptet.

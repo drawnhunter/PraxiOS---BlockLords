@@ -2,9 +2,9 @@
 
 Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem für **Paper 1.21.11 und Java 21**. Entwickelt für den PraxiOS-Familien-SMP auf einem OnePlus mit Termux.
 
-Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.6**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
+Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.2.10-alpha.2 (Phase 2)
+## Aktueller Stand: 0.3.0-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -14,7 +14,7 @@ Enthalten:
 - Dorfglocke und Rathaus-Basis-GUI,
 - Gründungsquest mit Wohnraum, Nahrung und Arbeitsplatz,
 - einmaliges Gründungspaket und kostenlose erste Dorfgründung,
-- Dorfnamensprüfung, Zylinder-Claims und Überlappungsschutz,
+- Dorfnamensprüfung, globale Chunk-Claims und Überlappungsschutz,
 - Schutz für Blöcke, Container, Entities, Explosionen, Feuer, Kolben, Flüssigkeiten, Hoppers, Eimer und Mob-Griefing,
 - Altparzellen-Registrierung und ereignisbasierte Besitzerzuordnung für neue Blöcke,
 - Audit-Log, Admin-Bypass, Dorftransfer und bestätigte Dorfauflösung,
@@ -31,7 +31,15 @@ Enthalten:
 - Produktionsbilanz mit geplanten und tatsächlich akzeptierten Erträgen, Nahrungsverbrauch und Pausengründen,
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
-**Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen sind ein separater weiterer Phase-2-Schritt. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+**Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.3.0-alpha.1 (Chunk-Claims und Parzellen)
+
+- **V11 und 7×7-Start:** 49 Chunks mit voller Höhe werden atomar mit Dorf und Landherr geschrieben. Bestehende Zylinder werden ohne Verkleinerung auf berührte Chunks migriert; Konflikte brechen ohne Überschreibung ab.
+- **Manuelle Expansion:** `/bl claim`, `/bl map` und eine Java-7×7-Karte mit Bestätigung. Nur Landherr und orthogonale Verbindung; Level-Limits bis 256 Chunks sowie steigende Smaragdkosten aus dem Dorfvorrat sind konfigurierbar und atomar verbucht.
+- **Persönliche Chunk-Parzellen:** `/bl plot` und der Menüpunkt **Parzellen** erlauben Zuweisung, private Besitzerrechte, sieben Tage Abholzugriff ohne Baurecht, Rejoin und bestätigte Freigabe ohne Löschung von Inhalten.
+- **Schutz und Bau:** Altparzellen, fremder Blockbesitz, Glocke, Gebäude und Baustellen bleiben geschützt. Private Grenzen gelten auch für Kolben, Flüssigkeiten und Hopper; FAWE schneidet keine fremde Parzelle. Transfer und Auflösung verändern persönlichen Besitz nicht ungeprüft.
+- **Bewusste Trennung:** Keine neue Abhängigkeit oder Bedrock-Sichtabnahme. Erkundungsquests, nahe Gründungen und Türme bleiben als spätere Chunk-Punktquellen im Konzept vorgesehen.
 
 ### Neuerungen in 0.2.10-alpha.2 (Bürgerrechte und Chat-Dorf)
 
@@ -217,8 +225,8 @@ gradlew.bat build
 
 Ergebnisse in `build/libs/`:
 
-- `BlockLords-0.2.10-alpha.1.jar` — **deploybares Fat-JAR**, diese Datei verwenden
-- `BlockLords-0.2.10-alpha.1-thin.jar` — nur für Analyse/Entwicklung, enthält keinen SQLite-Treiber
+- `BlockLords-0.3.0-alpha.1.jar` — **deploybares Fat-JAR**, diese Datei verwenden
+- `BlockLords-0.3.0-alpha.1-thin.jar` — nur für Analyse/Entwicklung, enthält keinen SQLite-Treiber
 
 Tests ausführen:
 
@@ -228,9 +236,9 @@ Tests ausführen:
 
 ## Installation auf dem Testserver
 
-1. Release-JAR nach `plugins/BlockLords-0.2.10-alpha.1.jar` kopieren.
+1. Release-JAR nach `plugins/BlockLords-0.3.0-alpha.1.jar` kopieren.
 2. Server vollständig stoppen und wieder starten.
-3. Log prüfen: `BlockLords 0.2.10-alpha.1 aktiviert: Phase 2 ...` sowie die Migration `V9__member_invitations.sql`.
+3. Log prüfen: `BlockLords 0.3.0-alpha.1 aktiviert: Phase 2 ...` sowie die Migration `V11__chunk_claims.sql`.
 4. Daten und Migrationen liegen unter `plugins/BlockLords/`.
 5. Vor manuellen Eingriffen `/bl admin backup` ausführen. Backups liegen unter `plugins/BlockLords/backups/`.
 
@@ -279,6 +287,12 @@ Entwicklung, Veröffentlichung, Deployment und Konsolenauswertung erfolgen über
 | `/bl info` | Dorfinfo zur anvisierten Glocke oder am aktuellen Standort |
 | `/bl quest` | Aktuellen Gründungsfortschritt anzeigen |
 | `/bl found <Name>` | Dorf an der anvisierten Glocke gründen |
+| `/bl claim [confirm]` | Aktuellen angrenzenden Chunk nach Vorschau bestätigt beanspruchen |
+| `/bl map` | 7×7-Chunk-Karte mit Claim-Vorschau und Bestätigung öffnen |
+| `/bl plot` | Eigene beziehungsweise verwaltbare persönliche Parzellen öffnen |
+| `/bl plot list` | Als Landherr die Parzellenverwaltung öffnen |
+| `/bl plot assign <Spieler> [confirm]` | Aktuellen freien Claim-Chunk nach Bestätigung zuweisen |
+| `/bl plot release <ID> confirm` | Abholfrist beziehungsweise bestätigte Freigabe auslösen |
 | `/bl storage` | Vorrat öffnen; `/bl storage deposit` lagert passende Inventar-Items ein |
 | `/bl build` | Baupläne öffnen; `preview`, `tools`, `move`, `left`, `right`, `confirm`, `cancel`, `contribute`, `fund`, `start`, `sites`, `select` |
 | `/bl workers` | Arbeiterübersicht; `assign <Gebäude-ID>`, `unassign <Arbeiter-ID>` |

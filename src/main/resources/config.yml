@@ -77,6 +77,21 @@ logging:
   level: INFO
   action-timeout-seconds: 20
 
+chunks:
+  initial-radius-chunks: 3
+  stages:
+    - {min-level: 1, max-chunks: 49, emeralds-per-chunk: 0}
+    - {min-level: 2, max-chunks: 64, emeralds-per-chunk: 1}
+    - {min-level: 4, max-chunks: 100, emeralds-per-chunk: 2}
+    - {min-level: 6, max-chunks: 144, emeralds-per-chunk: 4}
+    - {min-level: 8, max-chunks: 196, emeralds-per-chunk: 8}
+    - {min-level: 10, max-chunks: 256, emeralds-per-chunk: 16}
+
+plots:
+  enabled: true
+  max-per-player-per-village: 1
+  former-access-days: 7
+
 chat:
   prefix-enabled: true
 

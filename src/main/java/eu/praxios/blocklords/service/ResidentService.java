@@ -415,12 +415,16 @@ public final class ResidentService {
     private List<Villager> loadedVillagers(Village village) {
         World world = Bukkit.getWorld(village.region().world());
         if (world == null) return List.of();
-        int radius = village.region().radius();
-        return world.getNearbyEntities(new BoundingBox(
-                        village.region().bellX() - radius, world.getMinHeight(), village.region().bellZ() - radius,
-                        village.region().bellX() + radius + 1, world.getMaxHeight(), village.region().bellZ() + radius + 1))
+        var claimed = villages.claimedChunks(village.id());
+        if (claimed.isEmpty()) return List.of();
+        int minX = claimed.stream().mapToInt(chunk -> chunk.minBlockX()).min().orElseThrow();
+        int minZ = claimed.stream().mapToInt(chunk -> chunk.minBlockZ()).min().orElseThrow();
+        int maxX = claimed.stream().mapToInt(chunk -> chunk.minBlockX() + 16).max().orElseThrow();
+        int maxZ = claimed.stream().mapToInt(chunk -> chunk.minBlockZ() + 16).max().orElseThrow();
+        return world.getNearbyEntities(new BoundingBox(minX, world.getMinHeight(), minZ, maxX, world.getMaxHeight(), maxZ))
                 .stream().filter(entity -> entity instanceof Villager).map(entity -> (Villager) entity)
-                .filter(villager -> village.region().contains(world.getUID(), villager.getLocation().getX(), villager.getLocation().getZ()))
+                .filter(villager -> villages.contains(village.id(), world.getUID(),
+                        villager.getLocation().getX(), villager.getLocation().getZ()))
                 .toList();
     }
 
@@ -434,7 +438,7 @@ public final class ResidentService {
     private BlockLink bedInside(Village village, Villager villager) {
         Location bed = villager.getMemory(MemoryKey.HOME);
         if (bed == null || bed.getWorld() == null) return null;
-        return village.region().contains(bed.getWorld().getUID(), bed.getX(), bed.getZ()) ? link(bed) : null;
+        return villages.contains(village.id(), bed.getWorld().getUID(), bed.getX(), bed.getZ()) ? link(bed) : null;
     }
 
     private Optional<World> world(Village village) {

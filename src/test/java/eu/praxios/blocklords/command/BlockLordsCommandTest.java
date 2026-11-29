@@ -19,7 +19,7 @@ class BlockLordsCommandTest {
         MockBukkit.mock();
         player = MockBukkit.getMock().addPlayer();
         command = new BlockLordsCommand(null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null);
+                null, null, null, null, null, null, null, null, null);
     }
 
     @AfterEach
@@ -31,7 +31,7 @@ class BlockLordsCommandTest {
     void memberAndChatSubcommandsAreAvailable() {
         List<String> suggestions = command.onTabComplete(player, null, "bl", new String[]{""});
         assertTrue(suggestions.containsAll(List.of("members", "invitations", "invite", "accept", "decline",
-                "role", "remove", "leave", "chat")));
+                "role", "remove", "leave", "chat", "claim", "map", "plot")));
     }
 
     @Test

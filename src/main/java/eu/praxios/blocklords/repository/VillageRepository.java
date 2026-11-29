@@ -1,6 +1,7 @@
 package eu.praxios.blocklords.repository;
 
 import eu.praxios.blocklords.database.Database;
+import eu.praxios.blocklords.model.ChunkKey;
 import eu.praxios.blocklords.model.ClaimRegion;
 import eu.praxios.blocklords.model.LegacyPlot;
 import eu.praxios.blocklords.model.Role;
@@ -20,9 +21,21 @@ import java.util.UUID;
 
 public final class VillageRepository {
     private final Database database;
+    private final ChunkClaimRepository chunks;
+    private final int initialRadius;
 
     public VillageRepository(Database database) {
+        this(database, 3);
+    }
+
+    public VillageRepository(Database database, int initialRadius) {
         this.database = database;
+        this.chunks = new ChunkClaimRepository(database);
+        this.initialRadius = initialRadius;
+    }
+
+    public Database database() {
+        return database;
     }
 
     public List<Village> findAll() throws Exception {
@@ -67,7 +80,7 @@ public final class VillageRepository {
                         && village.region().bellZ() == region.bellZ()) {
                     throw new ClaimException(ClaimException.Reason.BELL_CLAIMED, "Diese Glocke ist bereits beansprucht.");
                 }
-                if (regionsOverlap(village.region(), region)) {
+                if (!chunks.available(connection) && regionsOverlap(village.region(), region)) {
                     throw new ClaimException(ClaimException.Reason.OVERLAP, "Der neue Claim würde einen bestehenden Claim überschneiden.");
                 }
             }
@@ -109,8 +122,12 @@ public final class VillageRepository {
                 }
             }
 
-            checkLegacyConflicts(connection, owner, region);
-            checkBlockOwnershipConflicts(connection, owner, region);
+            if (chunks.available(connection)) {
+                chunks.validateFree(connection, chunks.initialChunks(region, initialRadius), owner);
+            } else {
+                checkLegacyConflicts(connection, owner, region);
+                checkBlockOwnershipConflicts(connection, owner, region);
+            }
 
             long now = System.currentTimeMillis();
             long id;
@@ -133,6 +150,10 @@ public final class VillageRepository {
                     }
                     id = keys.getLong(1);
                 }
+            }
+            if (chunks.available(connection)) {
+                chunks.initializeVillage(connection, id, ChunkKey.of(region.world(), region.bellX(), region.bellZ()),
+                        initialRadius, now);
             }
             try (PreparedStatement statement = connection.prepareStatement(
                     "INSERT INTO members(village_id, player_uuid, role, joined_at) VALUES (?, ?, 'LANDHERR', ?)")) {
@@ -268,6 +289,15 @@ public final class VillageRepository {
 
     public void disband(long villageId) throws Exception {
         database.inTransaction(connection -> {
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT 1 FROM personal_plots WHERE village_id=? AND status<>'RELEASED' LIMIT 1")) {
+                statement.setLong(1, villageId);
+                try (ResultSet result = statement.executeQuery()) {
+                    if (result.next()) {
+                        throw new IllegalStateException("Dorf hat noch nicht freigegebene persönliche Parzellen. Erst Fristen und Freigaben prüfen.");
+                    }
+                }
+            }
             try (PreparedStatement statement = connection.prepareStatement("DELETE FROM villages WHERE id = ?")) {
                 statement.setLong(1, villageId);
                 if (statement.executeUpdate() == 0) {

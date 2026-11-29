@@ -84,7 +84,7 @@ class MemberServiceTest {
         StorageService storage = new StorageService(() -> settings, storageRepository,
                 new ConstructionRepository(database), tasks, audit, villages);
         storage.loadInitial(villages.all());
-        VillageScanner scanner = new VillageScanner(plugin, () -> settings, tasks);
+        VillageScanner scanner = new VillageScanner(plugin, () -> settings, tasks, villages);
         ui = new UiService(() -> settings, villages, null, scanner, tasks, null, storage,
                 null, null, null, null, null, null, null, members);
     }

@@ -1,5 +1,6 @@
 package eu.praxios.blocklords.config;
 
+import eu.praxios.blocklords.model.ChunkStage;
 import eu.praxios.blocklords.model.MissionDefinition;
 import eu.praxios.blocklords.model.MissionType;
 import org.bukkit.Material;
@@ -8,6 +9,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** Vollständig validierte Config; ungültige Werte verhindern einen halb aktiven Plugin-Start. */
 public final class BlockLordsConfig {
@@ -52,6 +54,11 @@ public final class BlockLordsConfig {
     private final long actionTimeoutTicks;
     private final boolean debug;
     private final boolean chatPrefixEnabled;
+    private final int initialChunkRadius;
+    private final List<ChunkStage> chunkStages;
+    private final boolean plotsEnabled;
+    private final int maxPersonalPerVillage;
+    private final long formerAccessMillis;
 
     public BlockLordsConfig(FileConfiguration config) {
         radius = positive(config, "claims.radius-blocks", 1, 256);
@@ -80,6 +87,11 @@ public final class BlockLordsConfig {
         backupRetention = positive(config, "database.backup-retention", 1, 100);
         bedrockForms = config.getBoolean("ui.use-bedrock-forms", true);
         chatPrefixEnabled = config.getBoolean("chat.prefix-enabled", true);
+        initialChunkRadius = positiveOrDefault(config, "chunks.initial-radius-chunks", 1, 7, 3);
+        chunkStages = readChunkStages(config);
+        plotsEnabled = config.getBoolean("plots.enabled", true);
+        maxPersonalPerVillage = positiveOrDefault(config, "plots.max-per-player-per-village", 1, 100, 1);
+        formerAccessMillis = positiveOrDefault(config, "plots.former-access-days", 1, 365, 7) * 86_400_000L;
         scanCacheMillis = positive(config, "ui.scan-cache-seconds", 10, 3600) * 1000L;
         chunksPerTick = positive(config, "ui.chunks-per-tick", 1, 16);
         storageBaseCapacity = positive(config, "economy.storage-base-capacity", 1, 100_000_000);
@@ -131,6 +143,42 @@ public final class BlockLordsConfig {
 
     private int positiveOrDefault(FileConfiguration config, String path, int min, int max, int defaultValue) {
         return config.get(path) == null ? defaultValue : positive(config, path, min, max);
+    }
+
+    private List<ChunkStage> readChunkStages(FileConfiguration config) {
+        List<ChunkStage> stages = new ArrayList<>();
+        for (Map<?, ?> entry : config.getMapList("chunks.stages")) {
+            Object level = entry.get("min-level");
+            Object maximum = entry.get("max-chunks");
+            Object cost = entry.get("emeralds-per-chunk");
+            if (!(level instanceof Number) || !(maximum instanceof Number) || !(cost instanceof Number)) {
+                throw new IllegalArgumentException("Jede Chunk-Stufe benötigt min-level, max-chunks und emeralds-per-chunk.");
+            }
+            stages.add(new ChunkStage(((Number) level).intValue(), ((Number) maximum).intValue(),
+                    ((Number) cost).intValue()));
+        }
+        if (stages.isEmpty()) {
+            stages.addAll(List.of(new ChunkStage(1, 49, 0), new ChunkStage(2, 64, 1),
+                    new ChunkStage(4, 100, 2), new ChunkStage(6, 144, 4), new ChunkStage(8, 196, 8),
+                    new ChunkStage(10, 256, 16)));
+        }
+        int previousLevel = 0;
+        int previousMaximum = 0;
+        int previousCost = 0;
+        for (ChunkStage stage : stages) {
+            if (stage.minLevel() <= previousLevel || stage.maxChunks() <= previousMaximum
+                    || stage.emeraldCost() < previousCost) {
+                throw new IllegalArgumentException("Chunk-Stufen müssen aufsteigende Level, Limits und Preise haben.");
+            }
+            previousLevel = stage.minLevel();
+            previousMaximum = stage.maxChunks();
+            previousCost = stage.emeraldCost();
+        }
+        int initialChunks = (initialChunkRadius * 2 + 1) * (initialChunkRadius * 2 + 1);
+        if (stages.getFirst().minLevel() != 1 || stages.getFirst().maxChunks() < initialChunks) {
+            throw new IllegalArgumentException("Die erste Chunk-Stufe muss Level 1 und das gesamte Startgebiet abdecken.");
+        }
+        return List.copyOf(stages);
     }
 
     private List<ItemStack> readStarterItems(FileConfiguration config) {
@@ -198,4 +246,9 @@ public final class BlockLordsConfig {
     public long actionTimeoutTicks() { return actionTimeoutTicks; }
     public boolean debug() { return debug; }
     public boolean chatPrefixEnabled() { return chatPrefixEnabled; }
+    public int initialChunkRadius() { return initialChunkRadius; }
+    public List<ChunkStage> chunkStages() { return chunkStages; }
+    public boolean plotsEnabled() { return plotsEnabled; }
+    public int maxPersonalPerVillage() { return maxPersonalPerVillage; }
+    public long formerAccessMillis() { return formerAccessMillis; }
 }

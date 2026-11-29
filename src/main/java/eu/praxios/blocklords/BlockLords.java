@@ -3,7 +3,9 @@ package eu.praxios.blocklords;
 import eu.praxios.blocklords.command.BlockLordsCommand;
 import eu.praxios.blocklords.command.EconomyCommand;
 import eu.praxios.blocklords.command.ChatCommand;
+import eu.praxios.blocklords.command.ClaimCommand;
 import eu.praxios.blocklords.command.MemberCommand;
+import eu.praxios.blocklords.command.PlotCommand;
 import eu.praxios.blocklords.config.BlockLordsConfig;
 import eu.praxios.blocklords.database.Database;
 import eu.praxios.blocklords.database.MigrationRunner;
@@ -61,7 +63,7 @@ public final class BlockLords extends JavaPlugin {
             }
             new MigrationRunner(database, getLogger()).migrate();
 
-            VillageRepository villageRepository = new VillageRepository(database);
+            VillageRepository villageRepository = new VillageRepository(database, settings.initialChunkRadius());
             LegacyRepository legacyRepository = new LegacyRepository(database);
             QuestRepository questRepository = new QuestRepository(database);
             OwnershipRepository ownershipRepository = new OwnershipRepository(database);
@@ -80,14 +82,17 @@ public final class BlockLords extends JavaPlugin {
 
             AuditService audit = new AuditService(auditRepository, tasks, logs);
             VillageService villages = new VillageService(villageRepository, legacyRepository, tasks);
+            ChunkClaimService chunkClaims = new ChunkClaimService(this, new ChunkClaimRepository(database, storageRepository),
+                    villageRepository, villages, tasks, audit, this::settings);
+            chunkClaims.migrateExisting();
             villages.loadInitial();
             MissionService missions = new MissionService(this::settings, missionRepository, villages, tasks, audit);
             GuideItemService guide = new GuideItemService(this);
             FoundingService founding = new FoundingService(this::settings, villageRepository, questRepository, villages, tasks, audit, guide);
-            ProtectionService protection = new ProtectionService(villages, audit);
+            ProtectionService protection = new ProtectionService(villages, audit, this::settings);
             AltSelectionService alt = new AltSelectionService(legacyRepository, villages, tasks, audit);
             decay = new DecayService(this, this::settings, villages);
-            scanner = new VillageScanner(this, this::settings, tasks);
+            scanner = new VillageScanner(this, this::settings, tasks, villages);
             StorageService storage = new StorageService(this::settings, storageRepository, constructionRepository, tasks, audit, villages,
                     missions::announceCompletions);
             faweBuilder = new FaweBuilder(this, tasks, logs, this::settings);
@@ -111,9 +116,11 @@ public final class BlockLords extends JavaPlugin {
             ChatPreferenceService chatPreferences = new ChatPreferenceService(this,
                     new ChatPreferenceRepository(database), villages, tasks);
             chatPreferences.loadInitial();
+            PersonalPlotService personalPlots = new PersonalPlotService(this, new PersonalPlotRepository(database),
+                    villages, tasks, audit, this::settings);
             UiService ui = new UiService(this::settings, villages, founding, scanner, tasks,
                     construction, storage, workers, research, residents, placement, missions, immigration, production, members,
-                    chatPreferences);
+                    chatPreferences, personalPlots);
             founding.setQuestUpdateHandler(ui::handleQuestUpdate);
 
             getServer().getPluginManager().registerEvents(new BellListener(ui, founding, villages, residents), this);
@@ -131,8 +138,10 @@ public final class BlockLords extends JavaPlugin {
             EconomyCommand economy = new EconomyCommand(villages, construction, storage, workers, research, ui, placement, missions, immigration);
             MemberCommand memberCommand = new MemberCommand(members, villages, ui);
             ChatCommand chatCommand = new ChatCommand(chatPreferences, ui);
+            ClaimCommand claimCommand = new ClaimCommand(chunkClaims, villages, ui);
+            PlotCommand plotCommand = new PlotCommand(personalPlots, villages, ui);
             BlockLordsCommand executor = new BlockLordsCommand(this, villages, founding, ui, protection, alt, audit,
-                    tasks, villageRepository, decay, economy, guide, memberCommand, chatCommand);
+                    tasks, villageRepository, decay, economy, guide, memberCommand, chatCommand, claimCommand, plotCommand);
             PluginCommand command = getCommand("blocklords");
             if (command == null) {
                 throw new IllegalStateException("Befehl 'blocklords' fehlt in plugin.yml");

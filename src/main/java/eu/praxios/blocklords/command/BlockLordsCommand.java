@@ -43,12 +43,14 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
     private final GuideItemService guide;
     private final MemberCommand memberCommand;
     private final ChatCommand chatCommand;
+    private final ClaimCommand claimCommand;
+    private final PlotCommand plotCommand;
 
     public BlockLordsCommand(BlockLords plugin, VillageService villages, FoundingService founding, UiService ui,
                              ProtectionService protection, AltSelectionService alt, AuditService audit,
                              TaskRunner tasks, VillageRepository villageRepository, DecayService decay,
                              EconomyCommand economy, GuideItemService guide, MemberCommand memberCommand,
-                             ChatCommand chatCommand) {
+                             ChatCommand chatCommand, ClaimCommand claimCommand, PlotCommand plotCommand) {
         this.plugin = plugin;
         this.villages = villages;
         this.founding = founding;
@@ -63,6 +65,8 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
         this.guide = guide;
         this.memberCommand = memberCommand;
         this.chatCommand = chatCommand;
+        this.claimCommand = claimCommand;
+        this.plotCommand = plotCommand;
     }
 
     @Override
@@ -89,6 +93,8 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
             case "build", "storage", "workers", "research", "missions", "immigration", "production", "level" -> economy.handle(sender, args);
             case "members", "invitations", "invite", "accept", "decline", "role", "remove", "leave" -> memberCommand.handle(sender, args);
             case "chat" -> chatCommand.handle(sender, args);
+            case "claim", "map" -> claimCommand.handle(sender, args);
+            case "plot" -> plotCommand.handle(sender, args);
             case "admin" -> admin(sender, args);
             default -> help(sender);
         }
@@ -356,8 +362,8 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
 
     private void help(CommandSender sender) {
         Msg.info(sender, "/bl menu · /bl info · /bl quest · /bl found <Name> · /bl chat [Dorf-ID|auto]");
-        Msg.plain(sender, "/bl storage · /bl build · /bl workers · /bl research · /bl missions · /bl immigration · /bl production · /bl level");
-        Msg.plain(sender, "/bl members · /bl invitations · /bl invite <Spieler> <BURGER|BUERGER|ASYL> · /bl accept|decline <Dorf-ID> · /bl role|remove|leave");
+        Msg.plain(sender, "/bl storage · /bl build · /bl workers · /bl research · /bl missions · /bl immigration · /bl production · /bl level · /bl claim · /bl map");
+        Msg.plain(sender, "/bl members · /bl invitations · /bl invite <Spieler> <BURGER|BUERGER|ASYL> · /bl accept|decline <Dorf-ID> · /bl role|remove|leave · /bl plot");
         if (sender.hasPermission("blocklords.admin")) adminHelp(sender);
     }
 
@@ -371,7 +377,17 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) return filter(List.of("menu", "info", "quest", "found", "build", "storage", "workers", "research",
                 "missions", "immigration", "production", "level", "members", "invitations", "invite", "accept", "decline",
-                "role", "remove", "leave", "chat", "admin"), args[0]);
+                "role", "remove", "leave", "chat", "claim", "map", "plot", "admin"), args[0]);
+        if (args.length == 2 && args[0].equalsIgnoreCase("claim")) {
+            return filter(List.of("confirm"), args[1]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("plot")) {
+            return filter(List.of("info", "list", "assign", "release"), args[1]);
+        }
+        if (args.length == 4 && args[0].equalsIgnoreCase("plot")
+                && (args[1].equalsIgnoreCase("assign") || args[1].equalsIgnoreCase("release"))) {
+            return filter(List.of("confirm"), args[3]);
+        }
         if (args.length == 2 && args[0].equalsIgnoreCase("chat")) {
             return filter(List.of("auto"), args[1]);
         }

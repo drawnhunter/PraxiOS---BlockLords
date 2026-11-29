@@ -1,6 +1,6 @@
-# BlockLords — Konzept v0.6
+# BlockLords — Konzept v0.7
 
-**Status:** Von Alexander am 23.11.2026 final bestätigte Entwicklungsgrundlage. Basistechnik und frühere Fassungen stammen aus `dd520df`, `6ff16ff` und `e3b8db1`; v0.6 ersetzt die dort noch offenen beziehungsweise widersprüchlichen Regeln.
+**Status:** Von Alexander am 23.11.2026 bestätigte Grundlage, am 29.11.2026 mit der Chunk-Architektur erweitert. Basistechnik und frühere Fassungen stammen aus `dd520df`, `6ff16ff` und `e3b8db1`; v0.7 ersetzt die alte Zylinder-/Radius-Regel durch Claim-Chunks und persönliche Chunk-Parzellen.
 
 **Produktvision:** BlockLords ist ein kooperatives Dorf-Aufbau- und Verwaltungsspiel für den PraxiOS-Familien-SMP. Spieler gründen oder besuchen Dörfer, übernehmen sichtbare Aufgaben, entwickeln Wirtschaft und Identität ihres Dorfes und treten regelmäßig in freiwilligen Dorfspielen gegeneinander an. Kriege mit verhandelbaren Einsätzen existieren zusätzlich, gefährden aber standardmäßig weder Gebäude noch persönliche Hinterlassenschaften.
 
@@ -71,6 +71,7 @@ Das Gründungspaket deckt das erste Rathaus ab. Dadurch entsteht nach dem Claim 
 | Dorffelder nutzen und Anteil erhalten | ✓ | ✓ | ✓ | — | — |
 | Öffentlichen Markt nutzen | ✓ | ✓ | ✓ | ✓ | ✓, wenn geöffnet |
 | Eigene Parzelle gestalten | ✓ | ✓ | ✓, falls zugewiesen | — | — |
+| Neue Dorf-Chunks bewusst beanspruchen | ✓ | — | — | — | — |
 | Gemeinschaftslager einzahlen | ✓ | ✓ | ✓ | optional | — |
 | Gemeinschaftslager abheben | ✓ | nach Delegation | nur eigener Ertragsanteil | — | — |
 | Blaupausen vorbereiten | ✓ | ✓ | Vorschlag einreichen | — | — |
@@ -94,7 +95,11 @@ Das Gründungspaket deckt das erste Rathaus ab. Dadurch entsteht nach dem Claim 
 
 ### 5.1 Claim-Region
 
-Die BlockLords-Region ist ein eigener Zylinder um die registrierte Glocke, Start-Radius 48 Blöcke und volle Höhe. Sie ist keine Behauptung über eine natürliche Vanilla-Dorfgrenze. Beim Betreten wird der Dorfname kurz angezeigt; auf Wunsch zeigen Partikel die Grenze. Ein späterer Bibliotheksausbau kann den Radius auf 64 erhöhen, sofern keine fremden Regionen oder geschützten Altbesitze kollidieren.
+Die BlockLords-Region besteht aus gespeicherten Chunks mit voller Höhe. Beim Start beansprucht die registrierte Glocke ein 7×7-Chunk-Quadrat (49 Chunks, 112×112 Blöcke). Das ist keine Behauptung über eine natürliche Vanilla-Dorfgrenze. Beim Betreten wird der Dorfname kurz angezeigt; auf Wunsch zeigen Partikel die Grenze.
+
+Der Landherr erweitert das Dorf bewusst per Chunk-Karte oder Befehl, nur über eine orthogonale Verbindung und nach Bestätigung. Level steuern das wachsende Limit bis zu einem hohen Endwert; zusätzliche Chunks kosten stufenweise steigende Smaragde aus dem Dorfvorrat. Kein einzelner Block und kein automatisch fertiges Gebäude claimt ohne diese Aktion. Erkundungsquests, nahe Gründungen und Türme sind als spätere Chunk-Punktquellen vorgesehen, aber noch keine fertige Mechanik.
+
+Eine persönliche Parzelle ist ein ausdrücklich zugewiesener Claim-Chunk. Altparzellen und bestehender Blockbesitz werden nicht überschrieben. Mitgliedschaftsende eröffnet einen konfigurierbaren Abholzugriff ohne Baurechte; Inhalte werden weder automatisch gelöscht noch ohne bestätigte Freigabe neu zugewiesen.
 
 Die Glocke ist für Nichtmitglieder unzerstörbar. Der Landherr kann sie über einen eigenen Verlegungsassistenten verschieben; dabei werden Zielregion, Kollisionen und aktive Ereignisse geprüft. Eine durch Administratoreingriff oder Weltfehler verlorene Glocke darf den Claim nicht löschen: Der Claim besitzt einen gespeicherten Ersatzpunkt und eine Reparaturaktion.
 

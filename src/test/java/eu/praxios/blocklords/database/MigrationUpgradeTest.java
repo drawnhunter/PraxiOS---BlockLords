@@ -230,7 +230,7 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(10, schemaVersion);
+            assertEquals(11, schemaVersion);
         }
     }
 
@@ -262,8 +262,98 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(10, schemaVersion);
+            assertEquals(11, schemaVersion);
         }
+    }
+
+    @Test
+    void v10DatabaseMigratesToCompleteChunkCoverageWithoutChangingExistingData() throws Exception {
+        try (Database database = new Database(temp.resolve("v10-chunks-upgrade.db"))) {
+            applyV10(database);
+            UUID owner = UUID.randomUUID();
+            UUID invited = UUID.randomUUID();
+            UUID world = UUID.randomUUID();
+            VillageRepository villages = new VillageRepository(database);
+            Village village = villages.createVillage("Chunkbestand", owner,
+                    new ClaimRegion(world, 7, 64, -9, 48), 4, 20, false, 21);
+            StorageRepository storage = new StorageRepository(database);
+            storage.deposit(village.id(), owner, ResourceType.SMARAGD, 64, 1_728);
+            var invitations = new eu.praxios.blocklords.repository.MemberRepository(database);
+            var invitation = invitations.invite(village.id(), invited, owner, Role.BUERGER, 1_000L);
+            var chat = new eu.praxios.blocklords.repository.ChatPreferenceRepository(database);
+            chat.save(invited, village.id(), 1_000L);
+
+            new MigrationRunner(database, Logger.getLogger("test")).migrate();
+            var chunks = new eu.praxios.blocklords.repository.ChunkClaimRepository(database);
+            assertTrue(chunks.migrateCylinder(village, 2_000L) > 0);
+            assertEquals(0, chunks.migrateCylinder(village, 3_000L));
+
+            var actual = new java.util.HashSet<eu.praxios.blocklords.model.ChunkKey>();
+            chunks.findAll().forEach(chunk -> actual.add(chunk.key()));
+            var expected = new java.util.HashSet<eu.praxios.blocklords.model.ChunkKey>();
+            for (int x = village.region().bellX() - village.region().radius();
+                 x <= village.region().bellX() + village.region().radius(); x++) {
+                for (int z = village.region().bellZ() - village.region().radius();
+                     z <= village.region().bellZ() + village.region().radius(); z++) {
+                    if (village.region().contains(world, x, z)) {
+                        expected.add(eu.praxios.blocklords.model.ChunkKey.of(world, x, z));
+                    }
+                }
+            }
+            assertEquals(expected, actual);
+            assertEquals(MemberInvitation.Status.PENDING, invitations.byId(invitation.id()).orElseThrow().status());
+            assertEquals(64, storage.balances(village.id()).get(ResourceType.SMARAGD));
+            assertEquals(Role.LANDHERR, villages.findAllMembers().get(village.id()).get(owner));
+            assertEquals(village.id(), chat.findAll().getFirst().villageId());
+            assertTrue(new eu.praxios.blocklords.repository.PersonalPlotRepository(database).findRetained().isEmpty());
+            int schemaVersion = database.read(connection -> {
+                try (Statement statement = connection.createStatement();
+                     var result = statement.executeQuery("SELECT MAX(version) FROM schema_migrations")) {
+                    result.next();
+                    return result.getInt(1);
+                }
+            });
+            assertEquals(11, schemaVersion);
+        }
+    }
+
+    @Test
+    void chunkMigrationConflictDoesNotOverwriteAnotherVillage() throws Exception {
+        try (Database database = new Database(temp.resolve("v10-chunks-conflict.db"))) {
+            applyV10(database);
+            UUID world = UUID.randomUUID();
+            VillageRepository villages = new VillageRepository(database);
+            Village first = villages.createVillage("Erster Bestand", UUID.randomUUID(),
+                    new ClaimRegion(world, 0, 64, 0, 1), 4, 20, false, 21);
+            Village second = villages.createVillage("Zweiter Bestand", UUID.randomUUID(),
+                    new ClaimRegion(world, 16, 64, 0, 1), 4, 20, false, 21);
+            new MigrationRunner(database, Logger.getLogger("test")).migrate();
+            var chunks = new eu.praxios.blocklords.repository.ChunkClaimRepository(database);
+
+            assertTrue(chunks.migrateCylinder(first, 1_000L) > 0);
+            assertThrows(IllegalStateException.class, () -> chunks.migrateCylinder(second, 2_000L));
+            int firstCount = database.read(connection -> chunks.count(connection, first.id()));
+            int secondCount = database.read(connection -> chunks.count(connection, second.id()));
+            assertTrue(firstCount > 0);
+            assertEquals(0, secondCount);
+            assertEquals(2, villages.findAll().size());
+        }
+    }
+
+    private void applyV10(Database database) throws Exception {
+        applyV9(database);
+        database.inTransaction(connection -> {
+            for (String sql : loadStatements("V10__chat_preferences.sql")) {
+                try (Statement statement = connection.createStatement()) {
+                    statement.execute(sql);
+                }
+            }
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "INSERT INTO schema_migrations(version, name, applied_at) VALUES (10, 'V10__chat_preferences.sql', 1)")) {
+                statement.executeUpdate();
+            }
+            return null;
+        });
     }
 
     private void applyV9(Database database) throws Exception {

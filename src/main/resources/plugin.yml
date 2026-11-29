@@ -11,7 +11,7 @@ commands:
   blocklords:
     aliases: [bl]
     description: BlockLords-Dorfinfo, Gründung und Verwaltung
-    usage: /bl info|quest|found <Name>|missions|immigration|production|members|invitations|invite|accept|decline|role|remove|leave|admin
+    usage: /bl info|quest|found <Name>|claim|map|plot|missions|immigration|production|members|invitations|invite|accept|decline|role|remove|leave|admin
 permissions:
   blocklords.admin:
     description: BlockLords-Administration, Altparzellen und Audit

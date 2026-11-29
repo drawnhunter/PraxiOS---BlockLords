@@ -1,0 +1,26 @@
+2026-11-29 — BlockLords 0.3.0-alpha.1 echter Paper-/FAWE-Lauf
+
+Build: Java 21, `./gradlew clean build --no-daemon --console=plain`, BUILD SUCCESSFUL in 6m 48s; `git diff --check` bestanden.
+Testsuite: 135 Tests, 0 Failures, 0 Errors, 0 Skipped. Enthalten sind 49 Start-Chunks, negative Koordinaten, V10→V11-Vollabdeckung, Idempotenz/Kollision, Karten-/Befehlsbestätigung, Kostenatomarität, Parzellenrechte/-lebenszyklus, Schutzgrenzen und FAWE-Vorschau.
+JAR-SHA256: a206f2b096c4414e5ed1e182ed5cfe1a5b23e09cd6467fcc7d2f3213ff6019be. build/libs, dist und lokales Testserver-JAR sind hashgleich.
+
+Server: Paper 1.21.11 Build 132, Java 21.0.13.1, FAWE 2.16.3+44adc13.
+Ausgangszustand: unveränderte lokale Kopie des echten Produktiv-V10-Pre-Snapshots, Integrität ok, zwei Dörfer. Dry-Run ohne Dorfkonflikte: Silberbrück 39, Nebelbrück 41 erwartete berührte Chunks.
+Finale Erstinitialisierung mit ausreichendem Harness-Startlimit; Start 384,044 s. Ein vorheriger Versuch erreichte wegen Paper-Erstinitialisierung nur das zu knappe Harness-Startlimit und wird nicht als Testnachweis gewertet.
+BlockLords 0.3.0-alpha.1 aktiviert; `V11__chunk_claims.sql` tatsächlich angewendet. Danach exakt Silberbrück 39 und Nebelbrück 41 MIGRATION-Chunks, zwei Dörfer aktiv.
+
+Echte Konsolenaufrufe über Server-stdin:
+- `bl admin list` → #1 Silberbrück Level 4 ACTIVE, #2 Nebelbrück Level 2 ACTIVE.
+- `bl admin backup` → SQLite-Backup erfolgreich erstellt.
+- `bl claim`, `bl map`, `bl plot`, `bl plot list` → registriert; ohne Spieler verständlich abgelehnt.
+- `bl chat`, `bl members`, `bl invitations`, `bl production`, `bl missions`, `bl immigration` → registriert; ohne Spieler verständlich abgelehnt.
+- `forceload add 0 0` und `bl admin selftest RATHAUS 0 210 0` → echter FAWE-Baupfad.
+- `tps` nach Erstinitialisierung → 16,8/16,8/16,8.
+
+FAWE: PASTE-730359ca, CHUNK_CHECK 1/1, QUEUED 99 Blöcke, FLUSH_DONE, SUCCESS mit 99 Blöcken in 9071 ms.
+Nach SUCCESS 32 Sekunden gewartet: kein LATE_FAILURE_IGNORED, kein LATE_SUCCESS_IGNORED und kein BlockLords-Fehler.
+Shutdown per `stop`: BlockLords und FAWE deaktiviert, alle Dimensionen gespeichert, Java-Prozess Exitcode 0.
+
+Postsnapshot `blocklords-v030-local-v11-verified.db`: Integrität ok, Foreign-Key-Prüfung leer, Schema V11, exakt 80 MIGRATION-Chunks, 0 persönliche Parzellen, 0 manuelle Claims. Sämtliche V10-Fachtabellen einschließlich Dörfer, Landherren, Mitglieder, Einladungen, Chat-Auswahl, Lager, Bewohner, Missionen und Produktionsdaten sind zeilenidentisch zum Ausgangssnapshot. Keine rückwirkenden Kosten oder Parzellen.
+
+Keine sichtbare Karten-, Chat-, Parzellen- oder Mehrspielerabnahme wird durch MockBukkit oder diesen Konsolenlauf behauptet. Diese erfolgt manuell nach dem Produktivdeployment.
