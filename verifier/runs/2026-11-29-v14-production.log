@@ -1,0 +1,21 @@
+2026-11-29 — BlockLords 0.2.10-alpha.2 Produktivnachweis (ohne IP-Adressen oder Zugangsdaten)
+
+Commit: 0b7e2626e0e90f3337d73bcbeaa8eefd45772b57
+GitHub-CI: 46298072544, success.
+Prerelease: v0.2.10-alpha.2; Tag zeigt auf 0b7e2626e0e90f3337d73bcbeaa8eefd45772b57.
+SHA256 von dist, öffentlichem Download und Produktiv-JAR: 58ede46ac8abf7bdc61c0fdc10ef600fb14bc92a3d238340c73e93726810f5e5
+
+Vor Deployment: alpha.1-JAR und Config gesichert; `manual-v02102-predeploy.db` mit Integrität `ok`, zwei Dörfern und Schema V9. alpha.1 zusätzlich als `BlockLords-0.2.10-alpha.1.jar.bak-20261129-v02102` erhalten.
+Upload zunächst als `.uploading`, Remote-Hash geprüft, dann Dateiwechsel und Panel-Neustart. Beim technischen Check war anschließend niemand online.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.2.10-alpha.2 wird geladen; Aktivierung auf Paper 26.3/Java 25 mit zwei Dörfern.
+- `V10__chat_preferences.sql` wurde tatsächlich von V9 auf V10 angewendet.
+- `/bl admin list`: Silberbrück Level 4 ACTIVE, Nebelbrück Level 2 ACTIVE.
+- `version BlockLords`: 0.2.10-alpha.2.
+- `/bl chat`, `/bl members`, `/bl invitations`, `/bl invite`, `/bl accept`, `/bl decline`, `/bl role`, `/bl remove` und `/bl leave` sind registriert; RCON-Spielerzwang erwartungsgemäß.
+- TPS 20,0/20,1/20,1; keine unerwarteten BlockLords-Warnungen oder Fehler.
+- `postdeploy-v02102-verified.db`: Integrität `ok`, zwei Dörfer, Schema V10. Landherr-/Dorfzuordnung, beide vorhandenen Mitgliedszeilen und die vorhandene Einladung sind gegenüber dem Pre-Snapshot unverändert. Keine Chat-Auswahl wurde durch den technischen Check erzeugt.
+- Keine Bau-, Mitglieder-, Chat-Auswahl- oder Golem-Testaktionen mit Live-Daten durch den Agenten.
+
+Die sichtbare Java-Abnahme durch Alexander steht in einem neuen Bus-Thema aus und wird zusätzlich vollständig im Chat geliefert. #235/#238 bleiben geschlossen; Bedrock ist zurückgestellt. Persönliche Parzellen folgen separat.
