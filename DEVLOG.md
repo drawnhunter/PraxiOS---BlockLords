@@ -540,9 +540,10 @@
 - MockBukkit prüft das sichtbare Zyklus-Buch, alle Detailwerte, Nahrungstext ohne echtes Backen, Smaragd-25%-Hinweis sowie den Klickweg Übersicht → Detail → Zurück → Smaragd. Gezielte Produktionstests erfolgreich.
 - Vollständiger Java-21-Clean-Build erfolgreich in 6m 11s: **90 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `671c775dc4081f56f41b665278890ab6c438a6c8c6d5676f7e01a0eb602803fd`.
 - Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit V8: alpha.4 aktiviert, `/bl immigration` und `/bl production` registriert. Selftest `PASTE-59ddb41f` mit **99 Blöcken in 16290 ms** innerhalb des 20-Sekunden-Limits; mehr als 27 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler und sauberer Shutdown mit Exitcode 0. Details in `verifier/runs/2026-11-29-v12-server.log`.
-### Release und Produktivdeployment
+
+### Release, Produktivdeployment und Abnahme
 
 - GitHub-CI `46274529603` für Commit `fd0b2f8` erfolgreich; Prerelease `v0.2.9-alpha.4`, Download und Produktiv-JAR hashgeprüft (`671c775d…03fd`).
 - alpha.3-JAR, Config und Pre-Deploy-Snapshot gesichert (`ok`, zwei Dörfer, V8). `postdeploy-v0294-verified.db` bestätigt ebenfalls Integrität `ok`, zwei Dörfer und V8.
 - Auf Paper 26.3/Java 25 wird ausschließlich 0.2.9-alpha.4 geladen; Silberbrück Level 4 und Nebelbrück Level 2 bleiben aktiv, TPS 20,1/20,1/20,1. Keine unerwarteten BlockLords-Warnungen oder Fehler. Details in `verifier/runs/2026-11-29-v12-production.log`.
-- Offen bleibt nur noch Lex’ Java-Sichtprüfung des Zyklus-Buches und der Ressourcen-Detailmenüs in **#235**. Bedrock ist mittelfristig zurückgestellt. Erst nach dieser Bestätigung wird #235 geschlossen und die nächste Runde mit dem Konzept fortgesetzt.
+- Alexander hat die Java-Umsetzung mit **„Der Rest ist wie gewollt umgesetzt, top!“** bestätigt. Das Zyklus-Buch wird als Tooltip in `/bl production` erklärt; es ist kein physisches Inventar-Item und benötigt keinen Klick. **#235 ist abgenommen und geschlossen.** Bedrock bleibt mittelfristig zurückgestellt. Der nächste Schritt geht wieder zum Konzept über.

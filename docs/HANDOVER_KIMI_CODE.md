@@ -8,13 +8,13 @@
 **Release-Commit:** `fd0b2f8aa24d9a0d53b721d76f671d2733f7784b`
 **JAR-SHA256:** `671c775dc4081f56f41b665278890ab6c438a6c8c6d5676f7e01a0eb602803fd`
 **Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/master/dist/BlockLords-0.2.9-alpha.4.jar
-**Abnahme:** 0.2.9-alpha.4 technisch verifiziert und produktiv deployed; Java-Sichtprüfung durch Alexander in #235 offen, Bedrock zurückgestellt
+**Abnahme:** 0.2.9-alpha.4 durch Alexander bestätigt; #235 geschlossen, Bedrock mittelfristig zurückgestellt
 
 ## 1. Zweck und Prioritäten
 
 BlockLords ist ein kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfplugin für den PraxiOS-Familien-SMP. Das Ziel ist kein generisches Claim-Plugin, sondern ein nachvollziehbares Dorfleben: Spieler gründen Dörfer, bauen gemeinsam, registrieren Bewohner, weisen Berufe zu und entwickeln später freiwillige Wettkämpfe und Diplomatie. Die wichtigste aktuelle Arbeitsregel lautet: **Bestehende Live-Fehler zuerst, neue Systeme erst nach stabiler Abnahme.** Alexander entscheidet über Spielregeln, Prioritäten und Go/No-Go. Brix entwickelt, testet, veröffentlicht, deployed und wertet die Konsole aus; Alexander übernimmt die spielerische Abnahme. Axon ist für diese Arbeit nicht mehr erforderlich.
 
-Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die aktuelle 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Sie ist technisch verifiziert und produktiv deployed; die Java-Sichtprüfung läuft in #235, Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.6; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
+Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die aktuelle 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat die Java-Umsetzung bestätigt; **#235 ist geschlossen**. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.6; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
 
 ## 2. Verbindliche Designentscheidungen
 
@@ -175,7 +175,7 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.2.9-alpha.1** | Einwanderung und Produktionsbilanz mit V8 |
 | **0.2.9-alpha.2** | Atomare Wanderer-Lebenszyklen, klare Produktionswerte, Nahrungs-Netto und Login-Konsolenlog |
 | **0.2.9-alpha.3** | Scan-sicherer Retry, Netto-Bilanz und Arbeitszyklus-Erklärung für alle Ressourcen |
-| **0.2.9-alpha.4** | Sichtbares Zyklus-Buch und Ressourcen-Detailmenüs; produktiv deployed, Java-Sichtprüfung in #235 offen, Bedrock zurückgestellt |
+| **0.2.9-alpha.4** | Sichtbares Zyklus-Buch und Ressourcen-Detailmenüs; produktiv deployed und von Alexander bestätigt, #235 geschlossen, Bedrock zurückgestellt |
 | **Danach** | Mitgliederverwaltung und persönliche Parzellen; Schematic-Loader, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
@@ -236,7 +236,7 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 14. `/bl production` zeigt geplante/akzeptierte Erträge, Nahrungsverbrauch, Lager und Pausengründe in Java und Bedrock.
 15. Vier-Stunden-Offline-Grenze und `RESTING` stoppen Produktion und Einwanderung; Reaktivierung erzeugt keine Ruhe-Nachzahlung.
 
-#230, #233 und #234 sind abgenommen und geschlossen. **#235** führt die technisch verifizierte und produktiv deployed 0.2.9-alpha.4 mit sichtbarem Zyklus-Buch und Ressourcen-Detailmenüs. Retry #8→#9 und +5-XP-Aufnahme sind bestätigt. Offen ist nur noch die Java-Sichtprüfung durch Alexander; Bedrock ist mittelfristig zurückgestellt.
+#230, #233, #234 und **#235** sind abgenommen und geschlossen. Die aktuelle 0.2.9-alpha.4 ist produktiv deployed und von Alexander bestätigt. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
 
 ## 10. Rollen- und Sicherheitsregeln
 
@@ -249,7 +249,7 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
-3. Offene visuelle Einwanderungs-/Produktionsabnahme in #235 und neues Feedback von Alexander prüfen; echte Fehler zuerst reproduzieren und beheben.
-4. Erst danach den nächsten abgestimmten Phase-2-Schritt beginnen. Mitgliederverwaltung/Parzellen sind Kandidaten, keine bereits fertigen Funktionen.
+3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
+4. Erst danach den nächsten abgestimmten Phase-2-Schritt beginnen. Mitgliederverwaltung/Parzellen sind der nächste Kandidat, keine bereits fertigen Funktionen.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.
