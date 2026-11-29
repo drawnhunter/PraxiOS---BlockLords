@@ -1,0 +1,21 @@
+2026-11-29 — BlockLords 0.2.10-alpha.1 Produktivnachweis (ohne IP-Adressen oder Zugangsdaten)
+
+Commit: cbae6663670b8948af4a954688de085439adceb1
+GitHub-CI: 46285873738, success.
+Prerelease: v0.2.10-alpha.1; Tag zeigt auf cbae6663670b8948af4a954688de085439adceb1.
+SHA256 von dist, öffentlichem Download und Produktiv-JAR: fd3af67236bb811b542135902e64c59bd73022cfe451b49066263826ce22bfe5
+
+Vor Deployment: alpha.4-JAR und Config gesichert; `manual-v0210-predeploy.db` mit Integrität `ok`, zwei Dörfern und Schema V8. alpha.4 zusätzlich als `BlockLords-0.2.9-alpha.4.jar.bak-20261129-v0210` erhalten.
+Upload zunächst als `.uploading`, Remote-Hash geprüft, dann Dateiwechsel und von Alexander bereits freigegebener Panel-Neustart. Der online befindliche Spieler wurde vorher im Spiel informiert.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.2.10-alpha.1 wird geladen; Aktivierung auf Paper 26.3/Java 25 mit zwei Dörfern.
+- `V9__member_invitations.sql` wurde tatsächlich von V8 auf V9 angewendet.
+- `/bl admin list`: Silberbrück Level 4 ACTIVE, Nebelbrück Level 2 ACTIVE.
+- `version BlockLords`: 0.2.10-alpha.1.
+- `/bl members`, `/bl invitations`, `/bl invite`, `/bl accept`, `/bl decline`, `/bl role`, `/bl remove` und `/bl leave` sind registriert; RCON-Spielerzwang erwartungsgemäß.
+- TPS 20,0/19,7/19,8; keine unerwarteten BlockLords-Warnungen oder Fehler. Frühe RCON-Hüllenfehler während des Starts wurden nicht als Erfolg gewertet; die endgültigen Antworten wurden inhaltlich geprüft.
+- `postdeploy-v0210-verified.db`: Integrität `ok`, zwei Dörfer, Schema V9. Landherr-/Dorfzuordnung und beide vorhandenen Mitgliedszeilen sind gegenüber dem Pre-Snapshot unverändert.
+- Keine Bau-, Mitglieder- oder sonstigen Spielaktionen zur Veränderung des Live-Dorfes während des technischen Checks.
+
+Die Java-Abnahme durch Alexander steht in einem neuen Bus-Thema aus. Keine echte menschliche Zweitspieler-Abnahme wird behauptet. #235 bleibt geschlossen; Bedrock ist mittelfristig zurückgestellt. Persönliche Parzellen folgen separat.

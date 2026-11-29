@@ -84,4 +84,5 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Datei: `verifier/v13/acceptance.md`
 - Zweck: Persistente Dorfeinladungen, Mitgliederliste, Rollen, Austritt und Entfernung mit Rechte- und Bestandsschutz.
 - Prüfungen: V8→V9 ohne Datenverlust, Opt-in, Hauptmitgliedschaft, Bestätigungen, Cache/Audit, Login-Sammelhinweis, Zweispieler-MockBukkit-Klickfluss, Pagination, vollständiger Build und Paper-/FAWE-Lauf.
-- Laufprotokoll: `verifier/runs/2026-11-29-v13-server.log`; 103 Tests ohne Failure/Error/Skip, finaler V8→V9-Paper-Lauf, alle Mitgliederbefehle, `PASTE-1b76089d` mit 99 Blöcken in 14825 ms und sauberer Shutdown mit Exitcode 0. Keine menschliche Zweitspieler-Abnahme behauptet.
+- Laufprotokoll: `verifier/runs/2026-11-29-v13-server.log`; 103 Tests ohne Failure/Error/Skip, finaler V8→V9-Paper-Lauf, alle Mitgliederbefehle, `PASTE-1b76089d` mit 99 Blöcken in 14825 ms und sauberer Shutdown mit Exitcode 0.
+- Produktivnachweis: `verifier/runs/2026-11-29-v13-production.log`; CI `46285873738` grün, Release-/Download-/Produktiv-Hash identisch, V8→V9 mit Integrität `ok`, beiden Dörfern und unveränderten Landherr-/Mitgliedszuordnungen. Java-Abnahme durch Alexander in neuem Bus-Thema offen; keine menschliche Zweitspieler-Abnahme behauptet. #235 bleibt geschlossen, Bedrock zurückgestellt.

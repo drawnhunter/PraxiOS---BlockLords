@@ -4,17 +4,17 @@
 **Von:** BLWB / Kimi, fortgeschrieben von Brix
 **Für:** Kimi Code (Brix), Alexander
 **Repo:** https://github.com/drawnhunter/PraxiOS---BlockLords
-**Aktueller Produktstand:** **0.2.9-alpha.4**
-**Release-Commit:** `fd0b2f8aa24d9a0d53b721d76f671d2733f7784b`
-**JAR-SHA256:** `671c775dc4081f56f41b665278890ab6c438a6c8c6d5676f7e01a0eb602803fd`
-**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/master/dist/BlockLords-0.2.9-alpha.4.jar
-**Abnahme:** 0.2.9-alpha.4 durch Alexander bestätigt; #235 geschlossen, Bedrock mittelfristig zurückgestellt
+**Aktueller Produktstand:** **0.2.10-alpha.1**
+**Release-Commit:** `cbae6663670b8948af4a954688de085439adceb1`
+**JAR-SHA256:** `fd3af67236bb811b542135902e64c59bd73022cfe451b49066263826ce22bfe5`
+**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/master/dist/BlockLords-0.2.10-alpha.1.jar
+**Abnahme:** 0.2.10-alpha.1 produktiv deployed; Java-Abnahme durch Alexander in neuem Bus-Thema offen. 0.2.9-alpha.4 bestätigt, #235 geschlossen, Bedrock mittelfristig zurückgestellt
 
 ## 1. Zweck und Prioritäten
 
 BlockLords ist ein kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfplugin für den PraxiOS-Familien-SMP. Das Ziel ist kein generisches Claim-Plugin, sondern ein nachvollziehbares Dorfleben: Spieler gründen Dörfer, bauen gemeinsam, registrieren Bewohner, weisen Berufe zu und entwickeln später freiwillige Wettkämpfe und Diplomatie. Die wichtigste aktuelle Arbeitsregel lautet: **Bestehende Live-Fehler zuerst, neue Systeme erst nach stabiler Abnahme.** Alexander entscheidet über Spielregeln, Prioritäten und Go/No-Go. Brix entwickelt, testet, veröffentlicht, deployed und wertet die Konsole aus; Alexander übernimmt die spielerische Abnahme. Axon ist für diese Arbeit nicht mehr erforderlich.
 
-Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die aktuelle 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat die Java-Umsetzung bestätigt; **#235 ist geschlossen**. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.6; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
+Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat diese Java-Umsetzung bestätigt; **#235 ist geschlossen**. Die aktuelle 0.2.10-alpha.1 ergänzt persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9 und ist produktiv deployed; ihre Java-Abnahme erfolgt in einem neuen Bus-Thema. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.6; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
 
 ## 2. Verbindliche Designentscheidungen
 
@@ -53,8 +53,13 @@ Die Herrschaftskampfregel ist bewusst nicht implementiert und darf nicht versehe
 | **0.2.7-alpha.5** | Lagerkapazität pro Ressource, live abgenommen | `dd38b4a` |
 | **0.2.8-alpha.1** | Persönliche und gemeinsame Missionen, Erst-XP, Pinnen und V7 | `c686d31` |
 | **0.2.8-alpha.2** | Aktiv-Glint für Missionen und normale Inventarbedienung im Lager | `709a4d4` |
+| **0.2.9-alpha.1** | Einwanderung und Produktionsbilanz mit V8 | `12902d0` |
+| **0.2.9-alpha.2** | Atomare Wanderer-Lebenszyklen und verständliche Produktionswerte | `ca1ba60` |
+| **0.2.9-alpha.3** | Scan-sicherer Retry und Netto-Bilanz | `b6fc940` |
+| **0.2.9-alpha.4** | Zyklus-Buch und Ressourcen-Detailmenüs, von Alexander bestätigt | `fd0b2f8` |
+| **0.2.10-alpha.1** | Einladungen, Mitglieder, Rollen, Widerruf, Austritt und Entfernung mit V9 | `cbae666` |
 
-Zusätzliche Artefakt-Commits stellen JARs bei blockiertem Release-Asset-Upload direkt unter `dist/` bereit. Für den aktuellen Produktivstand ist `dist/BlockLords-0.2.8-alpha.2.jar` maßgeblich. Ältere Release-Assets können vorhanden sein, aber der direkte Repo-Download ist der zuverlässigere Testweg, wenn der Upload-Endpunkt wieder Netzwerkprobleme zeigt.
+Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.2.10-alpha.1.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
 
 ## 4. Aktuelle Architektur
 
