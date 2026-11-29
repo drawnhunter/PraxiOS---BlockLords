@@ -1,0 +1,21 @@
+2026-11-29 — BlockLords 0.2.10-alpha.1 Java-Live-Abnahme (ohne IP-Adressen oder Zugangsdaten)
+
+Alexander hat die Testrunde mit „Fertig. Konsole hat alle infos.“ abgeschlossen. Echter zweiter menschlicher Spieler: ChinyBoi.
+
+Im Produktivlog belegt:
+- `MEMBER_INVITED` / AUDIT-15bf12db: HazeHunter lädt ChinyBoi als Bürger in Dorf #1 ein.
+- `/bl invitations` und `MEMBER_INVITE_ACCEPTED` / AUDIT-6beb2aa2: ChinyBoi nimmt Einladung #1 selbst an.
+- `/bl members` wurde nach der Aufnahme geöffnet.
+- `MEMBER_ROLE_CHANGED` / AUDIT-afa37849: ChinyBoi wird durch HazeHunter zum Gefolgsmann.
+- `MEMBER_LEFT` / AUDIT-ca23ed07: ChinyBoi verlässt Dorf #1 nach dem Rollenwechsel.
+- Keine BlockLords-Exception oder unerwartete BlockLords-Warnung in dieser Testrunde.
+
+Spielerfeedback: „Ansonsten der Rest passt/wird passen“ und „Sehr Nice! gute Update runde“.
+
+Nicht separat live belegt in dieser Logpassage: Ablehnen, Widerruf, Entfernen durch den Landherr und Offline-Sammelhinweis. Diese Fälle sind durch die 103 automatisierten Tests abgedeckt, werden aber nicht als zusätzlich visuell bewiesen behauptet. Alexander beendet die Abnahme mit diesem Umfang ausdrücklich.
+
+Folgewünsche, nicht Teil des ursprünglich freigegebenen alpha.1-Umfangs:
+- Bürger sollen Baurechte und Golemheilung erhalten.
+- Zielspieler soll auch bei einem Rollenwechsel eine Nachricht erhalten.
+- Einladungshilfe/Eingabe soll `BURGER` als Alias neben `BUERGER` verständlich unterstützen.
+- LuckPerms-Verknüpfung und Chatformat `[Stadt][Rang]<Name>` einschließlich Mehr-Dorf-Regeln sind separat zu entwerfen; aktuell ist LuckPerms nicht führend für interne Rollen.

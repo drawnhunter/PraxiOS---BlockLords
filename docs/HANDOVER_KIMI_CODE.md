@@ -8,13 +8,13 @@
 **Release-Commit:** `cbae6663670b8948af4a954688de085439adceb1`
 **JAR-SHA256:** `fd3af67236bb811b542135902e64c59bd73022cfe451b49066263826ce22bfe5`
 **Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/master/dist/BlockLords-0.2.10-alpha.1.jar
-**Abnahme:** 0.2.10-alpha.1 produktiv deployed; Java-Abnahme durch Alexander in neuem Bus-Thema offen. 0.2.9-alpha.4 bestätigt, #235 geschlossen, Bedrock mittelfristig zurückgestellt
+**Abnahme:** 0.2.10-alpha.1 produktiv deployed; Java-Kernablauf mit Alexander und ChinyBoi bestätigt, #238 geschlossen. 0.2.9-alpha.4 bestätigt, #235 geschlossen, Bedrock mittelfristig zurückgestellt
 
 ## 1. Zweck und Prioritäten
 
 BlockLords ist ein kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfplugin für den PraxiOS-Familien-SMP. Das Ziel ist kein generisches Claim-Plugin, sondern ein nachvollziehbares Dorfleben: Spieler gründen Dörfer, bauen gemeinsam, registrieren Bewohner, weisen Berufe zu und entwickeln später freiwillige Wettkämpfe und Diplomatie. Die wichtigste aktuelle Arbeitsregel lautet: **Bestehende Live-Fehler zuerst, neue Systeme erst nach stabiler Abnahme.** Alexander entscheidet über Spielregeln, Prioritäten und Go/No-Go. Brix entwickelt, testet, veröffentlicht, deployed und wertet die Konsole aus; Alexander übernimmt die spielerische Abnahme. Axon ist für diese Arbeit nicht mehr erforderlich.
 
-Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat diese Java-Umsetzung bestätigt; **#235 ist geschlossen**. Die aktuelle 0.2.10-alpha.1 ergänzt persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9 und ist produktiv deployed; ihre Java-Abnahme erfolgt in einem neuen Bus-Thema. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.6; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
+Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat diese Java-Umsetzung bestätigt; **#235 ist geschlossen**. Die aktuelle 0.2.10-alpha.1 ergänzt persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9 und ist produktiv deployed; der Java-Kernablauf wurde mit Alexander und ChinyBoi bestätigt und **#238 geschlossen**. Nicht separat live ausgeführte Ablehnung, Widerruf, Landherr-Entfernung und Offline-Hinweis bleiben automatisiert geprüft. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.6; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
 
 ## 2. Verbindliche Designentscheidungen
 
@@ -155,7 +155,8 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 
 ## 7. Offene Grenzen und bekannte Risiken
 
-- Die spielerische Abnahme der 0.2.10-Mitgliederverwaltung erfolgt nach dem Produktivdeployment durch Alexander; technische Prüfung und tatsächliches Spielerfeedback sind getrennt zu dokumentieren.
+- Der Java-Kernablauf der 0.2.10-Mitgliederverwaltung wurde mit Alexander und ChinyBoi bestätigt; #238 ist geschlossen. Ablehnen, Widerruf, Landherr-Entfernung und Offline-Hinweis wurden nicht separat live ausgeführt, sondern sind automatisiert geprüft.
+- Neue Spielerwünsche nach Bürger-Baurechten, Golemheilung, Zielspielernachricht bei Rollenwechsel und `BURGER`-Alias sind noch nicht in der aktuellen Version enthalten. LuckPerms-/Chat-Integration `[Stadt][Rang]<Name>` benötigt eine ausdrückliche Regel für eigene und mehrfache Dorfmitgliedschaften.
 - Mehr-Dorf-Claims sind weiterhin gesperrt; die Fortschrittsprüfung ist vorbereitet.
 - Einladungen, Mitgliederliste, Rollenwechsel, Widerruf, Austritt und Entfernung sind mit V9 implementiert. Persönliche Parzellen und erweiterte delegierte Bau-/Containerrechte sind ausdrücklich noch nicht enthalten.
 - Einwanderung und die ausführliche Produktionsbilanz sind bereits implementiert. Bedrock bleibt auf Alexanders Entscheidung mittelfristig zurückgestellt und wird nicht als visuell abgenommen behauptet.
@@ -233,7 +234,7 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 4. Altparzellen, `block_ownership`, Lagerbestand und Inventar bleiben nach Austritt/Entfernung erhalten. Persönliche Parzellen werden nicht vorgegriffen.
 5. Ohne zweiten menschlichen Spieler wird diese Live-Abnahme nicht durch MockBukkit ersetzt. Das neue Bus-Thema bleibt bis zu Alexanders ausdrücklicher Bestätigung offen.
 
-#230, #233, #234 und **#235** sind abgenommen und geschlossen. Die Java-Abnahme von 0.2.10-alpha.1 steht separat aus. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
+#230, #233, #234, **#235** und **#238** sind abgenommen und geschlossen. Für 0.2.10-alpha.1 sind Einladung/Annahme, Mitgliederliste, Rollenwechsel und Austritt mit zwei echten Spielern belegt; die übrigen Fälle bleiben automatisiert geprüft und sind im v13-Abnahmeprotokoll ausgewiesen. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
 
 ## 10. Rollen- und Sicherheitsregeln
 

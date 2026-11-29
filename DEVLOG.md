@@ -573,4 +573,11 @@
 - GitHub-CI `46285873738` für Commit `cbae666` erfolgreich; Prerelease `v0.2.10-alpha.1`, Tag auf dem geprüften Code-Commit, öffentlicher Download und Produktiv-JAR hashgeprüft (`fd3af672…fe5`).
 - alpha.4-JAR, Config und Pre-Snapshot gesichert (`ok`, zwei Dörfer, V8). alpha.4 bleibt als `BlockLords-0.2.9-alpha.4.jar.bak-20261129-v0210` erhalten; Upload zunächst `.uploading`, Remote-Hash und anschließender Panel-Neustart nach kurzer Spielerinformation.
 - Auf Paper 26.3/Java 25 wird ausschließlich 0.2.10-alpha.1 geladen; V8→V9 migriert, Silberbrück Level 4 und Nebelbrück Level 2 aktiv. Alle acht Mitglieder-Unterbefehle per echter RCON-Antwort registriert, TPS 20,0/19,7/19,8 und keine unerwarteten BlockLords-Fehler. `postdeploy-v0210-verified.db` bestätigt Integrität `ok`, zwei Dörfer, V9 sowie unveränderte Landherr-/Dorfzuordnung und Mitgliedszeilen. Details in `verifier/runs/2026-11-29-v13-production.log`.
-- Die Java-Abnahme durch Alexander wird in einem neuen Bus-Thema geöffnet; eine menschliche Zweitspieler-Abnahme wird nicht durch MockBukkit ersetzt. #235 bleibt geschlossen, Bedrock zurückgestellt, persönliche Parzellen folgen separat.
+- Die Java-Abnahme wurde in **Bus #238** mit echtem zweitem menschlichem Spieler durchgeführt. #235 bleibt geschlossen, Bedrock zurückgestellt, persönliche Parzellen folgen separat.
+
+### Live-Abnahme
+
+- ChinyBoi wurde in Silberbrück als Bürger eingeladen und hat die Einladung über `/bl invitations` selbst angenommen (`AUDIT-15bf12db`, `AUDIT-6beb2aa2`). Anschließend wurde `/bl members` geöffnet.
+- Die Beförderung zum Gefolgsmann durch HazeHunter und ChinyBois Austritt sind durch `AUDIT-afa37849` und `AUDIT-ca23ed07` belegt. Keine BlockLords-Exceptions oder unerwarteten Pluginwarnungen in dieser Runde.
+- Alexander schließt die Testrunde mit „Fertig“ ab; ChinyBoi bewertet den Rest als passend und die Update-Runde als „Sehr Nice“. **#238 wird mit diesem tatsächlich getesteten Umfang geschlossen.** Ablehnen, Widerruf, Landherr-Entfernung und Offline-Hinweis wurden nicht separat live ausgeführt und bleiben durch die automatisierten Tests abgedeckt. Details in `verifier/runs/2026-11-29-v13-acceptance.log`.
+- Folgewünsche für eine neue Runde: Bürger-Baurechte und Golemheilung, Zielspielernachricht bei Rollenwechsel, `BURGER`-Alias zur bestehenden `BUERGER`-Eingabe sowie separat zu entwerfende LuckPerms-/Chat-Integration mit eindeutiger Mehr-Dorf-Regel.
