@@ -1,0 +1,19 @@
+2026-11-29 — BlockLords 0.2.9-alpha.4 echter Paper-/FAWE-Lauf
+
+Build: Java 21, `./gradlew clean build --no-daemon`, BUILD SUCCESSFUL in 6m 11s.
+Testsuite: 90 Tests, 0 Failures, 0 Errors, 0 Skipped. Detailmenütest umfasst Zyklus-Buch, alle Werte, Nahrung ohne echtes NPC-Backen, Smaragd-Chance und Klicknavigation.
+JAR-SHA256: 671c775dc4081f56f41b665278890ab6c438a6c8c6d5676f7e01a0eb602803fd. build/libs, dist und lokales Testserver-JAR sind hashgleich.
+
+Server: Paper 1.21.11 Build 132, Java 21.0.13.1, FAWE 2.16.3+44adc13, bestehender V8-Teststand.
+BlockLords 0.2.9-alpha.4 aktiviert; Start auf dem Laptop 524,407 s ohne Pluginfehler.
+
+Echte RCON-Aufrufe:
+- `bl admin list` → „Noch keine Dörfer registriert.“
+- `bl immigration` → registriert; ohne Spieler verständlich abgelehnt.
+- `bl production` → registriert; ohne Spieler verständlich abgelehnt.
+- `bl admin selftest RATHAUS 0 140 0` → echter FAWE-Baupfad.
+- `tps` → 12,6/12,6/12,6 während des langsamen Starts.
+
+FAWE: PASTE-59ddb41f, CHUNK_CHECK 1/1, QUEUED 99 Blöcke, FLUSH_DONE, SUCCESS mit 99 Blöcken in 16290 ms bei unverändertem 20-Sekunden-Timeout.
+Nach SUCCESS mehr als 27 Sekunden gewartet: kein LATE_FAILURE_IGNORED, kein LATE_SUCCESS_IGNORED und kein neuer BlockLords-Fehler.
+Shutdown per RCON `stop`: BlockLords und FAWE deaktiviert, alle Dimensionen gespeichert, Java-Prozess Exitcode 0.

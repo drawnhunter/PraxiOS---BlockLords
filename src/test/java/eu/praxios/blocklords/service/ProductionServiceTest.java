@@ -165,7 +165,7 @@ class ProductionServiceTest {
         await(() -> action("Nahrung · +116 netto") != null);
 
         UiAction food = action("Nahrung · +116 netto");
-        assertTrue(food.lore().containsAll(List.of("Geplant: 768", "Eingelagert: +308", "Verbrauch: -192",
+        assertTrue(food.lore().containsAll(List.of("Vor Lagerlimit erzeugt: 768", "Eingelagert: +308", "Verbrauch: -192",
                 "Nicht eingelagert: 460", "Bestand: 1728/1728 pro Ressource", "Teilweise eingelagert – Lager voll.")));
         var holder = (ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
         var foodItem = player.getOpenInventory().getTopInventory().getItem(holder.actions().indexOf(food));
@@ -191,6 +191,31 @@ class ProductionServiceTest {
                 "Nahrung: 460 von 768 nicht eingelagert – Lager voll",
                 "Weizen: 1152 von 1152 nicht eingelagert – Lager voll")));
         assertFalse(pauses.lore().stream().anyMatch(reason -> reason.contains("Lager voll (")));
+
+        UiAction cycle = action("Arbeitszyklen verstehen");
+        assertNotNull(cycle);
+        assertTrue(cycle.lore().containsAll(List.of("1 Arbeitszyklus = 300 Sekunden · Offline-Ertrag 50 %",
+                "Offline-Gutschrift endet nach 4 Stunden.")));
+        food.action().run();
+        await(() -> action("So entsteht der Ertrag") != null);
+        assertNotNull(action("Vor Lagerlimit erzeugt: 768"));
+        assertNotNull(action("Eingelagert: +308"));
+        assertNotNull(action("Verbrauch: -192"));
+        assertNotNull(action("Nicht eingelagert: 460"));
+        assertNotNull(action("Bestand/Limit: 1728/1728"));
+        UiAction foodOrigin = action("So entsteht der Ertrag");
+        assertTrue(foodOrigin.lore().stream().anyMatch(line -> line.contains("4 Nahrung und 6 Weizen")));
+        assertTrue(foodOrigin.lore().stream().anyMatch(line -> line.contains("kein echtes Backen")));
+
+        action("Zurück zur Produktion").action().run();
+        await(() -> action("Smaragd · 0 netto (0/-0)") != null);
+        action("Smaragd · 0 netto (0/-0)").action().run();
+        await(() -> action("So entsteht der Ertrag") != null);
+        UiAction emeraldOrigin = action("So entsteht der Ertrag");
+        assertTrue(emeraldOrigin.lore().stream().anyMatch(line -> line.contains("25 % Chance")));
+        assertTrue(emeraldOrigin.lore().stream().anyMatch(line -> line.contains("0 ist normal")));
+        assertEquals("Produktion · Smaragd", PlainTextComponentSerializer.plainText()
+                .serialize(player.getOpenInventory().title()));
     }
 
     @Test
@@ -241,7 +266,8 @@ class ProductionServiceTest {
                         "Weizen: Lager voll (0/1152)"),
                 List.of(new ProductionReport.Entry(ResourceType.NAHRUNG, 768, 308),
                         new ProductionReport.Entry(ResourceType.WEIZEN, 1152, 0),
-                        new ProductionReport.Entry(ResourceType.STEIN, 64, 64))));
+                        new ProductionReport.Entry(ResourceType.STEIN, 64, 64),
+                        new ProductionReport.Entry(ResourceType.SMARAGD, 0, 0))));
     }
 
     private UiAction action(String name) {

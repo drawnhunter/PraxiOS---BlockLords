@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.6**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.2.9-alpha.3 (Phase 2)
+## Aktueller Stand: 0.2.9-alpha.4 (Phase 2)
 
 Enthalten:
 
@@ -32,6 +32,13 @@ Enthalten:
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung und Produktion.
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Mitgliederverwaltung und persönliche Parzellen sind weitere Phase-2-Schritte. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.2.9-alpha.4 (Zyklusinfo und Ressourcen-Detailmenüs)
+
+- **Zyklusinfo auf Java sichtbar:** Das Buch „Arbeitszyklen verstehen“ zeigt Dauer, Offline-Ertrag und Vier-Stunden-Grenze als echtes Menü-Item statt nur als Formular-Content.
+- **Detailmenü pro Ressource:** Ein Klick öffnet Erklärungen zu vor Lagerlimit erzeugt, eingelagert, Verbrauch, nicht eingelagert und Bestand/Limit. Zurück führt zur Produktionsübersicht.
+- **Herkunft und Einfluss verständlich:** Bauern-/Minenarbeiter-Regeln, Kohle- und Smaragd-Chancen sowie der Plugin-Ertrag ohne echtes NPC-Backen werden erklärt. Smaragd ist keine garantierte Dauerquelle.
+- **Unveränderte Spielregeln:** Keine neue Migration, Wirtschaftsänderung oder Bedrock-Abnahme; die Bedrock-Abnahme ist mittelfristig zurückgestellt.
 
 ### Neuerungen in 0.2.9-alpha.3 (Scan-sicherer Retry und Netto überall)
 
@@ -194,8 +201,8 @@ gradlew.bat build
 
 Ergebnisse in `build/libs/`:
 
-- `BlockLords-0.2.9-alpha.3.jar` — **deploybares Fat-JAR**, diese Datei verwenden
-- `BlockLords-0.2.9-alpha.3-thin.jar` — nur für Analyse/Entwicklung, enthält keinen SQLite-Treiber
+- `BlockLords-0.2.9-alpha.4.jar` — **deploybares Fat-JAR**, diese Datei verwenden
+- `BlockLords-0.2.9-alpha.4-thin.jar` — nur für Analyse/Entwicklung, enthält keinen SQLite-Treiber
 
 Tests ausführen:
 
@@ -205,9 +212,9 @@ Tests ausführen:
 
 ## Installation auf dem Testserver
 
-1. Release-JAR nach `plugins/BlockLords-0.2.9-alpha.3.jar` kopieren.
+1. Release-JAR nach `plugins/BlockLords-0.2.9-alpha.4.jar` kopieren.
 2. Server vollständig stoppen und wieder starten.
-3. Log prüfen: `BlockLords 0.2.9-alpha.3 aktiviert: Phase 2 ...` sowie das vorhandene Schema V8.
+3. Log prüfen: `BlockLords 0.2.9-alpha.4 aktiviert: Phase 2 ...` sowie das vorhandene Schema V8.
 4. Daten und Migrationen liegen unter `plugins/BlockLords/`.
 5. Vor manuellen Eingriffen `/bl admin backup` ausführen. Backups liegen unter `plugins/BlockLords/backups/`.
 

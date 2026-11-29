@@ -171,6 +171,10 @@ public final class ProductionService {
                 + Math.round(config.get().offlineRate() * 100) + " %";
     }
 
+    public String offlineLimitInfo() {
+        return "Offline-Gutschrift endet nach " + config.get().offlineMaxMillis() / 3_600_000L + " Stunden.";
+    }
+
     private String signed(int amount) {
         return amount > 0 ? "+" + amount : Integer.toString(amount);
     }

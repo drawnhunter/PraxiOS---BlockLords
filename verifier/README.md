@@ -71,3 +71,9 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Zweck: Abgelaufene Dorfvermessung darf den 60-Sekunden-Retry nicht verändern; Netto-Aufschlüsselung und Arbeitszyklus-Erklärung gelten für alle Ressourcen.
 - Prüfungen: Kontrollierte Scanner-Uhr, erhaltener Retry und Ankunft nach Refresh, atomare Entscheidungen, Netto bei Nahrung/Weizen/Stein, Login-/Logger-Text, vollständiger Build und Paper-/FAWE-Lauf.
 - Laufprotokolle: `verifier/runs/2026-11-27-v11-server.log` und `2026-11-27-v11-production.log`; 90 Tests ohne Failure/Error/Skip, CI `46077094135`, Release-/Produktiv-Hash und konsistente V8-Snapshots geprüft. Visuelle Restabnahme in #235 offen.
+
+## v12 — 2026-11-29
+
+- Datei: `verifier/v12/acceptance.md`
+- Zweck: Zyklusinfo als echtes Java-Item und erklärendes Detailmenü für jede Produktionsressource; Bedrock-Abnahme zurückgestellt.
+- Prüfungen: Zyklus-Buch, Detailwerte und Zurück-Navigation, Nahrung ohne echtes NPC-Backen, Smaragd-Chance, vollständiger Build und Paper-/FAWE-Lauf.

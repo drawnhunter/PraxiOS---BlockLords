@@ -509,6 +509,7 @@
 - Gezielte Tests für atomare Entscheidungen, kontrollierten Scan-Ablauf, Retry-Erhalt und anschließende Ankunft sowie Netto-/Zyklus-/Konsolentexte erfolgreich.
 - Vollständiger Java-21-Clean-Build erfolgreich in 5m 7s: **90 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `22e6f7eff7e17c1b3fedb96e49e460daa912449928f10951dbe85d6b89cbd874`.
 - Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit V8: alpha.3 aktiviert, `/bl immigration` und `/bl production` registriert, Selftest `PASTE-6a0e9442` mit **99 Blöcken in 16512 ms** innerhalb des 20-Sekunden-Limits. Nach mehr als 27 Sekunden kein spätes Ergebnis oder BlockLords-Fehler; sauberer Shutdown mit Exitcode 0. Details in `verifier/runs/2026-11-27-v11-server.log`.
+
 ### Release und Produktivdeployment
 
 - GitHub-CI `46077094135` für Commit `b6fc940` erfolgreich; Prerelease `v0.2.9-alpha.3`, Download und Produktiv-JAR hashgeprüft (`22e6f7ef…d874`).
@@ -516,3 +517,27 @@
 - Auf Paper 26.3/Java 25 wird ausschließlich 0.2.9-alpha.3 geladen; Silberbrück Level 4 und Nebelbrück Level 2 bleiben aktiv, TPS 20,0/20,0/20,0. Keine unerwarteten BlockLords-Warnungen oder Fehler. Details in `verifier/runs/2026-11-27-v11-production.log`.
 - Wanderer #8 bleibt `WAITING` mit unveränderter UUID. Beim technischen Check war niemand online; die nicht geladene Entity wird nicht als Verlust gewertet und wird nach Lex’ Reconnect separat geprüft.
 - Offen in **#235**: Ablehnung #8 mit echtem 60-Sekunden-Retry trotz möglicher Scan-Abläufe, folgende +5-XP-Aufnahme und visuelle Java-/Bedrock-Bewertung der Netto-/Zyklusdarstellung.
+
+
+## 2026-11-29 — 0.2.9-alpha.4, Zyklusinfo und Ressourcen-Detailmenüs
+
+### Abschluss der alpha.3-Liveprüfung
+
+- Ablehnung #8 → Ankunft #9 dauerte **62,758 Sekunden** und liegt damit trotz Scan-Themen im erwarteten 60–65-Sekunden-Fenster. #8 ist entfernt; #9 wurde als Solveig #22 mit +5 XP und einmalig 16 Nahrung aufgenommen. Silberbrück steht bei 515 XP.
+- Die reale Entity Solveig #22 wurde per `data get entity` bestätigt; kein Doppelklick-Duplikat und keine unerwünschte automatische Arbeiterzuweisung.
+- Lex bewertet die Produktion ausdrücklich als „sehr gut“. Der Login-Bericht zeigt Netto nun für Kohle, Nahrung, Smaragd, Stein und Weizen.
+- Gleichzeitig wurde ein Java-Darstellungsfehler gefunden: Die Zyklus-Erklärung stand nur im `content`, den Bedrock rendert. `UiService.openActions` erzeugt auf Java jedoch ausschließlich Aktions-Items. Daher war die Erklärung dort unsichtbar.
+
+### Implementiert
+
+- **Sichtbares Zyklus-Buch:** `Arbeitszyklen verstehen` ist nun ein echtes Java-Aktionsitem und zeigt 300 Sekunden, 50 % Offline-Ertrag, das Vier-Stunden-Limit sowie den Hinweis auf Ressourcen-Details. Gemeinsamer `content` bleibt für Formulare erhalten.
+- **Detailmenü pro Ressource:** Ein Klick öffnet statt dem Vorrat eine eigene Produktionsdetailansicht. Vor Lagerlimit erzeugt, eingelagert, Verbrauch, nicht eingelagert und Bestand/Limit erhalten jeweils eigene Erklärungen und Einflussmöglichkeiten. Zurück führt zur Produktionsübersicht.
+- **Ehrliche Herkunftstexte:** Bauern 4 Nahrung/6 Weizen, Minenarbeiter 6 Stein, Kohle 50 % und Smaragd 25 % je Arbeiter und vollem Zyklus. Smaragd wird ausdrücklich nicht als garantierte Dauerquelle dargestellt. Nahrung ist ein Plugin-Ertrag und benötigt kein echtes NPC-Backen. Ressourcen ohne Produktionslinie erhalten keine erfundene Regel.
+- Keine Änderung an Wirtschaft, Lagerbeständen, Wanderern oder Schema V8. Die Bedrock-Abnahme wird auf Lex’ Entscheidung mittelfristig verschoben; die gemeinsamen Aktionsmenüs bleiben technisch kompatibel, werden aber nicht als visuell abgenommen behauptet.
+
+### Verifikation
+
+- MockBukkit prüft das sichtbare Zyklus-Buch, alle Detailwerte, Nahrungstext ohne echtes Backen, Smaragd-25%-Hinweis sowie den Klickweg Übersicht → Detail → Zurück → Smaragd. Gezielte Produktionstests erfolgreich.
+- Vollständiger Java-21-Clean-Build erfolgreich in 6m 11s: **90 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `671c775dc4081f56f41b665278890ab6c438a6c8c6d5676f7e01a0eb602803fd`.
+- Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit V8: alpha.4 aktiviert, `/bl immigration` und `/bl production` registriert. Selftest `PASTE-59ddb41f` mit **99 Blöcken in 16290 ms** innerhalb des 20-Sekunden-Limits; mehr als 27 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler und sauberer Shutdown mit Exitcode 0. Details in `verifier/runs/2026-11-29-v12-server.log`.
+- Release und Deployment folgen nach grüner CI. Nach der Java-Bestätigung kann #235 geschlossen und die nächste Runde wieder mit dem Konzept fortgesetzt werden.
