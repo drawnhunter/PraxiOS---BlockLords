@@ -41,11 +41,12 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
     private final DecayService decay;
     private final EconomyCommand economy;
     private final GuideItemService guide;
+    private final MemberCommand memberCommand;
 
     public BlockLordsCommand(BlockLords plugin, VillageService villages, FoundingService founding, UiService ui,
                              ProtectionService protection, AltSelectionService alt, AuditService audit,
                              TaskRunner tasks, VillageRepository villageRepository, DecayService decay,
-                             EconomyCommand economy, GuideItemService guide) {
+                             EconomyCommand economy, GuideItemService guide, MemberCommand memberCommand) {
         this.plugin = plugin;
         this.villages = villages;
         this.founding = founding;
@@ -58,6 +59,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
         this.decay = decay;
         this.economy = economy;
         this.guide = guide;
+        this.memberCommand = memberCommand;
     }
 
     @Override
@@ -82,6 +84,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
             }
             case "found" -> found(sender, args);
             case "build", "storage", "workers", "research", "missions", "immigration", "production", "level" -> economy.handle(sender, args);
+            case "members", "invitations", "invite", "accept", "decline", "role", "remove", "leave" -> memberCommand.handle(sender, args);
             case "admin" -> admin(sender, args);
             default -> help(sender);
         }
@@ -350,6 +353,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
     private void help(CommandSender sender) {
         Msg.info(sender, "/bl menu · /bl info · /bl quest · /bl found <Name>");
         Msg.plain(sender, "/bl storage · /bl build · /bl workers · /bl research · /bl missions · /bl immigration · /bl production · /bl level");
+        Msg.plain(sender, "/bl members · /bl invitations · /bl invite <Spieler> <BURGER|ASYL> · /bl accept|decline <ID> · /bl role|remove|leave");
         if (sender.hasPermission("blocklords.admin")) adminHelp(sender);
     }
 

@@ -41,10 +41,15 @@ public final class VillageService {
     }
 
     public void refresh() {
+        refresh(() -> { });
+    }
+
+    public void refresh(Runnable completed) {
         tasks.database(() -> new Snapshot(villages.findAll(), villages.findAllMembers(), legacy.findAll()), snapshot -> {
             villageCache = index(snapshot.villages());
             memberCache = copyMembers(snapshot.members());
             legacyCache = List.copyOf(snapshot.legacy());
+            completed.run();
         }, error -> {
             throw new IllegalStateException("Dorf-Cache konnte nicht aktualisiert werden", error);
         });

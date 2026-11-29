@@ -1,0 +1,22 @@
+2026-11-29 — BlockLords 0.2.10-alpha.1 echter Paper-/FAWE-Lauf
+
+Build: Java 21, `./gradlew clean build --no-daemon`, BUILD SUCCESSFUL in 5m 27s.
+Testsuite: 103 Tests, 0 Failures, 0 Errors, 0 Skipped. Der neue Befehlsregressionstest erzwingt unterschiedliche Dorf- und Einladungs-IDs und prüft Annahme/Ablehnung per Dorf-ID.
+JAR-SHA256: fd3af67236bb811b542135902e64c59bd73022cfe451b49066263826ce22bfe5. build/libs, dist und lokales Testserver-JAR sind hashgleich.
+
+Server: Paper 1.21.11 Build 132, Java 21.0.13.1, FAWE 2.16.3+44adc13.
+Der lokale Ausgangssnapshot `pre-migration-20261129-171855.db` hat Integrität ok und Schema V8; der Teststand enthält keine registrierten Dörfer. Der separate MigrationUpgradeTest prüft V8→V9 mit vorhandenem Dorf, Landherr, Lager, Bewohner, Mission und Produktionsbericht ohne Datenverlust.
+BlockLords 0.2.10-alpha.1 aktiviert; `V9__member_invitations.sql` tatsächlich angewendet. Start 588,375 s ohne Pluginfehler.
+
+Echte RCON-Aufrufe:
+- `bl admin list` → „Noch keine Dörfer registriert.“
+- `bl members`, `bl invitations`, `bl invite`, `bl accept`, `bl decline`, `bl role`, `bl remove`, `bl leave` → jeweils registriert; ohne Spieler verständlich abgelehnt.
+- `bl production` → registriert; ohne Spieler verständlich abgelehnt.
+- `bl admin selftest RATHAUS 0 180 0` → echter FAWE-Baupfad.
+- `tps` → 17,4/17,4/17,4 während des langsamen Starts.
+
+FAWE: PASTE-1b76089d, CHUNK_CHECK 1/1, QUEUED 99 Blöcke, FLUSH_DONE, SUCCESS mit 99 Blöcken in 14825 ms.
+Nach SUCCESS 32 Sekunden gewartet: kein LATE_FAILURE_IGNORED, kein LATE_SUCCESS_IGNORED und kein neuer BlockLords-Fehler.
+Shutdown per RCON `stop`: BlockLords und FAWE deaktiviert, alle Dimensionen gespeichert, Java-Prozess Exitcode 0.
+
+Keine menschliche Zweitspieler- oder visuelle Java-/Bedrock-Abnahme wird durch diesen Lauf behauptet.

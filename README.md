@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.6**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.2.9-alpha.4 (Phase 2)
+## Aktueller Stand: 0.2.10-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -29,9 +29,17 @@ Enthalten:
 - persönliche und gemeinsame Missionen mit echtem Fortschritt und einmaliger Dorf-XP,
 - Einwanderung mit sichtbarem Wartezyklus, bewusster Aufnahme, Bett-POI und eindeutigen Bewohneridentitäten,
 - Produktionsbilanz mit geplanten und tatsächlich akzeptierten Erträgen, Nahrungsverbrauch und Pausengründen,
-- gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung und Produktion.
+- gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
-**Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Mitgliederverwaltung und persönliche Parzellen sind weitere Phase-2-Schritte. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+**Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen sind ein separater weiterer Phase-2-Schritt. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.2.10-alpha.1 (Mitgliederverwaltung)
+
+- **Einladungen mit Opt-in:** Landherr lädt Online-Spieler als Bürger oder Asyl ein; der Zielspieler entscheidet über `/bl invitations` oder Befehle. Einladungen bleiben offline und nach Neustart erhalten und verfallen nicht automatisch.
+- **Rollen und Rechte:** Mitgliederliste mit Rolle und Online-Status; kontrollierte Übergänge zwischen Asyl, Bürger und Gefolgsmann. Nur der Landherr verwaltet andere Mitglieder.
+- **Sichere Mitgliedschaft:** Die bestehende Hauptmitgliedschafts-Einschränkung wird bei Annahme und Rollenwechsel atomar geprüft. Entfernung und Austritt löschen keine Altparzellen, Besitzdaten, Lagerbestände oder Inventare.
+- **V9 und Bedienung:** Persistente Einladungen, Audit, Cache-Aktualisierung, Login-Sammelhinweis, Bestätigungen und seitenweise Listen. `/bl members`, `/bl invitations`, `/bl invite`, `/bl accept`, `/bl decline`, `/bl role`, `/bl remove`, `/bl leave`.
+- **Grenzen:** Persönliche Parzellen folgen separat; Bedrock ist mittelfristig zurückgestellt und MockBukkit ersetzt keine echte Zweitspieler-Abnahme.
 
 ### Neuerungen in 0.2.9-alpha.4 (Zyklusinfo und Ressourcen-Detailmenüs)
 
@@ -201,8 +209,8 @@ gradlew.bat build
 
 Ergebnisse in `build/libs/`:
 
-- `BlockLords-0.2.9-alpha.4.jar` — **deploybares Fat-JAR**, diese Datei verwenden
-- `BlockLords-0.2.9-alpha.4-thin.jar` — nur für Analyse/Entwicklung, enthält keinen SQLite-Treiber
+- `BlockLords-0.2.10-alpha.1.jar` — **deploybares Fat-JAR**, diese Datei verwenden
+- `BlockLords-0.2.10-alpha.1-thin.jar` — nur für Analyse/Entwicklung, enthält keinen SQLite-Treiber
 
 Tests ausführen:
 
@@ -212,9 +220,9 @@ Tests ausführen:
 
 ## Installation auf dem Testserver
 
-1. Release-JAR nach `plugins/BlockLords-0.2.9-alpha.4.jar` kopieren.
+1. Release-JAR nach `plugins/BlockLords-0.2.10-alpha.1.jar` kopieren.
 2. Server vollständig stoppen und wieder starten.
-3. Log prüfen: `BlockLords 0.2.9-alpha.4 aktiviert: Phase 2 ...` sowie das vorhandene Schema V8.
+3. Log prüfen: `BlockLords 0.2.10-alpha.1 aktiviert: Phase 2 ...` sowie die Migration `V9__member_invitations.sql`.
 4. Daten und Migrationen liegen unter `plugins/BlockLords/`.
 5. Vor manuellen Eingriffen `/bl admin backup` ausführen. Backups liegen unter `plugins/BlockLords/backups/`.
 

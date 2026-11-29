@@ -28,7 +28,7 @@ public final class ImmigrationService {
     private final ResidentService residents;
     private final WorkerService workers;
     private final StorageService storage;
-    private final VillageScanner scanner;
+    private final VillageScanGateway scanner;
     private final TaskRunner tasks;
     private final AuditService audit;
     private final LongSupplier clock;
@@ -36,14 +36,14 @@ public final class ImmigrationService {
 
     public ImmigrationService(JavaPlugin plugin, Supplier<BlockLordsConfig> config, ImmigrationRepository repository,
                               VillageService villages, ResidentService residents, WorkerService workers,
-                              StorageService storage, VillageScanner scanner, TaskRunner tasks, AuditService audit) {
+                              StorageService storage, VillageScanGateway scanner, TaskRunner tasks, AuditService audit) {
         this(plugin, config, repository, villages, residents, workers, storage, scanner, tasks, audit,
                 System::currentTimeMillis);
     }
 
     public ImmigrationService(JavaPlugin plugin, Supplier<BlockLordsConfig> config, ImmigrationRepository repository,
                               VillageService villages, ResidentService residents, WorkerService workers,
-                              StorageService storage, VillageScanner scanner, TaskRunner tasks, AuditService audit,
+                              StorageService storage, VillageScanGateway scanner, TaskRunner tasks, AuditService audit,
                               LongSupplier clock) {
         this.plugin = plugin;
         this.config = config;

@@ -547,3 +547,25 @@
 - alpha.3-JAR, Config und Pre-Deploy-Snapshot gesichert (`ok`, zwei Dörfer, V8). `postdeploy-v0294-verified.db` bestätigt ebenfalls Integrität `ok`, zwei Dörfer und V8.
 - Auf Paper 26.3/Java 25 wird ausschließlich 0.2.9-alpha.4 geladen; Silberbrück Level 4 und Nebelbrück Level 2 bleiben aktiv, TPS 20,1/20,1/20,1. Keine unerwarteten BlockLords-Warnungen oder Fehler. Details in `verifier/runs/2026-11-29-v12-production.log`.
 - Alexander hat die Java-Umsetzung mit **„Der Rest ist wie gewollt umgesetzt, top!“** bestätigt. Das Zyklus-Buch wird als Tooltip in `/bl production` erklärt; es ist kein physisches Inventar-Item und benötigt keinen Klick. **#235 ist abgenommen und geschlossen.** Bedrock bleibt mittelfristig zurückgestellt. Der nächste Schritt geht wieder zum Konzept über.
+
+
+## 2026-11-29 — 0.2.10-alpha.1, Mitgliederverwaltung
+
+### Implementiert
+
+- **V9-Einladungen:** Persistente `member_invitations` mit `PENDING|ACCEPTED|DECLINED|REVOKED`, Zielrolle Bürger/Asyl, eindeutiger pending Einladung je Dorf/Spieler und keinem automatischen Ablauf. Keine Änderung alter Migrationen oder Bestandsdaten.
+- **Atomare Mitgliedschaft:** Annahme fügt Mitglied und erledigt Einladung gemeinsam in SQLite. Die vorhandene Hauptmitgliedschafts-Einschränkung für Bürger/Gefolgsmann wird bei Annahme und Rollenwechsel erneut geprüft; Asyl bleibt separater Gaststatus.
+- **Rechte und Lebenszyklus:** Nur Landherr lädt ein, widerruft, ändert Rollen und entfernt. Zielspieler entscheidet selbst. Rollenwechsel/Entfernung benötigen Bestätigung, Austritt ist nach eigener Bestätigung möglich, Landherr benötigt den geordneten Transfer. Keine Löschung von Altparzellen, `block_ownership`, Lagerbestand oder Inventar.
+- **Java-Menüs und Befehle:** Mitgliederliste mit Rolle/Online-Status, eigene Einladungen mit Annehmen/Ablehnen, Landherr-Verwaltung, Bestätigungsansichten und seitenweise Darstellung. Neue Befehle `/bl members`, `/bl invitations`, `/bl invite`, `/bl accept`, `/bl decline`, `/bl role`, `/bl remove`, `/bl leave` verwenden denselben Service.
+- **Cache und Audit:** `VillageService.refresh(Runnable)` schließt die Aktualisierung vor erneutem Öffnen ab. Alle Mitglieder aktionen werden auditiert; Login zeigt höchstens eine Sammelmeldung mit Anzahl und `/bl invitations`.
+- **Bewusste Grenzen:** Keine persönlichen Parzellen oder erweiterten Baurechte, keine neue Wirtschaft, keine Bedrock-Abnahme und keine Behauptung echter menschlicher Zweitspieler-Tests durch MockBukkit.
+
+### Verifikation
+
+- Gezielte V9-Migrations-, Repository- und Service-Tests erfolgreich: Upgrade ohne Datenverlust, Einladung/Annahme/Ablehnung/Widerruf, zweite Hauptmitgliedschaft, Rollenwechsel, Entfernung/Austritt ohne Besitzverlust, Offline-/Login-Hinweis, doppelte Annahme und Pagination.
+- Zwei `PlayerMock`-Instanzen verwenden tatsächlich geöffnete Aktionsmenüs; Landherr- und Zielspieler-Rechte werden getrennt geprüft. Vollständiger Java-21-Clean-Build erfolgreich in 5m 27s: **103 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `fd3af67236bb811b542135902e64c59bd73022cfe451b49066263826ce22bfe5`.
+- **Dorf-ID-Regression:** `/bl accept <Dorf-ID>` und `/bl decline <Dorf-ID>` lösen die offene Einladung des aufrufenden Spielers zur angegebenen Dorf-ID auf. Ein Test mit absichtlich abweichender Einladungs-ID verhindert die ursprüngliche Verwechslung.
+- Die deterministische Scan-Prüfung verwendet `VillageScanGateway` am Rand der Einwanderung; die reale `VillageScanner`-Implementierung bleibt unverändert aktiv. Dadurch ist der Retry-Test unabhängig von zufälligen Scheduler-Zeitpunkten.
+- Finaler echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit V8-Ausgangssnapshot: alpha.1 aktiviert, V9 tatsächlich migriert und alle neuen Mitglieder-Unterbefehle per RCON registriert. Selftest `PASTE-1b76089d` mit **99 Blöcken in 14825 ms**, danach 32 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler; sauberer Shutdown mit Exitcode 0. Details in `verifier/runs/2026-11-29-v13-server.log`.
+- Lokaler V8-Ausgangssnapshot und V9-Postsnapshot jeweils mit Integrität `ok`; der lokale Teststand enthält keine Dörfer. Der separate MigrationUpgradeTest beweist den Erhalt vorhandener Dorf-, Landherr-, Lager-, Bewohner-, Missions- und Produktionsdaten.
+- Release und Produktivdeployment werden nachfolgend ergänzt. Nach Deployment wird ein neues Bus-Thema eröffnet; #235 bleibt geschlossen.

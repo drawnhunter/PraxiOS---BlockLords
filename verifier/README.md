@@ -78,3 +78,10 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Zweck: Zyklusinfo als echtes Java-Item und erklärendes Detailmenü für jede Produktionsressource; Bedrock-Abnahme zurückgestellt.
 - Prüfungen: Zyklus-Buch, Detailwerte und Zurück-Navigation, Nahrung ohne echtes NPC-Backen, Smaragd-Chance, vollständiger Build und Paper-/FAWE-Lauf.
 - Laufprotokolle: `verifier/runs/2026-11-29-v12-server.log` und `2026-11-29-v12-production.log`; 90 Tests ohne Failure/Error/Skip, CI `46274529603`, Release-/Produktiv-Hash und konsistente V8-Snapshots geprüft. Java-Umsetzung von Alexander bestätigt, #235 geschlossen; Bedrock zurückgestellt.
+
+## v13 — 2026-11-29
+
+- Datei: `verifier/v13/acceptance.md`
+- Zweck: Persistente Dorfeinladungen, Mitgliederliste, Rollen, Austritt und Entfernung mit Rechte- und Bestandsschutz.
+- Prüfungen: V8→V9 ohne Datenverlust, Opt-in, Hauptmitgliedschaft, Bestätigungen, Cache/Audit, Login-Sammelhinweis, Zweispieler-MockBukkit-Klickfluss, Pagination, vollständiger Build und Paper-/FAWE-Lauf.
+- Laufprotokoll: `verifier/runs/2026-11-29-v13-server.log`; 103 Tests ohne Failure/Error/Skip, finaler V8→V9-Paper-Lauf, alle Mitgliederbefehle, `PASTE-1b76089d` mit 99 Blöcken in 14825 ms und sauberer Shutdown mit Exitcode 0. Keine menschliche Zweitspieler-Abnahme behauptet.

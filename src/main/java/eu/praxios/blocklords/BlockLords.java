@@ -2,6 +2,7 @@ package eu.praxios.blocklords;
 
 import eu.praxios.blocklords.command.BlockLordsCommand;
 import eu.praxios.blocklords.command.EconomyCommand;
+import eu.praxios.blocklords.command.MemberCommand;
 import eu.praxios.blocklords.config.BlockLordsConfig;
 import eu.praxios.blocklords.database.Database;
 import eu.praxios.blocklords.database.MigrationRunner;
@@ -74,6 +75,7 @@ public final class BlockLords extends JavaPlugin {
             ProductionReportRepository productionReports = new ProductionReportRepository(database);
             ImmigrationRepository immigrationRepository = new ImmigrationRepository(database, villageRepository,
                     storageRepository, residentRepository);
+            MemberRepository memberRepository = new MemberRepository(database);
 
             AuditService audit = new AuditService(auditRepository, tasks, logs);
             VillageService villages = new VillageService(villageRepository, legacyRepository, tasks);
@@ -104,8 +106,9 @@ public final class BlockLords extends JavaPlugin {
                     villages, storage, tasks, productionReports);
             immigration = new ImmigrationService(this, this::settings, immigrationRepository, villages, residents,
                     workers, storage, scanner, tasks, audit);
+            MemberService members = new MemberService(this, memberRepository, villages, tasks, audit);
             UiService ui = new UiService(this::settings, villages, founding, scanner, tasks,
-                    construction, storage, workers, research, residents, placement, missions, immigration, production);
+                    construction, storage, workers, research, residents, placement, missions, immigration, production, members);
             founding.setQuestUpdateHandler(ui::handleQuestUpdate);
 
             getServer().getPluginManager().registerEvents(new BellListener(ui, founding, villages, residents), this);
@@ -117,11 +120,12 @@ public final class BlockLords extends JavaPlugin {
             getServer().getPluginManager().registerEvents(new BuilderChestProtectionListener(construction), this);
             getServer().getPluginManager().registerEvents(new PlacementModeListener(placement), this);
             getServer().getPluginManager().registerEvents(new ResidentLifecycleListener(residents, workers, immigration), this);
-            getServer().getPluginManager().registerEvents(new PlayerLifecycleListener(founding, decay, production, villages, this, missions), this);
+            getServer().getPluginManager().registerEvents(new PlayerLifecycleListener(founding, decay, production, villages, this, missions, members), this);
 
             EconomyCommand economy = new EconomyCommand(villages, construction, storage, workers, research, ui, placement, missions, immigration);
+            MemberCommand memberCommand = new MemberCommand(members, villages, ui);
             BlockLordsCommand executor = new BlockLordsCommand(this, villages, founding, ui, protection, alt, audit,
-                    tasks, villageRepository, decay, economy, guide);
+                    tasks, villageRepository, decay, economy, guide, memberCommand);
             PluginCommand command = getCommand("blocklords");
             if (command == null) {
                 throw new IllegalStateException("Befehl 'blocklords' fehlt in plugin.yml");

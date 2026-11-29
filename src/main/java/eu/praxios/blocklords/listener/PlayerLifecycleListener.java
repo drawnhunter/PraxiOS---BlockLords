@@ -2,6 +2,7 @@ package eu.praxios.blocklords.listener;
 
 import eu.praxios.blocklords.service.DecayService;
 import eu.praxios.blocklords.service.FoundingService;
+import eu.praxios.blocklords.service.MemberService;
 import eu.praxios.blocklords.service.MissionService;
 import eu.praxios.blocklords.service.ProductionService;
 import eu.praxios.blocklords.service.VillageService;
@@ -18,15 +19,18 @@ public final class PlayerLifecycleListener implements Listener {
     private final VillageService villages;
     private final JavaPlugin plugin;
     private final MissionService missions;
+    private final MemberService members;
 
     public PlayerLifecycleListener(FoundingService founding, DecayService decay, ProductionService production,
-                                   VillageService villages, JavaPlugin plugin, MissionService missions) {
+                                   VillageService villages, JavaPlugin plugin, MissionService missions,
+                                   MemberService members) {
         this.founding = founding;
         this.decay = decay;
         this.production = production;
         this.villages = villages;
         this.plugin = plugin;
         this.missions = missions;
+        this.members = members;
     }
 
     @EventHandler
@@ -37,6 +41,7 @@ public final class PlayerLifecycleListener implements Listener {
             villages.owned(event.getPlayer().getUniqueId())
                     .forEach(village -> production.sendJoinReport(event.getPlayer(), village));
             missions.sendPinnedHint(event.getPlayer());
+            members.sendPendingHint(event.getPlayer());
         }, 20L);
     }
 

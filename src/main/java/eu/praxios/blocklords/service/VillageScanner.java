@@ -26,7 +26,7 @@ import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
 /** Explizite, gestaffelte Scans nur auf Anfrage; keine periodischen Vollscans im Tick. */
-public final class VillageScanner {
+public final class VillageScanner implements VillageScanGateway {
     private final JavaPlugin plugin;
     private final Supplier<BlockLordsConfig> config;
     private final TaskRunner tasks;
@@ -46,6 +46,7 @@ public final class VillageScanner {
         this.clock = clock;
     }
 
+    @Override
     public Optional<VillageStats> fresh(Village village) {
         VillageStats stats = cache.get(village.id());
         if (stats == null || clock.getAsLong() - stats.scannedAt() > config.get().scanCacheMillis()) {
@@ -54,6 +55,7 @@ public final class VillageScanner {
         return Optional.of(stats);
     }
 
+    @Override
     public void request(Village village, Consumer<VillageStats> callback) {
         if (fresh(village).isPresent()) {
             callback.accept(cache.get(village.id()));

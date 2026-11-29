@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "eu.praxios"
-version = "0.2.9-alpha.4"
+version = "0.2.10-alpha.1"
 
 repositories {
     mavenCentral()

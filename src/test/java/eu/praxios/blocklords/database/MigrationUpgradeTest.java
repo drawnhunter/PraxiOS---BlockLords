@@ -6,6 +6,7 @@ import eu.praxios.blocklords.model.MissionDefinition;
 import eu.praxios.blocklords.model.MissionType;
 import eu.praxios.blocklords.model.Resident;
 import eu.praxios.blocklords.model.ResourceType;
+import eu.praxios.blocklords.model.Role;
 import eu.praxios.blocklords.model.Village;
 import eu.praxios.blocklords.repository.ConstructionRepository;
 import eu.praxios.blocklords.repository.ImmigrationRepository;
@@ -180,6 +181,72 @@ class MigrationUpgradeTest {
             assertTrue(new ProductionReportRepository(database).find(village.id()).isEmpty());
             assertEquals(40, villages.findById(village.id()).orElseThrow().xp());
         }
+    }
+
+    @Test
+    void v8DatabaseUpgradesToMemberInvitationsWithoutChangingExistingData() throws Exception {
+        try (Database database = new Database(temp.resolve("v8-members-upgrade.db"))) {
+            applyV8(database);
+            UUID owner = UUID.randomUUID();
+            UUID invited = UUID.randomUUID();
+            VillageRepository villages = new VillageRepository(database);
+            Village village = villages.createVillage("Bestandsmitglieder", owner,
+                    new ClaimRegion(UUID.randomUUID(), 0, 64, 0, 48), 4, 20, false, 21);
+            StorageRepository storage = new StorageRepository(database);
+            storage.deposit(village.id(), owner, ResourceType.NAHRUNG, 64, 1_728);
+            villages.addXp(village.id(), 40);
+            ResidentRepository residents = new ResidentRepository(database);
+            residents.touchAll(village.id(), List.of(new Resident(village.id(), UUID.randomUUID(), Resident.Status.CONFIRMED, true,
+                    new eu.praxios.blocklords.model.BlockLink(village.region().world(), 1, 64, 1), null,
+                    1L, 1L, "Astrid", 1, false)));
+            MissionRepository missions = new MissionRepository(database, villages);
+            var definitions = java.util.Arrays.stream(MissionType.values()).map(MissionDefinition::defaults).toList();
+            var offered = missions.prepareOffers(village.id(), owner, 2, 1, definitions, 1_000L, 86_400_000L).getFirst();
+            missions.accept(village.id(), owner, offered.mission().id(), 1_000L);
+            new ProductionReportRepository(database).save(new eu.praxios.blocklords.model.ProductionReport(
+                    village.id(), 1_000L, 1_000L, false, 1.0, 1, 0, 1, List.of(),
+                    List.of(new eu.praxios.blocklords.model.ProductionReport.Entry(ResourceType.NAHRUNG, 4, 4))));
+
+            new MigrationRunner(database, Logger.getLogger("test")).migrate();
+
+            assertTrue(columnExists(database, "member_invitations", "id"));
+            assertTrue(columnExists(database, "member_invitations", "status"));
+            assertTrue(columnExists(database, "member_invitations", "decided_at"));
+            assertEquals(Role.LANDHERR, villages.findAllMembers().get(village.id()).get(owner));
+            assertEquals(40, villages.findById(village.id()).orElseThrow().xp());
+            assertEquals(64, storage.balances(village.id()).get(ResourceType.NAHRUNG));
+            assertEquals(1, residents.find(village.id()).size());
+            assertEquals(Mission.Status.ACTIVE,
+                    missions.accessible(village.id(), owner, offered.mission().id()).orElseThrow().mission().status());
+            assertTrue(new ProductionReportRepository(database).find(village.id()).isPresent());
+            var memberRepository = new eu.praxios.blocklords.repository.MemberRepository(database);
+            assertTrue(memberRepository.pendingForPlayer(invited).isEmpty());
+            assertTrue(memberRepository.pendingForVillage(village.id()).isEmpty());
+            int schemaVersion = database.read(connection -> {
+                try (Statement statement = connection.createStatement();
+                     var result = statement.executeQuery("SELECT MAX(version) FROM schema_migrations")) {
+                    result.next();
+                    return result.getInt(1);
+                }
+            });
+            assertEquals(9, schemaVersion);
+        }
+    }
+
+    private void applyV8(Database database) throws Exception {
+        applyV7(database);
+        database.inTransaction(connection -> {
+            for (String sql : loadStatements("V8__immigration_and_production_reports.sql")) {
+                try (Statement statement = connection.createStatement()) {
+                    statement.execute(sql);
+                }
+            }
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "INSERT INTO schema_migrations(version, name, applied_at) VALUES (8, 'V8__immigration_and_production_reports.sql', 1)")) {
+                statement.executeUpdate();
+            }
+            return null;
+        });
     }
 
     private void applyV7(Database database) throws Exception {

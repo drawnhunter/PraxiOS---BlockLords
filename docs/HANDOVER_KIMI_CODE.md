@@ -63,10 +63,10 @@ Zusätzliche Artefakt-Commits stellen JARs bei blockiertem Release-Asset-Upload 
 - `BlockLords.java`: Plugin-Lebenszyklus, Start, Migration, Verkabelung, Backup, Reload, Diagnose.
 - `config/BlockLordsConfig.java`: vollständige Validierung der `config.yml`.
 - `database/Database.java`: kontrollierte SQLite-Verbindung, Transaktionen, WAL, Backups.
-- `database/MigrationRunner.java`: explizit versionierte Migrationen V1–V8.
-- `model/`: Dorf, ClaimRegion, Rollen, Altparzellen, Baupläne, Baustellen, Bewohner, Ressourcen, Missionen und Snapshots.
+- `database/MigrationRunner.java`: explizit versionierte Migrationen V1–V9.
+- `model/`: Dorf, ClaimRegion, Rollen, Einladungen, Altparzellen, Baupläne, Baustellen, Bewohner, Ressourcen, Missionen und Snapshots.
 - `repository/`: SQLite-Zugriffe und Transaktionen; keine versteckte zweite Wahrheit für Kistenmaterial.
-- `service/`: Gründung, Schutz, Bau, FAWE, Produktion, Forschung, Bewohner, Missionen, Hotbar-Session, Audit und Logging.
+- `service/`: Gründung, Schutz, Bau, FAWE, Produktion, Forschung, Bewohner, Missionen, Mitglieder, Hotbar-Session, Audit und Logging.
 - `ui/`: Chest-GUI, Aktionsmenüs, Floodgate-Formulare und Menü-Listener.
 - `listener/`: Glocke, Schutz, Kiste, Hotbar, Bewohner-Lebenszyklus und Besitzer-Tracking.
 
@@ -88,8 +88,9 @@ SQLite verwendet WAL, `foreign_keys=ON`, `busy_timeout=5000` und kontrollierte T
 | **V6** | Verlorene Bewohner und persistente Baustellenkistenpositionen |
 | **V7** | Missionsangebote, Fortschrittsereignisse, eindeutige Verknüpfungen und Erst-XP-Zuordnungen |
 | **V8** | Einwanderungszustände und Kandidaten sowie strukturierte Produktionsberichte mit geplanten und akzeptierten Erträgen |
+| **V9** | Persistente Dorfeinladungen mit Opt-in, Rollen, Status und Entscheidungszeitpunkten; keine automatische Mitgliedschaft |
 
-Bei neuen Migrationen niemals bereits veröffentlichte SQL-Versionen nachträglich verändern. Neue Regeln kommen in V9 usw. Die bisherigen Dateien bleiben reproduzierbar. Besondere Schutzregeln, Claims, Zustimmungen und Audit brauchen Transaktionen und Tests, keine nachträglichen Datenbank-Hacks.
+Bei neuen Migrationen niemals bereits veröffentlichte SQL-Versionen nachträglich verändern. Neue Regeln kommen in V10 usw. Die bisherigen Dateien bleiben reproduzierbar. Besondere Schutzregeln, Claims, Zustimmungen und Audit brauchen Transaktionen und Tests, keine nachträglichen Datenbank-Hacks.
 
 ## 5. Aktuelle Spielmechaniken
 
@@ -149,11 +150,11 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 
 ## 7. Offene Grenzen und bekannte Risiken
 
-- Die spielerische Abnahme der 0.2.8-Missionsrunde erfolgt nach dem Produktivdeployment durch Alexander; technische Prüfung und tatsächliches Spielerfeedback sind getrennt zu dokumentieren.
+- Die spielerische Abnahme der 0.2.10-Mitgliederverwaltung erfolgt nach dem Produktivdeployment durch Alexander; technische Prüfung und tatsächliches Spielerfeedback sind getrennt zu dokumentieren.
 - Mehr-Dorf-Claims sind weiterhin gesperrt; die Fortschrittsprüfung ist vorbereitet.
-- Eine vollständige Mitglieder-/Rollenverwaltung und persönliche Parzellen sind noch nicht implementiert. Missionen prüfen bereits registrierte Mitglieder und respektieren Landherr/Gefolgsmann bei Dorfmissionen.
-- Einwanderung und die ausführliche Produktionsbilanz aus Konzept v0.6 fehlen noch; der vorhandene kurze Produktionsbericht beim Join bleibt davon getrennt.
-- Physische Schematic-Dateien und Herkunftsakte bleiben ein separater späterer Ausbau; die aktuellen Baupläne werden nicht in dieser Missionsrunde verändert.
+- Einladungen, Mitgliederliste, Rollenwechsel, Widerruf, Austritt und Entfernung sind mit V9 implementiert. Persönliche Parzellen und erweiterte delegierte Bau-/Containerrechte sind ausdrücklich noch nicht enthalten.
+- Einwanderung und die ausführliche Produktionsbilanz sind bereits implementiert. Bedrock bleibt auf Alexanders Entscheidung mittelfristig zurückgestellt und wird nicht als visuell abgenommen behauptet.
+- Physische Schematic-Dateien und Herkunftsakte bleiben ein separater späterer Ausbau; die aktuellen Baupläne werden in der Mitgliederverwaltung nicht verändert.
 - Arbeiter-Laufwege bleiben Vanilla-/NPC-Ambiente; Bauhütte und Builder-NPC sind nicht implementiert.
 - Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen erst in den späteren Phasen.
 - Eigene NPC-Rigs sind kein aktueller Auftrag und dürfen nicht zum Pflichtbestandteil werden.
@@ -176,7 +177,8 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.2.9-alpha.2** | Atomare Wanderer-Lebenszyklen, klare Produktionswerte, Nahrungs-Netto und Login-Konsolenlog |
 | **0.2.9-alpha.3** | Scan-sicherer Retry, Netto-Bilanz und Arbeitszyklus-Erklärung für alle Ressourcen |
 | **0.2.9-alpha.4** | Sichtbares Zyklus-Buch und Ressourcen-Detailmenüs; produktiv deployed und von Alexander bestätigt, #235 geschlossen, Bedrock zurückgestellt |
-| **Danach** | Mitgliederverwaltung und persönliche Parzellen; Schematic-Loader, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen |
+| **0.2.10-alpha.1** | Persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9 |
+| **Danach** | Persönliche Parzellen separat; Schematic-Loader, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
 Kolonien bleiben Verwaltungssektionen mit gemeinsamer Dorf-XP, Lager und Konto, keine zweite Wirtschaft. Gründung ist explizit und nie automatisch bei Deko-Glocken. Fremde Claims dürfen nicht geschnitten werden. Haupt- und Kolonie-Glocken brauchen getrennte Auflösungsregeln.
@@ -211,32 +213,22 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Eigener Verifier
 
-- Aktuelle Kriterien: `verifier/v12/acceptance.md`; `verifier/v1/` bis `verifier/v11/` bleiben historisch erhalten.
-- Build-/Testskript: `verifier/v12/check.sh`; echte Protokolle unter `verifier/runs/`.
+- Aktuelle Kriterien: `verifier/v13/acceptance.md`; `verifier/v1/` bis `verifier/v12/` bleiben historisch erhalten.
+- Build-/Testskript: `verifier/v13/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
-- Missionen und UX wurden mit 65/70 Tests verifiziert; die aktuelle Einwanderungs-/Produktionsrunde mit **90 Tests ohne Fehler oder Skip**, V7→V8-Upgrade, atomaren Ankunfts-/Entscheidungs-Snapshots, kontrolliertem Scan-Ablauf, Ressourcen-Detailmenüs, Logger-/Spielertext-Gleichheit und Paper-/FAWE-Läufen.
+- Die aktuelle Mitgliederverwaltung ist mit **103 Tests ohne Fehler oder Skip** geprüft: V8→V9-Upgrade, persistente Opt-in-Einladungen, Hauptmitgliedschaft, Rechtegrenzen, Bestandserhalt, Cache/Audit, Login-Hinweis, Pagination sowie Annahme/Ablehnung per Dorf-ID. MockBukkit mit zwei Spielerattrappen ist keine echte menschliche Zweitspieler-Abnahme.
 
 ### Live-Abnahme auf dem OnePlus
 
-Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme:
+Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v13/acceptance.md`:
 
-1. Dorfmenü und `/bl missions`: zwei persönliche Angebote und eine Dorfmission, auch native Bedrock-Formulare prüfen.
-2. Holzmission annehmen und in Teilbeträgen 32 Holz einlagern; nur reale Annahme zählt, Abschluss gibt einmalig 20 Dorf-XP.
-3. Wiederholung abschließen: keine weitere XP und keine falsche XP-Meldung; Entnahmen und Refunds erzeugen keinen Fortschritt.
-4. Baustellenhilfe und gemeinsame Nahrungsmission mit echten Beiträgen prüfen; Dorfmission sammelt Beiträge registrierter Mitglieder.
-5. Mission kostenlos ersetzen, Warnung bei Fortschritt bestätigen und Ressourcenerhalt prüfen.
-6. Persönliche Mission anpinnen, neu einloggen und Server neu starten: Fortschritt und Erst-XP bleiben ohne Doppelung erhalten.
-7. Angenommene Missionen zeigen Glint und „Aktiv“; Angebote bleiben ohne Glint.
-8. Eigenen Stack im Lager mit Rechtsklick normal teilen und untere Drags nutzen.
-9. Shift+Links lagert den gewählten Stack ein, Shift+Rechts genau ein Item; obere Vorrat-Aktionen bleiben unverändert.
-10. Doppelklick und Drag oben erzeugen keine Geisteritems oder Duplikate.
-11. `/bl immigration`: Wartezyklus und Voraussetzungen prüfen; anschließend genau einen Wanderer annehmen und Kosten/XP/Bett-POI kontrollieren.
-12. Ablehnung, Tod, fehlende Voraussetzungen, Doppelklick und Neustart erzeugen keine Kosten oder Duplikate.
-13. Aufgenommener und nachfolgender normaler Villager erhalten aufeinanderfolgende #Nummern und keinen doppelten Namen.
-14. `/bl production` zeigt geplante/akzeptierte Erträge, Nahrungsverbrauch, Lager und Pausengründe in Java und Bedrock.
-15. Vier-Stunden-Offline-Grenze und `RESTING` stoppen Produktion und Einwanderung; Reaktivierung erzeugt keine Ruhe-Nachzahlung.
+1. Im Dorfmenü **Mitglieder** und `/bl members` öffnen; vorhandenen Landherr und Rollen kontrollieren.
+2. Sofern ein zweiter menschlicher Spieler verfügbar ist: als Bürger/Asyl einladen, Zielspieler entscheidet über `/bl invitations`; Mitgliederliste und Rechte prüfen.
+3. Widerruf, Rollenwechsel, Austritt und Entfernung nach Möglichkeit inklusive Bestätigung und Cache-Aktualisierung prüfen.
+4. Altparzellen, `block_ownership`, Lagerbestand und Inventar bleiben nach Austritt/Entfernung erhalten. Persönliche Parzellen werden nicht vorgegriffen.
+5. Ohne zweiten menschlichen Spieler wird diese Live-Abnahme nicht durch MockBukkit ersetzt. Das neue Bus-Thema bleibt bis zu Alexanders ausdrücklicher Bestätigung offen.
 
-#230, #233, #234 und **#235** sind abgenommen und geschlossen. Die aktuelle 0.2.9-alpha.4 ist produktiv deployed und von Alexander bestätigt. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
+#230, #233, #234 und **#235** sind abgenommen und geschlossen. Die Java-Abnahme von 0.2.10-alpha.1 steht separat aus. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
 
 ## 10. Rollen- und Sicherheitsregeln
 
@@ -250,6 +242,6 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
 3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
-4. Erst danach den nächsten abgestimmten Phase-2-Schritt beginnen. Mitgliederverwaltung/Parzellen sind der nächste Kandidat, keine bereits fertigen Funktionen.
+4. Erst danach den nächsten abgestimmten Phase-2-Schritt beginnen. Nach der Abnahme der Mitgliederverwaltung werden persönliche Parzellen separat geplant; keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.

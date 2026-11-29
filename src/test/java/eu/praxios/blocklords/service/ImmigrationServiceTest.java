@@ -216,24 +216,22 @@ class ImmigrationServiceTest {
 
     @Test
     void staleScanPreservesRetryAndAllowsArrivalAfterRefresh() throws Exception {
-        VillageScanner controlledScanner = new VillageScanner(plugin, () -> settings, tasks, clock::get);
-        controlledScanner.request(village, ignored -> { });
-        await(() -> controlledScanner.fresh(village).isPresent());
+        ControlledScanGateway controlledScanner = new ControlledScanGateway();
         ImmigrationService controlled = new ImmigrationService(plugin, () -> settings, immigrationRepository,
                 villages, residents, workers, storage, controlledScanner, tasks, audit, clock::get);
         long retryAt = clock.get() + 60_000L;
         immigrationRepository.state(village.id(), retryAt, "Wanderer abgelehnt; neuer Versuch nach kurzer Pause");
         clock.set(retryAt + 1_000L);
-        assertTrue(controlledScanner.fresh(village).isEmpty());
+        controlledScanner.fresh = false;
 
         controlled.runVillage(village);
         await(() -> immigrationRepository.snapshot(village.id()).state().reason().contains("Dorfvermessung"));
         settleDatabase();
         assertEquals(retryAt, immigrationRepository.snapshot(village.id()).state().nextArrivalAt());
         assertTrue(immigrationRepository.snapshot(village.id()).waiting().isEmpty());
+        assertEquals(1, controlledScanner.requests);
         assertEquals(0, world.getEntitiesByClass(Villager.class).size());
 
-        await(() -> controlledScanner.fresh(village).isPresent());
         controlled.runVillage(village);
         await(() -> immigrationRepository.snapshot(village.id()).waiting().isPresent());
         assertEquals(1, world.getEntitiesByClass(Villager.class).size());
@@ -297,6 +295,25 @@ class ImmigrationServiceTest {
             Thread.sleep(25);
         }
         fail("Asynchrone Einwanderungsaktion wurde nicht abgeschlossen" + details.get());
+    }
+
+    private final class ControlledScanGateway implements VillageScanGateway {
+        private boolean fresh = true;
+        private int requests;
+        private final VillageStats stats = new VillageStats(0, 1, 1, 1, clock.get(),
+                java.util.List.of(new BlockLink(world.getUID(), 4, 65, 0)));
+
+        @Override
+        public java.util.Optional<VillageStats> fresh(Village ignored) {
+            return fresh ? java.util.Optional.of(stats) : java.util.Optional.empty();
+        }
+
+        @Override
+        public void request(Village ignored, java.util.function.Consumer<VillageStats> callback) {
+            requests++;
+            fresh = true;
+            callback.accept(stats);
+        }
     }
 
     private interface CheckedCondition {
