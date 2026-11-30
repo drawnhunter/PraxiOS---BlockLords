@@ -1,0 +1,1077 @@
+=== KONTROLLBAUTEN: Rathaus 90°, Wohnhaus 270° ===
+Starting org.bukkit.craftbukkit.Main
+[20:49:56 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Windows 11 10.0 (amd64)
+[20:49:56 INFO]: [bootstrap] Loading Paper 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) for Minecraft 26.3
+[20:49:56 INFO]: [PluginInitializerManager] Initializing plugins...
+[20:49:59 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[20:49:59 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+ - BlockLords (0.3.1-alpha.3), FastAsyncWorldEdit (2.16.3+44adc13)
+[20:50:33 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[20:50:34 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[20:50:38 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 4.856,3ms
+[20:50:55 INFO]: Loaded 1866 advancements
+[20:50:55 INFO]: Starting minecraft server version 26.3
+[20:50:55 INFO]: Loading properties
+[20:50:56 INFO]: This server is running Paper version 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) (Implementing API version 26.3.build.258-stable)
+[20:50:56 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[20:50:56 INFO]: Server Ping Player Sample Count: 12
+[20:50:56 INFO]: Using 4 threads for Netty based IO
+[20:50:58 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[20:50:59 INFO]: Default game type: SURVIVAL
+[20:50:59 INFO]: Generating keypair
+[20:51:00 INFO]: Starting Minecraft server on *:25567
+> 
+  
+[20:51:00 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[20:51:00 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[20:51:01 INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[20:51:07 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@751d5894]
+> 
+  
+[20:51:07 INFO]: [BlockLords] Loading server plugin BlockLords v0.3.1-alpha.3
+> 
+  
+[20:51:07 INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[20:51:08 INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+> 
+  
+[20:51:08 INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+> 
+  
+[20:51:08 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[20:51:09 INFO]: WEPIF: Using the Bukkit Permissions API.
+> 
+  
+[20:51:10 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_3.PaperweightFaweAdapter as the Bukkit adapter
+> 
+  
+[33;1m[20:51:18 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[20:51:18 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[20:51:18 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[20:51:18 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[20:51:18 INFO]: Preparing level "world"
+> 
+  
+[20:51:29 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: false as determined by performance comparison test
+> 
+  
+[20:51:32 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+> 
+  
+[20:51:32 INFO]: Preparing spawn area: 100%
+> 
+  
+[20:51:32 INFO]: Prepared spawn area in 20 ms
+> 
+  
+[20:51:32 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+> 
+  
+[20:51:32 INFO]: Prepared spawn area in 11 ms
+> 
+  
+[20:51:32 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+> 
+  
+[20:51:32 INFO]: Prepared spawn area in 14 ms
+> 
+  
+[20:51:32 INFO]: Done preparing level "world" (13.774s)
+> 
+  
+[20:51:32 INFO]: [BlockLords] Enabling BlockLords v0.3.1-alpha.3
+> WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by com.fastasyncworldedit.core.extent.clipboard.DiskOptimizedClipboard (file:/C:/Kimi%20Code/.tools/blocklords-v031-paper263/plugins/FastAsyncWorldEdit-Paper-2.16.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.fastasyncworldedit.core.extent.clipboard.DiskOptimizedClipboard
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+
+  
+[20:51:34 INFO]: [BlockLords] Schematic-Blaupause aktiviert: RATHAUS · 99 Blöcke
+> 
+  
+[20:51:34 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS · 102 Blöcke
+> 
+  
+[20:51:35 INFO]: [BlockLords] BlockLords 0.3.1-alpha.3 aktiviert: Phase 2, 0 Dörfer, Java 25.0.5.1.
+> 
+  
+[20:51:37 INFO]: [spark] Starting background profiler...
+> 
+  
+[20:51:37 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[20:51:40 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[20:51:40 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> 
+  
+[20:51:40 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> 
+  
+[20:51:40 INFO]: Running delayed init tasks
+> 
+  
+[20:51:40 INFO]: Done (112.643s)! For help, type "help"
+> > > 
+  
+[20:51:41 INFO]: System chat: Unmarked all force loaded chunks in minecraft:overworld
+> 
+  
+[33;1m[20:51:41 WARN]: [spark] Timed out waiting for world statistics
+[m> bl admin selftest RATHAU> 
+  
+[20:51:42 INFO]: *** Currently you are 14 builds behind ***
+> 
+  
+[20:51:42 INFO]: *** It is highly recommended to download the latest build from https://papermc.io/downloads/paper ***
+> 
+  
+[20:51:43 INFO]: System chat: Marked 2 chunks in minecraft:overworld from [-5, -2] to [-4, -2] to be force loaded
+> 
+  
+[20:51:43 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world -64/240/-32 Rotation 90
+> 
+  
+[20:51:43 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[20:51:43 INFO]: [BlockLords] [BlockLords][PASTE-d9bda3bc] START | RATHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=-64, y=240, z=-32, rotation=90]
+> 
+  
+[20:51:43 INFO]: [BlockLords] [BlockLords][PASTE-d9bda3bc] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[20:51:43 INFO]: [BlockLords] [BlockLords][PASTE-d9bda3bc] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[20:51:44 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_3.PaperweightStarlightRelighterFactory as relighter factory.
+> 
+  
+[20:51:45 INFO]: [BlockLords] [BlockLords][PASTE-d9bda3bc] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[20:51:49 INFO]: [BlockLords] [BlockLords][PASTE-d9bda3bc] QUEUED | 99 Blöcke
+> 
+  
+[20:51:51 INFO]: [BlockLords] [BlockLords][PASTE-d9bda3bc] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[20:51:51 INFO]: [BlockLords] [BlockLords][PASTE-d9bda3bc] SUCCESS | 99 Blöcke, 7756 ms
+> 
+  
+[20:51:51 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 99 Blöcke für RATHAUS.[0m
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:52 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:53 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> execute if block -64 241 -30 minecraft:oak_door[facing=east,half=lower,hinge=left,open=false,powered=false]> 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> execute if block -66 241 -30 minecraft:lectern[facing=east,has_book=false,powered=false]> 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:54 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> execute if block -64 242 -30 minecraft:oak_door[facing=east,half=upper,hinge=left,open=false,powered=false]> 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:55 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:56 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:57 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Test passed
+> > 
+  
+[20:51:58 INFO]: System chat: Unmarked 2 chunks in minecraft:overworld from [-5, -2] to [-4, -2] for force loading
+> > > 
+  
+[20:52:00 INFO]: System chat: Marked 2 chunks in minecraft:overworld from [4, 3] to [4, 4] to be force loaded
+> 
+  
+[20:52:00 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 64/240/64 Rotation 270
+> 
+  
+[20:52:00 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[20:52:00 INFO]: [BlockLords] [BlockLords][PASTE-dd75f368] START | WOHNHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=64, y=240, z=64, rotation=270]
+> 
+  
+[20:52:00 INFO]: [BlockLords] [BlockLords][PASTE-dd75f368] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[20:52:00 INFO]: [BlockLords] [BlockLords][PASTE-dd75f368] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[20:52:00 INFO]: [BlockLords] [BlockLords][PASTE-dd75f368] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[20:52:00 INFO]: [BlockLords] [BlockLords][PASTE-dd75f368] QUEUED | 102 Blöcke
+> 
+  
+[20:52:01 INFO]: [BlockLords] [BlockLords][PASTE-dd75f368] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[20:52:01 INFO]: [BlockLords] [BlockLords][PASTE-dd75f368] SUCCESS | 102 Blöcke, 815 ms
+> 
+  
+[20:52:01 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 102 Blöcke für WOHNHAUS.[0m
+> > 
+  
+[20:52:02 INFO]: System chat: Test passed
+> > 
+  
+[20:52:02 INFO]: System chat: Test passed
+> > 
+  
+[20:52:02 INFO]: System chat: Test passed
+> > 
+  
+[20:52:02 INFO]: System chat: Test passed
+> > 
+  
+[20:52:02 INFO]: System chat: Test passed
+> > 
+  
+[20:52:02 INFO]: System chat: Test passed
+> > 
+  
+[20:52:02 INFO]: System chat: Test passed
+> > 
+  
+[20:52:02 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:03 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> execute if block 65 241 63 minecraft:red_bed[facing=west,occupied=false,part=head]> 
+  
+[20:52:04 INFO]: System chat: Test passed
+> execute if block 66 241 63 minecraft:red_bed[facing=west,occupied=false,part=foot]> 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> execute if block 64 241 62 minecraft:oak_door[facing=west,half=lower,hinge=left,open=false,powered=false]> 
+  
+[20:52:04 INFO]: System chat: Test passed
+> execute if block 65 241 62 minecraft:red_bed[facing=west,occupied=false,part=head]> 
+  
+[20:52:04 INFO]: System chat: Test passed
+> execute if block 66 241 62 minecraft:red_bed[facing=west,occupied=false,part=foot]> 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:04 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> execute if block 64 242 62 minecraft:oak_door[facing=west,half=upper,hinge=left,open=false,powered=false]> 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:05 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:06 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:07 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:08 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Test passed
+> > 
+  
+[20:52:09 INFO]: System chat: Unmarked 2 chunks in minecraft:overworld from [4, 3] to [4, 4] for force loading
+> > 
+  
+[20:52:41 INFO]: [33mTPS from last 1m, 5m, 15m: [0m[93m16,3[0m, [93m16,3[0m, [93m16,3[0m
+> > 
+  
+[20:52:42 INFO]: System chat: Stopping the server
+> 
+  
+[20:52:42 INFO]: Stopping server
+> 
+  
+[20:52:42 INFO]: [BlockLords] Disabling BlockLords v0.3.1-alpha.3
+> 
+  
+[20:52:42 INFO]: [BlockLords] BlockLords deaktiviert.
+> 
+  
+[20:52:42 INFO]: [FastAsyncWorldEdit] Disabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[20:52:42 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[20:52:42 INFO]: Saving players
+> 
+  
+[20:52:42 INFO]: Saving worlds
+> 
+  
+[20:52:42 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0,01s
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+> 
+  
+[20:52:42 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0,00s
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+> 
+  
+[20:52:42 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0,00s
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+> 
+  
+[20:52:42 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+> 
+  
+[20:52:42 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[20:52:42 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[20:52:42 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[20:52:42 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== DATENBANK ===
+V11, Integrität ok, Foreign Keys frei, Fachdaten unverändert: {'schema_migrations': 11, 'villages': 0, 'members': 0, 'founding_quests': 0, 'legacy_plots': 0, 'block_ownership': 0, 'village_features': 0, 'audit': 0, 'buildings': 0, 'build_sites': 0, 'build_site_resources': 0, 'build_site_contributors': 0, 'storage': 0, 'storage_transactions': 0, 'workers': 0, 'production_state': 0, 'production_totals': 0, 'research': 0, 'residents': 0, 'placement_sessions': 0, 'missions': 0, 'mission_events': 0, 'mission_event_links': 0, 'mission_xp_grants': 0, 'immigration_state': 0, 'immigration_candidates': 0, 'production_reports': 0, 'production_report_resources': 0, 'member_invitations': 0, 'player_chat_preferences': 0, 'village_chunks': 0, 'personal_plots': 0}
+Nur Laufzeit-Zeitstempel in production_state/production_reports aktualisiert; Status und alle übrigen Werte identisch.

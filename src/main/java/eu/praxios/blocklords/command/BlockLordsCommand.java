@@ -3,6 +3,7 @@ package eu.praxios.blocklords.command;
 import eu.praxios.blocklords.BlockLords;
 import eu.praxios.blocklords.model.AuditEntry;
 import eu.praxios.blocklords.model.BlueprintType;
+import eu.praxios.blocklords.model.ResourceType;
 import eu.praxios.blocklords.model.Village;
 import eu.praxios.blocklords.repository.VillageRepository;
 import eu.praxios.blocklords.service.*;
@@ -383,6 +384,26 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) return filter(List.of("menu", "info", "quest", "found", "build", "storage", "workers", "research",
                 "missions", "immigration", "production", "level", "members", "invitations", "invite", "accept", "decline",
                 "role", "remove", "leave", "chat", "claim", "plot", "border", "admin"), args[0]);
+        if (args.length == 2 && args[0].equalsIgnoreCase("build")) {
+            return filter(List.of("list", "preview", "tools", "move", "left", "right", "confirm", "cancel",
+                    "contribute", "fund", "start", "sites", "select"), args[1]);
+        }
+        if (args.length == 3 && args[0].equalsIgnoreCase("build") && args[1].equalsIgnoreCase("preview")) {
+            return blueprints(args[2]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("storage")) {
+            return filter(List.of("deposit", "withdraw"), args[1]);
+        }
+        if (args.length == 3 && args[0].equalsIgnoreCase("storage")
+                && (args[1].equalsIgnoreCase("deposit") || args[1].equalsIgnoreCase("withdraw"))) {
+            return resources(args[2]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("workers")) {
+            return filter(List.of("assign", "unassign"), args[1]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("research")) {
+            return filter(List.of("start"), args[1]);
+        }
         if (args.length == 2 && args[0].equalsIgnoreCase("claim")) {
             return filter(List.of("confirm"), args[1]);
         }
@@ -419,10 +440,23 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("blocklords.admin")) {
             return filter(List.of("list", "reload", "backup", "decay", "audit", "auditselftest", "itemtest", "bypass", "selftest", "tp", "disband", "transfer", "alt"), args[1]);
         }
-        if (args.length == 3 && args[0].equalsIgnoreCase("admin") && args[1].equalsIgnoreCase("alt")) {
-            return filter(List.of("pos1", "pos2", "register", "remove", "list"), args[2]);
+        if (args.length == 3 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("blocklords.admin")) {
+            if (args[1].equalsIgnoreCase("selftest")) return blueprints(args[2]);
+            if (args[1].equalsIgnoreCase("alt")) return filter(List.of("pos1", "pos2", "register", "remove", "list"), args[2]);
+        }
+        if (args.length == 4 && args[0].equalsIgnoreCase("admin") && args[1].equalsIgnoreCase("disband")
+                && sender.hasPermission("blocklords.admin")) {
+            return filter(List.of("confirm"), args[3]);
         }
         return List.of();
+    }
+
+    private List<String> blueprints(String prefix) {
+        return filter(java.util.Arrays.stream(BlueprintType.values()).map(Enum::name).toList(), prefix);
+    }
+
+    private List<String> resources(String prefix) {
+        return filter(java.util.Arrays.stream(ResourceType.values()).map(Enum::name).toList(), prefix);
     }
 
     private List<String> filter(List<String> values, String prefix) {

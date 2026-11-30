@@ -12,12 +12,15 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.*;
 
-/** Sperrt nur die aktive Werkzeugsession und behandelt alle Abbruchwege. */
+/** Sperrt die aktive Werkzeugsession, behandelt Abbruchwege und frischt deren Vorschau auf. */
 public final class PlacementModeListener implements Listener {
     private final PlacementModeService placement;
+    private final eu.praxios.blocklords.service.ConstructionService construction;
 
-    public PlacementModeListener(PlacementModeService placement) {
+    public PlacementModeListener(PlacementModeService placement,
+                                 eu.praxios.blocklords.service.ConstructionService construction) {
         this.placement = placement;
+        this.construction = construction;
     }
 
     @EventHandler
@@ -70,6 +73,11 @@ public final class PlacementModeListener implements Listener {
     @EventHandler
     public void onSwap(PlayerSwapHandItemsEvent event) {
         if (placement.isActive(event.getPlayer())) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onMove(PlayerMoveEvent event) {
+        construction.refreshPreview(event.getPlayer());
     }
 
     @EventHandler

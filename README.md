@@ -33,6 +33,14 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
+### Neuerungen in 0.3.1-alpha.3 (Platzierungs- und Tab-UX)
+
+- **Zentrierte Drehung:** Der Vorschau-Ursprung wird beim Rotieren so verschoben, dass ein aus den tatsächlichen Blockgrenzen berechneter zentraler Block an derselben Weltposition bleibt. Die finale `BuildLocation` versorgt Baustellenkiste, FAWE und Job-Sites weiterhin gemeinsam.
+- **Stabilere Geistervorschau:** Paper-`sendMultiBlockChange` bündelt die validierten Zielpositionen. Bei aktiver Vorschau und Spielerbewegung wird höchstens alle zehn Ticks erneut gesendet, ohne permanenten Scheduler, Datenbankzugriff oder Weltänderung.
+- **Tiefere Befehlsvervollständigung:** `/bl build`, `storage`, `workers`, `research` und berechtigte Admin-Unterbefehle schlagen ihre tatsächlich akzeptierten Aktionen, Bauplantypen und Ressourcen vor.
+- **Unverändert:** Schematic-Dateien, Kosten, Schutz, Claims, Parzellen und Schema V11. Keine neue Bibliothek oder Altversionsmigration. Die Integration weiterer eigener Gebäudemodelle bleibt ausdrücklich zurückgestellt.
+- **Prüfstand:** 165 Tests und Java-21-Clean-Build bestanden. Paper 1.21.11 und 26.3 bestehen jeweils beide Kontrollbauten mit 250 geprüften Positionen und unveränderten Fachdaten. CI, Release, Deployment und sichtbare Abnahme werden separat nachgewiesen. Details in `verifier/v20/acceptance.md`.
+
 ### Neuerungen in 0.3.1-alpha.2 (Paper-26.3-Hotfix)
 
 - **Betten ohne `Unsupported key`:** Der Loader prüft die tatsächlich vorhandenen Tile-Entity-Einträge über `LinearClipboard.getTileEntities()` und erzeugt für die Validierung keine Standarddaten über `getFullBlock()` mehr.

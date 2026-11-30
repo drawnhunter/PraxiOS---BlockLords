@@ -135,7 +135,7 @@ public final class BlockLords extends JavaPlugin {
             getServer().getPluginManager().registerEvents(new GuideItemListener(guide, villages, ui), this);
             getServer().getPluginManager().registerEvents(new BuilderChestListener(construction, villages, ui), this);
             getServer().getPluginManager().registerEvents(new BuilderChestProtectionListener(construction), this);
-            getServer().getPluginManager().registerEvents(new PlacementModeListener(placement), this);
+            getServer().getPluginManager().registerEvents(new PlacementModeListener(placement, construction), this);
             getServer().getPluginManager().registerEvents(new ResidentLifecycleListener(residents, workers, immigration), this);
             getServer().getPluginManager().registerEvents(new PlayerLifecycleListener(founding, decay, production, villages, this, missions, members), this);
             getServer().getPluginManager().registerEvents(new ChatListener(this::settings, chatPreferences), this);

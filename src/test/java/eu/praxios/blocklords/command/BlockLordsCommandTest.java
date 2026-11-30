@@ -53,4 +53,28 @@ class BlockLordsCommandTest {
         assertEquals(List.of("confirm"), command.onTabComplete(player, null, "bl",
                 new String[]{"leave", "1", "c"}));
     }
+
+    @Test
+    void economySubcommandsAndValuesAreAvailable() {
+        assertEquals(List.of("fund"), command.onTabComplete(player, null, "bl", new String[]{"build", "F"}));
+        assertEquals(List.of("RATHAUS"), command.onTabComplete(player, null, "bl",
+                new String[]{"build", "preview", "rath"}));
+        assertEquals(List.of("withdraw"), command.onTabComplete(player, null, "bl", new String[]{"storage", "w"}));
+        assertEquals(List.of("HOLZ"), command.onTabComplete(player, null, "bl",
+                new String[]{"storage", "withdraw", "h"}));
+        assertEquals(List.of("assign"), command.onTabComplete(player, null, "bl", new String[]{"workers", "a"}));
+        assertEquals(List.of("start"), command.onTabComplete(player, null, "bl", new String[]{"research", "s"}));
+    }
+
+    @Test
+    void adminValuesRequirePermissionAndSupportDepth() {
+        assertTrue(command.onTabComplete(player, null, "bl", new String[]{"admin", "selftest", ""}).isEmpty());
+        player.addAttachment(MockBukkit.createMockPlugin(), "blocklords.admin", true);
+
+        assertEquals(List.of("WOHNHAUS", "WOHNHAUS_II"),
+                command.onTabComplete(player, null, "bl", new String[]{"admin", "selftest", "wohn"}));
+        assertEquals(List.of("confirm"), command.onTabComplete(player, null, "bl",
+                new String[]{"admin", "disband", "1", "c"}));
+        assertTrue(command.onTabComplete(player, null, "bl", new String[]{"build", "preview", "RATHAUS", "extra"}).isEmpty());
+    }
 }

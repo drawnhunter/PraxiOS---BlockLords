@@ -142,10 +142,10 @@ public final class ConstructionService {
         if (original == null) return false;
         PreviewSession previous = previews.get(player.getUniqueId());
         if (previous != null) restore(previous);
-        original.forEach((block, data) -> player.sendBlockChange(block.getLocation(), blueprints.blocks(type).stream()
-                .filter(offset -> matches(block, location, offset)).findFirst().map(offset -> rotateData(offset, location.rotation()))
-                .orElse(data)));
-        previews.put(player.getUniqueId(), new PreviewSession(village.id(), type, location, original));
+        PreviewSession current = new PreviewSession(village.id(), type, location, original,
+                player.getWorld().getGameTime() + 10);
+        previews.put(player.getUniqueId(), current);
+        renderPreview(player, current);
         selectedSites.remove(player.getUniqueId());
         Msg.success(player, "Vorschau für " + type.displayName() + " aktiv. Kosten: " + costText(type));
         Msg.info(player, "Nächstes: /bl build tools oder /bl build confirm.");
@@ -179,8 +179,8 @@ public final class ConstructionService {
         }
         Village village = villages.byId(current.villageId()).orElse(null);
         if (village == null) return false;
-        BuildLocation rotated = new BuildLocation(current.location().world(), current.location().x(), current.location().y(),
-                current.location().z(), current.location().rotation() + degrees);
+        BuildLocation rotated = ChunkGeometry.rotateAroundCenter(current.type(), current.location(),
+                current.location().rotation() + degrees, blueprints);
         return previewAt(player, village, current.type(), rotated);
     }
 
@@ -727,6 +727,25 @@ public final class ConstructionService {
         }
     }
 
+    public void refreshPreview(Player player) {
+        PreviewSession current = previews.get(player.getUniqueId());
+        if (current == null || !player.getWorld().getUID().equals(current.location().world())) return;
+        long gameTime = player.getWorld().getGameTime();
+        if (gameTime < current.nextRefresh()) return;
+        renderPreview(player, current);
+        previews.put(player.getUniqueId(), new PreviewSession(current.villageId(), current.type(), current.location(),
+                current.original(), gameTime + 10));
+    }
+
+    private void renderPreview(Player player, PreviewSession preview) {
+        Map<Location, BlockData> changes = new LinkedHashMap<>();
+        preview.original().forEach((block, data) -> changes.put(block.getLocation(),
+                blueprints.blocks(preview.type()).stream()
+                        .filter(offset -> matches(block, preview.location(), offset)).findFirst()
+                        .map(offset -> rotateData(offset, preview.location().rotation())).orElse(data)));
+        player.sendMultiBlockChange(changes);
+    }
+
     private void restore(PreviewSession preview) {
         preview.original().forEach((block, data) -> {
             if (block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)) {
@@ -786,7 +805,8 @@ public final class ConstructionService {
         return ChunkGeometry.rotate(x, z, rotation);
     }
 
-    private record PreviewSession(long villageId, BlueprintType type, BuildLocation location, Map<Block, BlockData> original) {
+    private record PreviewSession(long villageId, BlueprintType type, BuildLocation location, Map<Block, BlockData> original,
+                                  long nextRefresh) {
     }
 
     private record CacheEntry(List<BuildSite> sites, List<Building> buildings, Map<String, Boolean> features) {

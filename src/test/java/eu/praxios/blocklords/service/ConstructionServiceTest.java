@@ -5,9 +5,11 @@ import eu.praxios.blocklords.database.Database;
 import eu.praxios.blocklords.database.MigrationRunner;
 import eu.praxios.blocklords.model.*;
 import eu.praxios.blocklords.repository.*;
+import io.papermc.paper.math.Position;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Chest;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
@@ -22,7 +24,10 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.logging.Logger;
 
@@ -37,7 +42,7 @@ class ConstructionServiceTest {
     private StorageRepository storageRepository;
     private ConstructionService construction;
     private Village village;
-    private PlayerMock player;
+    private PreviewPlayer player;
     private WorldMock world;
 
     @BeforeEach
@@ -60,7 +65,8 @@ class ConstructionServiceTest {
         repository = constructionRepository;
 
         world = server.addSimpleWorld("world");
-        player = server.addPlayer();
+        player = new PreviewPlayer(server);
+        server.addPlayer(player);
         player.teleport(new Location(world, 0, 65, 0));
         village = villageRepository.createVillage("Testdorf", player.getUniqueId(),
                 new ClaimRegion(world.getUID(), 0, 64, 0, 48), 4, 20, false, 21);
@@ -102,6 +108,19 @@ class ConstructionServiceTest {
         assertTrue(construction.confirmPreview(player));
         await(() -> world.getBlockAt(7, 66, 12).getType() == Material.CHEST);
         assertEquals(new BlockLink(world.getUID(), 7, 66, 12), repository.findSites(village.id()).getFirst().chest());
+    }
+
+    @Test
+    void centeredRotationKeepsPivotAndPersistsAdjustedSite() throws Exception {
+        BuildLocation origin = new BuildLocation(world.getUID(), 6, 65, 0, 0);
+        assertTrue(construction.previewAt(player, village, BlueprintType.RATHAUS, origin));
+        assertTrue(construction.rotatePreview(player, 90));
+        assertTrue(construction.confirmPreview(player));
+        await(() -> world.getBlockAt(7, 66, 2).getType() == Material.CHEST);
+
+        BuildSite site = repository.findSites(village.id()).getFirst();
+        assertEquals(new BuildLocation(world.getUID(), 10, 65, 0, 90), site.location());
+        assertEquals(new BlockLink(world.getUID(), 7, 66, 2), site.chest());
     }
 
     @Test
@@ -174,6 +193,36 @@ class ConstructionServiceTest {
         assertEquals(Material.AIR, chestBlock.getType());
     }
 
+    @Test
+    void movementReassertsBatchedPreviewOnlyAfterTenTicks() {
+        BuildLocation origin = new BuildLocation(world.getUID(), 6, 65, 0, 0);
+        assertTrue(construction.previewAt(player, village, BlueprintType.RATHAUS, origin));
+        assertEquals(1, player.batches.size());
+
+        Location entrance = new Location(world, 8, 66, 0);
+        BlockData expected = BlueprintBlocks.blocks(BlueprintType.RATHAUS).stream()
+                .filter(offset -> offset.x() == 2 && offset.y() == 1 && offset.z() == 0)
+                .findFirst().orElseThrow().data();
+        assertEquals(expected, player.batches.getFirst().get(entrance));
+        assertEquals(Material.AIR, world.getBlockAt(entrance).getType());
+
+        player.sendBlockChange(entrance, Material.AIR.createBlockData());
+        var listener = new eu.praxios.blocklords.listener.PlacementModeListener(null, construction);
+        var movement = new org.bukkit.event.player.PlayerMoveEvent(player, player.getLocation(),
+                player.getLocation().clone().add(0.1, 0, 0));
+        listener.onMove(movement);
+        assertEquals(1, player.batches.size());
+
+        world.setGameTime(world.getGameTime() + 10);
+        listener.onMove(movement);
+        assertEquals(2, player.batches.size());
+        assertEquals(expected, player.batches.get(1).get(entrance));
+        assertEquals(Material.AIR, world.getBlockAt(entrance).getType());
+
+        listener.onMove(movement);
+        assertEquals(2, player.batches.size());
+    }
+
     private BuildSite createSite(BuildLocation origin) throws Exception {
         assertTrue(construction.previewAt(player, village, BlueprintType.RATHAUS, origin));
         assertTrue(construction.confirmPreview(player));
@@ -196,5 +245,21 @@ class ConstructionServiceTest {
             Thread.sleep(25);
         }
         fail("Asynchrone Baustellenaktion wurde nicht abgeschlossen");
+    }
+
+    private static final class PreviewPlayer extends PlayerMock {
+        private final List<Map<Position, BlockData>> batches = new ArrayList<>();
+
+        private PreviewPlayer(ServerMock server) {
+            super(server, "PreviewPlayer");
+        }
+
+        @Override
+        public void sendMultiBlockChange(Map<? extends Position, BlockData> changes) {
+            Map<Position, BlockData> copy = new LinkedHashMap<>();
+            copy.putAll(changes);
+            batches.add(copy);
+            super.sendMultiBlockChange(changes);
+        }
     }
 }

@@ -65,7 +65,7 @@ Die Herrschaftskampfregel ist bewusst nicht implementiert und darf nicht versehe
 | **0.3.0-alpha.2** | Rote Chunk-Außengrenzen, `/bl border` und weißer Chat-Fallback | `2fecc3d` |
 | **0.3.0-alpha.3** | Opt-in-Vollwand, höhere Dichte, Dorfinfo-Grenzbutton und Entfernung der Kistenkarte | `585e6d8` |
 | **0.3.1-alpha.1** | Schematic-Pilot für Rathaus und Wohnhaus; initial veröffentlicht, aber 26.3-NBT-Fehler | `fc5c7e9` |
-| **0.3.1-alpha.2** | Paper-26.3-Hotfix, gesicherte Wohnhaus-Migration und korrekte Versions Expansion | `03b7679` |
+| **0.3.1-alpha.2** | Paper-26.3-Hotfix, gesicherte Wohnhaus-Migration und korrekte Versionsersetzung | `03b7679` |
 
 Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.1-alpha.2.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
 
@@ -237,9 +237,10 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Eigener Verifier
 
-- Aktuelle Kriterien: `verifier/v19/acceptance.md`; `verifier/v1/` bis `verifier/v18/` bleiben historisch erhalten.
-- Build-/Testskript: `verifier/v19/check.sh`; echte Protokolle unter `verifier/runs/`.
+- Aktuelle Kriterien: `verifier/v20/acceptance.md`; `verifier/v1/` bis `verifier/v19/` bleiben historisch erhalten.
+- Build-/Testskript: `verifier/v20/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
+- 0.3.1-alpha.3 zentriert die Vorschau-Rotation um einen aus den Blockgrenzen berechneten ganzzahligen Pivot, bündelt Geisterblöcke mit `sendMultiBlockChange` und frischt sie bei Bewegung höchstens alle zehn Ticks auf. Tiefere Befehle und Enum-Werte werden per Tab vervollständigt. Der Clean Build besteht mit **165 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `ac8691761fd595d04dfd85627313308b4ff4c5cf8a1bae8639e40d586f5b2179`. Beide Paper-Versionen bestehen je zwei Kontrollbauten mit 250 Positionen, sauberem Shutdown und unveränderten V11-Fachdaten. CI, Release, Deployment und sichtbare Abnahme folgen; neue Schematics bleiben ausdrücklich zurückgestellt.
 - 0.3.1-alpha.2 behebt den Paper-26.3-Fehler `Unsupported key: minecraft:bed` ohne Spieländerung. Der Clean Build besteht mit **159 Tests ohne Failure, Error oder Skip**, `plugin.yml` und Schematic-Ressourcen im Fat-JAR sind geprüft. JAR-SHA256: `46d0b8f7598c747fce5998ff4a88306f6691474716960787a94a25e1d9e4288d`. Die Ressourcenmigration erhält die alpha.1-Datei als Backup und lässt Nutzeränderungen unangetastet. Beide vollständigen Bauläufe mit je 1.125 Positionen sind bestanden. CI `46453134157` und Prerelease `v0.3.1-alpha.2` sind erfolgreich; Download-/Dist-/Produktiv-Hash stimmen überein. Produktiv sind beide Piloten und die Migration aktiv, ohne `Unsupported key` oder Legacy-Fallback; Post-Snapshot mit Integrität `ok`, V11 und 40/41 Chunks. Alexander hat Rathaus in 180° und Wohnhaus in 0° live erfolgreich gebaut und die Runde abgenommen. **#244 ist geschlossen**; Details und nicht separat live ausgeführte Punkte stehen in `verifier/runs/2026-11-30-v19-acceptance.log`.
 - 0.3.1-alpha.1 besteht den Java-21-Clean-Build mit **157 Tests ohne Failure, Error oder Skip**, `git diff --check` sowie Ressourcen-/Hashprüfungen. JAR-SHA256: `7cad16a8e5a60afa67615a331c21cda951378cfe0a443eaa1d968d83a6f20aa7`. Beide Piloten entsprechen exakt den bisherigen 99/102 Blockdaten; zehn Loader-Tests umfassen NBT, Entities, Metadaten, Papers Standard-Blockentity-Metadaten und negative Chunk-Rotationen. Echte Paper-Läufe belegen 1.000 reale Pilotpositionen plus 125 Legacy-Positionen mit Exitcode 0; V11 und Fachdaten bleiben erhalten. Auf Paper 26.3 traten vier `Unsupported key`-Fehler auf; alpha.1 wird deshalb nicht als final abgenommen und durch alpha.2 ersetzt.
 - 0.3.0-alpha.3 besteht gezielte Opt-in-, Config-, Claim- und echte Menü-Klicktests: initial aus, Vollwand-Defaults, Root ohne Karte/doppeltes Vermessen und dynamischer Grenzbutton in Dorf Infos. Java-21-Clean-Build in 1m 53s mit **147 Tests ohne Failure, Error oder Skip** und `git diff --check`; JAR-SHA256 `e1d4c8228e3506eb2c8ea60f035137f25579eb4bb224ffaa47f6602eeb73b704`. Der echte Paper-Lauf mit alter V11-Config ist erfolgreich: `/bl border` und `/bl claim` registriert, `/bl map` nur noch Hilfefallback ohne Kartenmenü, `PASTE-1e9de6a2` mit 99 Blöcken in 13945 ms, 32 Sekunden ohne spätes Ergebnis, Exitcode 0 und alle Pre-Tabellen zeilenidentisch. CI `46389562864`, Release-/Download-/Produktiv-Hash und das kontrollierte Produktivdeployment sind bestätigt; der Post-Snapshot hat Integrität `ok`, unveränderte Identitätsdaten und exakt 40/41 Chunks. Keine menschliche Vollwandsichtabnahme durch MockBukkit.
@@ -248,16 +249,13 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Live-Abnahme auf dem OnePlus
 
-Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v19/acceptance.md`:
+Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v20/acceptance.md`:
 
-1. **Rathaus und Wohnhaus** jeweils in **0°, 90°, 180° und 270°** platzieren; Erscheinungsbild und Kosten bleiben unverändert.
-2. Beide Türhälften und die Richtung jedes Eingangs prüfen; Türen öffnen und schließen normal.
-3. Beim Rathaus das **Lesepult**, beim Wohnhaus beide vollständigen **Betten** samt Kopf-/Fußteil und Ausrichtung prüfen.
-4. Eine Baustelle bestätigen: Die **Baustellenkiste** bleibt innen bei `(2,1,3)` in korrekter Rotation und überdeckt weder Tür, Bett noch Arbeitsblock.
-5. Material aus Inventar und Dorfvorrat einzahlen und abschließen. Kosten, Beiträge, Restmaterial, XP und Missionen bleiben unverändert.
-6. In der Nähe einer Chunk-Grenze und einer persönlichen Parzelle platzieren: Claim-Prüfung, Fremdbesitz, Parzellenschutz und Abbruchverhalten bleiben unverändert.
-7. Keine Live-Datei für den Fallbacktest editieren; dieser Pfad ist ausschließlich isoliert nachgewiesen.
-8. Konsole auf beide Piloten, **kein `Unsupported key`**, keinen unerwarteten Legacy-Fallback und keine späten FAWE-Ergebnisse prüfen.
+1. Eine freie Vorschau viermal um 90° drehen: Der mittige Bereich bleibt stehen und die Ausgangsrichtung kehrt zurück; kein großer Wendekreis um den Eckanker mehr.
+2. Auf Geisterblöcke stellen und die Vorschau bewegen: kurz überschriebene Blöcke erscheinen zeitnah erneut; nach Abbrechen bleibt die reale Welt unverändert.
+3. Eine zentriert rotierte Vorschau bestätigen und mit Material abschließen: Tür, Kiste und Gebäude entsprechen der Vorschau; Kosten, XP und Schutz bleiben unverändert.
+4. Tab-Vervollständigung für `/bl build fund`, `/bl build preview …`, `/bl storage withdraw …`, `workers`, `research` und berechtigte Admin-Unterbefehle prüfen.
+5. Konsole auf alpha.3, beide Piloten, keine neuen BlockLords-Fehler, kein `Unsupported key`, keinen unerwarteten Fallback und keine späten FAWE-Ergebnisse prüfen.
 
 #230, #233, #234, **#235**, **#238**, **#239**, **#240** und **#244** sind abgenommen und geschlossen. Alexander hat Rathaus in 180° und Wohnhaus in 0° live gebaut und die Runde bestätigt; weitere Rotationen hat er bewusst nicht manuell wiederholt. Der genaue Umfang steht in `verifier/runs/2026-11-30-v19-acceptance.log`. Eine Web-/Regionskarte wird später separat geplant. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
 
@@ -273,7 +271,7 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
 3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235/#240/#244 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
-4. 0.3.1-alpha.2 ist abgenommen. Alexander erstellt parallel die ersten vier weiteren echten Gebäude-Schematics und meldet sie als fast fertig; vor einer Übernahme müssen Fertigstellung, Export und Herkunft konkret geprüft werden. Nicht als bereits importierte Plugin-Ressourcen behandeln.
-5. Für eine separate kleine UX-Runde sind Rotationsmittelpunkt, kurzlebige Preview-Anzeige und tiefere Tab-Vervollständigung notiert; zuerst reproduzieren und mit Alexander priorisieren. Erst danach den nächsten abgestimmten Schritt beginnen; Webkarte separat planen und keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
+4. 0.3.1-alpha.2 ist abgenommen; die kleine UX-Runde 0.3.1-alpha.3 behandelt Rotationsmittelpunkt, Preview-Auffrischung und tiefere Tab-Vervollständigung. Die Integration weiterer eigener Schematics ist ausdrücklich zurückgestellt, bis Alexander Stil, Anzahl und Größe der Modelle final festgelegt und ihre Übernahme freigegeben hat. Kein voreiliger Export-, Metadaten- oder Kostenabgleich und kein Rückbau des vorhandenen Piloten.
+5. Nach alpha.3 kann die aktive Baustelle mit geordneter Block-Warteschlange, manueller Blockerkennung und Bauhammer folgen; dafür sind die finalen Modelle nicht erforderlich. Erst danach Bauhütte und Builder-NPC mit derselben Kiste/Warteschlange. Webkarte separat planen und keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.

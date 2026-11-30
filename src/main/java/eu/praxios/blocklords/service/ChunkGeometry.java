@@ -17,6 +17,21 @@ public final class ChunkGeometry {
         };
     }
 
+    public static BuildLocation rotateAroundCenter(BlueprintType type, BuildLocation location, int rotation,
+                                                   BlueprintCatalog blueprints) {
+        var blocks = blueprints.blocks(type);
+        int minX = blocks.stream().mapToInt(block -> block.x()).min().orElseThrow();
+        int maxX = blocks.stream().mapToInt(block -> block.x()).max().orElseThrow();
+        int minZ = blocks.stream().mapToInt(block -> block.z()).min().orElseThrow();
+        int maxZ = blocks.stream().mapToInt(block -> block.z()).max().orElseThrow();
+        int pivotX = Math.floorDiv(minX + maxX, 2);
+        int pivotZ = Math.floorDiv(minZ + maxZ, 2);
+        int[] previous = rotate(pivotX, pivotZ, location.rotation());
+        int[] next = rotate(pivotX, pivotZ, rotation);
+        return new BuildLocation(location.world(), location.x() + previous[0] - next[0], location.y(),
+                location.z() + previous[1] - next[1], rotation);
+    }
+
     public static boolean intersects(ChunkKey chunk, BlueprintType type, BuildLocation location) {
         return intersects(chunk, type, location, BlueprintCatalog.legacy());
     }
