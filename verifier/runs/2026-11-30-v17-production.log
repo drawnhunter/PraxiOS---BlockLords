@@ -1,0 +1,26 @@
+2026-11-30 — BlockLords 0.3.0-alpha.3 Produktivnachweis (ohne IP-Adressen oder Zugangsdaten)
+
+Code-Commit: 585e6d838ac65a7ce65666b3f59d7d336d9ec3b1
+GitHub-CI: 46389562864, success auf exakt diesem Commit.
+Prerelease: v0.3.0-alpha.3; Tag und Release zeigen auf 585e6d838ac65a7ce65666b3f59d7d336d9ec3b1.
+SHA256 von dist, öffentlichem Download und Produktiv-JAR: e1d4c8228e3506eb2c8ea60f035137f25579eb4bb224ffaa47f6602eeb73b704
+
+Vor Deployment:
+- Frischer Live-Snapshot per JDBC `VACUUM INTO`, lokal erneut geprüft: Integrität ok, zwei Dörfer, Schema V11 und aktuell 40/41 Chunks (nicht der ältere 39/41-Teststand).
+- alpha.2-JAR und Config separat gesichert; alpha.2-SHA256 0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b.
+- Upload als `BlockLords.jar.uploading`; Remote-SHA256 vor dem Dateiwechsel exakt e1d4c8228e3506eb2c8ea60f035137f25579eb4bb224ffaa47f6602eeb73b704.
+- Niemand war online; der Neustart wurde dennoch 60 Sekunden vorher ingame angekündigt. Ein kurzer SSH-Timeout vor der Vorbereitung wurde erneut geprüft und danach erfolgreich wiederholt; kein Deployment ohne erfolgreichen Snapshot.
+- alpha.2 als `BlockLords-0.3.0-alpha.2.jar.bak-20261130-v0303` deaktiviert erhalten; neues JAR aktiviert und kontrollierter Panel-Neustart bestätigt.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.3.0-alpha.3 wird geladen; Aktivierung auf Paper 26.3/Java 25.0.5.1 mit zwei Dörfern.
+- Keine neue Migration; Schema V11 bleibt erhalten. Alte Config ohne `default-visible` verwendet automatisch `false`.
+- `/bl admin list`: Silberbrück Level 4 ACTIVE, Nebelbrück Level 2 ACTIVE.
+- `version BlockLords`: 0.3.0-alpha.3.
+- `/bl border` und `/bl claim` per echten RCON-Antworten registriert; Spielerzwang erwartungsgemäß. `/bl map` zeigt nur noch Hilfe ohne Kartenmenü.
+- `/bl plot` und `/bl chat` bleiben registriert. TPS 20,0/20,0/20,0; keine BlockLords-Exceptions oder unerwarteten BlockLords-Warnungen. Bekannte JNA-/Termux- und Essentials-Meldungen sind kein neuer BlockLords-Fehler.
+- `manual-v0303-postdeploy.db` beziehungsweise lokaler verifizierter Postsnapshot: Integrität ok, Foreign-Key-Prüfung leer, zwei Dörfer, Schema V11 und exakt 40/41 Chunks.
+- Landherren, Dorfpositionen, Mitglieder, Einladungen, Chat-Auswahl, Claim-Chunks und persönliche Parzellen sind gegenüber dem frischen Pre-Snapshot unverändert.
+- Keine Bau-, Mitglieder-, Chat-Auswahl-, Karten-, Parzellen- oder Claim-Testaktionen mit Live-Daten durch den Agenten. Die Vollwand und Menübedienung wurden nicht durch RCON als sichtbar abgenommen behauptet.
+
+Die sichtbare Java-Abnahme durch Alexander bleibt im bestehenden Bus-Thema #240 offen und wird zusätzlich vollständig im Chat geliefert. Webkarte später separat; Bedrock ist zurückgestellt.
