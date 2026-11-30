@@ -61,6 +61,8 @@ class SchematicBlueprintLoaderTest {
 
     @Test
     void realPilotSchematicsMatchLegacyBlockDataAndMetadata() {
+        assertTrue(catalog.metadata(BlueprintType.RATHAUS).isPresent(), warnings::toString);
+        assertTrue(catalog.metadata(BlueprintType.WOHNHAUS).isPresent(), warnings::toString);
         assertSameBlueprint(BlueprintType.RATHAUS, 99);
         assertSameBlueprint(BlueprintType.WOHNHAUS, 102);
         assertEquals(2, catalog.metadata(BlueprintType.WOHNHAUS).orElseThrow().beds().size());
@@ -132,6 +134,38 @@ class SchematicBlueprintLoaderTest {
 
         assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isEmpty());
         assertSameBlueprint(BlueprintType.WOHNHAUS, 102, loaded);
+    }
+
+    @Test
+    void bundledWohnhausUpgradePreservesOriginalAsBackup() throws Exception {
+        Path root = copyDefaults();
+        installAlpha1Wohnhaus(root);
+
+        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
+
+        assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isPresent(), warnings::toString);
+        assertSameBlueprint(BlueprintType.WOHNHAUS, 102, loaded);
+        assertArrayEquals(Files.readAllBytes(Path.of("src/main/resources/blueprints/wohnhaus/main.schem")),
+                Files.readAllBytes(root.resolve("wohnhaus/main.schem")));
+        assertArrayEquals(Files.readAllBytes(Path.of("src/test/resources/fixtures/wohnhaus-alpha1.schem")),
+                Files.readAllBytes(root.resolve("wohnhaus/main.schem.v031-alpha1.bak")));
+    }
+
+    @Test
+    void changedWohnhausConfigurationIsNotMigrated() throws Exception {
+        Path root = copyDefaults();
+        installAlpha1Wohnhaus(root);
+        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(root.resolve("wohnhaus/blueprint.yml").toFile());
+        yaml.set("costs.STEIN", 17);
+        yaml.save(root.resolve("wohnhaus/blueprint.yml").toFile());
+
+        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
+
+        assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isEmpty());
+        assertSameBlueprint(BlueprintType.WOHNHAUS, 102, loaded);
+        assertArrayEquals(Files.readAllBytes(Path.of("src/test/resources/fixtures/wohnhaus-alpha1.schem")),
+                Files.readAllBytes(root.resolve("wohnhaus/main.schem")));
+        assertFalse(Files.exists(root.resolve("wohnhaus/main.schem.v031-alpha1.bak")));
     }
 
     @Test
@@ -316,25 +350,6 @@ class SchematicBlueprintLoaderTest {
                                 .collect(java.util.stream.Collectors.toMap(
                                         com.sk89q.worldedit.registry.state.Property::getName, property -> property));
                     }
-                    @Override public com.sk89q.worldedit.world.registry.BlockMaterial getMaterial(
-                            com.sk89q.worldedit.world.block.BlockType type) {
-                        String tileId = switch (type.id()) {
-                            case "minecraft:lectern" -> "minecraft:lectern";
-                            case "minecraft:red_bed" -> "minecraft:bed";
-                            default -> null;
-                        };
-                        if (tileId == null) return super.getMaterial(type);
-                        return new com.sk89q.worldedit.world.registry.PassthroughBlockMaterial(super.getMaterial(type)) {
-                            @Override public com.sk89q.jnbt.CompoundTag getDefaultTile() {
-                                return new com.sk89q.jnbt.CompoundTag(Map.of(
-                                        "id", new com.sk89q.jnbt.StringTag(tileId),
-                                        "components", new com.sk89q.jnbt.CompoundTag(Map.of()),
-                                        "x", new com.sk89q.jnbt.IntTag(1),
-                                        "y", new com.sk89q.jnbt.IntTag(1),
-                                        "z", new com.sk89q.jnbt.IntTag(1)));
-                            }
-                        };
-                    }
                     @Override public Map<String, java.util.List<com.sk89q.worldedit.registry.state.Property<?>>>
                     getAllProperties() {
                         return properties;
@@ -399,6 +414,15 @@ class SchematicBlueprintLoaderTest {
 
     private static final class TestConfiguration extends com.sk89q.worldedit.LocalConfiguration {
         @Override public void load() { }
+    }
+
+    private void installAlpha1Wohnhaus(Path root) throws Exception {
+        Path main = root.resolve("wohnhaus/main.schem");
+        Files.copy(Path.of("src/test/resources/fixtures/wohnhaus-alpha1.schem"), main,
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        YamlConfiguration source = YamlConfiguration.loadConfiguration(root.resolve("wohnhaus/source.yml").toFile());
+        source.set("content-sha256", "6e72dd9677ac8f2a32b46e1d66097ea8da6973adb9c51c3c687475defdbda9f9");
+        source.save(root.resolve("wohnhaus/source.yml").toFile());
     }
 
     private void rewriteSchematic(Path path,

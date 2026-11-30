@@ -1,0 +1,120 @@
+warning: in the working copy of 'src/main/java/eu/praxios/blocklords/service/SchematicBlueprintLoader.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/resources/blueprints/wohnhaus/source.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/test/java/eu/praxios/blocklords/service/SchematicBlueprintLoaderTest.java', LF will be replaced by CRLF the next time Git touches it
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :clean
+
+> Task :compileJava
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:95: Warnung: [removal] getX() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+            if (!size.equals(List.of(dimensions.getX(), dimensions.getY(), dimensions.getZ()))) {
+                                               ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:95: Warnung: [removal] getY() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+            if (!size.equals(List.of(dimensions.getX(), dimensions.getY(), dimensions.getZ()))) {
+                                                                  ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:95: Warnung: [removal] getZ() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+            if (!size.equals(List.of(dimensions.getX(), dimensions.getY(), dimensions.getZ()))) {
+                                                                                     ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:112: Warnung: [removal] getX() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+                blocks.add(new OffsetBlock(position.getX() - minimum.getX(), position.getY() - minimum.getY(),
+                                                   ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:112: Warnung: [removal] getX() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+                blocks.add(new OffsetBlock(position.getX() - minimum.getX(), position.getY() - minimum.getY(),
+                                                                    ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:112: Warnung: [removal] getY() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+                blocks.add(new OffsetBlock(position.getX() - minimum.getX(), position.getY() - minimum.getY(),
+                                                                                     ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:112: Warnung: [removal] getY() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+                blocks.add(new OffsetBlock(position.getX() - minimum.getX(), position.getY() - minimum.getY(),
+                                                                                                      ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:113: Warnung: [removal] getZ() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+                        position.getZ() - minimum.getZ(), data));
+                                ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:113: Warnung: [removal] getZ() in BlockVector3 ist veraltet und wurde zum Entfernen markiert
+                        position.getZ() - minimum.getZ(), data));
+                                                 ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:168: Warnung: [deprecation] CompoundTag in com.sk89q.jnbt ist veraltet
+    private static java.util.Collection<com.sk89q.jnbt.CompoundTag> rawTileEntities(Clipboard clipboard) {
+                                                      ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:174: Warnung: [removal] getTileEntities() in LinearClipboard ist veraltet und wurde zum Entfernen markiert
+            return linear.getTileEntities();
+                         ^
+C:\Kimi Code\blocklords\src\main\java\eu\praxios\blocklords\service\SchematicBlueprintLoader.java:176: Warnung: [removal] getTiles() in IBlocks ist veraltet und wurde zum Entfernen markiert
+        if (source instanceof com.fastasyncworldedit.core.queue.IBlocks blocks) return blocks.getTiles().values();
+                                                                                             ^
+12 Warnungen
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :shadowJar
+> Task :assemble
+
+> Task :compileTestJava
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\listener\ProtectionListenerTest.java:113: Warnung: [removal] EntityDamageByEntityEvent(Entity,Entity,DamageCause,double) in EntityDamageByEntityEvent ist veraltet und wurde zum Entfernen markiert
+        EntityDamageByEntityEvent damage = new EntityDamageByEntityEvent(citizen, villager,
+                                           ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\listener\ProtectionListenerTest.java:117: Warnung: [removal] EntityDamageByEntityEvent(Entity,Entity,DamageCause,double) in EntityDamageByEntityEvent ist veraltet und wurde zum Entfernen markiert
+        EntityDamageByEntityEvent ownerDamage = new EntityDamageByEntityEvent(owner, villager,
+                                                ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:187: Warnung: [deprecation] CompoundTag in com.sk89q.jnbt ist veraltet
+            com.sk89q.jnbt.CompoundTag book = new com.sk89q.jnbt.CompoundTag(Map.of(
+                          ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:187: Warnung: [deprecation] CompoundTag in com.sk89q.jnbt ist veraltet
+            com.sk89q.jnbt.CompoundTag book = new com.sk89q.jnbt.CompoundTag(Map.of(
+                                                                ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:188: Warnung: [deprecation] StringTag in com.sk89q.jnbt ist veraltet
+                    "id", new com.sk89q.jnbt.StringTag("minecraft:written_book")));
+                                            ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:189: Warnung: [deprecation] CompoundTag in com.sk89q.jnbt ist veraltet
+            com.sk89q.jnbt.CompoundTag nbt = new com.sk89q.jnbt.CompoundTag(Map.of(
+                          ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:189: Warnung: [deprecation] CompoundTag in com.sk89q.jnbt ist veraltet
+            com.sk89q.jnbt.CompoundTag nbt = new com.sk89q.jnbt.CompoundTag(Map.of(
+                                                               ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:190: Warnung: [deprecation] StringTag in com.sk89q.jnbt ist veraltet
+                    "id", new com.sk89q.jnbt.StringTag("minecraft:lectern"), "Book", book));
+                                            ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:191: Warnung: [deprecation] BaseBlock(BlockState,CompoundTag) in BaseBlock ist veraltet
+            clipboard.setBlock(position, new com.sk89q.worldedit.world.block.BaseBlock(clipboard.getBlock(position), nbt));
+                                         ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:191: Warnung: [deprecation] <T>setBlock(BlockVector3,T) in OutputExtent ist veraltet
+            clipboard.setBlock(position, new com.sk89q.worldedit.world.block.BaseBlock(clipboard.getBlock(position), nbt));
+                     ^
+  Dabei ist T eine Typvariable:
+    T erweitert BlockStateHolder<T>, deklariert in Methode <T>setBlock(BlockVector3,T)
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:208: Warnung: [deprecation] CompoundTag in com.sk89q.jnbt ist veraltet
+            com.sk89q.jnbt.CompoundTag nbt = new com.sk89q.jnbt.CompoundTag(Map.of(
+                          ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:208: Warnung: [deprecation] CompoundTag in com.sk89q.jnbt ist veraltet
+            com.sk89q.jnbt.CompoundTag nbt = new com.sk89q.jnbt.CompoundTag(Map.of(
+                                                               ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:209: Warnung: [deprecation] StringTag in com.sk89q.jnbt ist veraltet
+                    "id", new com.sk89q.jnbt.StringTag("minecraft:zombie")));
+                                            ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:213: Warnung: [deprecation] BaseEntity(EntityType,CompoundTag) in BaseEntity ist veraltet
+            com.sk89q.worldedit.entity.BaseEntity entity = new com.sk89q.worldedit.entity.BaseEntity(type, nbt);
+                                                           ^
+C:\Kimi Code\blocklords\src\test\java\eu\praxios\blocklords\service\SchematicBlueprintLoaderTest.java:440: Warnung: [deprecation] <T>setBlock(BlockVector3,T) in OutputExtent ist veraltet
+                modified.setBlock(position, source.getBlock(position));
+                        ^
+  Dabei ist T eine Typvariable:
+    T erweitert BlockStateHolder<T>, deklariert in Methode <T>setBlock(BlockVector3,T)
+15 Warnungen
+
+> Task :processTestResources
+> Task :testClasses
+> Task :test
+> Task :check
+> Task :build
+
+BUILD SUCCESSFUL in 1m 26s
+8 actionable tasks: 8 executed
+Test-XML: {'tests': 159, 'failures': 0, 'errors': 0, 'skipped': 0}
+Schematic-Ressourcen, Prüfsummen und Fat-JAR: OK
+warning: in the working copy of 'src/main/java/eu/praxios/blocklords/service/SchematicBlueprintLoader.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/resources/blueprints/wohnhaus/source.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/test/java/eu/praxios/blocklords/service/SchematicBlueprintLoaderTest.java', LF will be replaced by CRLF the next time Git touches it

@@ -4,7 +4,6 @@ import com.sk89q.worldedit.extent.clipboard.Clipboard;
 import com.sk89q.worldedit.extent.clipboard.io.ClipboardFormat;
 import com.sk89q.worldedit.extent.clipboard.io.ClipboardFormats;
 import com.sk89q.worldedit.math.BlockVector3;
-import com.sk89q.worldedit.world.block.BaseBlock;
 import eu.praxios.blocklords.model.BlueprintDefinition;
 import eu.praxios.blocklords.model.BlueprintMetadata;
 import eu.praxios.blocklords.model.BlueprintType;
@@ -52,6 +51,7 @@ public final class SchematicBlueprintLoader {
         for (BlueprintType type : List.of(BlueprintType.RATHAUS, BlueprintType.WOHNHAUS)) {
             try {
                 saveDefaults(type);
+                upgradeBundledDefault(type);
                 BlueprintDefinition definition = loadDefinition(type);
                 definitions.put(type, definition);
                 logger.info("Schematic-Blaupause aktiviert: " + type + " · " + definition.blocks().size() + " Blöcke");
@@ -96,17 +96,17 @@ public final class SchematicBlueprintLoader {
                 throw new IllegalArgumentException("Schematic-Dimension weicht von blueprint.yml ab");
             }
             if (!clipboard.getEntities().isEmpty()) throw new IllegalArgumentException("Entities sind nicht erlaubt");
+            var tileEntities = rawTileEntities(clipboard);
+            if (!tileEntities.isEmpty()) {
+                throw new IllegalArgumentException("Tile-Entity-/Inventardaten sind nicht erlaubt: "
+                        + tileEntities.size() + " Einträge");
+            }
             BlockVector3 minimum = clipboard.getRegion().getMinimumPoint();
             for (BlockVector3 position : clipboard.getRegion()) {
-                BaseBlock block = clipboard.getFullBlock(position);
-                if (hasAdditionalBlockEntityData(block)) {
-                    throw new IllegalArgumentException("Tile-Entity-/Inventardaten sind nicht erlaubt: " + position
-                            + " · Felder=" + block.getNbtData().getValue().keySet());
-                }
                 String blockState = clipboard.getBlock(position).getAsString();
                 var data = org.bukkit.Bukkit.createBlockData(blockState);
                 if (data.getMaterial().isAir()) {
-                    skipped.add(position.subtract(minimum) + "=" + blockState + "; vollständiger Block=" + block.getAsString());
+                    skipped.add(position.subtract(minimum) + "=" + blockState);
                     continue;
                 }
                 blocks.add(new OffsetBlock(position.getX() - minimum.getX(), position.getY() - minimum.getY(),
@@ -165,16 +165,16 @@ public final class SchematicBlueprintLoader {
         return new BlueprintDefinition(type, metadata, blocks, actualHash);
     }
 
-    private static boolean hasAdditionalBlockEntityData(BaseBlock block) {
-        if (!block.hasNbtData()) return false;
-        return block.getNbtData().getValue().entrySet().stream().anyMatch(entry -> {
-            String key = entry.getKey();
-            if (key.equals("id") || key.equals("x") || key.equals("y") || key.equals("z")) return false;
-            if (key.equals("components") && entry.getValue() instanceof com.sk89q.jnbt.CompoundTag components) {
-                return !components.getValue().isEmpty();
-            }
-            return true;
-        });
+    private static java.util.Collection<com.sk89q.jnbt.CompoundTag> rawTileEntities(Clipboard clipboard) {
+        Clipboard source = clipboard;
+        if (source instanceof com.sk89q.worldedit.extent.clipboard.BlockArrayClipboard blockArray) {
+            source = blockArray.getParent();
+        }
+        if (source instanceof com.fastasyncworldedit.core.extent.clipboard.LinearClipboard linear) {
+            return linear.getTileEntities();
+        }
+        if (source instanceof com.fastasyncworldedit.core.queue.IBlocks blocks) return blocks.getTiles().values();
+        throw new IllegalArgumentException("Blockentitydaten können nicht geprüft werden: " + source.getClass().getName());
     }
 
     private void validateDoor(OffsetBlock entrance, List<OffsetBlock> blocks) {
@@ -204,6 +204,78 @@ public final class SchematicBlueprintLoader {
                 }
             }
         }
+    }
+
+    private void upgradeBundledDefault(BlueprintType type) throws Exception {
+        if (type != BlueprintType.WOHNHAUS) return;
+        String previousHash = "6e72dd9677ac8f2a32b46e1d66097ea8da6973adb9c51c3c687475defdbda9f9";
+        Path directory = root.resolve("wohnhaus");
+        Path schematic = directory.resolve("main.schem");
+        Path sourcePath = directory.resolve("source.yml");
+        if (!previousHash.equals(sha256(schematic))) return;
+        YamlConfiguration source = YamlConfiguration.loadConfiguration(sourcePath.toFile());
+        if (!previousHash.equals(source.getString("original-sha256"))
+                || !previousHash.equals(source.getString("content-sha256"))) return;
+        if (!sameYaml(directory.resolve("blueprint.yml"), "blueprints/wohnhaus/blueprint.yml")) return;
+
+        Path schematicBackup = directory.resolve("main.schem.v031-alpha1.bak");
+        Path sourceBackup = directory.resolve("source.yml.v031-alpha1.bak");
+        Path newSchematic = Files.createTempFile(directory, "main-", ".schem.upgrading");
+        Path newSource = Files.createTempFile(directory, "source-", ".yml.upgrading");
+        try {
+            copyResource("blueprints/wohnhaus/main.schem", newSchematic);
+            copyResource("blueprints/wohnhaus/source.yml", newSource);
+            backup(schematic, schematicBackup);
+            backup(sourcePath, sourceBackup);
+            Files.move(newSchematic, schematic, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            Files.move(newSource, sourcePath, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            logger.info("Wohnhaus-Schematic aus 0.3.1-alpha.1 aktualisiert: Standard-Blockentitydaten entfernt; Backup erhalten.");
+        } catch (Exception exception) {
+            if (Files.exists(schematicBackup)) {
+                Files.copy(schematicBackup, schematic, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+            if (Files.exists(sourceBackup)) {
+                Files.copy(sourceBackup, sourcePath, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+            throw exception;
+        } finally {
+            Files.deleteIfExists(newSchematic);
+            Files.deleteIfExists(newSource);
+        }
+    }
+
+    private boolean sameYaml(Path actual, String resource) throws Exception {
+        YamlConfiguration expected = new YamlConfiguration();
+        try (InputStream input = resource(resource);
+                java.io.InputStreamReader reader = new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8)) {
+            expected.load(reader);
+        }
+        return leafValues(expected).equals(leafValues(YamlConfiguration.loadConfiguration(actual.toFile())));
+    }
+
+    private static Map<String, Object> leafValues(YamlConfiguration yaml) {
+        Map<String, Object> values = new HashMap<>();
+        yaml.getValues(true).forEach((key, value) -> {
+            if (!(value instanceof org.bukkit.configuration.ConfigurationSection)) values.put(key, value);
+        });
+        return values;
+    }
+
+    private InputStream resource(String resource) {
+        InputStream input = plugin != null ? plugin.getResource(resource)
+                : SchematicBlueprintLoader.class.getResourceAsStream("/" + resource);
+        if (input == null) throw new IllegalArgumentException("Ressource fehlt: " + resource);
+        return input;
+    }
+
+    private void copyResource(String resource, Path target) throws Exception {
+        try (InputStream input = resource(resource)) {
+            Files.copy(input, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
+
+    private static void backup(Path source, Path backup) throws Exception {
+        if (!Files.exists(backup)) Files.copy(source, backup);
     }
 
     private static String describeLegacyDifferences(BlueprintType type, List<OffsetBlock> loaded) {

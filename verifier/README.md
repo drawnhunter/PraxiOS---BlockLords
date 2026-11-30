@@ -128,3 +128,11 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Zweck: Rathaus und Wohnhaus als echte Schematics mit Metadaten, Herkunfts-/Inhaltsprüfsumme und gemeinsamem `BlueprintCatalog`; Blockdaten und Spielregeln bleiben unverändert.
 - Prüfungen: exakte 99/102 Blockdaten, Türen/Betten/Job-Site/Kiste, isolierte NBT-/Entity-/Metadaten-Fallbacks, vier Rotationen und negative Chunks, Clean Build, acht echte Paper-/FAWE-Bauten und kontrollierter Legacy-Lauf.
 - Laufprotokolle: `verifier/runs/2026-11-30-v18-build.log` und `2026-11-30-v18-server.log`; 157 Tests ohne Failure/Error/Skip, 1.000 reale Pilotpositionen plus 125 Legacy-Positionen, vier Rotationen, negative Chunks, kontrollierter Fallback, V11 und Fachdaten unverändert. Nur reguläre Produktions-Zeitstempel wurden aktualisiert. CI, Release, Produktivdeployment und sichtbare Abnahme sind offen; #240 bleibt geschlossen.
+- Nachtrag: CI `46437808945` und Prerelease `v0.3.1-alpha.1` erfolgreich; Build-/Dist-/Download-/Produktiv-Hash `7cad16a8e5a60afa67615a331c21cda951378cfe0a443eaa1d968d83a6f20aa7`. Die Produktivaktivierung zeigte auf Paper 26.3 viermal `Unsupported key: minecraft:bed`; alpha.1 wird deshalb nicht als final abgenommen und durch v19 ersetzt.
+
+## v19 — 2026-11-30
+
+- Datei: `verifier/v19/acceptance.md`
+- Zweck: Paper-26.3-Hotfix für Standard-Blockentity-Metadaten ohne Änderung an Blöcken, Kosten, Schutz, Claims oder V11.
+- Prüfungen: alle Loader-Tests, exakte Reproduktion auf Paper 26.3/Java 25, gültige Standardmetadaten ohne alte NBT-Konvertierung, weiterhin verbotene Zusatzdaten, beide Paper-Generationen und alle Rotationen.
+- Laufprotokolle: `verifier/runs/2026-11-30-v19-build.log`, `2026-11-30-v19-paper121-server.log`, `2026-11-30-v19-paper263-startup.log` und `2026-11-30-v19-paper263-server.log`; 159 Tests ohne Failure/Error/Skip. Beide Bauläufe bestehen mit je 1.125 Positionen, vier Rotationen, Legacy-Fallback und sauberem Shutdown. Kein `Unsupported key`, V11 und Fachdaten unverändert. CI, Release, Produktivdeployment und sichtbare Abnahme sind offen.

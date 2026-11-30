@@ -713,3 +713,21 @@
 - Vollständiger Java-21-Clean-Build erfolgreich in 1m 44s: **157 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `7cad16a8e5a60afa67615a331c21cda951378cfe0a443eaa1d968d83a6f20aa7`; Build, `dist/` und isoliertes Testserver-JAR sind hashgleich. Details in `verifier/runs/2026-11-30-v18-build.log`.
 - Echte Paper-1.21.11-/FAWE-2.16.3-Läufe mit V11 und alter Config: Beide Piloten werden in vier Rotationen gebaut. Alle **1.000 Positionen** der acht Bauten stimmen einschließlich erwarteter Luft, Türen, Betten und Lesepult; zusätzlich stimmen alle **125 Positionen** des kontrollierten Legacy-Baus. Keine späten FAWE-Ergebnisse oder BlockLords-Fehler, beide Server beenden mit Exitcode 0. TPS 20,0/19,8/19,8 im Hauptlauf; der zweite Start liegt bei 16,7/16,7/16,7. Details in `verifier/runs/2026-11-30-v18-server.log`.
 - Ungültige Rathaus-Metadaten führen nur dort zum verständlich protokollierten Legacy-Fallback; Wohnhaus bleibt als Schematic aktiv. Post-Snapshot: V11, Integrität `ok`, Foreign Keys ohne Verletzung und unveränderte Fachdaten. Nur die regulären Laufzeit-Zeitstempel in `production_state` und `production_reports` wurden aktualisiert; Status und alle übrigen Werte sind identisch. CI, Release und Produktivdeployment folgen. MockBukkit und RCON werden nicht als sichtbare Ingame-Abnahme ausgegeben.
+
+
+## 2026-11-30 — 0.3.1-alpha.2, Paper-26.3-Hotfix
+
+### Implementiert
+
+- alpha.1 wurde mit CI `46437808945` und Prerelease `v0.3.1-alpha.1` veröffentlicht und zunächst produktiv aktiviert. Dabei zeigten sich auf Paper 26.3 viermal `Unsupported key: minecraft:bed`; derselbe Fehler wurde auf einem isolierten Paper 26.3/Java 25 reproduziert. alpha.1 wird deshalb nicht als final abgenommen.
+- Der Loader liest die tatsächlich vorhandenen Tile-Entity-Einträge über `LinearClipboard.getTileEntities()` und ruft für die Validierung nicht mehr `getFullBlock()` oder die alte NBT-Konvertierung auf. Gespeicherte Blockentity-Einträge und Entities sind verboten. Die vier leeren Standard-Bett-Tags wurden ohne Änderung der Bett-Blockzustände aus dem ausgelieferten Wohnhaus-Schematic entfernt; der Original-Export und sein Herkunfts-Hash bleiben erhalten.
+- Unverändert bleiben Schematics, Kosten, Blöcke, Katalog, Vorschau, Schutz, Parzellen und Schema V11. Es gibt keine neue Abhängigkeit.
+- Die Projektversion ist nun ausdrücklicher Input von `processResources`, damit `plugin.yml` bei Versionswechseln nicht mehr aus einem veralteten Up-to-date-Cache stammt. Der Verifier prüft die Version direkt im Fat-JAR.
+
+### Verifikation
+
+- Alle zwölf Loader-Tests einschließlich NBT-/Entity-Ablehnung und exakter Pilotdaten bestehen mit dem Hotfix. Die Ressourcenmigration ersetzt nur die exakt bekannte alpha.1-Wohnhaus-Datei bei unveränderter `blueprint.yml` und erhält sie als Backup; veränderte Nutzerdaten bleiben unangetastet.
+- Der 26.3-Start mit der ehemaligen alpha.1-Datei aktualisiert das Wohnhaus nachweislich mit Backup. Beide Piloten werden aktiviert, ohne `Unsupported key` oder Legacy-Fallback. Nachweis in `verifier/runs/2026-11-30-v19-paper263-startup.log`.
+- Vollständiger Java-21-Clean-Build erfolgreich in 1m 26s: **159 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `46d0b8f7598c747fce5998ff4a88306f6691474716960787a94a25e1d9e4288d`; `plugin.yml` und Schematic-Ressourcen im Fat-JAR sind geprüft. Details in `verifier/runs/2026-11-30-v19-build.log`.
+- Der vollständige Paper-1.21.11-Lauf ist bestanden: 1.000 reale Pilotpositionen in vier Rotationen plus 125 Legacy-Positionen, keine BlockLords-Fehler, TPS 20,0/19,9/19,9 und V11 mit unveränderten Fachdaten. Nachweis in `verifier/runs/2026-11-30-v19-paper121-server.log`.
+- Auch der vollständige Paper-26.3-Lauf ist bestanden: 1.000 reale Pilotpositionen in vier Rotationen plus 125 Legacy-Positionen, kein `Unsupported key` und keine BlockLords-Fehler. TPS 20,0/19,8/19,8 im Hauptlauf; beide Server beenden mit Exitcode 0. V11 bleibt erhalten, nur reguläre Produktions-Zeitstempel werden aktualisiert. Nachweis in `verifier/runs/2026-11-30-v19-paper263-server.log`. CI, Release und Produktivnachweis folgen; die sichtbare Abnahme steht weiterhin aus.

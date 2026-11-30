@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.1-alpha.1 (Phase 2)
+## Aktueller Stand: 0.3.1-alpha.2 (Phase 2)
 
 Enthalten:
 
@@ -32,6 +32,13 @@ Enthalten:
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.3.1-alpha.2 (Paper-26.3-Hotfix)
+
+- **Betten ohne `Unsupported key`:** Der Loader prüft die tatsächlich vorhandenen Tile-Entity-Einträge über `LinearClipboard.getTileEntities()` und erzeugt für die Validierung keine Standarddaten über `getFullBlock()` mehr.
+- **Weiterhin sichere Fallbacks:** Gespeicherte Blockentity-Einträge und Entities sind verboten. Die vier leeren Standard-Bett-Tags aus dem Export wurden ohne Änderung der Betten entfernt. Die bereits ausgelieferte alpha.1-Datei wird nur mit exakt bekanntem Hash und unveränderter `blueprint.yml` mit Backup aktualisiert; Nutzeränderungen bleiben erhalten. Blöcke, Kosten, Katalog und Spielregeln bleiben unverändert.
+- **Korrekte JAR-Version:** Die Projektversion ist ausdrücklicher Input von `processResources`; `plugin.yml` kann bei einem Versionswechsel nicht mehr veraltet bleiben.
+- **Nachweise:** `verifier/v19/acceptance.md` trennt die 26.3-Reproduktion, Unit-Tests und echten Paper-Läufe von der weiterhin offenen sichtbaren Abnahme.
 
 ### Neuerungen in 0.3.1-alpha.1 (Schematic-Pilot)
 
