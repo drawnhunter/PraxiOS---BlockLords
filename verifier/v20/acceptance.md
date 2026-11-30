@@ -24,4 +24,16 @@ Zielversion: **0.3.1-alpha.3**. Diese kleine Runde behebt die drei UX-Beobachtun
 
 **Technischer Stand:** Java-21-Clean-Build in 6m 1s mit **165 Tests ohne Failure, Error oder Skip** bestanden; `git diff --check`, JAR-Version und Schematic-Ressourcen geprüft. JAR-SHA256: `ac8691761fd595d04dfd85627313308b4ff4c5cf8a1bae8639e40d586f5b2179`. Paper 1.21.11 und Paper 26.3 sind jeweils mit Rathaus 90°/99 Blöcken, Wohnhaus 270°/102 Blöcken, allen 250 Kontrollpositionen, 32 Sekunden ohne späte Ergebnisse, sauberem Shutdown und unveränderten V11-Fachdaten bestanden. Kein `Unsupported key`, kein unerwarteter Legacy-Fallback und keine neuen BlockLords-Fehler. Verworfene Infrastrukturversuche durch neue Chunks, falsche Konsolendekodierung und ein vorbereitendes `fill` sind in `DEVLOG.md` dokumentiert und zählen nicht als bestanden. Der bestandene 26.3-Lauf nutzt die etablierten v19-Positionen ohne `fill`.
 
-**CI und Produktivstand:** CI `46500776597` und Prerelease `v0.3.1-alpha.3` erfolgreich; Build, Dist, Download und Produktiv-JAR sind hashgleich. alpha.3 ist auf Paper 26.3/Java 25 aktiv, beide Piloten und Dörfer bleiben aktiv, TPS 20,1/20,1/20,1. Pre-/Post-Snapshots haben Integrität `ok`, keine Foreign-Key-Verletzung, Schema V11 und 40/41 Chunks. Vier reguläre Offline-Produktions-/Upkeep-Transaktionen wurden exakt mit Lager und Produktionssummen abgeglichen; alle übrigen Fachdaten bleiben unverändert. Nachweis in `verifier/runs/2026-11-30-v20-production.log`. Die sichtbare Abnahme erfolgt in einem neuen Bus-Thema; #240/#244 bleiben geschlossen.
+**CI und Produktivstand:** CI `46500776597` und Prerelease `v0.3.1-alpha.3` erfolgreich; Build, Dist, Download und Produktiv-JAR sind hashgleich. alpha.3 ist auf Paper 26.3/Java 25 aktiv, beide Piloten und Dörfer bleiben aktiv, TPS 20,1/20,1/20,1. Pre-/Post-Snapshots haben Integrität `ok`, keine Foreign-Key-Verletzung, Schema V11 und 40/41 Chunks. Vier reguläre Offline-Produktions-/Upkeep-Transaktionen wurden exakt mit Lager und Produktionssummen abgeglichen; alle übrigen Fachdaten bleiben unverändert. Nachweis in `verifier/runs/2026-11-30-v20-production.log`. Die sichtbare Abnahme wurde in **#245** erteilt; #240/#244 bleiben geschlossen.
+
+## Abnahmeergebnis
+
+**0.3.1-alpha.3 ist von Alexander im Java-Spiel abgenommen; #245 ist geschlossen.** Alexander meldet „Alles Sauber!“ und bewertet die wiederkehrenden Preview-Blöcke als „absolut perfekt“. Weitere Verbesserungen sind an dieser Stelle nicht erforderlich.
+
+- Zentriertes Drehen, Ablehnen, Bestätigen und weitreichende Tab-Vervollständigung sind sichtbar bestätigt. Nicht jeder Befehl wurde einzeln manuell getestet; die Optionsmatrix bleibt durch die direkten Tab-Callback-Tests abgedeckt.
+- Kurzzeitig verschwundene Geisterblöcke sind tatsächlich wieder erschienen.
+- Minenbaustelle #17 wurde mit `{HOLZ=16, STEIN=32, SMARAGD=4}` bestückt und mit 102 Blöcken in 754 ms als Mine #15 abgeschlossen. Die Kollisionsprüfung funktionierte.
+- Abschließende Konsole: alpha.3 aktiv, TPS 20,0/20,0/19,9, keine neuen BlockLords-Exceptions, kein `Unsupported key`, kein unerwarteter Fallback und keine späten FAWE-Ergebnisse.
+- Die einzelne POI-Meldung betraf den Schmiedetisch, den Alexander selbst an eine andere Stelle im Raum versetzt hat. Die provisorische Vorlage platziert ihn direkt vor der Eingangstür. Damit liegt kein Pluginfehler vor; für das spätere Schematic-Layout ist der freie Türweg notiert.
+
+Details stehen in `verifier/runs/2026-11-30-v20-acceptance.log`.

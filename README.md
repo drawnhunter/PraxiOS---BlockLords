@@ -39,7 +39,7 @@ Enthalten:
 - **Stabilere Geistervorschau:** Paper-`sendMultiBlockChange` bündelt die validierten Zielpositionen. Bei aktiver Vorschau und Spielerbewegung wird höchstens alle zehn Ticks erneut gesendet, ohne permanenten Scheduler, Datenbankzugriff oder Weltänderung.
 - **Tiefere Befehlsvervollständigung:** `/bl build`, `storage`, `workers`, `research` und berechtigte Admin-Unterbefehle schlagen ihre tatsächlich akzeptierten Aktionen, Bauplantypen und Ressourcen vor.
 - **Unverändert:** Schematic-Dateien, Kosten, Schutz, Claims, Parzellen und Schema V11. Keine neue Bibliothek oder Altversionsmigration. Die Integration weiterer eigener Gebäudemodelle bleibt ausdrücklich zurückgestellt.
-- **Prüfstand:** 165 Tests und Java-21-Clean-Build bestanden. Paper 1.21.11 und 26.3 bestehen jeweils beide Kontrollbauten mit 250 geprüften Positionen und unveränderten Fachdaten. CI `46500776597` und Prerelease `v0.3.1-alpha.3` sind erfolgreich; alpha.3 ist produktiv deployed und der Snapshot-Vergleich bestanden. Die sichtbare Java-Abnahme steht noch aus. Details in `verifier/v20/acceptance.md`.
+- **Prüfstand:** 165 Tests und Java-21-Clean-Build bestanden. Paper 1.21.11 und 26.3 bestehen jeweils beide Kontrollbauten mit 250 geprüften Positionen und unveränderten Fachdaten. CI `46500776597` und Prerelease `v0.3.1-alpha.3` sind erfolgreich; alpha.3 ist produktiv deployed und der Snapshot-Vergleich bestanden. Die sichtbare Java-Abnahme ist erteilt; **#245 ist geschlossen**. Details in `verifier/v20/acceptance.md`.
 
 ### Neuerungen in 0.3.1-alpha.2 (Paper-26.3-Hotfix)
 

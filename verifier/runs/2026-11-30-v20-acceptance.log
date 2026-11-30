@@ -1,0 +1,19 @@
+2026-11-30 — BlockLords 0.3.1-alpha.3 Live-Abnahme
+
+Alexander bestätigt die Runde mit **„Alles Sauber!“**. Die wiederkehrenden Preview-Blöcke bewertet er als **„absolut perfekt“**; weitere Verbesserungen sind an dieser Stelle nicht erforderlich.
+
+Tatsächlicher Java-Spieltest und Konsole:
+- Zentriertes Drehen ist im Spiel bestätigt. Ablehnen und Bestätigen funktionieren.
+- Die Tab-Vervollständigung funktioniert und reicht nach Alexanders Beobachtung weit in die Unterbefehle. Er hat ausdrücklich nicht jeden Befehl einzeln ausprobiert. Die vollständige Optionsmatrix und Adminrechte bleiben durch die direkten `BlockLordsCommandTest`-Aufrufe abgedeckt.
+- Kurzzeitig verschwundene Geisterblöcke sind wieder erschienen. Die gebündelten Mehrblockpakete und die begrenzte Auffrischung bei Bewegung sind damit auch sichtbar bestätigt.
+- Minenbaustelle #17 wurde bestätigt. `BUILD_STORAGE_FUNDING` buchte `{HOLZ=16, STEIN=32, SMARAGD=4}`. `PASTE-2f1e22cd` bei x=157, y=96, z=-45, Rotation 0: CHUNK_CHECK 2/2, 102 Blöcke, SUCCESS in 754 ms, `BUILDING_COMPLETED` Mine #15.
+- Die Kollisionsprüfung beanstandete vorhandene Blöcke vor der Bestätigung korrekt.
+- Abschließende Gegenprobe um 21:24 Uhr Serverzeit: ausschließlich 0.3.1-alpha.3 aktiv, TPS 20,0/20,0/19,9. Keine neuen BlockLords-Exceptions, kein `Unsupported key`, kein unerwarteter Legacy-Fallback und keine späten FAWE-Ergebnisse.
+
+Abgrenzung der POI-Meldung:
+- Nach dem Minenbau erschien einmalig `POI data mismatch: never registered at BlockPos{x=159, y=97, z=-44}`.
+- Die erwartete Schmiedetisch-Position war bei der Gegenprobe Luft; die Baustellenkiste blieb vorhanden.
+- Alexander hat anschließend bestätigt, dass er den Schmiedetisch selbst abgebaut und an eine andere Stelle im Raum gesetzt hat, weil die provisorische Vorlage ihn direkt vor der Eingangstür platziert. Die POI-Meldung und die Luftposition sind damit erklärt und kein BlockLords-Fehler.
+- Für das spätere finale Schematic-Layout ist notiert, dass der Arbeitsblock den Türweg nicht blockieren soll. Kein isolierter Folgetest und kein Hotfix in dieser Runde erforderlich.
+
+Ergebnis: 0.3.1-alpha.3 ist von Alexander im Java-Spiel abgenommen. #245 wurde mit dem tatsächlichen Umfang kommentiert und geschlossen. #240/#244 bleiben geschlossen. Weitere Schematics bleiben bis zu Alexanders ausdrücklicher Freigabe zurückgestellt; Bauhütte, Builder-NPC, Bauhammer und aktive Bau-Queue waren nicht Bestandteil dieser Runde.
