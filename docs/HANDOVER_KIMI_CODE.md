@@ -4,11 +4,11 @@
 **Von:** BLWB / Kimi, fortgeschrieben von Brix
 **Für:** Kimi Code (Brix), Alexander
 **Repo:** https://github.com/drawnhunter/PraxiOS---BlockLords
-**Aktueller Produktstand:** **0.3.1-alpha.1** (mit dokumentiertem Paper-26.3-Logfehler; Hotfix 0.3.1-alpha.2 in Verifikation)
-**Release-Commit:** `fc5c7e95596aa6ca60044184b69bc8b9bbd37484`
-**JAR-SHA256:** `7cad16a8e5a60afa67615a331c21cda951378cfe0a443eaa1d968d83a6f20aa7`
-**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/fc5c7e95596aa6ca60044184b69bc8b9bbd37484/dist/BlockLords-0.3.1-alpha.1.jar
-**Abnahme:** alpha.1 ist veröffentlicht und zunächst produktiv aktiv, erzeugt aber auf Paper 26.3 viermal `Unsupported key: minecraft:bed` und wird deshalb nicht als final abgenommen. 0.3.0-alpha.3 ist von Alexander bestätigt; **#240 bleibt geschlossen**. #235/#238/#239 bleiben geschlossen. Webkarte später separat, Bedrock mittelfristig zurückgestellt
+**Aktueller Produktstand:** **0.3.1-alpha.2**
+**Release-Commit:** `03b7679414ab181f1e4764bfe1acec6ed103dfd7`
+**JAR-SHA256:** `46d0b8f7598c747fce5998ff4a88306f6691474716960787a94a25e1d9e4288d`
+**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/03b7679414ab181f1e4764bfe1acec6ed103dfd7/dist/BlockLords-0.3.1-alpha.2.jar
+**Abnahme:** alpha.2 ist technisch verifiziert und produktiv deployed. Beide Piloten sind aktiv, die Wohnhaus-Migration mit Backup funktioniert, `Unsupported key` ist behoben; V11 und Fachdaten bleiben unverändert. Die sichtbare Java-Abnahme durch Alexander erfolgt im neuen Thema **#244**. 0.3.0-alpha.3 bleibt bestätigt; **#240 bleibt geschlossen**. #235/#238/#239 bleiben geschlossen. Webkarte später separat, Bedrock mittelfristig zurückgestellt
 
 ## 1. Zweck und Prioritäten
 
@@ -64,8 +64,10 @@ Die Herrschaftskampfregel ist bewusst nicht implementiert und darf nicht versehe
 | **0.3.0-alpha.1** | 49 Start-Chunks, Alt-Migration, manuelle Expansion und persönliche Parzellen mit V11 | `943e929` |
 | **0.3.0-alpha.2** | Rote Chunk-Außengrenzen, `/bl border` und weißer Chat-Fallback | `2fecc3d` |
 | **0.3.0-alpha.3** | Opt-in-Vollwand, höhere Dichte, Dorfinfo-Grenzbutton und Entfernung der Kistenkarte | `585e6d8` |
+| **0.3.1-alpha.1** | Schematic-Pilot für Rathaus und Wohnhaus; initial veröffentlicht, aber 26.3-NBT-Fehler | `fc5c7e9` |
+| **0.3.1-alpha.2** | Paper-26.3-Hotfix, gesicherte Wohnhaus-Migration und korrekte Versions Expansion | `03b7679` |
 
-Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.0-alpha.3.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
+Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.1-alpha.2.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
 
 ## 4. Aktuelle Architektur
 
@@ -199,7 +201,7 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.3.0-alpha.2** | Rote Chunk-Außengrenzen, persönlicher `/bl border`-Schalter und weißer Chat-Fallback; produktiv deployed und abgenommen |
 | **0.3.0-alpha.3** | Opt-in-Vollwand, höhere horizontale Dichte, Dorfinfo-Grenzbutton und Entfernung der Kistenkarte; produktiv deployed und abgenommen, #240 geschlossen |
 | **0.3.1-alpha.1** | Schematic-Pilot für Rathaus/Wohnhaus mit Metadaten, Herkunfts-/Inhaltsprüfsumme und gemeinsamem Katalog; veröffentlicht und zunächst produktiv aktiv, aber wegen des 26.3-NBT-Fehlers nicht final abgenommen |
-| **0.3.1-alpha.2** | Paper-26.3-Hotfix für Standard-Blockentity-Metadaten, gesicherte Wohnhaus-Ressourcenmigration und verlässliche Versions Expansion; in Verifikation |
+| **0.3.1-alpha.2** | Paper-26.3-Hotfix für Standard-Blockentity-Metadaten, gesicherte Wohnhaus-Ressourcenmigration und verlässliche Versions Expansion; produktiv deployed, sichtbare Abnahme in #244 offen |
 | **Danach** | Nächsten abgestimmten Schritt planen; weitere Schematics, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen; Webkarte später separat |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
@@ -238,7 +240,7 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 - Aktuelle Kriterien: `verifier/v19/acceptance.md`; `verifier/v1/` bis `verifier/v18/` bleiben historisch erhalten.
 - Build-/Testskript: `verifier/v19/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
-- 0.3.1-alpha.2 behebt den Paper-26.3-Fehler `Unsupported key: minecraft:bed` ohne Spieländerung. Der Clean Build besteht mit **159 Tests ohne Failure, Error oder Skip**, `plugin.yml` und Schematic-Ressourcen im Fat-JAR sind geprüft. JAR-SHA256: `46d0b8f7598c747fce5998ff4a88306f6691474716960787a94a25e1d9e4288d`. Die Ressourcenmigration erhält die alpha.1-Datei als Backup und lässt Nutzeränderungen unangetastet. Der 26.3-Start ist ohne `Unsupported key` erfolgreich; beide vollständigen Bauläufe mit je 1.125 Positionen sind bestanden. CI, Release und Produktivdeployment werden nach tatsächlichem Nachweis ergänzt.
+- 0.3.1-alpha.2 behebt den Paper-26.3-Fehler `Unsupported key: minecraft:bed` ohne Spieländerung. Der Clean Build besteht mit **159 Tests ohne Failure, Error oder Skip**, `plugin.yml` und Schematic-Ressourcen im Fat-JAR sind geprüft. JAR-SHA256: `46d0b8f7598c747fce5998ff4a88306f6691474716960787a94a25e1d9e4288d`. Die Ressourcenmigration erhält die alpha.1-Datei als Backup und lässt Nutzeränderungen unangetastet. Beide vollständigen Bauläufe mit je 1.125 Positionen sind bestanden. CI `46453134157` und Prerelease `v0.3.1-alpha.2` sind erfolgreich; Download-/Dist-/Produktiv-Hash stimmen überein. Produktiv sind beide Piloten und die Migration aktiv, ohne `Unsupported key` oder Legacy-Fallback; Post-Snapshot mit Integrität `ok`, V11 und 40/41 Chunks. Die sichtbare Abnahme erfolgt in **#244**.
 - 0.3.1-alpha.1 besteht den Java-21-Clean-Build mit **157 Tests ohne Failure, Error oder Skip**, `git diff --check` sowie Ressourcen-/Hashprüfungen. JAR-SHA256: `7cad16a8e5a60afa67615a331c21cda951378cfe0a443eaa1d968d83a6f20aa7`. Beide Piloten entsprechen exakt den bisherigen 99/102 Blockdaten; zehn Loader-Tests umfassen NBT, Entities, Metadaten, Papers Standard-Blockentity-Metadaten und negative Chunk-Rotationen. Echte Paper-Läufe belegen 1.000 reale Pilotpositionen plus 125 Legacy-Positionen mit Exitcode 0; V11 und Fachdaten bleiben erhalten. Auf Paper 26.3 traten vier `Unsupported key`-Fehler auf; alpha.1 wird deshalb nicht als final abgenommen und durch alpha.2 ersetzt.
 - 0.3.0-alpha.3 besteht gezielte Opt-in-, Config-, Claim- und echte Menü-Klicktests: initial aus, Vollwand-Defaults, Root ohne Karte/doppeltes Vermessen und dynamischer Grenzbutton in Dorf Infos. Java-21-Clean-Build in 1m 53s mit **147 Tests ohne Failure, Error oder Skip** und `git diff --check`; JAR-SHA256 `e1d4c8228e3506eb2c8ea60f035137f25579eb4bb224ffaa47f6602eeb73b704`. Der echte Paper-Lauf mit alter V11-Config ist erfolgreich: `/bl border` und `/bl claim` registriert, `/bl map` nur noch Hilfefallback ohne Kartenmenü, `PASTE-1e9de6a2` mit 99 Blöcken in 13945 ms, 32 Sekunden ohne spätes Ergebnis, Exitcode 0 und alle Pre-Tabellen zeilenidentisch. CI `46389562864`, Release-/Download-/Produktiv-Hash und das kontrollierte Produktivdeployment sind bestätigt; der Post-Snapshot hat Integrität `ok`, unveränderte Identitätsdaten und exakt 40/41 Chunks. Keine menschliche Vollwandsichtabnahme durch MockBukkit.
 - 0.3.0-alpha.2 besteht gezielte Geometrie-, Schalter-, Config- und Chat-Farbtests sowie den Java-21-Clean-Build in 2m 27s mit **147 Tests ohne Failure, Error oder Skip** und `git diff --check`. JAR-SHA256 `0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b`. Der echte Paper-Lauf mit alter V11-Config ist erfolgreich: `/bl border` registriert, `PASTE-3347bb1d` mit 99 Blöcken in 2684 ms, 32 Sekunden ohne spätes Ergebnis, TPS 20,0/20,0/20,0, Exitcode 0 und alle Pre-Tabellen zeilenidentisch. CI `46374682970`, Release-/Download-/Produktiv-Hash und das kontrollierte Produktivdeployment sind bestätigt; der Post-Snapshot hat Integrität `ok`, unveränderte Identitätsdaten und exakt 39/41 Chunks. MockBukkit ist keine menschliche Partikel- oder Chatsichtabnahme.
@@ -246,17 +248,18 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Live-Abnahme auf dem OnePlus
 
-Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v17/acceptance.md`:
+Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v19/acceptance.md`:
 
-1. Ohne Aktivierung an die Grenze gehen: Zunächst erscheinen keine Partikel.
-2. `/bl border` aktiviert die volle, dichtere rote Wand im Nahbereich; erneutes Ausführen blendet sie aus.
-3. Unter **Dorf Infos** auf **Dorfgrenze anzeigen** klicken: Derselbe Zustand und dynamischer Wechsel zu **Dorfgrenze ausblenden**.
-4. Kein internes 16×16-Gitter und keine doppelten Grenzen zwischen Dörfern; volle Welthöhe und horizontale Dichte prüfen.
-5. **Dorf vermessen** nur in Dorf Infos, kein Kartenmenü mehr; `/bl claim` und Expansion funktionieren weiterhin.
-6. Weiße Nachrichten und Dorf-/Rangfarben bleiben erhalten.
-7. TPS und Konsole während der aktivierten Vollwand ohne BlockLords-Exceptions oder auffällige Lastspitzen prüfen.
+1. **Rathaus und Wohnhaus** jeweils in **0°, 90°, 180° und 270°** platzieren; Erscheinungsbild und Kosten bleiben unverändert.
+2. Beide Türhälften und die Richtung jedes Eingangs prüfen; Türen öffnen und schließen normal.
+3. Beim Rathaus das **Lesepult**, beim Wohnhaus beide vollständigen **Betten** samt Kopf-/Fußteil und Ausrichtung prüfen.
+4. Eine Baustelle bestätigen: Die **Baustellenkiste** bleibt innen bei `(2,1,3)` in korrekter Rotation und überdeckt weder Tür, Bett noch Arbeitsblock.
+5. Material aus Inventar und Dorfvorrat einzahlen und abschließen. Kosten, Beiträge, Restmaterial, XP und Missionen bleiben unverändert.
+6. In der Nähe einer Chunk-Grenze und einer persönlichen Parzelle platzieren: Claim-Prüfung, Fremdbesitz, Parzellenschutz und Abbruchverhalten bleiben unverändert.
+7. Keine Live-Datei für den Fallbacktest editieren; dieser Pfad ist ausschließlich isoliert nachgewiesen.
+8. Konsole auf beide Piloten, **kein `Unsupported key`**, keinen unerwarteten Legacy-Fallback und keine späten FAWE-Ergebnisse prüfen.
 
-#230, #233, #234, **#235**, **#238**, **#239** und **#240** sind abgenommen und geschlossen. Alexander hat 0.3.0-alpha.3 mit **„Läuft alles, Stark!“** bestätigt; die vollständige Sichtabnahme wurde auch direkt im Chat geliefert. Eine Web-/Regionskarte wird später separat geplant und ist nicht Teil von alpha.3. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
+#230, #233, #234, **#235**, **#238**, **#239** und **#240** sind abgenommen und geschlossen. Die neue sichtbare Abnahme erfolgt in **#244** und wird zusätzlich direkt im Chat geliefert. Eine Web-/Regionskarte wird später separat geplant. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
 
 ## 10. Rollen- und Sicherheitsregeln
 
