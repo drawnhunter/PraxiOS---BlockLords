@@ -91,4 +91,30 @@ class BlockLordsConfigTest {
         yaml.set("immigration.wait-seconds", 1);
         assertThrows(IllegalArgumentException.class, () -> new BlockLordsConfig(yaml));
     }
+
+    @Test
+    void missingBorderSectionUsesDefaultsForExistingConfigs() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        yaml.set("chunks.borders", null);
+        BlockLordsConfig config = new BlockLordsConfig(yaml);
+        assertTrue(config.chunkBordersEnabled());
+        assertEquals(12, config.chunkBorderViewDistance());
+        assertEquals(10L, config.chunkBorderRefreshTicks());
+        assertEquals(600, config.chunkBorderMaxParticles());
+    }
+
+    @Test
+    void invalidBorderValuesAreRejected() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        yaml.set("chunks.borders.view-distance-blocks", 3);
+        assertThrows(IllegalArgumentException.class, () -> new BlockLordsConfig(yaml));
+        yaml.set("chunks.borders.view-distance-blocks", 12);
+        yaml.set("chunks.borders.refresh-ticks", 4);
+        assertThrows(IllegalArgumentException.class, () -> new BlockLordsConfig(yaml));
+        yaml.set("chunks.borders.refresh-ticks", 10);
+        yaml.set("chunks.borders.max-particles-per-player", 99);
+        assertThrows(IllegalArgumentException.class, () -> new BlockLordsConfig(yaml));
+    }
 }

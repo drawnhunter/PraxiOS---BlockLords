@@ -1,6 +1,7 @@
 package eu.praxios.blocklords;
 
 import eu.praxios.blocklords.command.BlockLordsCommand;
+import eu.praxios.blocklords.command.BorderCommand;
 import eu.praxios.blocklords.command.EconomyCommand;
 import eu.praxios.blocklords.command.ChatCommand;
 import eu.praxios.blocklords.command.ClaimCommand;
@@ -42,6 +43,7 @@ public final class BlockLords extends JavaPlugin {
     private LogService logs;
     private ResidentService residents;
     private PlacementModeService placement;
+    private ChunkBorderService chunkBorders;
 
     @Override
     public void onEnable() {
@@ -86,6 +88,7 @@ public final class BlockLords extends JavaPlugin {
                     villageRepository, villages, tasks, audit, this::settings);
             chunkClaims.migrateExisting();
             villages.loadInitial();
+            chunkBorders = new ChunkBorderService(this, villages, this::settings);
             MissionService missions = new MissionService(this::settings, missionRepository, villages, tasks, audit);
             GuideItemService guide = new GuideItemService(this);
             FoundingService founding = new FoundingService(this::settings, villageRepository, questRepository, villages, tasks, audit, guide);
@@ -140,14 +143,17 @@ public final class BlockLords extends JavaPlugin {
             ChatCommand chatCommand = new ChatCommand(chatPreferences, ui);
             ClaimCommand claimCommand = new ClaimCommand(chunkClaims, villages, ui);
             PlotCommand plotCommand = new PlotCommand(personalPlots, villages, ui);
+            BorderCommand borderCommand = new BorderCommand(chunkBorders, this::settings);
             BlockLordsCommand executor = new BlockLordsCommand(this, villages, founding, ui, protection, alt, audit,
-                    tasks, villageRepository, decay, economy, guide, memberCommand, chatCommand, claimCommand, plotCommand);
+                    tasks, villageRepository, decay, economy, guide, memberCommand, chatCommand, claimCommand, plotCommand,
+                    borderCommand);
             PluginCommand command = getCommand("blocklords");
             if (command == null) {
                 throw new IllegalStateException("Befehl 'blocklords' fehlt in plugin.yml");
             }
             command.setExecutor(executor);
             command.setTabCompleter(executor);
+            chunkBorders.start();
             decay.start();
             production.start();
             research.start();
@@ -166,6 +172,7 @@ public final class BlockLords extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (chunkBorders != null) chunkBorders.stop();
         if (decay != null) decay.stop();
         if (production != null) production.stop();
         if (immigration != null) immigration.stop();
@@ -194,6 +201,7 @@ public final class BlockLords extends JavaPlugin {
                 return false;
             }
             settings = candidate;
+            chunkBorders.start();
             decay.start();
             production.start();
             residents.start();

@@ -104,3 +104,10 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Prüfungen: V10→V11 ohne Schutzverlust, 49 Start-Chunks, Karte/Befehl, atomare Kosten, Kollisionen, Privatrechte, Abholfrist, Rejoin, Freigabe, FAWE-/Altbesitz-Schutz und Paper-Lauf.
 - Laufprotokoll: `verifier/runs/2026-11-29-v15-server.log`; 135 Tests ohne Failure/Error/Skip, echter V10-Snapshot mit exakt 39/41 MIGRATION-Chunks und zeilenidentisch erhaltenen V10-Fachtabellen, `PASTE-730359ca` mit 99 Blöcken in 9071 ms, 32 Sekunden ohne spätes Ergebnis und sauberer Shutdown mit Exitcode 0. Keine sichtbare Karten-/Parzellen-/Mehrspielerabnahme durch MockBukkit behauptet.
 - Produktivnachweis: `verifier/runs/2026-11-29-v15-production.log`; CI `46316012910` grün, Release-/Download-/Produktiv-Hash identisch, V10→V11 auf Paper 26.3/Java 25, exakt 80 Alt-Chunks, Integrität `ok`, Landherren/Mitglieder/Einladungen/Chat-Auswahl unverändert, TPS 20,0/20,0/20,0. Java-/Mehrspielerabnahme durch Alexander offen; Bedrock zurückgestellt.
+
+## v16 — 2026-11-30
+
+- Datei: `verifier/v16/acceptance.md`
+- Zweck: Nahe rote Chunk-Außengrenzen ohne Weltänderung oder internes Gitter, persönlicher `/bl border`-Schalter und weißer Chat-Fallback.
+- Prüfungen: negative Koordinaten, Außen-/Innenkanten, Sichtweite, Deduplikation, Entfernungssortierung, Partikelbudget, Config-Defaults, Schalter, Chat-Farben, vollständiger Build und Paper-/FAWE-Lauf. Sichtabnahme in #240 offen; Webkarte später separat, Bedrock zurückgestellt.
+- Laufprotokoll: `verifier/runs/2026-11-30-v16-server.log`; 147 Tests ohne Failure/Error/Skip, alter V11-Stand ohne Border-Config, `/bl border` registriert, `PASTE-3347bb1d` mit 99 Blöcken in 2684 ms, 32 Sekunden ohne spätes Ergebnis, TPS 20,0/20,0/20,0, sauberer Shutdown mit Exitcode 0 und alle Pre-Tabellen zeilenidentisch. Keine menschliche Partikel-/Chatsichtabnahme behauptet.

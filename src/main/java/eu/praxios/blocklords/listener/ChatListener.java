@@ -32,8 +32,12 @@ public final class ChatListener implements Listener {
     Component render(Player player, Component original) {
         if (!config.get().chatPrefixEnabled()) return original;
         return chat.context(player.getUniqueId())
-                .map(context -> prefix(context).append(original))
+                .map(context -> renderWithPrefix(context, original))
                 .orElse(original);
+    }
+
+    private Component renderWithPrefix(ChatPreferenceService.ChatContext context, Component original) {
+        return Component.empty().append(prefix(context)).append(original.colorIfAbsent(NamedTextColor.WHITE));
     }
 
     private Component prefix(ChatPreferenceService.ChatContext context) {

@@ -641,3 +641,23 @@
 - Auf Paper 26.3/Java 25 wird ausschließlich 0.3.0-alpha.1 geladen; V10→V11 migriert, Silberbrück Level 4 und Nebelbrück Level 2 aktiv. Neue und bisherige Befehle per echten RCON-Antworten registriert, TPS 20,0/20,0/20,0 und keine BlockLords-Exceptions. Details in `verifier/runs/2026-11-29-v15-production.log`.
 - Produktiver Post-Snapshot mit Integrität `ok`, Foreign Keys ohne Verletzung, V11 und exakt 39/41 MIGRATION-Chunks. Landherren, Dorfpositionen, Mitglieder, Einladungen und Chat-Auswahl unverändert; keine rückwirkenden Parzellen oder manuellen Claims durch den Agenten.
 - Die sichtbare Java-/Mehrspielerabnahme durch Alexander steht noch aus. Sie erhält ein separates Bus-Thema und die vollständige Checkliste direkt im Chat; #235/#238/#239 bleiben geschlossen, Bedrock zurückgestellt.
+
+
+## 2026-11-30 — 0.3.0-alpha.2, sichtbare Chunk-Grenzen und Chat-Farbfix
+
+### Implementiert
+
+- **Lokale rote Partikelgrenzen:** Nur äußere Dorf-Chunk-Kanten zu Wildnis oder anderen Dörfern erscheinen als drei niedrige Lagen roter `DUST`-Partikel. Keine internen 16×16-Gitterlinien, keine doppelten Kanten zwischen Dörfern und keine Weltänderung.
+- **Begrenzte Main-Thread-Anzeige:** Standardmäßig zwölf Blöcke horizontale Sichtweite, Aktualisierung alle zehn Ticks und höchstens 600 Partikel pro Spieler und Aktualisierung. Ausschließlich Cache-Lookups, keine Datenbank-, Block-, Höhen- oder Chunk-Ladevorgänge. Nächstgelegene Segmente haben Vorrang.
+- **Persönlicher Schalter:** `/bl border` blendet die Anzeige für den Spieler bis zum erneuten Umschalten oder Serverneustart aus/ein. Hilfe, Tab-Vervollständigung, Reload und kontrollierter Shutdown sind ergänzt. Alte Configs erhalten sichere Defaults; keine neue Migration.
+- **Chat bleibt lesbar:** Ein neutraler äußerer Component-Container verhindert die Vererbung des dunkelgrauen Prefix-Stils. Ungefärbte Nachrichten erhalten Weiß als Fallback, ausdrücklich vergebene Renderer-Farben bleiben erhalten.
+- **Bewusste Trennung:** Kistenkarte und Parzellenregeln bleiben unverändert. Eine Webkarte für Dörfer und Regionen wird als späteres separates Plugin-/Webprojekt vorgesehen, nicht als vorhandene Funktion dieser Version.
+
+### Verifikation
+
+- Gezielte Tests für äußere/interne Kanten, negative Koordinaten, Sichtweitenfilter, Deduplikation zwischen Dörfern und Entfernungssortierung erfolgreich.
+- Befehls-/Service-Tests für persönlichen Schalter, globale Deaktivierung und Spielerzwang sowie Config-Defaults/-Grenzen erfolgreich.
+- Chat-Regressionen prüfen weißen Fallback und erhaltene explizite Renderer-Farben. Keine menschliche Partikel- oder Chatsichtabnahme wird daraus abgeleitet.
+- Vollständiger Java-21-Clean-Build erfolgreich in 2m 27s: **147 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b`; Build, `dist/` und isoliertes Testserver-JAR sind hashgleich.
+- Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit V11 und alter Config ohne `chunks.borders`: alpha.2 aktiviert, `/bl border` und bisherige Befehle registriert, keine neue Migration. Selftest `PASTE-3347bb1d` mit **99 Blöcken in 2684 ms**, danach 32 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler; TPS 20,0/20,0/20,0 und sauberer Shutdown mit Exitcode 0. Post-Snapshot Integrität `ok`, Foreign Keys ohne Verletzung und alle Pre-Tabellen zeilenidentisch. Details in `verifier/runs/2026-11-30-v16-server.log`.
+- Release und Produktivdeployment werden nach tatsächlichem Abschluss ergänzt. Die Sichtabnahme erhält `verifier/v16/`, Bus #240 und eine Checkliste direkt im Chat.

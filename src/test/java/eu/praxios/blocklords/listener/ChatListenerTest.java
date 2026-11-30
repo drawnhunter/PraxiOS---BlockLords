@@ -99,6 +99,17 @@ class ChatListenerTest {
     }
 
     @Test
+    void uncoloredMessageUsesWhiteWithoutOverridingExplicitRendererColors() {
+        Component rendered = listener.render(citizen, Component.text("Hallo"));
+        assertNull(rendered.color());
+        assertEquals(net.kyori.adventure.text.format.NamedTextColor.WHITE, rendered.children().get(1).color());
+
+        Component red = Component.text("Rot", net.kyori.adventure.text.format.NamedTextColor.RED);
+        Component renderedRed = listener.render(citizen, red);
+        assertEquals(net.kyori.adventure.text.format.NamedTextColor.RED, renderedRed.children().get(1).color());
+    }
+
+    @Test
     void roleUsesCurrentCacheAndMovementDoesNotSelectAnotherVillage() throws Exception {
         setRole(Role.GEFOLGSMANN);
         villages.loadInitial();

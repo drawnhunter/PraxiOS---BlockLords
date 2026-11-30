@@ -95,7 +95,7 @@ Das Gründungspaket deckt das erste Rathaus ab. Dadurch entsteht nach dem Claim 
 
 ### 5.1 Claim-Region
 
-Die BlockLords-Region besteht aus gespeicherten Chunks mit voller Höhe. Beim Start beansprucht die registrierte Glocke ein 7×7-Chunk-Quadrat (49 Chunks, 112×112 Blöcke). Das ist keine Behauptung über eine natürliche Vanilla-Dorfgrenze. Beim Betreten wird der Dorfname kurz angezeigt; auf Wunsch zeigen Partikel die Grenze.
+Die BlockLords-Region besteht aus gespeicherten Chunks mit voller Höhe. Beim Start beansprucht die registrierte Glocke ein 7×7-Chunk-Quadrat (49 Chunks, 112×112 Blöcke). Das ist keine Behauptung über eine natürliche Vanilla-Dorfgrenze. Beim Betreten wird der Dorfname kurz angezeigt. Rote Partikel zeigen standardmäßig nur nahe Außengrenzen in einem lokalen Wandabschnitt, ohne Weltänderung oder interne Chunk-Gitter; `/bl border` blendet sie persönlich aus oder wieder ein. Eine umfassende Web-/Regionskarte für alle Dörfer bleibt ein späteres, separates Plugin-/Webprojekt.
 
 Der Landherr erweitert das Dorf bewusst per Chunk-Karte oder Befehl, nur über eine orthogonale Verbindung und nach Bestätigung. Level steuern das wachsende Limit bis zu einem hohen Endwert; zusätzliche Chunks kosten stufenweise steigende Smaragde aus dem Dorfvorrat. Kein einzelner Block und kein automatisch fertiges Gebäude claimt ohne diese Aktion. Erkundungsquests, nahe Gründungen und Türme sind als spätere Chunk-Punktquellen vorgesehen, aber noch keine fertige Mechanik.
 

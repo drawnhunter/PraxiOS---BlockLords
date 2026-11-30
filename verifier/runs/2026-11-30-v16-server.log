@@ -1,0 +1,24 @@
+2026-11-30 — BlockLords 0.3.0-alpha.2 echter Paper-/FAWE-Lauf
+
+Build: Java 21, `./gradlew clean build --no-daemon --console=plain`, BUILD SUCCESSFUL in 2m 27s; `git diff --check` bestanden.
+Testsuite: 147 Tests, 0 Failures, 0 Errors, 0 Skipped. Enthalten sind äußere/interne Kanten, negative Koordinaten, Sichtweitenfilter, Deduplikation, Entfernungssortierung, Border-Schalter, Config-Defaults/-Grenzen und Chat-Farben.
+JAR-SHA256: 0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b. build/libs, dist und lokales Testserver-JAR sind hashgleich.
+
+Server: Paper 1.21.11 Build 132, Java 21.0.13.1, FAWE 2.16.3+44adc13.
+Ausgangszustand: verifizierter lokaler V11-Postsnapshot von alpha.1 mit zwei Dörfern und exakt 39/41 Alt-Chunks. Die bestehende Config enthält noch keinen `chunks.borders`-Abschnitt; die neue Anzeige muss daher mit Defaults funktionieren.
+BlockLords 0.3.0-alpha.2 aktiviert, Start 55,235 s. Keine neue Migration, kein Pluginfehler und keine unerwartete BlockLords-Warnung.
+
+Echte Konsolenaufrufe über Server-stdin:
+- `bl admin list` → #1 Silberbrück Level 4 ACTIVE, #2 Nebelbrück Level 2 ACTIVE.
+- `bl border` → registriert; ohne Spieler verständlich abgelehnt.
+- `bl claim`, `bl map`, `bl plot`, `bl chat`, `bl members`, `bl production` → registriert; ohne Spieler verständlich abgelehnt.
+- `forceload add 0 0` und `bl admin selftest RATHAUS 0 230 0` → echter FAWE-Baupfad.
+- `tps` → 20,0/20,0/20,0.
+
+FAWE: PASTE-3347bb1d, CHUNK_CHECK 1/1, QUEUED 99 Blöcke, FLUSH_DONE, SUCCESS mit 99 Blöcken in 2684 ms.
+Nach SUCCESS 32 Sekunden gewartet: kein LATE_FAILURE_IGNORED, kein LATE_SUCCESS_IGNORED und kein BlockLords-Fehler.
+Shutdown per `stop`: BlockLords und FAWE deaktiviert, alle Dimensionen gespeichert, Java-Prozess Exitcode 0.
+
+Postsnapshot `blocklords-v0302-post.db`: Integrität ok, Foreign-Key-Prüfung leer, Schema V11 und exakt 39/41 Chunks. Sämtliche Tabellen sind gegenüber dem V11-Pre-Snapshot zeilenidentisch; keine Spielaktion oder Datenveränderung durch die Grenzanzeige.
+
+Keine menschliche Partikel- oder Chatsichtabnahme wird durch MockBukkit oder diesen Konsolenlauf behauptet. Diese erfolgt manuell nach dem Produktivdeployment. Kistenkarte und Parzellen bleiben unverändert; die Webkarte ist ein späteres separates Projekt.

@@ -56,6 +56,10 @@ public final class BlockLordsConfig {
     private final boolean chatPrefixEnabled;
     private final int initialChunkRadius;
     private final List<ChunkStage> chunkStages;
+    private final boolean chunkBordersEnabled;
+    private final int chunkBorderViewDistance;
+    private final long chunkBorderRefreshTicks;
+    private final int chunkBorderMaxParticles;
     private final boolean plotsEnabled;
     private final int maxPersonalPerVillage;
     private final long formerAccessMillis;
@@ -89,6 +93,10 @@ public final class BlockLordsConfig {
         chatPrefixEnabled = config.getBoolean("chat.prefix-enabled", true);
         initialChunkRadius = positiveOrDefault(config, "chunks.initial-radius-chunks", 1, 7, 3);
         chunkStages = readChunkStages(config);
+        chunkBordersEnabled = config.getBoolean("chunks.borders.enabled", true);
+        chunkBorderViewDistance = positiveOrDefault(config, "chunks.borders.view-distance-blocks", 4, 24, 12);
+        chunkBorderRefreshTicks = positiveOrDefault(config, "chunks.borders.refresh-ticks", 5, 40, 10);
+        chunkBorderMaxParticles = positiveOrDefault(config, "chunks.borders.max-particles-per-player", 100, 2000, 600);
         plotsEnabled = config.getBoolean("plots.enabled", true);
         maxPersonalPerVillage = positiveOrDefault(config, "plots.max-per-player-per-village", 1, 100, 1);
         formerAccessMillis = positiveOrDefault(config, "plots.former-access-days", 1, 365, 7) * 86_400_000L;
@@ -248,6 +256,10 @@ public final class BlockLordsConfig {
     public boolean chatPrefixEnabled() { return chatPrefixEnabled; }
     public int initialChunkRadius() { return initialChunkRadius; }
     public List<ChunkStage> chunkStages() { return chunkStages; }
+    public boolean chunkBordersEnabled() { return chunkBordersEnabled; }
+    public int chunkBorderViewDistance() { return chunkBorderViewDistance; }
+    public long chunkBorderRefreshTicks() { return chunkBorderRefreshTicks; }
+    public int chunkBorderMaxParticles() { return chunkBorderMaxParticles; }
     public boolean plotsEnabled() { return plotsEnabled; }
     public int maxPersonalPerVillage() { return maxPersonalPerVillage; }
     public long formerAccessMillis() { return formerAccessMillis; }

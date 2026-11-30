@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.0-alpha.1 (Phase 2)
+## Aktueller Stand: 0.3.0-alpha.2 (Phase 2)
 
 Enthalten:
 
@@ -32,6 +32,14 @@ Enthalten:
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.3.0-alpha.2 (sichtbare Grenzen und Chat-Farbfix)
+
+- **Rote Außengrenzen:** Nahe Dorf-Chunk-Ränder erscheinen abschnittsweise als lokale `DUST`-Partikelwand. Keine echten Blöcke, keine internen Gitterlinien und keine doppelten Grenzen zwischen Dörfern.
+- **Begrenzt und cachebasiert:** Standardmäßig zwölf Blöcke Sichtweite, zehn Ticks Aktualisierung und 600 Partikel pro Spieler/Aktualisierung. Keine DB-, Block-, Höhen- oder Chunk-Ladevorgänge; nächstgelegene Segmente haben Vorrang.
+- **`/bl border`:** Persönliches Aus-/Einblenden bis zum erneuten Umschalten oder Serverneustart. Globale Aktivierung, Sichtweite, Intervall und Partikelbudget sind konfigurierbar; alte Configs erhalten Defaults und Schema V11 bleibt unverändert.
+- **Lesbarer Chat:** Ungefärbte Nachrichten erhalten Weiß statt der dunkelgrauen Prefix-Farbe; explizite Renderer-Farben bleiben erhalten.
+- **Keine Kartenänderung:** Kistenraster und Parzellen bleiben unverändert. Eine Web-/Regionskarte für alle Dörfer ist ein späteres separates Plugin-/Webprojekt; keine Bedrock-Sichtabnahme.
 
 ### Neuerungen in 0.3.0-alpha.1 (Chunk-Claims und Parzellen)
 
@@ -225,8 +233,8 @@ gradlew.bat build
 
 Ergebnisse in `build/libs/`:
 
-- `BlockLords-0.3.0-alpha.1.jar` — **deploybares Fat-JAR**, diese Datei verwenden
-- `BlockLords-0.3.0-alpha.1-thin.jar` — nur für Analyse/Entwicklung, enthält keinen SQLite-Treiber
+- `BlockLords-0.3.0-alpha.2.jar` — **deploybares Fat-JAR**, diese Datei verwenden
+- `BlockLords-0.3.0-alpha.2-thin.jar` — nur für Analyse/Entwicklung, enthält keinen SQLite-Treiber
 
 Tests ausführen:
 
@@ -236,9 +244,9 @@ Tests ausführen:
 
 ## Installation auf dem Testserver
 
-1. Release-JAR nach `plugins/BlockLords-0.3.0-alpha.1.jar` kopieren.
+1. Release-JAR nach `plugins/BlockLords-0.3.0-alpha.2.jar` kopieren.
 2. Server vollständig stoppen und wieder starten.
-3. Log prüfen: `BlockLords 0.3.0-alpha.1 aktiviert: Phase 2 ...` sowie die Migration `V11__chunk_claims.sql`.
+3. Log prüfen: `BlockLords 0.3.0-alpha.2 aktiviert: Phase 2 ...`; Schema V11 bleibt ohne neue Migration erhalten.
 4. Daten und Migrationen liegen unter `plugins/BlockLords/`.
 5. Vor manuellen Eingriffen `/bl admin backup` ausführen. Backups liegen unter `plugins/BlockLords/backups/`.
 
@@ -289,6 +297,7 @@ Entwicklung, Veröffentlichung, Deployment und Konsolenauswertung erfolgen über
 | `/bl found <Name>` | Dorf an der anvisierten Glocke gründen |
 | `/bl claim [confirm]` | Aktuellen angrenzenden Chunk nach Vorschau bestätigt beanspruchen |
 | `/bl map` | 7×7-Chunk-Karte mit Claim-Vorschau und Bestätigung öffnen |
+| `/bl border` | Nahe rote Chunk-Außengrenzen persönlich ein-/ausblenden |
 | `/bl plot` | Eigene beziehungsweise verwaltbare persönliche Parzellen öffnen |
 | `/bl plot list` | Als Landherr die Parzellenverwaltung öffnen |
 | `/bl plot assign <Spieler> [confirm]` | Aktuellen freien Claim-Chunk nach Bestätigung zuweisen |
