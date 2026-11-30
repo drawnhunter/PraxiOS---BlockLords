@@ -1,6 +1,6 @@
 # Verifier v17 — Opt-in-Vollwand und Dorfinfo-Bedienung
 
-Zielversion: **0.3.0-alpha.3**, nach Alexanders Sichtfeedback zu alpha.2. v16 bleibt historisch unverändert; Bus #240 bleibt offen.
+Zielversion: **0.3.0-alpha.3**, nach Alexanders Sichtfeedback zu alpha.2. v16 bleibt historisch unverändert; Bus #240 wurde mit der Abnahme geschlossen.
 
 ## Automatisierte Kriterien
 
@@ -28,4 +28,4 @@ Zielversion: **0.3.0-alpha.3**, nach Alexanders Sichtfeedback zu alpha.2. v16 bl
 6. Nach bestätigter Expansion folgt die Außenwand dem neuen Rand. Anzeige und Button claimen nichts und buchen keine Smaragde.
 7. Normale Chatnachrichten bleiben weiß; Dorf-/Rangfarben bleiben erhalten. TPS und Konsole während der aktivierten Vollwand auf Fehler oder auffällige Lastspitzen prüfen.
 
-Das Bus-Thema #240 bleibt bis zu Alexanders Bestätigung offen. Die Sichtabnahme wird zusätzlich direkt im Chat geliefert. Bedrock bleibt zurückgestellt.
+Das Bus-Thema #240 wurde mit Alexanders Bestätigung **„Läuft alles, Stark!“** geschlossen. Die Sichtabnahme wurde zusätzlich direkt im Chat geliefert. Bedrock bleibt zurückgestellt.

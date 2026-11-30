@@ -1,0 +1,7 @@
+2026-11-30 — BlockLords 0.3.0-alpha.3 Live-Abnahme
+
+Alexander hat die Version nach den bereitgestellten Sichtprüfungen mit **„Läuft alles, Stark!“** bestätigt.
+
+Damit sind die Opt-in-Vollwand, höhere horizontale Partikeldichte, dynamische Dorfinfo-Bedienung, entfernte Kistenkarte und weiße Chatdarstellung abgenommen. Die pauschale Bestätigung wird nicht künstlich in unbelegte Einzelnachweise aufgeteilt.
+
+Technische Nachweise bleiben in `2026-11-30-v17-server.log` und `2026-11-30-v17-production.log` dokumentiert. #240 wurde mit Alexanders Bestätigung kommentiert und geschlossen. #235/#238/#239 bleiben geschlossen. Webkarte später separat; Bedrock bleibt zurückgestellt.
