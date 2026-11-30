@@ -1,0 +1,28 @@
+2026-11-30 — BlockLords 0.3.1-alpha.3 Produktivnachweis (ohne Zugangsdaten)
+
+Code-Commit: 687f3888686acfd94d18f56d56883433de950457
+GitHub-CI: 46500776597, success auf exakt diesem Commit.
+Prerelease: v0.3.1-alpha.3; Tag und Release zeigen auf denselben Commit.
+SHA256 von Build, dist, öffentlichem Download und Produktiv-JAR: ac8691761fd595d04dfd85627313308b4ff4c5cf8a1bae8639e40d586f5b2179
+
+Vor Deployment:
+- Frische Live-Snapshots per JDBC VACUUM INTO, lokal geprüft: Integrität ok, zwei Dörfer und Schema V11.
+- alpha.2-JAR und Config separat gesichert; alpha.2-SHA256 46d0b8f7598c747fce5998ff4a88306f6691474716960787a94a25e1d9e4288d.
+- Upload als BlockLords.jar.uploading; Remote-SHA256 vor dem Dateiwechsel exakt ac8691761fd595d04dfd85627313308b4ff4c5cf8a1bae8639e40d586f5b2179.
+- alpha.2 als BlockLords-0.3.1-alpha.2.jar.bak-20261130-v0313 deaktiviert erhalten; kontrollierter Neustart nach Ingame-Ankündigung.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.3.1-alpha.3 wird geladen; Aktivierung auf Paper 26.3/Java 25 mit zwei Dörfern.
+- Startlog bestätigt Schematic-Blaupause RATHAUS mit 99 und WOHNHAUS mit 102 Blöcken.
+- Kein `Unsupported key`, kein Legacy-Fallback und keine neue SQL-Migration.
+- Version, Dörfer und TPS per echten RCON-Antworten geprüft; keine Testaktion mit Live-Spielerdaten.
+- TPS from last 1m, 5m, 15m: 20.1, 20.1, 20.1
+- Produktiver Post-Snapshot: Integrität ok, Foreign-Key-Prüfung leer und Schema V11.
+- Landherren, Dorfpositionen, Mitglieder, Einladungen, Chat-Auswahl, Claim-Chunks, Parzellen und übrige Fachdaten sind unverändert.
+- Reguläre Produktions-Zeitstempel und dazu exakt passende Ertrags-/Verbrauchsbuchungen sind zugelassen. Geprüft wurden 4 neue PRODUCTION/WORKER_UPKEEP-Transaktionen ohne Spieleraktion; Nettobewegungen: {'Dorf 1 / NAHRUNG': 5, 'Dorf 1 / STEIN': 3, 'Dorf 1 / WEIZEN': 12}. Alle übrigen Werte und Fachdaten sind identisch.
+- Keine Bau-, Mitglieder-, Chat-Auswahl-, Parzellen- oder Claim-Testaktionen mit Live-Daten durch den Agenten. Keine sichtbare Abnahme durch RCON behauptet.
+
+Dörfer: [(1, 'Silberbrück', 4, 'ACTIVE'), (2, 'Nebelbrück', 2, 'ACTIVE')]
+Chunks: [(1, 40), (2, 41)]
+
+Die sichtbare Java-Abnahme durch Alexander erfolgt in einem neuen BlockLords-Thema und wird zusätzlich direkt im Chat geliefert. #240/#244 bleiben geschlossen; neue Schematics sind bis zu Alexanders ausdrücklicher Freigabe zurückgestellt, Bedrock ebenfalls.

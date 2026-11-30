@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.1-alpha.2 (Phase 2)
+## Aktueller Stand: 0.3.1-alpha.3 (Phase 2)
 
 Enthalten:
 
@@ -39,7 +39,7 @@ Enthalten:
 - **Stabilere Geistervorschau:** Paper-`sendMultiBlockChange` bündelt die validierten Zielpositionen. Bei aktiver Vorschau und Spielerbewegung wird höchstens alle zehn Ticks erneut gesendet, ohne permanenten Scheduler, Datenbankzugriff oder Weltänderung.
 - **Tiefere Befehlsvervollständigung:** `/bl build`, `storage`, `workers`, `research` und berechtigte Admin-Unterbefehle schlagen ihre tatsächlich akzeptierten Aktionen, Bauplantypen und Ressourcen vor.
 - **Unverändert:** Schematic-Dateien, Kosten, Schutz, Claims, Parzellen und Schema V11. Keine neue Bibliothek oder Altversionsmigration. Die Integration weiterer eigener Gebäudemodelle bleibt ausdrücklich zurückgestellt.
-- **Prüfstand:** 165 Tests und Java-21-Clean-Build bestanden. Paper 1.21.11 und 26.3 bestehen jeweils beide Kontrollbauten mit 250 geprüften Positionen und unveränderten Fachdaten. CI, Release, Deployment und sichtbare Abnahme werden separat nachgewiesen. Details in `verifier/v20/acceptance.md`.
+- **Prüfstand:** 165 Tests und Java-21-Clean-Build bestanden. Paper 1.21.11 und 26.3 bestehen jeweils beide Kontrollbauten mit 250 geprüften Positionen und unveränderten Fachdaten. CI `46500776597` und Prerelease `v0.3.1-alpha.3` sind erfolgreich; alpha.3 ist produktiv deployed und der Snapshot-Vergleich bestanden. Die sichtbare Java-Abnahme steht noch aus. Details in `verifier/v20/acceptance.md`.
 
 ### Neuerungen in 0.3.1-alpha.2 (Paper-26.3-Hotfix)
 
