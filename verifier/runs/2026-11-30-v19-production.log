@@ -27,4 +27,4 @@ Chunks: [(1, 40), (2, 41)]
 
 Zusätzliche SSH-Gegenprobe: Produktiv-JAR weiterhin SHA256 46d0b8f7…4288d; aktive Wohnhaus-Datei 100b2c2d…82eb, Original-Backup 6e72dd96…da9f9. `version BlockLords` bestätigt alpha.2, TPS 20,0/20,0/20,0.
 
-Die sichtbare Java-Abnahme durch Alexander erfolgt im neuen Thema **#244** und wird zusätzlich direkt im Chat geliefert. #240 bleibt geschlossen; Webkarte später separat, Bedrock zurückgestellt.
+Die sichtbare Java-Abnahme wurde in **#244** und direkt im Chat durchgeführt. Alexander hat Rathaus und Wohnhaus erfolgreich gebaut und die Runde bestätigt; #244 ist geschlossen. Der genaue manuelle und automatisierte Nachweisumfang steht in 2026-11-30-v19-acceptance.log. #240 bleibt geschlossen; Webkarte später separat, Bedrock zurückgestellt.

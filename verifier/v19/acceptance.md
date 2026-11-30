@@ -26,4 +26,16 @@ Zielversion: **0.3.1-alpha.2**. Der Schematic-Pilot aus v18 bleibt unverändert.
 7. Keine Live-Datei für den Fallbacktest editieren. Dieser Pfad ist ausschließlich in der isolierten Testumgebung nachgewiesen.
 8. Konsole auf beide aktivierten Piloten, **kein `Unsupported key`**, keinen unerwarteten Legacy-Fallback und keine späten FAWE-Ergebnisse prüfen.
 
-**Technischer Stand:** alpha.1-Fehler auf Paper 26.3 reproduziert; 159 Tests und Clean Build bestanden. Beide vollständigen Bauläufe bestehen mit je 1.125 geprüften Positionen und sauberem Shutdown: Paper 1.21.11 (`verifier/runs/2026-11-30-v19-paper121-server.log`) und Paper 26.3 (`verifier/runs/2026-11-30-v19-paper263-server.log`). Kein `Unsupported key`, V11 und Fachdaten bleiben erhalten. CI `46453134157` und Prerelease `v0.3.1-alpha.2` erfolgreich, Build-/Dist-/Download-/Produktiv-Hash identisch. alpha.2 ist produktiv aktiv; Migration und Backup bestätigt, Integrität `ok`, 40/41 Chunks und keine neue SQL-Migration. Details in `verifier/runs/2026-11-30-v19-production.log`. Die sichtbare Abnahme erfolgt im neuen Thema **#244**; #240 bleibt geschlossen.
+**Technischer Stand:** alpha.1-Fehler auf Paper 26.3 reproduziert; 159 Tests und Clean Build bestanden. Beide vollständigen Bauläufe bestehen mit je 1.125 geprüften Positionen und sauberem Shutdown: Paper 1.21.11 (`verifier/runs/2026-11-30-v19-paper121-server.log`) und Paper 26.3 (`verifier/runs/2026-11-30-v19-paper263-server.log`). Kein `Unsupported key`, V11 und Fachdaten bleiben erhalten. CI `46453134157` und Prerelease `v0.3.1-alpha.2` erfolgreich, Build-/Dist-/Download-/Produktiv-Hash identisch. alpha.2 ist produktiv aktiv; Migration und Backup bestätigt, Integrität `ok`, 40/41 Chunks und keine neue SQL-Migration. Details in `verifier/runs/2026-11-30-v19-production.log`.
+
+## Abnahmeergebnis
+
+**0.3.1-alpha.2 ist von Alexander im Java-Spiel abgenommen; #244 ist geschlossen.** Alexander bestätigt den fertigen Wohnhaus-Bau und den Abschluss der Runde ausdrücklich mit „dann sind wir durch“. #240 bleibt geschlossen.
+
+- Rathaus live in 180°: Baustelle #13, `{HOLZ=32, STEIN=16}`, `PASTE-b24ec653` mit 99 Blöcken in 799 ms und `BUILDING_COMPLETED`. Alexander bestätigt Erscheinungsbild, Vorrat, Kiste und funktionierende Tür.
+- Wohnhaus live in 0°: Baustelle #14, `{HOLZ=32, STEIN=16}`, `PASTE-e59caf1d` mit 102 Blöcken in 203 ms und `BUILDING_COMPLETED`. Alexander bestätigt den fertigen Bau und die abgeschlossene Runde.
+- Die übrigen Rotationen wurden auf Alexanders ausdrückliche Entscheidung nicht noch einmal manuell gebaut. Alle vier Rotationen beider Piloten und der kontrollierte Fallback bleiben durch die beiden automatisierten Paper-Läufe belegt. Nicht separat live ausgeführte Listenpunkte werden nicht als einzelne manuelle Nachweise ausgegeben.
+- Abschließende Konsole: ausschließlich alpha.2 aktiv, TPS 20,0/20,0/20,0, kein `Unsupported key`, kein unerwarteter Legacy-Fallback, keine neuen BlockLords-Exceptions und keine späten FAWE-Ergebnisse.
+- Separat für eine spätere UX-Planung notiert: Drehung um den sichtbaren Gebäudemittelpunkt, kurzzeitig fehlende clientseitige Preview-Blöcke beim Verschieben und tiefere Tab-Vervollständigung ab dem zweiten Befehlswort. Alexander bestätigt die beiden Preview-Punkte als nicht blockierende Komfortverbesserungen; die Tab-Beobachtung ist die letzte Anmerkung dieser ansonsten abgeschlossenen Runde.
+
+Details und zeitliche Einordnung stehen in `verifier/runs/2026-11-30-v19-acceptance.log`.

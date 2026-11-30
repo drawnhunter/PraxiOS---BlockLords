@@ -38,14 +38,14 @@ Enthalten:
 - **Betten ohne `Unsupported key`:** Der Loader prüft die tatsächlich vorhandenen Tile-Entity-Einträge über `LinearClipboard.getTileEntities()` und erzeugt für die Validierung keine Standarddaten über `getFullBlock()` mehr.
 - **Weiterhin sichere Fallbacks:** Gespeicherte Blockentity-Einträge und Entities sind verboten. Die vier leeren Standard-Bett-Tags aus dem Export wurden ohne Änderung der Betten entfernt. Die bereits ausgelieferte alpha.1-Datei wird nur mit exakt bekanntem Hash und unveränderter `blueprint.yml` mit Backup aktualisiert; Nutzeränderungen bleiben erhalten. Blöcke, Kosten, Katalog und Spielregeln bleiben unverändert.
 - **Korrekte JAR-Version:** Die Projektversion ist ausdrücklicher Input von `processResources`; `plugin.yml` kann bei einem Versionswechsel nicht mehr veraltet bleiben.
-- **Nachweise:** `verifier/v19/acceptance.md` trennt die 26.3-Reproduktion, Unit-Tests und echten Paper-Läufe von der weiterhin offenen sichtbaren Abnahme.
+- **Nachweise und Abnahme:** `verifier/v19/acceptance.md` trennt die 26.3-Reproduktion, Unit-Tests und echten Paper-Läufe von Alexanders sichtbarer Abnahme. alpha.2 ist produktiv deployed und live abgenommen; **#244 ist geschlossen**.
 
 ### Neuerungen in 0.3.1-alpha.1 (Schematic-Pilot)
 
 - **Rathaus und Wohnhaus als echte Schematics:** `main.schem`, `blueprint.yml` und `source.yml` ersetzen nur für diese beiden Piloten den direkten Programmplan. Alle **99 beziehungsweise 102 Blöcke** einschließlich Türen, Betten und Lesepult entsprechen dem bisherigen Stand.
 - **Validierung und Herkunft:** Metadaten, Kosten, Blockzahl, Blockzustände sowie Herkunfts- und Inhaltsprüfsumme werden geprüft. Entities und Tile-Entity-/Inventardaten sind nicht erlaubt; Fehler führen nur beim betroffenen Piloten zu einem verständlich protokollierten Legacy-Fallback.
 - **Ein gemeinsamer Katalog:** Bau, Vorschau, Baustellenkiste, Job-Sites und Parzellengeometrie verwenden `BlueprintCatalog`. Andere Gebäude bleiben bei `BlueprintBlocks`.
-- **Unverändert:** Kosten, Schutz, Vorrat, Claims, Parzellen und Schema V11. Keine neue Laufzeitbibliothek, keine Bauhütte, kein Builder-NPC, kein Bauhammer und keine aktive Bau-Queue. Die sichtbare Abnahme steht in `verifier/v18/acceptance.md` aus.
+- **Unverändert:** Kosten, Schutz, Vorrat, Claims, Parzellen und Schema V11. Keine neue Laufzeitbibliothek, keine Bauhütte, kein Builder-NPC, kein Bauhammer und keine aktive Bau-Queue. Der initiale Paper-26.3-Fehler und die finale Live-Abnahme von alpha.2 sind in v19 dokumentiert.
 
 ### Neuerungen in 0.3.0-alpha.3 (Opt-in-Vollwand und Dorfinfo)
 

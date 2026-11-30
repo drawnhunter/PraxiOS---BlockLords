@@ -1,0 +1,32 @@
+2026-11-30 — BlockLords 0.3.1-alpha.2 Live-Abnahme
+
+Ausgangslage:
+- Produktiv aktiv ist ausschließlich BlockLords 0.3.1-alpha.2 auf Paper 26.3/Java 25.
+- Der Start bestätigt beide Schematics mit 99/102 Blöcken und die Wohnhaus-Ressourcenmigration mit Backup.
+- Der technische Produktivnachweis steht in 2026-11-30-v19-production.log.
+
+Tatsächlicher Java-Spieltest durch Alexander:
+- 16:41–16:45 Uhr Serverzeit: Rathaus-Vorschau und Platzierung in Silberbrück. Die Kollisionsprüfung meldet vorhandene Fackeln und verhindert eine unzulässige Bestätigung. Alexander bestätigt, dass die Drehung in der Vorschau grundsätzlich funktioniert.
+- Rathaus: PLACEMENT_MODE_END bestätigt, BUILD_SITE_CREATED #13, BUILD_STORAGE_FUNDING {HOLZ=32, STEIN=16}. PASTE-b24ec653 bei x=150, y=96, z=-12, Rotation 180: CHUNK_CHECK 1/1, 99 Blöcke, SUCCESS in 799 ms, BUILDING_COMPLETED Rathaus #12.
+- Alexander bestätigt dazu: Gebäude korrekt gespawnt, Vorrat korrekt verbucht, Kiste korrekt platziert und Tür funktioniert.
+- 16:47–16:55 Uhr Serverzeit: Wohnhaus-Vorschau und Platzierung. Die Kollisionsprüfung meldet einen vorhandenen Bruchstein. Alexander bestätigt die Platzierung nach dem Ausrichten.
+- Wohnhaus: PLACEMENT_MODE_END bestätigt, BUILD_SITE_CREATED #14, BUILD_STORAGE_FUNDING {HOLZ=32, STEIN=16}. PASTE-e59caf1d bei x=152, y=96, z=-18, Rotation 0: CHUNK_CHECK 2/2, 102 Blöcke, SUCCESS in 203 ms, BUILDING_COMPLETED Wohnhaus #13.
+- Alexander bestätigt anschließend den fertigen Wohnhaus-Bau und schließt die Runde nach der letzten Konsolenanmerkung mit „dann sind wir durch“ ab. Die Einordnung der Rotations- und Preview-Beobachtungen als nicht blockierende Komfortverbesserungen bestätigt er ebenfalls.
+
+Abgrenzung der Nachweise:
+- Alexander testet das Rathaus in 180° und das Wohnhaus in 0°. Er entscheidet ausdrücklich, keine weiteren Ausrichtungen manuell zu testen, weil dort aus seiner Sicht keine abweichenden Ergebnisse zu erwarten sind.
+- Beide Piloten in 0°/90°/180°/270° sowie der kontrollierte Legacy-Fallback wurden auf Paper 1.21.11 und Paper 26.3 mit jeweils 1.125 realen Weltpositionen automatisiert geprüft. Diese Ergebnisse stehen in 2026-11-30-v19-paper121-server.log und 2026-11-30-v19-paper263-server.log.
+- Die allgemeine Abnahme wird nicht in erfundene manuelle Einzelnachweise zu Betten, Lesepult, Restmaterial, XP, Missionen, Chunk-Grenzen oder Parzellen aufgeteilt. Diese Punkte bleiben durch die technischen Prüfungen abgedeckt, soweit sie nicht ausdrücklich im Live-Test bestätigt wurden.
+
+Abschließende Konsolenprüfung um 17:57 Uhr Serverzeit:
+- version BlockLords: 0.3.1-alpha.2.
+- TPS 20,0/20,0/20,0.
+- Kein Unsupported key, kein unerwarteter Legacy-Fallback, keine neuen BlockLords-Exceptions und keine späten FAWE-Ergebnisse.
+- Bekannte fremde Plattformmeldungen von OSHI/JNA, Essentials, Spark und Geyser/NetherNet sind nicht Teil dieses BlockLords-Hotfixes.
+
+Separate UX-Folgepunkte, kein stiller Zusatzumbau dieser Version:
+1. Das Gebäude dreht sich derzeit nicht um den sichtbaren Gebäudemittelpunkt; der dadurch größere Wendekreis erschwert die Platzierung.
+2. Einzelne clientseitige Preview-Blöcke können beim Verschieben kurzzeitig fehlen und bei der nächsten Aktion wieder erscheinen. Alexander akzeptiert dies als nicht blockierendes Preview-Verhalten; reale Blöcke sind davon nicht betroffen.
+3. Die Tab-Vervollständigung ergänzt nach Alexanders Beobachtung nur bis zum zweiten Befehlswort. Bei tieferen Eingaben wie /bl build fund muss der Rest manuell eingegeben werden. Diese Beobachtung wird separat reproduziert und bewertet, bevor daran etwas geändert wird.
+
+Ergebnis: 0.3.1-alpha.2 ist von Alexander im Java-Spiel abgenommen. #244 wurde mit dem tatsächlichen Testumfang kommentiert und geschlossen. #240 bleibt geschlossen; Webkarte später separat, Bedrock zurückgestellt.
