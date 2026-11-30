@@ -660,4 +660,11 @@
 - Chat-Regressionen prüfen weißen Fallback und erhaltene explizite Renderer-Farben. Keine menschliche Partikel- oder Chatsichtabnahme wird daraus abgeleitet.
 - Vollständiger Java-21-Clean-Build erfolgreich in 2m 27s: **147 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b`; Build, `dist/` und isoliertes Testserver-JAR sind hashgleich.
 - Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit V11 und alter Config ohne `chunks.borders`: alpha.2 aktiviert, `/bl border` und bisherige Befehle registriert, keine neue Migration. Selftest `PASTE-3347bb1d` mit **99 Blöcken in 2684 ms**, danach 32 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler; TPS 20,0/20,0/20,0 und sauberer Shutdown mit Exitcode 0. Post-Snapshot Integrität `ok`, Foreign Keys ohne Verletzung und alle Pre-Tabellen zeilenidentisch. Details in `verifier/runs/2026-11-30-v16-server.log`.
-- Release und Produktivdeployment werden nach tatsächlichem Abschluss ergänzt. Die Sichtabnahme erhält `verifier/v16/`, Bus #240 und eine Checkliste direkt im Chat.
+
+### Release und Produktivdeployment
+
+- GitHub-CI `46374682970` für Commit `2fecc3d4129af709c3770629d0873efb9352d368` erfolgreich; Prerelease `v0.3.0-alpha.2`, Tag auf dem geprüften Code-Commit, öffentlicher Download und Produktiv-JAR hashgeprüft (`0dbe696b…a6e9b`).
+- Frischer Live-Pre-Snapshot per JDBC `VACUUM INTO` mit Integrität `ok`, zwei Dörfern, V11 und exakt 39/41 Chunks; alpha.1-JAR und Config gesichert. Upload zunächst `.uploading`, Remote-Hash geprüft, alpha.1 als `BlockLords-0.3.0-alpha.1.jar.bak-20261130-v0302` deaktiviert erhalten und kontrollierter Panel-Neustart nach 60 Sekunden Ingame-Ankündigung.
+- Auf Paper 26.3/Java 25 wird ausschließlich 0.3.0-alpha.2 geladen; keine neue Migration, Silberbrück Level 4 und Nebelbrück Level 2 aktiv. `/bl border` und bisherige Befehle per echten RCON-Antworten registriert, TPS 20,0/20,1/20,1 und keine BlockLords-Exceptions. Details in `verifier/runs/2026-11-30-v16-production.log`.
+- Produktiver Post-Snapshot mit Integrität `ok`, Foreign Keys ohne Verletzung und V11. Landherren, Dorfpositionen, Mitglieder, Einladungen, Chat-Auswahl, Chunks und persönliche Parzellen unverändert. Keine sichtbare Partikel- oder Chatabnahme durch den Agenten behauptet.
+- Die Java-Sichtabnahme durch Alexander bleibt in Bus #240 offen und wird zusätzlich direkt im Chat geliefert; Webkarte später separat, Bedrock zurückgestellt.

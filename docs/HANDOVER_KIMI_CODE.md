@@ -4,17 +4,17 @@
 **Von:** BLWB / Kimi, fortgeschrieben von Brix
 **Für:** Kimi Code (Brix), Alexander
 **Repo:** https://github.com/drawnhunter/PraxiOS---BlockLords
-**Aktueller Produktstand:** **0.3.0-alpha.1**
-**Release-Commit:** `943e929b861414921b80398618611e55cc8e8d5f`
-**JAR-SHA256:** `a206f2b096c4414e5ed1e182ed5cfe1a5b23e09cd6467fcc7d2f3213ff6019be`
-**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/master/dist/BlockLords-0.3.0-alpha.1.jar
-**Abnahme:** 0.3.0-alpha.1 technisch verifiziert und produktiv deployed; sichtbare Java-/Mehrspielerabnahme durch Alexander offen. 0.2.10-alpha.2 bestätigt, #239 geschlossen; #238/#235 ebenfalls geschlossen. Bedrock mittelfristig zurückgestellt
+**Aktueller Produktstand:** **0.3.0-alpha.2**
+**Release-Commit:** `2fecc3d4129af709c3770629d0873efb9352d368`
+**JAR-SHA256:** `0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b`
+**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/master/dist/BlockLords-0.3.0-alpha.2.jar
+**Abnahme:** 0.3.0-alpha.2 technisch verifiziert und produktiv deployed; sichtbare Partikel-/Chatabnahme durch Alexander in #240 offen. alpha.1 und frühere Runden bleiben historisch; #235/#238/#239 geschlossen. Webkarte später separat, Bedrock mittelfristig zurückgestellt
 
 ## 1. Zweck und Prioritäten
 
 BlockLords ist ein kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfplugin für den PraxiOS-Familien-SMP. Das Ziel ist kein generisches Claim-Plugin, sondern ein nachvollziehbares Dorfleben: Spieler gründen Dörfer, bauen gemeinsam, registrieren Bewohner, weisen Berufe zu und entwickeln später freiwillige Wettkämpfe und Diplomatie. Die wichtigste aktuelle Arbeitsregel lautet: **Bestehende Live-Fehler zuerst, neue Systeme erst nach stabiler Abnahme.** Alexander entscheidet über Spielregeln, Prioritäten und Go/No-Go. Brix entwickelt, testet, veröffentlicht, deployed und wertet die Konsole aus; Alexander übernimmt die spielerische Abnahme. Axon ist für diese Arbeit nicht mehr erforderlich.
 
-Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat diese Java-Umsetzung bestätigt; **#235 ist geschlossen**. Die 0.2.10-alpha.1 ergänzte persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9; der Java-Kernablauf wurde mit Alexander und ChinyBoi bestätigt und **#238 geschlossen**. Nicht separat live ausgeführte Ablehnung, Widerruf, Landherr-Entfernung und Offline-Hinweis bleiben automatisiert geprüft. Die zuvor bestätigte 0.2.10-alpha.2 ergänzte differenzierte Bürger-/Gefolgsmann-Baurechte, Golemheilung, Zielspielernachricht, Bürger-Aliase und das persistente Chat-Dorf mit V10; **#239 ist geschlossen**. Die aktuelle Produktivversion 0.3.0-alpha.1 enthält V11, 49 Start-Chunks, manuelle Expansion und persönliche Chunk-Parzellen. Sie ist technisch verifiziert und produktiv deployed; ihre sichtbare Java-/Mehrspielerabnahme steht noch aus. In Prüfung ist 0.3.0-alpha.2 mit lokalen roten Chunk-Außengrenzen, `/bl border` und weißem Chat-Fallback. Kistenraster und Parzellen bleiben unverändert; eine Web-/Regionskarte wird später separat entwickelt. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.7; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
+Die Fassung 0.2.8-alpha.1 mit Missionen und V7 ist von Alexander abgenommen und #233 ist geschlossen. Der Hotfix 0.2.8-alpha.2 ergänzte Aktiv-Glint und normale Lagerbedienung; #234 ist geschlossen. Die Runde 0.2.9-alpha.1 ergänzte Einwanderung und Produktionsbilanz mit V8. Der Hotfix 0.2.9-alpha.2 machte Ankunft und Entscheidungen samt Folgezustand atomar; alpha.3 machte den Retry auch von der Vermessung unabhängig. Die 0.2.9-alpha.4 zeigt die Arbeitszyklus-Erklärung als echtes Java-Item und bietet pro Ressource ein Detailmenü mit Bedeutung, Herkunft und Einflussmöglichkeiten. Alexander hat diese Java-Umsetzung bestätigt; **#235 ist geschlossen**. Die 0.2.10-alpha.1 ergänzte persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9; der Java-Kernablauf wurde mit Alexander und ChinyBoi bestätigt und **#238 geschlossen**. Nicht separat live ausgeführte Ablehnung, Widerruf, Landherr-Entfernung und Offline-Hinweis bleiben automatisiert geprüft. Die zuvor bestätigte 0.2.10-alpha.2 ergänzte differenzierte Bürger-/Gefolgsmann-Baurechte, Golemheilung, Zielspielernachricht, Bürger-Aliase und das persistente Chat-Dorf mit V10; **#239 ist geschlossen**. Die zuvor produktive 0.3.0-alpha.1 enthielt V11, 49 Start-Chunks, manuelle Expansion und persönliche Chunk-Parzellen. Die aktuelle Produktivversion 0.3.0-alpha.2 ergänzt lokale rote Chunk-Außengrenzen, `/bl border` und weißen Chat-Fallback. Sie ist technisch verifiziert und produktiv deployed; ihre sichtbare Partikel-/Chatabnahme steht noch aus. Kistenraster und Parzellen bleiben unverändert; eine Web-/Regionskarte wird später separat entwickelt. Bedrock ist mittelfristig zurückgestellt. Keine noch nicht implementierte Funktion darf als vorhanden angenommen werden. Die verbindliche Spielvision bleibt `KONZEPT.md` v0.7; der tatsächliche Änderungs- und Testverlauf steht in `DEVLOG.md`.
 
 ## 2. Verbindliche Designentscheidungen
 
@@ -62,8 +62,9 @@ Die Herrschaftskampfregel ist bewusst nicht implementiert und darf nicht versehe
 | **0.2.10-alpha.1** | Einladungen, Mitglieder, Rollen, Widerruf, Austritt und Entfernung mit V9 | `cbae666` |
 | **0.2.10-alpha.2** | Bürgerrechte, Golemheilung, Mitglieder-UX und festes Chat-Dorf mit V10 | `0b7e262` |
 | **0.3.0-alpha.1** | 49 Start-Chunks, Alt-Migration, manuelle Expansion und persönliche Parzellen mit V11 | `943e929` |
+| **0.3.0-alpha.2** | Rote Chunk-Außengrenzen, `/bl border` und weißer Chat-Fallback | `2fecc3d` |
 
-Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.0-alpha.1.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
+Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.0-alpha.2.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
 
 ## 4. Aktuelle Architektur
 
@@ -194,7 +195,8 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.2.10-alpha.1** | Persistente Einladungen, Mitgliederliste, Rollen, Widerruf, Austritt und Entfernung mit V9 |
 | **0.2.10-alpha.2** | Bürger-/Gefolgsmann-Baurechte, Golemheilung, Zielspielernachricht, Bürger-Aliase und festes Chat-Dorf mit V10 |
 | **0.3.0-alpha.1** | 49 Start-Chunks, sichere Alt-Migration, manuelle Expansion mit Kosten und persönliche Chunk-Parzellen mit V11; produktiv deployed, Java-/Mehrspielerabnahme offen |
-| **Danach** | Spielerische Abnahme der Chunk-Claims/Parzellen; danach Schematic-Loader, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen |
+| **0.3.0-alpha.2** | Rote Chunk-Außengrenzen, persönlicher `/bl border`-Schalter und weißer Chat-Fallback; produktiv deployed, Sichtabnahme in #240 offen |
+| **Danach** | Spielerische Abnahme der Chunk-Grenzen/Parzellen; danach Schematic-Loader, Bauhütte und Kolonien als getrennte Research-/Ausbauthemen; Webkarte später separat |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
 Kolonien bleiben Verwaltungssektionen mit gemeinsamer Dorf-XP, Lager und Konto, keine zweite Wirtschaft. Gründung ist explizit und nie automatisch bei Deko-Glocken. Fremde Claims dürfen nicht geschnitten werden. Haupt- und Kolonie-Glocken brauchen getrennte Auflösungsregeln.
@@ -232,7 +234,7 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 - Aktuelle Kriterien: `verifier/v16/acceptance.md`; `verifier/v1/` bis `verifier/v15/` bleiben historisch erhalten.
 - Build-/Testskript: `verifier/v16/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
-- 0.3.0-alpha.2 besteht gezielte Geometrie-, Schalter-, Config- und Chat-Farbtests sowie den Java-21-Clean-Build in 2m 27s mit **147 Tests ohne Failure, Error oder Skip** und `git diff --check`. JAR-SHA256 `0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b`. Der echte Paper-Lauf mit alter V11-Config ist erfolgreich: `/bl border` registriert, `PASTE-3347bb1d` mit 99 Blöcken in 2684 ms, 32 Sekunden ohne spätes Ergebnis, TPS 20,0/20,0/20,0, Exitcode 0 und alle Pre-Tabellen zeilenidentisch. MockBukkit ist keine menschliche Partikel- oder Chatsichtabnahme.
+- 0.3.0-alpha.2 besteht gezielte Geometrie-, Schalter-, Config- und Chat-Farbtests sowie den Java-21-Clean-Build in 2m 27s mit **147 Tests ohne Failure, Error oder Skip** und `git diff --check`. JAR-SHA256 `0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b`. Der echte Paper-Lauf mit alter V11-Config ist erfolgreich: `/bl border` registriert, `PASTE-3347bb1d` mit 99 Blöcken in 2684 ms, 32 Sekunden ohne spätes Ergebnis, TPS 20,0/20,0/20,0, Exitcode 0 und alle Pre-Tabellen zeilenidentisch. CI `46374682970`, Release-/Download-/Produktiv-Hash und das kontrollierte Produktivdeployment sind bestätigt; der Post-Snapshot hat Integrität `ok`, unveränderte Identitätsdaten und exakt 39/41 Chunks. MockBukkit ist keine menschliche Partikel- oder Chatsichtabnahme.
 - 0.3.0-alpha.1 hat den Java-21-Clean-Build mit **135 Tests ohne Failure, Error oder Skip** und `git diff --check` bestanden. Geprüft sind 49 Start-Chunks, negative Koordinaten, sichere V10→V11-Migration, Kartenbestätigung, Kostenatomarität, Parzellenrechte/-lebenszyklus, Schutzgrenzen und FAWE-Vorschau. Der echte Paper-/FAWE-Lauf mit dem realen V10-Snapshot ist erfolgreich: 39/41 MIGRATION-Chunks, V10-Fachtabellen zeilenidentisch, `PASTE-730359ca` mit 99 Blöcken in 9071 ms und Exitcode 0. CI `46316012910`, Release-/Download-/Produktiv-Hash und das kontrollierte Produktivdeployment sind bestätigt; der V11-Postsnapshot hat Integrität `ok`, unveränderte Identitätsdaten und exakt 80 Alt-Chunks. MockBukkit ist keine sichtbare Karten-, Chat- oder Mehrspielerabnahme.
 
 ### Live-Abnahme auf dem OnePlus
@@ -261,6 +263,6 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
 3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
-4. Für 0.3.0-alpha.1 zuerst Alexanders Java-/Mehrspielerabnahme und Feedback auswerten. Erst danach den nächsten abgestimmten Phase-2-Schritt beginnen; keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
+4. Für 0.3.0-alpha.2 zuerst Alexanders Partikel-/Chatsichtabnahme und Feedback auswerten. Erst danach den nächsten abgestimmten Schritt beginnen; Webkarte separat planen und keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.

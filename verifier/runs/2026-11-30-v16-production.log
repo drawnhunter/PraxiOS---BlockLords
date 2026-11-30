@@ -1,0 +1,26 @@
+2026-11-30 — BlockLords 0.3.0-alpha.2 Produktivnachweis (ohne IP-Adressen oder Zugangsdaten)
+
+Code-Commit: 2fecc3d4129af709c3770629d0873efb9352d368
+GitHub-CI: 46374682970, success auf exakt diesem Commit.
+Prerelease: v0.3.0-alpha.2; Tag und Release zeigen auf 2fecc3d4129af709c3770629d0873efb9352d368.
+SHA256 von dist, öffentlichem Download und Produktiv-JAR: 0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b
+
+Vor Deployment:
+- Frischer Live-Snapshot per JDBC `VACUUM INTO`, lokal erneut geprüft: Integrität ok, zwei Dörfer, Schema V11, exakt 39/41 Chunks.
+- alpha.1-JAR und Config separat gesichert; alpha.1-SHA256 a206f2b096c4414e5ed1e182ed5cfe1a5b23e09cd6467fcc7d2f3213ff6019be.
+- Upload als `BlockLords.jar.uploading`; Remote-SHA256 vor dem Dateiwechsel exakt 0dbe696b31e6d126af0feb395ccd9181646a71669ad6aef1deff1cb3044a6e9b.
+- Niemand war online; der Neustart wurde dennoch 60 Sekunden vorher ingame angekündigt.
+- alpha.1 als `BlockLords-0.3.0-alpha.1.jar.bak-20261130-v0302` deaktiviert erhalten; neues JAR aktiviert und kontrollierter Panel-Neustart bestätigt.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.3.0-alpha.2 wird geladen; Aktivierung auf Paper 26.3/Java 25.0.5.1 mit zwei Dörfern.
+- Keine neue Migration; Schema V11 bleibt erhalten. Alte Config ohne Border-Abschnitt verwendet die neuen Defaults.
+- `/bl admin list`: Silberbrück Level 4 ACTIVE, Nebelbrück Level 2 ACTIVE.
+- `version BlockLords`: 0.3.0-alpha.2.
+- `/bl border`, `/bl claim`, `/bl map`, `/bl plot`, `/bl chat` und `/bl production` per echten RCON-Antworten registriert; Spielerzwang erwartungsgemäß.
+- TPS 20,0/20,1/20,1; keine BlockLords-Exceptions oder unerwarteten BlockLords-Warnungen. Bekannte JNA-/Termux- und Essentials-Meldungen sind kein neuer BlockLords-Fehler.
+- `manual-v0302-postdeploy.db` beziehungsweise lokaler verifizierter Postsnapshot: Integrität ok, Foreign-Key-Prüfung leer, zwei Dörfer, Schema V11 und exakt 39/41 Chunks.
+- Landherren, Dorfpositionen, Mitglieder, Einladungen, Chat-Auswahl, Claim-Chunks und persönliche Parzellen sind gegenüber dem frischen Pre-Snapshot unverändert.
+- Keine Bau-, Mitglieder-, Chat-Auswahl-, Karten-, Parzellen- oder Claim-Testaktionen mit Live-Daten durch den Agenten. Die Partikelanzeige wurde nicht durch RCON als sichtbar behauptet.
+
+Die sichtbare Java-Abnahme durch Alexander bleibt im bestehenden Bus-Thema #240 offen und wird zusätzlich vollständig im Chat geliefert. Eine Web-/Regionskarte wird später separat entwickelt; Bedrock ist zurückgestellt.
