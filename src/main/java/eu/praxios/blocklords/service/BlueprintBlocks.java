@@ -1,6 +1,7 @@
 package eu.praxios.blocklords.service;
 
 import eu.praxios.blocklords.model.BlueprintType;
+import eu.praxios.blocklords.model.OffsetBlock;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.block.data.BlockData;
@@ -95,8 +96,5 @@ public final class BlueprintBlocks {
 
     private static BlockData data(Material material) {
         return Bukkit.createBlockData(material);
-    }
-
-    public record OffsetBlock(int x, int y, int z, BlockData data) {
     }
 }

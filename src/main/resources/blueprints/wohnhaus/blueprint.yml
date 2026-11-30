@@ -1,0 +1,16 @@
+name: Wohnhaus
+size: [5, 5, 5]
+anchor: [0, 0, 0]
+rotation-center: [0, 0, 0]
+entrance: [2, 1, 0]
+builder-chest: [2, 1, 3]
+beds:
+  - head: [1, 1, 1]
+    foot: [1, 1, 2]
+  - head: [2, 1, 1]
+    foot: [2, 1, 2]
+build_order: layered
+expected-blocks: 102
+costs:
+  HOLZ: 32
+  STEIN: 16

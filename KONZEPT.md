@@ -142,6 +142,8 @@ Damit bleibt der Fairnessgedanke erhalten, ohne eine technisch unmögliche histo
 
 Vor Baubeginn ist eine vollständige Rücknahme möglich. Nach Baubeginn werden nur noch nicht verbaute Materialien erstattet; ein Abbruch löscht keine bereits bestehenden Spielerbauten. Fehlgeschlagene Schematic-Vorgänge müssen transaktional abgebrochen oder sicher fortgesetzt werden.
 
+**Technischer Pilot 0.3.1-alpha.1:** Rathaus und Wohnhaus werden aus echten Sponge-Schematics mit `blueprint.yml` und `source.yml` geladen. Die Pilotdateien enthalten exakt die bisherigen Blockzustände, Kosten, Eingänge, Kistenpositionen, Betten und Job-Sites; am Spielablauf ändert sich nichts. `original-sha256` belegt den FAWE-Export, `content-sha256` den tatsächlich ausgelieferten Inhalt. Entities und Tile-Entity-/Inventardaten sind nicht erlaubt. Ungültige oder abweichende Metadaten, Zustände oder Prüfsummen führen nur beim betroffenen Piloten zu einem verständlich protokollierten Legacy-Fallback, nicht zu halb geladenen Bauplänen. Alle übrigen Gebäude verwenden zunächst weiterhin `BlueprintBlocks`. Ein gemeinsamer `BlueprintCatalog` steuert Vorschau, Bau, Baustellenkiste und Parzellengeometrie. Bauhütte, Builder-NPC, Bauhammer und aktive Bau-Queue bleiben separate spätere Schritte.
+
 ### 6.2 Forschung und Spezialisierung
 
 Die Bibliothek besitzt drei übersichtliche Zweige: **Gemeinwesen**, **Wirtschaft** und **Verteidigung**. Forschung kostet Materialien, etwas Zeit und gegebenenfalls Smaragde; vor Start werden Dauer, Kosten und Ergebnis angezeigt. Abbruchregeln stehen vor der Bestätigung fest.

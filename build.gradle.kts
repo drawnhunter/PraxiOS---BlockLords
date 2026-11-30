@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "eu.praxios"
-version = "0.3.0-alpha.3"
+version = "0.3.1-alpha.1"
 
 repositories {
     mavenCentral()
@@ -29,8 +29,8 @@ dependencies {
     testImplementation(paperApi)
     testImplementation("org.junit.jupiter:junit-jupiter:6.0.1")
     testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.2")
-    testRuntimeOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Core:2.16.3")
-    testRuntimeOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit:2.16.3")
+    testImplementation("com.fastasyncworldedit:FastAsyncWorldEdit-Core:2.16.3")
+    testImplementation("com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit:2.16.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
@@ -45,7 +45,9 @@ tasks.withType<JavaCompile> {
 }
 
 tasks.processResources {
-    expand("version" to project.version)
+    filesMatching("**/*.yml") {
+        expand("version" to project.version)
+    }
 }
 
 tasks.withType<Test> {

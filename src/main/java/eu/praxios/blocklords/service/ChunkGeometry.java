@@ -18,8 +18,13 @@ public final class ChunkGeometry {
     }
 
     public static boolean intersects(ChunkKey chunk, BlueprintType type, BuildLocation location) {
+        return intersects(chunk, type, location, BlueprintCatalog.legacy());
+    }
+
+    public static boolean intersects(ChunkKey chunk, BlueprintType type, BuildLocation location,
+                                     BlueprintCatalog blueprints) {
         if (!chunk.world().equals(location.world())) return false;
-        return BlueprintBlocks.blocks(type).stream().anyMatch(offset -> {
+        return blueprints.blocks(type).stream().anyMatch(offset -> {
             int[] rotated = rotate(offset.x(), offset.z(), location.rotation());
             ChunkKey occupied = ChunkKey.of(location.world(), location.x() + rotated[0], location.z() + rotated[1]);
             return occupied.equals(chunk);

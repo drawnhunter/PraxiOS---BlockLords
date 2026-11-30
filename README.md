@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.0-alpha.3 (Phase 2)
+## Aktueller Stand: 0.3.1-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -32,6 +32,13 @@ Enthalten:
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.3.1-alpha.1 (Schematic-Pilot)
+
+- **Rathaus und Wohnhaus als echte Schematics:** `main.schem`, `blueprint.yml` und `source.yml` ersetzen nur für diese beiden Piloten den direkten Programmplan. Alle **99 beziehungsweise 102 Blöcke** einschließlich Türen, Betten und Lesepult entsprechen dem bisherigen Stand.
+- **Validierung und Herkunft:** Metadaten, Kosten, Blockzahl, Blockzustände sowie Herkunfts- und Inhaltsprüfsumme werden geprüft. Entities und Tile-Entity-/Inventardaten sind nicht erlaubt; Fehler führen nur beim betroffenen Piloten zu einem verständlich protokollierten Legacy-Fallback.
+- **Ein gemeinsamer Katalog:** Bau, Vorschau, Baustellenkiste, Job-Sites und Parzellengeometrie verwenden `BlueprintCatalog`. Andere Gebäude bleiben bei `BlueprintBlocks`.
+- **Unverändert:** Kosten, Schutz, Vorrat, Claims, Parzellen und Schema V11. Keine neue Laufzeitbibliothek, keine Bauhütte, kein Builder-NPC, kein Bauhammer und keine aktive Bau-Queue. Die sichtbare Abnahme steht in `verifier/v18/acceptance.md` aus.
 
 ### Neuerungen in 0.3.0-alpha.3 (Opt-in-Vollwand und Dorfinfo)
 

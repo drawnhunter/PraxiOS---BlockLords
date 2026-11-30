@@ -1,0 +1,4228 @@
+=== GÜLTIGE PILOTEN: 2 × 4 Rotationen ===
+Starting org.bukkit.craftbukkit.Main
+[15:09:31 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Windows 11 10.0 (amd64)
+[15:09:31 INFO]: [bootstrap] Loading Paper 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) for Minecraft 1.21.11
+[15:09:34 INFO]: [PluginInitializerManager] Initializing plugins...
+[15:09:37 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[15:09:37 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+ - BlockLords (0.3.1-alpha.1), FastAsyncWorldEdit (2.16.3+44adc13)
+[15:09:54 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[15:10:01 INFO]: Loaded 1470 recipes
+[15:10:01 INFO]: Loaded 1584 advancements
+[15:10:01 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[15:10:02 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 1.139,9ms
+[15:10:02 INFO]: Starting minecraft server version 1.21.11
+[15:10:02 INFO]: Loading properties
+[15:10:02 INFO]: This server is running Paper version 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[15:10:02 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[15:10:03 INFO]: Using 4 threads for Netty based IO
+[15:10:03 INFO]: Server Ping Player Sample Count: 12
+[15:10:05 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[15:10:05 INFO]: Default game type: SURVIVAL
+[15:10:05 INFO]: Generating keypair
+> 
+  
+[15:10:06 INFO]: Starting Minecraft server on 127.0.0.1:25566
+> 
+  
+[15:10:06 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[15:10:06 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[15:10:06 INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[15:10:11 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@7273226c]
+> 
+  
+[15:10:11 INFO]: [BlockLords] Loading server plugin BlockLords v0.3.1-alpha.1
+> 
+  
+[15:10:11 INFO]: Server permissions file permissions.yml is empty, ignoring it
+> 
+  
+[15:10:11 INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[15:10:11 INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+> 
+  
+[15:10:11 INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+> 
+  
+[15:10:11 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[15:10:11 INFO]: WEPIF: Using the Bukkit Permissions API.
+> 
+  
+[15:10:13 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v1_21_11.PaperweightFaweAdapter as the Bukkit adapter
+> 
+  
+[33;1m[15:10:16 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[15:10:16 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[15:10:16 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[15:10:16 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[15:10:16 INFO]: Preparing level "world"
+> 
+  
+[15:10:19 INFO]: Loading 30 persistent chunks for world 'minecraft:overworld'...
+> 
+  
+[15:10:19 INFO]: Preparing spawn area: 25%
+> 
+  
+[15:10:19 INFO]: Preparing spawn area: 25%
+> 
+  
+[15:10:21 INFO]: Prepared spawn area in 2476 ms
+> 
+  
+[15:10:21 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+> 
+  
+[15:10:21 INFO]: Preparing spawn area: 100%
+> 
+  
+[15:10:21 INFO]: Prepared spawn area in 6 ms
+> 
+  
+[15:10:21 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+> 
+  
+[15:10:21 INFO]: Prepared spawn area in 14 ms
+> 
+  
+[15:10:21 INFO]: Done preparing level "world" (4.602s)
+> 
+  
+[15:10:21 INFO]: [BlockLords] Enabling BlockLords v0.3.1-alpha.1
+> 
+  
+[15:10:23 INFO]: [BlockLords] Schematic-Blaupause aktiviert: RATHAUS · 99 Blöcke
+> 
+  
+[15:10:23 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS · 102 Blöcke
+> 
+  
+[15:10:23 INFO]: [BlockLords] BlockLords 0.3.1-alpha.1 aktiviert: Phase 2, 2 Dörfer, Java 21.0.13.1.
+> 
+  
+[15:10:25 INFO]: [spark] Starting background profiler...
+> 
+  
+[15:10:25 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[15:10:26 INFO]: Running delayed init tasks
+> 
+  
+[15:10:26 INFO]: Done (59.026s)! For help, type "help"
+> > > 
+  
+[15:10:26 INFO]: Unmarked all force loaded chunks in minecraft:overworld
+> 
+  
+[15:10:26 INFO]: Marked chunk [-2, -2] in minecraft:overworld to be force loaded
+> > 
+  
+[15:10:26 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world -32/240/-32 Rotation 0
+> 
+  
+[15:10:26 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:10:26 INFO]: [BlockLords] [BlockLords][PASTE-3b37912e] START | RATHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=-32, y=240, z=-32, rotation=0]
+> 
+  
+[15:10:27 INFO]: [BlockLords] [BlockLords][PASTE-3b37912e] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[15:10:27 INFO]: [BlockLords] [BlockLords][PASTE-3b37912e] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[33;1m[15:10:27 WARN]: *************************************************************************************
+[m> 
+  
+[33;1m[15:10:27 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[m> 
+  
+[33;1m[15:10:27 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[m> 
+  
+[33;1m[15:10:27 WARN]: It is recommended that you update as soon as possible
+[m> 
+  
+[33;1m[15:10:27 WARN]: https://papermc.io/downloads/paper
+[m> 
+  
+[33;1m[15:10:27 WARN]: *************************************************************************************
+[m> 
+  
+[15:10:27 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v1_21_11.PaperweightStarlightRelighterFactory as relighter factory.
+> 
+  
+[15:10:27 INFO]: [BlockLords] [BlockLords][PASTE-3b37912e] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:10:29 INFO]: [BlockLords] [BlockLords][PASTE-3b37912e] QUEUED | 99 Blöcke
+> 
+  
+[15:10:30 INFO]: [BlockLords] [BlockLords][PASTE-3b37912e] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:10:30 INFO]: [BlockLords] [BlockLords][PASTE-3b37912e] SUCCESS | 99 Blöcke, 3191 ms
+> 
+  
+[15:10:30 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 99 Blöcke für RATHAUS.[0m
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:31 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> execute if block -30 241 -32 minecraft:oak_door[facing=north,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> execute if block -30 241 -30 minecraft:lectern[facing=north,has_book=false,powered=false]> 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:32 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> > 
+  
+[15:10:33 INFO]: Test passed
+> execute if block -30 242 -32 minecraft:oak_door[facing=north,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:34 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:35 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:36 INFO]: Test passed
+> > 
+  
+[15:10:37 INFO]: Test passed
+> > 
+  
+[15:10:37 INFO]: Test passed
+> > 
+  
+[15:10:37 INFO]: Test passed
+> > 
+  
+[15:10:37 INFO]: Test passed
+> > 
+  
+[15:10:37 INFO]: Test passed
+> > 
+  
+[15:10:37 INFO]: Test passed
+> > 
+  
+[15:10:37 INFO]: Test passed
+> > 
+  
+[15:10:37 INFO]: Unmarked chunk [-2, -2] in minecraft:overworld for force loading
+> > 
+  
+[15:10:37 INFO]: Marked 2 chunks in minecraft:overworld from [-5, -2] to [-4, -2] to be force loaded
+> > 
+  
+[15:10:38 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world -64/240/-32 Rotation 90
+> 
+  
+[15:10:38 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:10:38 INFO]: [BlockLords] [BlockLords][PASTE-7d17c25f] START | RATHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=-64, y=240, z=-32, rotation=90]
+> 
+  
+[15:10:38 INFO]: [BlockLords] [BlockLords][PASTE-7d17c25f] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[15:10:38 INFO]: [BlockLords] [BlockLords][PASTE-7d17c25f] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[15:10:38 INFO]: [BlockLords] [BlockLords][PASTE-7d17c25f] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:10:38 INFO]: [BlockLords] [BlockLords][PASTE-7d17c25f] QUEUED | 99 Blöcke
+> 
+  
+[15:10:38 INFO]: [BlockLords] [BlockLords][PASTE-7d17c25f] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:10:38 INFO]: [BlockLords] [BlockLords][PASTE-7d17c25f] SUCCESS | 99 Blöcke, 393 ms
+> 
+  
+[15:10:38 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 99 Blöcke für RATHAUS.[0m
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:39 INFO]: Test passed
+> > 
+  
+[15:10:40 INFO]: Test passed
+> > 
+  
+[15:10:40 INFO]: Test passed
+> > 
+  
+[15:10:40 INFO]: Test passed
+> > 
+  
+[15:10:40 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> > 
+  
+[15:10:41 INFO]: Test passed
+> execute if block -64 241 -30 minecraft:oak_door[facing=east,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> execute if block -66 241 -30 minecraft:lectern[facing=east,has_book=false,powered=false]> 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:42 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> execute if block -64 242 -30 minecraft:oak_door[facing=east,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:43 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:44 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:45 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Test passed
+> > 
+  
+[15:10:46 INFO]: Unmarked 2 chunks in minecraft:overworld from [-5, -2] to [-4, -2] for force loading
+> > 
+  
+[15:10:47 INFO]: Marked 4 chunks in minecraft:overworld from [-3, -5] to [-2, -4] to be force loaded
+> > 
+  
+[15:10:47 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world -32/240/-64 Rotation 180
+> 
+  
+[15:10:47 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:10:47 INFO]: [BlockLords] [BlockLords][PASTE-8883615c] START | RATHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=-32, y=240, z=-64, rotation=180]
+> 
+  
+[15:10:47 INFO]: [BlockLords] [BlockLords][PASTE-8883615c] CHUNK_CHECK | 4/4 geladen
+> 
+  
+[15:10:47 INFO]: [BlockLords] [BlockLords][PASTE-8883615c] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[15:10:47 INFO]: [BlockLords] [BlockLords][PASTE-8883615c] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:10:47 INFO]: [BlockLords] [BlockLords][PASTE-8883615c] QUEUED | 99 Blöcke
+> 
+  
+[15:10:47 INFO]: [BlockLords] [BlockLords][PASTE-8883615c] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:10:47 INFO]: [BlockLords] [BlockLords][PASTE-8883615c] SUCCESS | 99 Blöcke, 509 ms
+> 
+  
+[15:10:47 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 99 Blöcke für RATHAUS.[0m
+> > 
+  
+[15:10:48 INFO]: Test passed
+> > 
+  
+[15:10:48 INFO]: Test passed
+> > 
+  
+[15:10:48 INFO]: Test passed
+> > 
+  
+[15:10:48 INFO]: Test passed
+> > 
+  
+[15:10:48 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:49 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> execute if block -34 241 -64 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:50 INFO]: Test passed
+> execute if block -34 241 -66 minecraft:lectern[facing=south,has_book=false,powered=false]> 
+  
+[15:10:50 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:51 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> execute if block -34 242 -64 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:52 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:53 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:54 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Test passed
+> > 
+  
+[15:10:55 INFO]: Unmarked 4 chunks in minecraft:overworld from [-3, -5] to [-2, -4] for force loading
+> > 
+  
+[15:10:56 INFO]: Marked 2 chunks in minecraft:overworld from [-4, -5] to [-4, -4] to be force loaded
+> > 
+  
+[15:10:56 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world -64/240/-64 Rotation 270
+> 
+  
+[15:10:56 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:10:56 INFO]: [BlockLords] [BlockLords][PASTE-30da6d38] START | RATHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=-64, y=240, z=-64, rotation=270]
+> 
+  
+[15:10:56 INFO]: [BlockLords] [BlockLords][PASTE-30da6d38] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[15:10:56 INFO]: [BlockLords] [BlockLords][PASTE-30da6d38] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[15:10:56 INFO]: [BlockLords] [BlockLords][PASTE-30da6d38] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:10:56 INFO]: [BlockLords] [BlockLords][PASTE-30da6d38] QUEUED | 99 Blöcke
+> 
+  
+[15:10:56 INFO]: [BlockLords] [BlockLords][PASTE-30da6d38] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:10:57 INFO]: [BlockLords] [BlockLords][PASTE-30da6d38] SUCCESS | 99 Blöcke, 379 ms
+> 
+  
+[15:10:57 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 99 Blöcke für RATHAUS.[0m
+> > 
+  
+[15:10:57 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:58 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:10:59 INFO]: Test passed
+> > 
+  
+[15:11:00 INFO]: Test passed
+> > 
+  
+[15:11:00 INFO]: Test passed
+> execute if block -64 241 -66 minecraft:oak_door[facing=west,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:11:00 INFO]: Test passed
+> > 
+  
+[15:11:00 INFO]: Test passed
+> execute if block -62 241 -66 minecraft:lectern[facing=west,has_book=false,powered=false]> 
+  
+[15:11:00 INFO]: Test passed
+> > 
+  
+[15:11:00 INFO]: Test passed
+> > 
+  
+[15:11:00 INFO]: Test passed
+> > 
+  
+[15:11:00 INFO]: Test passed
+> > 
+  
+[15:11:00 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:01 INFO]: Test passed
+> > 
+  
+[15:11:02 INFO]: Test passed
+> > 
+  
+[15:11:02 INFO]: Test passed
+> > 
+  
+[15:11:02 INFO]: Test passed
+> > 
+  
+[15:11:02 INFO]: Test passed
+> > 
+  
+[15:11:03 INFO]: Test passed
+> execute if block -64 242 -66 minecraft:oak_door[facing=west,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:11:03 INFO]: Test passed
+> > 
+  
+[15:11:03 INFO]: Test passed
+> > 
+  
+[15:11:03 INFO]: Test passed
+> > 
+  
+[15:11:03 INFO]: Test passed
+> > 
+  
+[15:11:03 INFO]: Test passed
+> > 
+  
+[15:11:03 INFO]: Test passed
+> > 
+  
+[15:11:03 INFO]: Test passed
+> > 
+  
+[15:11:04 INFO]: Test passed
+> > 
+  
+[15:11:04 INFO]: Test passed
+> > 
+  
+[15:11:04 INFO]: Test passed
+> > 
+  
+[15:11:04 INFO]: Test passed
+> > 
+  
+[15:11:04 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:05 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:06 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:07 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Test passed
+> > 
+  
+[15:11:08 INFO]: Unmarked 2 chunks in minecraft:overworld from [-4, -5] to [-4, -4] for force loading
+> > 
+  
+[15:11:09 INFO]: Marked chunk [2, 2] in minecraft:overworld to be force loaded
+> > 
+  
+[15:11:09 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 32/240/32 Rotation 0
+> 
+  
+[15:11:09 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:11:09 INFO]: [BlockLords] [BlockLords][PASTE-4652f66e] START | WOHNHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=32, y=240, z=32, rotation=0]
+> 
+  
+[15:11:09 INFO]: [BlockLords] [BlockLords][PASTE-4652f66e] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[15:11:09 INFO]: [BlockLords] [BlockLords][PASTE-4652f66e] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[15:11:09 INFO]: [BlockLords] [BlockLords][PASTE-4652f66e] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:11:09 INFO]: [BlockLords] [BlockLords][PASTE-4652f66e] QUEUED | 102 Blöcke
+> 
+  
+[15:11:09 INFO]: [BlockLords] [BlockLords][PASTE-4652f66e] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:11:09 INFO]: [BlockLords] [BlockLords][PASTE-4652f66e] SUCCESS | 102 Blöcke, 174 ms
+> 
+  
+[15:11:09 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 102 Blöcke für WOHNHAUS.[0m
+> > 
+  
+[15:11:10 INFO]: Test passed
+> > 
+  
+[15:11:10 INFO]: Test passed
+> > 
+  
+[15:11:10 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:11 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> execute if block 33 241 33 minecraft:red_bed[facing=north,occupied=false,part=head]> 
+  
+[15:11:12 INFO]: Test passed
+> execute if block 33 241 34 minecraft:red_bed[facing=north,occupied=false,part=foot]> 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> execute if block 34 241 32 minecraft:oak_door[facing=north,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:11:12 INFO]: Test passed
+> execute if block 34 241 33 minecraft:red_bed[facing=north,occupied=false,part=head]> 
+  
+[15:11:12 INFO]: Test passed
+> execute if block 34 241 34 minecraft:red_bed[facing=north,occupied=false,part=foot]> 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:12 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> execute if block 34 242 32 minecraft:oak_door[facing=north,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:13 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:14 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:15 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:16 INFO]: Test passed
+> > 
+  
+[15:11:17 INFO]: Test passed
+> > 
+  
+[15:11:17 INFO]: Test passed
+> > 
+  
+[15:11:17 INFO]: Test passed
+> > 
+  
+[15:11:17 INFO]: Unmarked chunk [2, 2] in minecraft:overworld for force loading
+> > 
+  
+[15:11:17 INFO]: Marked 2 chunks in minecraft:overworld from [3, 2] to [4, 2] to be force loaded
+> > 
+  
+[15:11:17 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 64/240/32 Rotation 90
+> 
+  
+[15:11:17 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:11:17 INFO]: [BlockLords] [BlockLords][PASTE-7f0205f7] START | WOHNHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=64, y=240, z=32, rotation=90]
+> 
+  
+[15:11:17 INFO]: [BlockLords] [BlockLords][PASTE-7f0205f7] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[15:11:17 INFO]: [BlockLords] [BlockLords][PASTE-7f0205f7] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[15:11:17 INFO]: [BlockLords] [BlockLords][PASTE-7f0205f7] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:11:17 INFO]: [BlockLords] [BlockLords][PASTE-7f0205f7] QUEUED | 102 Blöcke
+> 
+  
+[15:11:18 INFO]: [BlockLords] [BlockLords][PASTE-7f0205f7] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:11:18 INFO]: [BlockLords] [BlockLords][PASTE-7f0205f7] SUCCESS | 102 Blöcke, 152 ms
+> 
+  
+[15:11:18 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 102 Blöcke für WOHNHAUS.[0m
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:19 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> execute if block 63 241 33 minecraft:red_bed[facing=east,occupied=false,part=head]> 
+  
+[15:11:20 INFO]: Test passed
+> execute if block 62 241 33 minecraft:red_bed[facing=east,occupied=false,part=foot]> 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> execute if block 64 241 34 minecraft:oak_door[facing=east,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:11:20 INFO]: Test passed
+> execute if block 63 241 34 minecraft:red_bed[facing=east,occupied=false,part=head]> 
+  
+[15:11:20 INFO]: Test passed
+> execute if block 62 241 34 minecraft:red_bed[facing=east,occupied=false,part=foot]> 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:20 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> > 
+  
+[15:11:21 INFO]: Test passed
+> execute if block 64 242 34 minecraft:oak_door[facing=east,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:22 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:23 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:24 INFO]: Test passed
+> > 
+  
+[15:11:25 INFO]: Test passed
+> > 
+  
+[15:11:25 INFO]: Test passed
+> > 
+  
+[15:11:25 INFO]: Test passed
+> > 
+  
+[15:11:25 INFO]: Test passed
+> > 
+  
+[15:11:25 INFO]: Test passed
+> > 
+  
+[15:11:25 INFO]: Unmarked 2 chunks in minecraft:overworld from [3, 2] to [4, 2] for force loading
+> > 
+  
+[15:11:25 INFO]: Marked 4 chunks in minecraft:overworld from [1, 3] to [2, 4] to be force loaded
+> > 
+  
+[15:11:26 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 32/240/64 Rotation 180
+> 
+  
+[15:11:26 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:11:26 INFO]: [BlockLords] [BlockLords][PASTE-e129d6a7] START | WOHNHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=32, y=240, z=64, rotation=180]
+> 
+  
+[15:11:26 INFO]: [BlockLords] [BlockLords][PASTE-e129d6a7] CHUNK_CHECK | 4/4 geladen
+> 
+  
+[15:11:26 INFO]: [BlockLords] [BlockLords][PASTE-e129d6a7] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[15:11:26 INFO]: [BlockLords] [BlockLords][PASTE-e129d6a7] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:11:26 INFO]: [BlockLords] [BlockLords][PASTE-e129d6a7] QUEUED | 102 Blöcke
+> 
+  
+[15:11:26 INFO]: [BlockLords] [BlockLords][PASTE-e129d6a7] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:11:26 INFO]: [BlockLords] [BlockLords][PASTE-e129d6a7] SUCCESS | 102 Blöcke, 174 ms
+> 
+  
+[15:11:26 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 102 Blöcke für WOHNHAUS.[0m
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:27 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> > 
+  
+[15:11:28 INFO]: Test passed
+> execute if block 31 241 63 minecraft:red_bed[facing=south,occupied=false,part=head]> 
+  
+[15:11:29 INFO]: Test passed
+> execute if block 31 241 62 minecraft:red_bed[facing=south,occupied=false,part=foot]> 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> execute if block 30 241 64 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:11:29 INFO]: Test passed
+> execute if block 30 241 63 minecraft:red_bed[facing=south,occupied=false,part=head]> 
+  
+[15:11:29 INFO]: Test passed
+> execute if block 30 241 62 minecraft:red_bed[facing=south,occupied=false,part=foot]> 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:29 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> execute if block 30 242 64 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:30 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:31 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:32 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Test passed
+> > 
+  
+[15:11:33 INFO]: Unmarked 4 chunks in minecraft:overworld from [1, 3] to [2, 4] for force loading
+> > 
+  
+[15:11:34 INFO]: Marked 2 chunks in minecraft:overworld from [4, 3] to [4, 4] to be force loaded
+> > 
+  
+[15:11:34 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 64/240/64 Rotation 270
+> 
+  
+[15:11:34 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:11:34 INFO]: [BlockLords] [BlockLords][PASTE-ff6eded2] START | WOHNHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=64, y=240, z=64, rotation=270]
+> 
+  
+[15:11:34 INFO]: [BlockLords] [BlockLords][PASTE-ff6eded2] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[15:11:34 INFO]: [BlockLords] [BlockLords][PASTE-ff6eded2] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[15:11:34 INFO]: [BlockLords] [BlockLords][PASTE-ff6eded2] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:11:34 INFO]: [BlockLords] [BlockLords][PASTE-ff6eded2] QUEUED | 102 Blöcke
+> 
+  
+[15:11:34 INFO]: [BlockLords] [BlockLords][PASTE-ff6eded2] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:11:34 INFO]: [BlockLords] [BlockLords][PASTE-ff6eded2] SUCCESS | 102 Blöcke, 110 ms
+> 
+  
+[15:11:34 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 102 Blöcke für WOHNHAUS.[0m
+> > 
+  
+[15:11:35 INFO]: Test passed
+> > 
+  
+[15:11:35 INFO]: Test passed
+> > 
+  
+[15:11:35 INFO]: Test passed
+> > 
+  
+[15:11:35 INFO]: Test passed
+> > 
+  
+[15:11:35 INFO]: Test passed
+> > 
+  
+[15:11:35 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:36 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> execute if block 65 241 63 minecraft:red_bed[facing=west,occupied=false,part=head]> 
+  
+[15:11:37 INFO]: Test passed
+> execute if block 66 241 63 minecraft:red_bed[facing=west,occupied=false,part=foot]> 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> execute if block 64 241 62 minecraft:oak_door[facing=west,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:11:37 INFO]: Test passed
+> execute if block 65 241 62 minecraft:red_bed[facing=west,occupied=false,part=head]> 
+  
+[15:11:37 INFO]: Test passed
+> execute if block 66 241 62 minecraft:red_bed[facing=west,occupied=false,part=foot]> 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:37 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> execute if block 64 242 62 minecraft:oak_door[facing=west,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:38 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:39 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:40 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Test passed
+> > 
+  
+[15:11:41 INFO]: Unmarked 2 chunks in minecraft:overworld from [4, 3] to [4, 4] for force loading
+> > 
+  
+[15:12:14 INFO]: [33mTPS from last 1m, 5m, 15m: [0m[92m20,0[0m, [92m19,8[0m, [92m19,8[0m
+> > 
+  
+[15:12:14 INFO]: Stopping the server
+> 
+  
+[15:12:14 INFO]: Stopping server
+> 
+  
+[15:12:14 INFO]: [BlockLords] Disabling BlockLords v0.3.1-alpha.1
+> 
+  
+[15:12:14 INFO]: [BlockLords] BlockLords deaktiviert.
+> 
+  
+[15:12:14 INFO]: [FastAsyncWorldEdit] Disabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[15:12:14 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[15:12:14 INFO]: Saving players
+> 
+  
+[15:12:14 INFO]: Saving worlds
+> 
+  
+[15:12:14 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world' in 0,01s
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+> 
+  
+[15:12:14 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0,00s
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+> 
+  
+[15:12:14 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+> 
+  
+[15:12:14 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+> 
+  
+[15:12:15 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+> 
+  
+[15:12:15 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+> 
+  
+[15:12:15 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+> 
+  
+[15:12:15 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0,00s
+> 
+  
+[15:12:15 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+> 
+  
+[15:12:15 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+> 
+  
+[15:12:15 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> 
+  
+[15:12:15 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> 
+  
+[15:12:15 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> 
+  
+[15:12:15 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> 
+  
+[15:12:15 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[15:12:15 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[15:12:15 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[15:12:15 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== ISOLIERTER LEGACY-FALLBACK ===
+Starting org.bukkit.craftbukkit.Main
+[15:12:27 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Windows 11 10.0 (amd64)
+[15:12:27 INFO]: [bootstrap] Loading Paper 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) for Minecraft 1.21.11
+[15:12:34 INFO]: [PluginInitializerManager] Initializing plugins...
+[15:12:40 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[15:12:40 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+ - BlockLords (0.3.1-alpha.1), FastAsyncWorldEdit (2.16.3+44adc13)
+[15:13:19 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[15:13:37 INFO]: Loaded 1470 recipes
+[15:13:37 INFO]: Loaded 1584 advancements
+[15:13:37 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[15:13:40 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 2.863,9ms
+[15:13:42 INFO]: Starting minecraft server version 1.21.11
+[15:13:42 INFO]: Loading properties
+[15:13:42 INFO]: This server is running Paper version 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[15:13:43 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[15:13:43 INFO]: Using 4 threads for Netty based IO
+[15:13:43 INFO]: Server Ping Player Sample Count: 12
+[15:13:47 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[15:13:49 INFO]: Default game type: SURVIVAL
+[15:13:49 INFO]: Generating keypair
+> 
+  
+[15:13:50 INFO]: Starting Minecraft server on 127.0.0.1:25566
+> 
+  
+[15:13:50 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[15:13:50 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[15:13:51 INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[15:13:59 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@7658a91d]
+> 
+  
+[15:13:59 INFO]: [BlockLords] Loading server plugin BlockLords v0.3.1-alpha.1
+> 
+  
+[15:13:59 INFO]: Server permissions file permissions.yml is empty, ignoring it
+> 
+  
+[15:13:59 INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[15:14:00 INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+> 
+  
+[15:14:00 INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+> 
+  
+[15:14:00 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[15:14:01 INFO]: WEPIF: Using the Bukkit Permissions API.
+> 
+  
+[15:14:04 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v1_21_11.PaperweightFaweAdapter as the Bukkit adapter
+> 
+  
+[33;1m[15:14:12 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[15:14:12 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[15:14:12 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[15:14:12 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[15:14:12 INFO]: Preparing level "world"
+> 
+  
+[15:14:16 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+> 
+  
+[15:14:16 INFO]: Preparing spawn area: 100%
+> 
+  
+[15:14:16 INFO]: Prepared spawn area in 5 ms
+> 
+  
+[15:14:16 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+> 
+  
+[15:14:16 INFO]: Prepared spawn area in 2 ms
+> 
+  
+[15:14:16 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+> 
+  
+[15:14:16 INFO]: Prepared spawn area in 4 ms
+> 
+  
+[15:14:16 INFO]: Done preparing level "world" (4.554s)
+> 
+  
+[15:14:16 INFO]: [BlockLords] Enabling BlockLords v0.3.1-alpha.1
+> 
+  
+[33;1m[15:14:20 WARN]: [BlockLords] Blaupause RATHAUS verwendet Legacy-Fallback: Blockzahl 99 statt erwarteter 98; Legacy fehlend={}, unerwartet={}, abweichend={}; übersprungen=[(1, 1, 1)=minecraft:air; vollständiger Block=minecraft:air, (2, 1, 1)=minecraft:air; vollständiger Block=minecraft:air, (3, 1, 1)=minecraft:air; vollständiger Block=minecraft:air, (1, 1, 2)=minecraft:air; vollständiger Block=minecraft:air, (3, 1, 2)=minecraft:air; vollständiger Block=minecraft:air, (1, 1, 3)=minecraft:air; vollständiger Block=minecraft:air, (2, 1, 3)=minecraft:air; vollständiger Block=minecraft:air, (3, 1, 3)=minecraft:air; vollständiger Block=minecraft:air, (1, 2, 1)=minecraft:air; vollständiger Block=minecraft:air, (2, 2, 1)=minecraft:air; vollständiger Block=minecraft:air, (3, 2, 1)=minecraft:air; vollständiger Block=minecraft:air, (1, 2, 2)=minecraft:air; vollständiger Block=minecraft:air, (2, 2, 2)=minecraft:air; vollständiger Block=minecraft:air, (3, 2, 2)=minecraft:air; vollständiger Block=minecraft:air, (1, 2, 3)=minecraft:air; vollständiger Block=minecraft:air, (2, 2, 3)=minecraft:air; vollständiger Block=minecraft:air, (3, 2, 3)=minecraft:air; vollständiger Block=minecraft:air, (1, 3, 1)=minecraft:air; vollständiger Block=minecraft:air, (2, 3, 1)=minecraft:air; vollständiger Block=minecraft:air, (3, 3, 1)=minecraft:air; vollständiger Block=minecraft:air, (1, 3, 2)=minecraft:air; vollständiger Block=minecraft:air, (2, 3, 2)=minecraft:air; vollständiger Block=minecraft:air, (3, 3, 2)=minecraft:air; vollständiger Block=minecraft:air, (1, 3, 3)=minecraft:air; vollständiger Block=minecraft:air, (2, 3, 3)=minecraft:air; vollständiger Block=minecraft:air, (3, 3, 3)=minecraft:air; vollständiger Block=minecraft:air]
+[m> 
+  
+[15:14:20 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS · 102 Blöcke
+> 
+  
+[15:14:21 INFO]: [BlockLords] BlockLords 0.3.1-alpha.1 aktiviert: Phase 2, 2 Dörfer, Java 21.0.13.1.
+> 
+  
+[15:14:22 INFO]: [spark] Starting background profiler...
+> 
+  
+[15:14:22 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[15:14:24 INFO]: Running delayed init tasks
+> 
+  
+[15:14:24 INFO]: Done (126.067s)! For help, type "help"
+> > > 
+  
+[33;1m[15:14:25 WARN]: *************************************************************************************
+[m> 
+  
+[33;1m[15:14:25 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[m> 
+  
+[33;1m[15:14:25 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[m> 
+  
+[33;1m[15:14:25 WARN]: It is recommended that you update as soon as possible
+[m> 
+  
+[33;1m[15:14:25 WARN]: https://papermc.io/downloads/paper
+[m> 
+  
+[33;1m[15:14:25 WARN]: *************************************************************************************
+[m> 
+  
+[15:14:26 INFO]: Marked 4 chunks in minecraft:overworld from [-7, -7] to [-6, -6] to be force loaded
+> 
+  
+[15:14:26 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world -96/240/-96 Rotation 90
+> 
+  
+[15:14:26 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[15:14:26 INFO]: [BlockLords] [BlockLords][PASTE-245df39a] START | RATHAUS @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=-96, y=240, z=-96, rotation=90]
+> 
+  
+[15:14:26 INFO]: [BlockLords] [BlockLords][PASTE-245df39a] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[15:14:26 INFO]: [BlockLords] [BlockLords][PASTE-245df39a] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[15:14:27 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v1_21_11.PaperweightStarlightRelighterFactory as relighter factory.
+> 
+  
+[15:14:27 INFO]: [BlockLords] [BlockLords][PASTE-245df39a] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[15:14:30 INFO]: [BlockLords] [BlockLords][PASTE-245df39a] QUEUED | 99 Blöcke
+> 
+  
+[15:14:31 INFO]: [BlockLords] [BlockLords][PASTE-245df39a] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[15:14:31 INFO]: [BlockLords] [BlockLords][PASTE-245df39a] SUCCESS | 99 Blöcke, 4637 ms
+> 
+  
+[15:14:31 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 99 Blöcke für RATHAUS.[0m
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:32 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:33 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> execute if block -96 241 -94 minecraft:oak_door[facing=east,half=lower,hinge=left,open=false,powered=false]> 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> execute if block -98 241 -94 minecraft:lectern[facing=east,has_book=false,powered=false]> 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:34 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> execute if block -96 242 -94 minecraft:oak_door[facing=east,half=upper,hinge=left,open=false,powered=false]> 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:35 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:36 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:37 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:14:38 INFO]: Test passed
+> > 
+  
+[15:15:10 INFO]: [33mTPS from last 1m, 5m, 15m: [0m[93m16,7[0m, [93m16,7[0m, [93m16,7[0m
+> > 
+  
+[15:15:11 INFO]: Stopping the server
+> 
+  
+[15:15:11 INFO]: Stopping server
+> 
+  
+[15:15:11 INFO]: [BlockLords] Disabling BlockLords v0.3.1-alpha.1
+> 
+  
+[15:15:11 INFO]: [BlockLords] BlockLords deaktiviert.
+> 
+  
+[15:15:11 INFO]: [FastAsyncWorldEdit] Disabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[15:15:11 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[15:15:11 INFO]: Saving players
+> 
+  
+[15:15:12 INFO]: Saving worlds
+> 
+  
+[15:15:12 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[15:15:12 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+> 
+  
+[15:15:12 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+> 
+  
+[15:15:12 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Saved 597 block chunks, 25 entity chunks, 0 poi chunks in world 'world' in 4,43s
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+> 
+  
+[15:15:16 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0,00s
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+> 
+  
+[15:15:16 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0,00s
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+> 
+  
+[15:15:16 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+> 
+  
+[15:15:16 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> 
+  
+[15:15:16 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> 
+  
+[15:15:16 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> 
+  
+[15:15:16 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> 
+  
+[15:15:16 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[15:15:16 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[15:15:16 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[15:15:16 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== DATENBANK ===
+V11, Integrität ok, Foreign Keys frei, Fachdaten unverändert: {'schema_migrations': 11, 'villages': 2, 'members': 3, 'founding_quests': 2, 'legacy_plots': 0, 'block_ownership': 1849, 'village_features': 9, 'audit': 148, 'buildings': 11, 'build_sites': 1, 'build_site_resources': 2, 'build_site_contributors': 0, 'storage': 12, 'storage_transactions': 3041, 'workers': 6, 'production_state': 2, 'production_totals': 7, 'research': 0, 'residents': 24, 'placement_sessions': 1, 'missions': 8, 'mission_events': 12, 'mission_event_links': 4, 'mission_xp_grants': 3, 'immigration_state': 2, 'immigration_candidates': 13, 'production_reports': 2, 'production_report_resources': 0, 'member_invitations': 2, 'player_chat_preferences': 1, 'village_chunks': 80, 'personal_plots': 0}
+Nur Laufzeit-Zeitstempel in production_state/production_reports aktualisiert; Status und alle übrigen Werte identisch.

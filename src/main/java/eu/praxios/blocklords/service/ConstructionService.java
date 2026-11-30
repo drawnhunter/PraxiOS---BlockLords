@@ -27,6 +27,7 @@ public final class ConstructionService {
     private final StorageService storage;
     private final StorageRepository storageRepository;
     private final FaweBuilder builder;
+    private final BlueprintCatalog blueprints;
     private final TaskRunner tasks;
     private final AuditService audit;
     private final java.util.function.Consumer<Long> missionCompletionNotifier;
@@ -46,12 +47,22 @@ public final class ConstructionService {
                                VillageService villages, StorageService storage, StorageRepository storageRepository,
                                FaweBuilder builder, TaskRunner tasks, AuditService audit,
                                java.util.function.Consumer<Long> missionCompletionNotifier) {
+        this(repository, villageRepository, villages, storage, storageRepository, builder, tasks, audit,
+                missionCompletionNotifier, BlueprintCatalog.legacy());
+    }
+
+    public ConstructionService(ConstructionRepository repository, VillageRepository villageRepository,
+                               VillageService villages, StorageService storage, StorageRepository storageRepository,
+                               FaweBuilder builder, TaskRunner tasks, AuditService audit,
+                               java.util.function.Consumer<Long> missionCompletionNotifier,
+                               BlueprintCatalog blueprints) {
         this.repository = repository;
         this.villageRepository = villageRepository;
         this.villages = villages;
         this.storage = storage;
         this.storageRepository = storageRepository;
         this.builder = builder;
+        this.blueprints = blueprints;
         this.tasks = tasks;
         this.audit = audit;
         this.missionCompletionNotifier = missionCompletionNotifier;
@@ -131,7 +142,7 @@ public final class ConstructionService {
         if (original == null) return false;
         PreviewSession previous = previews.get(player.getUniqueId());
         if (previous != null) restore(previous);
-        original.forEach((block, data) -> player.sendBlockChange(block.getLocation(), BlueprintBlocks.blocks(type).stream()
+        original.forEach((block, data) -> player.sendBlockChange(block.getLocation(), blueprints.blocks(type).stream()
                 .filter(offset -> matches(block, location, offset)).findFirst().map(offset -> rotateData(offset, location.rotation()))
                 .orElse(data)));
         previews.put(player.getUniqueId(), new PreviewSession(village.id(), type, location, original));
@@ -251,13 +262,10 @@ public final class ConstructionService {
     }
 
     private BlockLink builderChest(Player player, Village village, PreviewSession preview) {
-        BlueprintBlocks.OffsetBlock entrance = BlueprintBlocks.blocks(preview.type()).stream()
-                .filter(offset -> offset.data() instanceof org.bukkit.block.data.type.Door door
-                        && door.getHalf() == org.bukkit.block.data.type.Door.Half.BOTTOM)
-                .findFirst().orElseThrow();
-        int[] rotated = rotate(2, 3, preview.location().rotation());
+        var chest = blueprints.builderChest(preview.type());
+        int[] rotated = rotate(chest.x(), chest.z(), preview.location().rotation());
         Block block = player.getWorld().getBlockAt(preview.location().x() + rotated[0],
-                preview.location().y() + entrance.y(), preview.location().z() + rotated[1]);
+                preview.location().y() + chest.y(), preview.location().z() + rotated[1]);
         if (!block.getWorld().getUID().equals(preview.location().world())
                 || !villages.contains(village.id(), block.getWorld().getUID(), block.getX(), block.getZ())) {
             Msg.error(player, "Die Kiste im hinteren Innenraum würde den Dorf-Claim verlassen.");
@@ -268,7 +276,7 @@ public final class ConstructionService {
                     + "/" + block.getZ() + ". Bitte dort freiräumen.");
             return null;
         }
-        boolean insideBuilding = BlueprintBlocks.blocks(preview.type()).stream()
+        boolean insideBuilding = blueprints.blocks(preview.type()).stream()
                 .anyMatch(offset -> matches(block, preview.location(), offset));
         if (insideBuilding) {
             Msg.error(player, "Die Kistenposition liegt innerhalb des Gebäudes. Bitte den Eingangsbereich freiräumen.");
@@ -493,8 +501,7 @@ public final class ConstructionService {
             default -> null;
         };
         if (jobMaterial == null) return null;
-        BlueprintBlocks.OffsetBlock job = BlueprintBlocks.blocks(building.type()).stream()
-                .filter(offset -> offset.data().getMaterial() == jobMaterial).findFirst().orElseThrow();
+        var job = blueprints.jobSite(building.type(), jobMaterial);
         org.bukkit.World world = Bukkit.getWorld(building.location().world());
         if (world == null) return null;
         int[] rotated = rotate(job.x(), job.z(), building.location().rotation());
@@ -542,7 +549,7 @@ public final class ConstructionService {
     private Map<Block, BlockData> validateAndCapture(Player player, Village village, BlueprintType type,
                                                      BuildLocation location, PreviewSession ownPreview) {
         Map<Block, BlockData> original = new LinkedHashMap<>();
-        for (BlueprintBlocks.OffsetBlock offset : BlueprintBlocks.blocks(type)) {
+        for (eu.praxios.blocklords.model.OffsetBlock offset : blueprints.blocks(type)) {
             int[] rotated = rotate(offset.x(), offset.z(), location.rotation());
             Block block = Objects.requireNonNull(player.getWorld()).getBlockAt(location.x() + rotated[0],
                     location.y() + offset.y(), location.z() + rotated[1]);
@@ -571,7 +578,7 @@ public final class ConstructionService {
                 || material == Material.FERN || material == Material.LARGE_FERN;
     }
 
-    private boolean isOwnPreviewGhost(Block block, BlueprintBlocks.OffsetBlock offset,
+    private boolean isOwnPreviewGhost(Block block, eu.praxios.blocklords.model.OffsetBlock offset,
                                       BuildLocation location, PreviewSession preview) {
         if (preview == null || !preview.original().containsKey(block)) return false;
         return matches(block, location, offset) && block.getBlockData().equals(rotateData(offset, location.rotation()));
@@ -741,7 +748,7 @@ public final class ConstructionService {
                 .reduce((a, b) -> a + ", " + b).orElse("bereit");
     }
 
-    private BlockData rotateData(BlueprintBlocks.OffsetBlock offset, int rotation) {
+    private BlockData rotateData(eu.praxios.blocklords.model.OffsetBlock offset, int rotation) {
         BlockData data = offset.data().clone();
         if (data instanceof Directional directional) {
             BlockFace face = directional.getFacing();
@@ -759,7 +766,7 @@ public final class ConstructionService {
         return data;
     }
 
-    private boolean matches(Block block, BuildLocation location, BlueprintBlocks.OffsetBlock offset) {
+    private boolean matches(Block block, BuildLocation location, eu.praxios.blocklords.model.OffsetBlock offset) {
         int[] rotated = rotate(offset.x(), offset.z(), location.rotation());
         return block.getX() == location.x() + rotated[0] && block.getY() == location.y() + offset.y()
                 && block.getZ() == location.z() + rotated[1];

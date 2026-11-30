@@ -98,9 +98,11 @@ public final class BlockLords extends JavaPlugin {
             scanner = new VillageScanner(this, this::settings, tasks, villages);
             StorageService storage = new StorageService(this::settings, storageRepository, constructionRepository, tasks, audit, villages,
                     missions::announceCompletions);
-            faweBuilder = new FaweBuilder(this, tasks, logs, this::settings);
+            BlueprintCatalog blueprints = new SchematicBlueprintLoader(this).load();
+            faweBuilder = new FaweBuilder(this, tasks, logs, this::settings, blueprints);
             ConstructionService construction = new ConstructionService(constructionRepository, villageRepository,
-                    villages, storage, storageRepository, faweBuilder, tasks, audit, missions::announceCompletions);
+                    villages, storage, storageRepository, faweBuilder, tasks, audit, missions::announceCompletions,
+                    blueprints);
             storage.loadInitial(villages.all());
             construction.loadInitial(villages.all());
             placement = new PlacementModeService(this, placementRepository, construction, tasks, logs, audit);
@@ -119,7 +121,7 @@ public final class BlockLords extends JavaPlugin {
             ChatPreferenceService chatPreferences = new ChatPreferenceService(this,
                     new ChatPreferenceRepository(database), villages, tasks);
             chatPreferences.loadInitial();
-            PersonalPlotService personalPlots = new PersonalPlotService(this, new PersonalPlotRepository(database),
+            PersonalPlotService personalPlots = new PersonalPlotService(this, new PersonalPlotRepository(database, blueprints),
                     villages, tasks, audit, this::settings);
             UiService ui = new UiService(this::settings, villages, founding, scanner, tasks,
                     construction, storage, workers, research, residents, placement, missions, immigration, production, members,

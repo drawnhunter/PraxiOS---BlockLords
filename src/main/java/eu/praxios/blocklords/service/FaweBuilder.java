@@ -27,12 +27,19 @@ public final class FaweBuilder {
     private final TaskRunner tasks;
     private final LogService logs;
     private final Supplier<BlockLordsConfig> config;
+    private final BlueprintCatalog blueprints;
 
     public FaweBuilder(JavaPlugin plugin, TaskRunner tasks, LogService logs, Supplier<BlockLordsConfig> config) {
+        this(plugin, tasks, logs, config, BlueprintCatalog.legacy());
+    }
+
+    public FaweBuilder(JavaPlugin plugin, TaskRunner tasks, LogService logs, Supplier<BlockLordsConfig> config,
+                       BlueprintCatalog blueprints) {
         this.plugin = plugin;
         this.tasks = tasks;
         this.logs = logs;
         this.config = config;
+        this.blueprints = blueprints;
     }
 
     public void paste(BlueprintType type, BuildLocation location,
@@ -88,7 +95,7 @@ public final class FaweBuilder {
             try (EditSession session = WorldEdit.getInstance().newEditSession(BukkitAdapter.adapt(world))) {
                 try {
                     logs.action(id, "EDIT_SESSION_OPEN", "Welt " + world.getName());
-                    for (BlueprintBlocks.OffsetBlock block : BlueprintBlocks.blocks(type)) {
+                    for (eu.praxios.blocklords.model.OffsetBlock block : blueprints.blocks(type)) {
                         int[] rotated = rotate(block.x(), block.z(), location.rotation());
                         BlockVector3 destination = BlockVector3.at(location.x() + rotated[0],
                                 location.y() + block.y(), location.z() + rotated[1]);
@@ -115,7 +122,7 @@ public final class FaweBuilder {
         }, succeed, fail);
     }
 
-    private BlockData rotateData(BlueprintBlocks.OffsetBlock block, int rotation) {
+    private BlockData rotateData(eu.praxios.blocklords.model.OffsetBlock block, int rotation) {
         BlockData data = block.data().clone();
         if (data instanceof Directional directional) {
             BlockFace face = directional.getFacing();
@@ -135,7 +142,7 @@ public final class FaweBuilder {
 
     private Set<Long> requiredChunks(BlueprintType type, BuildLocation location, Set<BlockVector3> excluded) {
         Set<Long> chunks = new HashSet<>();
-        for (BlueprintBlocks.OffsetBlock block : BlueprintBlocks.blocks(type)) {
+        for (eu.praxios.blocklords.model.OffsetBlock block : blueprints.blocks(type)) {
             int[] rotated = rotate(block.x(), block.z(), location.rotation());
             int x = location.x() + rotated[0];
             int z = location.z() + rotated[1];

@@ -4,6 +4,7 @@ import eu.praxios.blocklords.database.Database;
 import eu.praxios.blocklords.model.ChunkKey;
 import eu.praxios.blocklords.model.PersonalPlot;
 import eu.praxios.blocklords.service.ChunkGeometry;
+import eu.praxios.blocklords.service.BlueprintCatalog;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,9 +17,15 @@ import java.util.UUID;
 
 public final class PersonalPlotRepository {
     private final Database database;
+    private final BlueprintCatalog blueprints;
 
     public PersonalPlotRepository(Database database) {
+        this(database, BlueprintCatalog.legacy());
+    }
+
+    public PersonalPlotRepository(Database database, BlueprintCatalog blueprints) {
         this.database = database;
+        this.blueprints = blueprints;
     }
 
     public List<PersonalPlot> findRetained() throws Exception {
@@ -228,7 +235,7 @@ public final class PersonalPlotRepository {
                         var type = eu.praxios.blocklords.model.BlueprintType.valueOf(result.getString("type"));
                         var location = new eu.praxios.blocklords.model.BuildLocation(chunk.world(), result.getInt("x"),
                                 0, result.getInt("z"), result.getInt("rotation"));
-                        if (ChunkGeometry.intersects(chunk, type, location)) {
+                        if (ChunkGeometry.intersects(chunk, type, location, blueprints)) {
                             throw new IllegalStateException("Die Parzelle schneidet ein registriertes Gebäude oder eine Baustelle.");
                         }
                     }

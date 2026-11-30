@@ -121,3 +121,10 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Laufprotokoll: `verifier/runs/2026-11-30-v17-server.log`; 147 Tests ohne Failure/Error/Skip, alter V11-Stand, `/bl border` und `/bl claim` registriert, kein Kartenmenü, `PASTE-1e9de6a2` mit 99 Blöcken in 13945 ms, 32 Sekunden ohne spätes Ergebnis, sauberer Shutdown mit Exitcode 0 und alle Pre-Tabellen zeilenidentisch. Keine menschliche Vollwandsichtabnahme behauptet.
 - Produktivnachweis: `verifier/runs/2026-11-30-v17-production.log`; CI `46389562864` grün, Release-/Download-/Produktiv-Hash identisch, alpha.3 auf Paper 26.3/Java 25, keine neue Migration, Landherren/Mitglieder/Einladungen/Chat-Auswahl/Chunks 40/41/Parzellen unverändert, TPS 20,0/20,0/20,0.
 - Live-Abnahme: `verifier/runs/2026-11-30-v17-acceptance.log`; Alexander bestätigt **„Läuft alles, Stark!“** und **#240 ist geschlossen**. Keine erfundene Aufschlüsselung der pauschalen Bestätigung; Webkarte später separat, Bedrock zurückgestellt.
+
+## v18 — 2026-11-30
+
+- Datei: `verifier/v18/acceptance.md`
+- Zweck: Rathaus und Wohnhaus als echte Schematics mit Metadaten, Herkunfts-/Inhaltsprüfsumme und gemeinsamem `BlueprintCatalog`; Blockdaten und Spielregeln bleiben unverändert.
+- Prüfungen: exakte 99/102 Blockdaten, Türen/Betten/Job-Site/Kiste, isolierte NBT-/Entity-/Metadaten-Fallbacks, vier Rotationen und negative Chunks, Clean Build, acht echte Paper-/FAWE-Bauten und kontrollierter Legacy-Lauf.
+- Laufprotokolle: `verifier/runs/2026-11-30-v18-build.log` und `2026-11-30-v18-server.log`; 157 Tests ohne Failure/Error/Skip, 1.000 reale Pilotpositionen plus 125 Legacy-Positionen, vier Rotationen, negative Chunks, kontrollierter Fallback, V11 und Fachdaten unverändert. Nur reguläre Produktions-Zeitstempel wurden aktualisiert. CI, Release, Produktivdeployment und sichtbare Abnahme sind offen; #240 bleibt geschlossen.
