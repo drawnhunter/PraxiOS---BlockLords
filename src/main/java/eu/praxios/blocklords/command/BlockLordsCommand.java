@@ -96,7 +96,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
             case "build", "storage", "workers", "research", "missions", "immigration", "production", "level" -> economy.handle(sender, args);
             case "members", "invitations", "invite", "accept", "decline", "role", "remove", "leave" -> memberCommand.handle(sender, args);
             case "chat" -> chatCommand.handle(sender, args);
-            case "claim", "map" -> claimCommand.handle(sender, args);
+            case "claim" -> claimCommand.handle(sender, args);
             case "plot" -> plotCommand.handle(sender, args);
             case "border" -> borderCommand.handle(sender);
             case "admin" -> admin(sender, args);
@@ -366,7 +366,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
 
     private void help(CommandSender sender) {
         Msg.info(sender, "/bl menu · /bl info · /bl quest · /bl found <Name> · /bl chat [Dorf-ID|auto]");
-        Msg.plain(sender, "/bl storage · /bl build · /bl workers · /bl research · /bl missions · /bl immigration · /bl production · /bl level · /bl claim · /bl map");
+        Msg.plain(sender, "/bl storage · /bl build · /bl workers · /bl research · /bl missions · /bl immigration · /bl production · /bl level · /bl claim");
         Msg.plain(sender, "/bl members · /bl invitations · /bl invite <Spieler> <BURGER|BUERGER|ASYL> · /bl accept|decline <Dorf-ID> · /bl role|remove|leave · /bl plot");
         Msg.plain(sender, "/bl border · Rote Chunk-Außengrenzen in deiner Nähe ein-/ausblenden");
         if (sender.hasPermission("blocklords.admin")) adminHelp(sender);
@@ -382,7 +382,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) return filter(List.of("menu", "info", "quest", "found", "build", "storage", "workers", "research",
                 "missions", "immigration", "production", "level", "members", "invitations", "invite", "accept", "decline",
-                "role", "remove", "leave", "chat", "claim", "map", "plot", "border", "admin"), args[0]);
+                "role", "remove", "leave", "chat", "claim", "plot", "border", "admin"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("claim")) {
             return filter(List.of("confirm"), args[1]);
         }

@@ -57,6 +57,7 @@ public final class UiService {
     private final MemberUiService memberUi;
     private final eu.praxios.blocklords.service.ChatPreferenceService chatPreferences;
     private final eu.praxios.blocklords.service.PersonalPlotService personalPlots;
+    private final eu.praxios.blocklords.service.ChunkBorderService borders;
 
     public UiService(Supplier<BlockLordsConfig> config, VillageService villages, FoundingService founding,
                      VillageScanner scanner, TaskRunner tasks, ConstructionService construction,
@@ -113,6 +114,21 @@ public final class UiService {
                      eu.praxios.blocklords.service.MemberService members,
                      eu.praxios.blocklords.service.ChatPreferenceService chatPreferences,
                      eu.praxios.blocklords.service.PersonalPlotService personalPlots) {
+        this(config, villages, founding, scanner, tasks, construction, storage, workers, research, residents, placement,
+                missions, immigration, production, members, chatPreferences, personalPlots, null);
+    }
+
+    public UiService(Supplier<BlockLordsConfig> config, VillageService villages, FoundingService founding,
+                     VillageScanner scanner, TaskRunner tasks, ConstructionService construction,
+                     StorageService storage, WorkerService workers, ResearchService research,
+                     ResidentService residents, PlacementModeService placement,
+                     eu.praxios.blocklords.service.MissionService missions,
+                     eu.praxios.blocklords.service.ImmigrationService immigration,
+                     eu.praxios.blocklords.service.ProductionService production,
+                     eu.praxios.blocklords.service.MemberService members,
+                     eu.praxios.blocklords.service.ChatPreferenceService chatPreferences,
+                     eu.praxios.blocklords.service.PersonalPlotService personalPlots,
+                     eu.praxios.blocklords.service.ChunkBorderService borders) {
         this.config = config;
         this.villages = villages;
         this.founding = founding;
@@ -126,6 +142,7 @@ public final class UiService {
         this.placement = placement;
         this.chatPreferences = chatPreferences;
         this.personalPlots = personalPlots;
+        this.borders = borders;
         BedrockUi candidate = null;
         if (Bukkit.getPluginManager().isPluginEnabled("Floodgate") && config.get().bedrockForms()) {
             try {
@@ -229,13 +246,10 @@ public final class UiService {
                 "Rollen, Einladungen, Austritt und Entfernung."));
         actions.add(UiAction.of(Material.NAME_TAG, "Chat-Dorf", () -> openChatPreferences(player),
                 "Festes Dorf und Rolle für den Chat-Prefix; kein Wechsel durch Bewegung."));
-        actions.add(UiAction.of(Material.MAP, "Chunk-Karte", () -> Bukkit.dispatchCommand(player, "bl map"),
-                "Angrenzende Chunks bewusst und mit Bestätigung beanspruchen."));
         actions.add(UiAction.of(Material.OAK_DOOR, "Parzellen", () -> openPersonalPlots(player, village),
                 "Private Chunks, Zuweisung und Abholfristen."));
         actions.add(UiAction.of(Material.COMPASS, "Dorfmenü-Kompass", () -> Bukkit.dispatchCommand(player, "bl menu"),
                 "Gibt dir den Kompass zum Öffnen des Dorfmenüs ins Inventar."));
-        actions.add(UiAction.of(Material.MAP, "Dorf vermessen", () -> scanner.requestAndNotify(village, player)));
         actions.add(UiAction.of(Material.BARRIER, "Schließen", player::closeInventory));
         openActions(player, "BlockLords · " + village.name(), content, actions);
     }
@@ -299,6 +313,13 @@ public final class UiService {
             actions.add(UiAction.of(Material.OAK_PLANKS, type.displayName() + " · +" + type.xp() + " Dorf-XP",
                     () -> { }, "Erstmaliger Bauabschluss"));
         }
+        String borderLabel = borders != null && borders.enabledFor(player) ? "Dorfgrenze ausblenden" : "Dorfgrenze anzeigen";
+        actions.add(UiAction.of(Material.REDSTONE, borderLabel, () -> {
+            if (borders != null) {
+                borders.toggle(player);
+                openVillageInfo(player, village);
+            }
+        }, "Rote Vollwand im Nahbereich · persönlich ein-/ausblenden", "Alternative: /bl border"));
         actions.add(UiAction.of(Material.MAP, "Dorf vermessen", () -> scanner.requestAndNotify(village, player)));
         actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openVillage(player, village)));
         openActions(player, "Dorf Infos · " + village.name(), "Dorfdaten und XP für erstmalige Bauabschlüsse.", actions);

@@ -41,11 +41,11 @@ class BorderCommandTest {
 
     @Test
     void playerCanHideAndRestorePersonalBorders() {
-        assertTrue(borders.enabledFor(player));
-        command.handle(player);
         assertFalse(borders.enabledFor(player));
         command.handle(player);
         assertTrue(borders.enabledFor(player));
+        command.handle(player);
+        assertFalse(borders.enabledFor(player));
     }
 
     @Test
@@ -64,6 +64,6 @@ class BorderCommandTest {
     @Test
     void consoleCannotTogglePersonalVisibility() {
         assertDoesNotThrow(() -> command.handle(server.getConsoleSender()));
-        assertTrue(borders.enabledFor(player));
+        assertFalse(borders.enabledFor(player));
     }
 }

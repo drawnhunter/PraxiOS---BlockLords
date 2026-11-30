@@ -88,9 +88,10 @@ chunks:
     - {min-level: 10, max-chunks: 256, emeralds-per-chunk: 16}
   borders:
     enabled: true
+    default-visible: false
     view-distance-blocks: 12
-    refresh-ticks: 10
-    max-particles-per-player: 600
+    refresh-ticks: 20
+    max-particles-per-player: 16000
 
 plots:
   enabled: true

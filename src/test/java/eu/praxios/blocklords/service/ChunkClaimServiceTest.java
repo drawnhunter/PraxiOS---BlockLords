@@ -1,6 +1,5 @@
 package eu.praxios.blocklords.service;
 
-import eu.praxios.blocklords.command.ClaimCommand;
 import eu.praxios.blocklords.config.BlockLordsConfig;
 import eu.praxios.blocklords.database.Database;
 import eu.praxios.blocklords.database.MigrationRunner;
@@ -13,9 +12,6 @@ import eu.praxios.blocklords.repository.LegacyRepository;
 import eu.praxios.blocklords.repository.OwnershipRepository;
 import eu.praxios.blocklords.repository.StorageRepository;
 import eu.praxios.blocklords.repository.VillageRepository;
-import eu.praxios.blocklords.ui.ActionMenuHolder;
-import eu.praxios.blocklords.ui.UiAction;
-import eu.praxios.blocklords.ui.UiService;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -134,25 +130,6 @@ class ChunkClaimServiceTest {
     }
 
     @Test
-    void mapConfirmationUsesTheRealClaimService() throws Exception {
-        village = repository.addXp(village.id(), 100);
-        villages.updateVillage(village);
-        owner.teleport(new Location(world, 48, 64, 0));
-        UiService ui = new UiService(() -> settings, villages, null, null, tasks,
-                null, null, null, null, null, null, null, null, null, null);
-        new ClaimCommand(claims, villages, ui).handle(owner, new String[]{"map"});
-        assertEquals(54, owner.getOpenInventory().getTopInventory().getSize());
-        UiAction claim = action("Chunk beanspruchen");
-        assertNotNull(claim);
-        claim.action().run();
-        UiAction confirm = action("Bestätigen");
-        assertNotNull(confirm);
-        confirm.action().run();
-        await(() -> villages.chunkCount(village.id()) == 50);
-        assertEquals(99, storage.balances(village.id()).get(ResourceType.SMARAGD));
-    }
-
-    @Test
     void increasingExpansionUsesHigherStageWithoutRetroactiveCharges() throws Exception {
         village = repository.addXp(village.id(), 100);
         villages.updateVillage(village);
@@ -174,12 +151,6 @@ class ChunkClaimServiceTest {
         claims.claim(owner, village, ChunkKey.of(world.getUID(), 19 * 16, 0), true, () -> { });
         await(() -> villages.chunkCount(village.id()) == 65);
         assertEquals(83, storage.balances(village.id()).get(ResourceType.SMARAGD));
-    }
-
-    private UiAction action(String name) {
-        var top = owner.getOpenInventory().getTopInventory();
-        if (top == null || !(top.getHolder() instanceof ActionMenuHolder holder)) return null;
-        return holder.actions().stream().filter(action -> action.name().startsWith(name)).findFirst().orElse(null);
     }
 
     private void await(CheckedCondition condition) throws Exception {

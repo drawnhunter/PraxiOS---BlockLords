@@ -9,17 +9,17 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
 
 public final class ChunkBorderService {
-    private static final double[] HEIGHT_OFFSETS = {0.25, 1.0, 1.75};
+    private static final int HORIZONTAL_STEPS_PER_BLOCK = 2;
     private final JavaPlugin plugin;
     private final VillageService villages;
     private final Supplier<BlockLordsConfig> config;
-    private final Set<UUID> hidden = new HashSet<>();
+    private final Map<UUID, Boolean> visibilityOverrides = new HashMap<>();
     private BukkitTask task;
 
     public ChunkBorderService(JavaPlugin plugin, VillageService villages, Supplier<BlockLordsConfig> config) {
@@ -43,13 +43,14 @@ public final class ChunkBorderService {
     }
 
     public boolean toggle(Player player) {
-        if (hidden.remove(player.getUniqueId())) return true;
-        hidden.add(player.getUniqueId());
-        return false;
+        boolean visible = !enabledFor(player);
+        visibilityOverrides.put(player.getUniqueId(), visible);
+        return visible;
     }
 
     public boolean enabledFor(Player player) {
-        return config.get().chunkBordersEnabled() && !hidden.contains(player.getUniqueId());
+        return config.get().chunkBordersEnabled() && visibilityOverrides.getOrDefault(player.getUniqueId(),
+                config.get().chunkBorderDefaultVisible());
     }
 
     public void render() {
@@ -68,17 +69,21 @@ public final class ChunkBorderService {
                 villages::villageId);
         Particle.DustOptions dust = new Particle.DustOptions(Color.RED, 0.85f);
         int emitted = 0;
+        int minHeight = location.getWorld().getMinHeight();
+        int maxHeight = location.getWorld().getMaxHeight();
         for (var segment : segments) {
             int length = Math.max(segment.x2() - segment.x1(), segment.z2() - segment.z1());
-            for (int step = 0; step <= length; step++) {
-                double x = segment.x1() == segment.x2() ? segment.x1() : segment.x1() + step;
-                double z = segment.z1() == segment.z2() ? segment.z1() : segment.z1() + step;
+            int steps = length * HORIZONTAL_STEPS_PER_BLOCK;
+            for (int step = 0; step <= steps; step++) {
+                double offset = step / (double) HORIZONTAL_STEPS_PER_BLOCK;
+                double x = segment.x1() == segment.x2() ? segment.x1() : segment.x1() + offset;
+                double z = segment.z1() == segment.z2() ? segment.z1() : segment.z1() + offset;
                 double dx = location.getX() - x;
                 double dz = location.getZ() - z;
                 if (dx * dx + dz * dz > viewDistanceSquared) continue;
-                for (double height : HEIGHT_OFFSETS) {
+                for (int y = minHeight; y < maxHeight; y++) {
                     if (emitted >= budget) return;
-                    player.spawnParticle(Particle.DUST, x, location.getY() + height, z,
+                    player.spawnParticle(Particle.DUST, x, y + 0.5, z,
                             1, 0.0, 0.0, 0.0, 0.0, dust);
                     emitted++;
                 }

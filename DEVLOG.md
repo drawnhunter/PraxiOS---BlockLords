@@ -668,3 +668,24 @@
 - Auf Paper 26.3/Java 25 wird ausschließlich 0.3.0-alpha.2 geladen; keine neue Migration, Silberbrück Level 4 und Nebelbrück Level 2 aktiv. `/bl border` und bisherige Befehle per echten RCON-Antworten registriert, TPS 20,0/20,1/20,1 und keine BlockLords-Exceptions. Details in `verifier/runs/2026-11-30-v16-production.log`.
 - Produktiver Post-Snapshot mit Integrität `ok`, Foreign Keys ohne Verletzung und V11. Landherren, Dorfpositionen, Mitglieder, Einladungen, Chat-Auswahl, Chunks und persönliche Parzellen unverändert. Keine sichtbare Partikel- oder Chatabnahme durch den Agenten behauptet.
 - Die Java-Sichtabnahme durch Alexander bleibt in Bus #240 offen und wird zusätzlich direkt im Chat geliefert; Webkarte später separat, Bedrock zurückgestellt.
+
+
+## 2026-11-30 — 0.3.0-alpha.3, Opt-in-Vollwand und Dorfinfo-Bedienung
+
+### Implementiert
+
+- **Standardmäßig aus:** `chunks.borders.default-visible: false` verhindert Partikel bis zur ausdrücklichen Aktivierung. Erster `/bl border`-Aufruf schaltet ein, zweiter aus; Laufzeit-Overrides bleiben ohne SQL-Präferenz und enden beim Serverneustart.
+- **Volle Welthöhe und dichtere Kante:** Zwei horizontale Punkte pro Block und ein vertikaler Punkt pro Block von `getMinHeight()` bis ausschließlich `getMaxHeight()` statt drei relativen Höhenlinien. Zwölf Blöcke Sichtweite, Deduplikation und keine internen Gitter bleiben erhalten.
+- **Opt-in-Lastbremse:** Aktualisierung standardmäßig alle 20 Ticks und höchstens 16000 Partikel pro Spieler/Aktualisierung; nächstgelegene Segmente zuerst. Weiterhin ausschließlich Cache-Lookups, keine Block-/Höhen-/Chunk-Ladevorgänge und keine Weltänderung.
+- **Kistenkarte entfernt:** `/bl map`, `ChunkMapUiService`, Kartenmenü und Kartentest sind entfernt. `/bl claim` mit Bestätigung, Kosten, Limits und Schutzregeln bleibt unverändert.
+- **Dorfinfo-Bedienung:** Der Root enthält weder Chunk-Karte noch doppeltes Vermessen. **Dorf vermessen** bleibt unter **Dorf Infos**; dort schaltet ein dynamischer Button **Dorfgrenze anzeigen/ausblenden** mit demselben Servicezustand um.
+- **Bewusste Trennung:** Weißer Chat-Fallback, Parzellen und Schutz bleiben unverändert. Keine neue Abhängigkeit oder SQL-Migration; Webkarte später separat, keine Bedrock-Sichtabnahme.
+
+### Verifikation
+
+- Gezielte Tests für initial deaktivierte Anzeige, Opt-in/Opt-out, globale Deaktivierung und neue Config-Defaults erfolgreich.
+- Echte `ActionMenuHolder`-Klicks bestätigen: Root ohne Karte/doppeltes Vermessen, Dorfinfo mit Vermessen und dynamischem Grenzbutton mit wechselndem Zustand.
+- Bestehende Claim-, Geometrie-, Schutz-, Parzellen- und Chat-Tests bleiben erfolgreich. Keine menschliche Vollwand-, Menü- oder Chatsichtabnahme wird daraus abgeleitet.
+- Vollständiger Java-21-Clean-Build erfolgreich in 1m 53s: **147 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `e1d4c8228e3506eb2c8ea60f035137f25579eb4bb224ffaa47f6602eeb73b704`; Build, `dist/` und isoliertes Testserver-JAR sind hashgleich.
+- Echter Paper-1.21.11-/FAWE-2.16.3-Lauf mit V11 und alter Config: alpha.3 aktiviert, `/bl border` und `/bl claim` registriert, `/bl map` nur noch Hilfefallback ohne Kartenmenü, keine neue Migration. Selftest `PASTE-1e9de6a2` mit **99 Blöcken in 13945 ms**, danach 32 Sekunden ohne spätes Ergebnis oder BlockLords-Fehler; sauberer Shutdown mit Exitcode 0. Post-Snapshot Integrität `ok`, Foreign Keys ohne Verletzung und alle Pre-Tabellen zeilenidentisch. Details in `verifier/runs/2026-11-30-v17-server.log`.
+- Release und Produktivdeployment werden nach tatsächlichem Abschluss ergänzt. Die Sichtabnahme erhält `verifier/v17/`, Bus #240 und eine Checkliste direkt im Chat.

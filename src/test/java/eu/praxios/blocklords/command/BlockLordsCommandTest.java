@@ -31,7 +31,8 @@ class BlockLordsCommandTest {
     void memberAndChatSubcommandsAreAvailable() {
         List<String> suggestions = command.onTabComplete(player, null, "bl", new String[]{""});
         assertTrue(suggestions.containsAll(List.of("members", "invitations", "invite", "accept", "decline",
-                "role", "remove", "leave", "chat", "claim", "map", "plot", "border")));
+                "role", "remove", "leave", "chat", "claim", "plot", "border")));
+        assertFalse(suggestions.contains("map"));
     }
 
     @Test

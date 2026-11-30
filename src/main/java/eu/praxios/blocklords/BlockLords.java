@@ -123,7 +123,7 @@ public final class BlockLords extends JavaPlugin {
                     villages, tasks, audit, this::settings);
             UiService ui = new UiService(this::settings, villages, founding, scanner, tasks,
                     construction, storage, workers, research, residents, placement, missions, immigration, production, members,
-                    chatPreferences, personalPlots);
+                    chatPreferences, personalPlots, chunkBorders);
             founding.setQuestUpdateHandler(ui::handleQuestUpdate);
 
             getServer().getPluginManager().registerEvents(new BellListener(ui, founding, villages, residents), this);
@@ -141,7 +141,7 @@ public final class BlockLords extends JavaPlugin {
             EconomyCommand economy = new EconomyCommand(villages, construction, storage, workers, research, ui, placement, missions, immigration);
             MemberCommand memberCommand = new MemberCommand(members, villages, ui);
             ChatCommand chatCommand = new ChatCommand(chatPreferences, ui);
-            ClaimCommand claimCommand = new ClaimCommand(chunkClaims, villages, ui);
+            ClaimCommand claimCommand = new ClaimCommand(chunkClaims, villages);
             PlotCommand plotCommand = new PlotCommand(personalPlots, villages, ui);
             BorderCommand borderCommand = new BorderCommand(chunkBorders, this::settings);
             BlockLordsCommand executor = new BlockLordsCommand(this, villages, founding, ui, protection, alt, audit,

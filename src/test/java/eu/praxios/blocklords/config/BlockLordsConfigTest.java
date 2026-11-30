@@ -9,6 +9,7 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -99,9 +100,10 @@ class BlockLordsConfigTest {
         yaml.set("chunks.borders", null);
         BlockLordsConfig config = new BlockLordsConfig(yaml);
         assertTrue(config.chunkBordersEnabled());
+        assertFalse(config.chunkBorderDefaultVisible());
         assertEquals(12, config.chunkBorderViewDistance());
-        assertEquals(10L, config.chunkBorderRefreshTicks());
-        assertEquals(600, config.chunkBorderMaxParticles());
+        assertEquals(20L, config.chunkBorderRefreshTicks());
+        assertEquals(16000, config.chunkBorderMaxParticles());
     }
 
     @Test

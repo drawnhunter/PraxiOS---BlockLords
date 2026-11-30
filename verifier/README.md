@@ -112,3 +112,10 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Prüfungen: negative Koordinaten, Außen-/Innenkanten, Sichtweite, Deduplikation, Entfernungssortierung, Partikelbudget, Config-Defaults, Schalter, Chat-Farben, vollständiger Build und Paper-/FAWE-Lauf. Sichtabnahme in #240 offen; Webkarte später separat, Bedrock zurückgestellt.
 - Laufprotokoll: `verifier/runs/2026-11-30-v16-server.log`; 147 Tests ohne Failure/Error/Skip, alter V11-Stand ohne Border-Config, `/bl border` registriert, `PASTE-3347bb1d` mit 99 Blöcken in 2684 ms, 32 Sekunden ohne spätes Ergebnis, TPS 20,0/20,0/20,0, sauberer Shutdown mit Exitcode 0 und alle Pre-Tabellen zeilenidentisch. Keine menschliche Partikel-/Chatsichtabnahme behauptet.
 - Produktivnachweis: `verifier/runs/2026-11-30-v16-production.log`; CI `46374682970` grün, Release-/Download-/Produktiv-Hash identisch, alpha.2 auf Paper 26.3/Java 25, keine neue Migration, Landherren/Mitglieder/Einladungen/Chat-Auswahl/Chunks/Parzellen unverändert, TPS 20,0/20,1/20,1. Sichtabnahme in #240 offen; Webkarte später separat, Bedrock zurückgestellt.
+
+## v17 — 2026-11-30
+
+- Datei: `verifier/v17/acceptance.md`
+- Zweck: Standardmäßig deaktivierte Vollwand über die gesamte Welthöhe, höhere horizontale Dichte und Dorfinfo-Bedienung; Kistenkarte und `/bl map` entfernt.
+- Prüfungen: Opt-in/Opt-out, Vollwand mit Partikelbudget, Config-Defaults, dynamische echte Menüaktionen, Vermessen nur in Dorf Infos, Claim-/Schutz-Regressionen, vollständiger Build und Paper-/FAWE-Lauf. Sichtabnahme in #240 offen; Webkarte später separat, Bedrock zurückgestellt.
+- Laufprotokoll: `verifier/runs/2026-11-30-v17-server.log`; 147 Tests ohne Failure/Error/Skip, alter V11-Stand, `/bl border` und `/bl claim` registriert, kein Kartenmenü, `PASTE-1e9de6a2` mit 99 Blöcken in 13945 ms, 32 Sekunden ohne spätes Ergebnis, sauberer Shutdown mit Exitcode 0 und alle Pre-Tabellen zeilenidentisch. Keine menschliche Vollwandsichtabnahme behauptet.
