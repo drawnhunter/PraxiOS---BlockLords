@@ -1,0 +1,32 @@
+2026-12-01 — BlockLords 0.3.4-alpha.3 Produktivnachweis (ohne Zugangsdaten)
+
+Code, CI und Release
+- Code-Commit: 1ae8eccd955cb65df2082932117a2663b86768fe.
+- GitHub-CI 46753564758 erfolgreich auf exakt diesem Commit.
+- Prerelease v0.3.4-alpha.3 zeigt auf denselben Commit.
+- SHA256 von Build, dist, öffentlichem Download, Remote-Upload und Produktiv-JAR: a666964667dd49378bd14d6f13f6103bd289330a98cd074ec92222c773aa18ba.
+
+Vor Deployment
+- HazeHunter war online; Neustart wurde 60 Sekunden vorher angekündigt.
+- Silberbrück Level 6 ACTIVE, Nebelbrück Level 2 ACTIVE; Chunks 40/41.
+- Konsistenter Online-Snapshot per node:sqlite backup nach plugins/BlockLords/backups/pre-v0343-20261201.db.
+- Integrität ok, Foreign Keys frei, Schema V13.
+- Zwei BUILDING-Baustellen #30/#31 mit insgesamt 204 OPEN-Queue-Zeilen, keine Builder-Aufträge; Auto-Schalter #18 aktiviert.
+- alpha.2-JAR remote mit SHA256 e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22 bestätigt.
+- Original-Config SHA256 611a07fc9af9b00b734ae02a8f73921f95a1c170498532266b94c44a5e82b6e1.
+
+Deployment
+- Upload als BlockLords-0.3.4-alpha.3.jar und erneuter Remote-Download mit exaktem Zielhash.
+- Beide Remote-JARs vor dem Wechsel per sha256sum geprüft; keine vorhandene Rollbackdatei überschrieben.
+- alpha.2 als BlockLords-0.3.4-alpha.2.jar.bak-20261201-v0343 deaktiviert erhalten; neue Datei über BlockLords.jar.uploading atomar zu BlockLords.jar umbenannt. Keine gestufte Restdatei.
+- Neustart nach Ankündigung und save-all.
+
+Nach Deployment
+- Paper 26.3/Java 25 lädt BlockLords 0.3.4-alpha.3; beide Dörfer ACTIVE, TPS 20,3/20,3/20,3 per echtem RCON.
+- Keine neue Migration, kein Unsupported key, kein Legacy-Fallback und keine BlockLords-Exception. Bekannte OSHI-/JNA- und Essentials-Meldungen bleiben unverändert.
+- Produktiv-JAR und Config erneut heruntergeladen und hash-/bytegleich bestätigt.
+- Post-Snapshot plugins/BlockLords/backups/post-v0343-20261201.db: Integrität ok, Foreign Keys frei, V13. Beide BUILDING-Baustellen #30/#31 und alle 204 Queue-Zeilen sind zeilenidentisch erhalten; keine Builder-Aufträge und Auto-Schalter #18 weiterhin aktiviert.
+- Keine neuen Produktions-/Upkeep-Transaktionen. Keine Fach- oder Testaktion durch den Agenten auf Produktivdaten; kein externer Verifier produktiv installiert.
+- Ausgewiesene vorhandene Laufzeitaktivität: Der periodische ResidentService.scanAll wertet reale Villager-POI aus. Bei fünf Bewohnern änderten sich dadurch status/Meeting-Point/last_seen (28 Feldänderungen). Alle 24 UUIDs, Namen, Nummern, Betten, first_seen und dead-Flags bleiben identisch; kein Bewohner wurde gelöscht oder als tot markiert. Diese vorhandene Register-/POI-Mechanik wird nicht als unverändert behauptet und bleibt für die spätere Villager-Lebenszyklusverbesserung getrennt. Alle übrigen nicht zur Laufzeit gehörenden Tabellen sind zeilenidentisch.
+
+Die erneute sichtbare Java-Abnahme des Nahbereichs-Fokus erfolgt durch Alexander in #252 und direkt im Chat. #251/#246 bleiben geschlossen.

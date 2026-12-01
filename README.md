@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.4-alpha.2 (Phase 2)
+## Aktueller Stand: 0.3.4-alpha.3 (Phase 2)
 
 Enthalten:
 
@@ -33,12 +33,12 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
-### Neuerungen in 0.3.4-alpha.3 (Nahbereichs-Hotfix in Prüfung)
+### Neuerungen in 0.3.4-alpha.3 (produktiv, Live-Abnahme in #252)
 
 - **Fokus bei verfehltem Clientziel:** Direkte Baustellen-Treffer und der bestehende Hologramm-PDC-Pfad bleiben vorrangig. Wenn der Client kein Planziel liefert oder nicht zum Plan gehörenden Untergrund trifft, wird die eindeutig nächstgelegene aktive Baustelle bis **8 Blöcke zur vollständigen 3D-Planfläche** verwendet.
 - **Keine zufällige Zielwahl:** Bei gleich nahen Baustellen oder außerhalb der Reichweite werden Auswahl, Welt und Material nicht verändert. Die Actionbar zeigt `Baustelle #ID · Verbaut: x/y`.
 - **Unverändert:** Korrigiertes Rezept, Steinspitzhacke, Überlappungssperre, Sneak-Pause/Fortsetzen, Alt-Hämmer, Werker-/Tür-Normalisierung, Queue, Kosten, NPC-/FAWE-Bau und V13. Keine neue Migration oder Abhängigkeit.
-- **Prüfstand:** 33 gezielte Tests und finaler Clean Build mit **202 Tests ohne Failure/Error/Skip** bestanden. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen Rezept, Crafting-/Brennstoffschutz, Werker-/Tür-Blockdaten und die komplette Bauhütte mit 99 Blöcken/125 Positionen. JAR-SHA256 `a666964667dd49378bd14d6f13f6103bd289330a98cd074ec92222c773aa18ba`, Build/Dist hashgleich. CI, Release, Produktivnachweis und Live-Abnahme werden separat ergänzt. Details in `verifier/v26/acceptance.md`; #252 bleibt offen.
+- **Prüfstand und Produktiv:** 33 gezielte Tests und finaler Clean Build mit **202 Tests ohne Failure/Error/Skip**; beide Paper-Generationen bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte. CI `46753564758` und Prerelease auf Commit `1ae8eccd955cb65df2082932117a2663b86768fe` erfolgreich. Build/Dist/Download/Produktiv hashgleich (`a6669646…18ba`). Beide BUILDING-Baustellen/204 Queue-Zeilen, Auto-Schalter und Config erhalten; keine neuen Produktionsbuchungen. Fünf Bewohner mit POI-/Status-/last_seen-Änderungen sind ausgewiesen, Identitäten/Betten/Todesflags erhalten. Die erneute Java-Abnahme in **#252** steht noch aus. Details in `verifier/v26/acceptance.md` und `verifier/runs/2026-12-01-v26-production.log`.
 
 ### Neuerungen in 0.3.4-alpha.2 (produktiv, Live-Abnahme in #252)
 
