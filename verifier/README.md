@@ -169,3 +169,11 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Paper-Nachweise: `verifier/runs/2026-12-01-v22-paper121-server.log` und `2026-12-01-v22-paper263-server.log`; jeweils beide Piloten, 25 reale Fundamentblöcke plus Luftkontrolle, 32 Sekunden ohne späte Ergebnisse, sauberer Shutdown und unveränderte V12-Fachdaten.
 - Produktivnachweis: `verifier/runs/2026-12-01-v22-production.log`; CI `46635154990` und Prerelease `v0.3.2-alpha.2` erfolgreich, Build-/Dist-/Download-/Produktiv-Hash `fe8dfb00…f356`. Paper 26.3/Java 25 ohne neue Migration, beide Piloten und Dörfer aktiv, TPS 20,1/20,1/20,1, Chunks 40/41 und übrige Fachdaten unverändert.
 - Live-Abnahme: `verifier/runs/2026-12-01-v22-acceptance.log`; Alexander bestätigt den geführten Kern als **„voller Erfolg“**: Hologramme/Layer, Hammer, falsche Blöcke, Tür, explizites Auto und 43 Hammer + 2 manuell + 57 FAWE = 102 Blöcke mit einem Wohnhaus-Abschluss. **#246 ist scoped geschlossen.** Keine separaten manuellen Pause-/Entfernen-/Abbruch-/Neustart-/Mehrspieler-Race-Tests; Neustart ausdrücklich verschoben. #240/#244/#245 bleiben geschlossen.
+
+## v23 — 2026-12-01
+
+- Datei: `verifier/v23/acceptance.md`
+- Zweck: Bauhütte mit Werker, V13/Builder-Beruf, Arbeiterlisten in normalen Gebäudeinfo-Kisten, Build auto je Bauhütte und NPC-Autobau mit 1 Block/Sekunde. Keine neuen Schematics oder NPC-Bibliotheken.
+- Gezielte Prüfungen: 44 Tests grün für V12→V13 inklusive IDs/aktiver Queue, Werker-Orientation, Kisten-/Bewohnernavigation, persistenten Bauhütten-Schalter, NPC-Materialfluss und Offline-Abschluss.
+- Build-Protokoll: `verifier/runs/2026-12-01-v23-build.log`; Java-21-Clean-Build in 5m 16s mit **189 Tests ohne Failure/Error/Skip**, JAR-SHA256 `a6482f30…aabc`, Build/Dist hashgleich, V13 und fehlende V14 geprüft.
+- Paper-Nachweise: `verifier/runs/2026-12-01-v23-paper121-server.log` und `2026-12-01-v23-paper263-server.log`; jeweils echte V12→V13-Migration, Fundament-/Luftkontrolle und komplette Bauhütte mit 99 Blöcken/125 Positionen einschließlich Werker. Erster 26.3-Chunk-Watchdog verworfen; bestandener Lauf nach V12-Snapshotwiederherstellung auf Bestandschunks. CI, Release und Deployment stehen noch aus.

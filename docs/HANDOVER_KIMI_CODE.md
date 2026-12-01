@@ -213,7 +213,8 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.3.1-alpha.3** | Zentrierte Preview-Rotation, gebündelte und kontrolliert aufgefrischte Geisterblöcke sowie tiefere Tab-Vervollständigung; produktiv deployed und von Alexander live abgenommen, #245 geschlossen |
 | **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12; technisch verifiziert, aber der geführte Start löste sofort den Komplettbau aus. Durch alpha.2 ersetzt; **#246** blieb offen |
 | **0.3.2-alpha.2** | Geführter Start ohne Sofortbau und ausdrücklicher `/bl build auto`-Komplettbau; **182 Tests**, beide Paper-Kontrollen, CI `46635154990` und Prerelease erfolgreich. Produktiv mit unverändertem V12 aktiv; geführter Kern live abgenommen und **#246 scoped geschlossen** |
-| **Danach** | Bauhütte/Builder-NPC separat planen; NPC später zeitlich limitiert aus derselben Queue bauen. Neustart-/Abbruch-/Mehrspieler-Praxisfälle nicht als live bestätigt behandeln. Weitere Schematics nur nach ausdrücklicher Freigabe; Webkarte separat |
+| **0.3.3-alpha.1** | In Prüfung: Bauhütte mit **Werker**, Builder-Beruf/V13, Arbeiterlisten in bestehenden Gebäudeinfo-Kisten, Build auto je Bauhütte und NPC-Bau mit 1 Block/Sekunde. 44 gezielte Tests grün; vollständiger Build/Paper/CI/Deployment offen |
+| **Danach** | Bauhütte/Builder-NPC zunächst vollständig verifizieren und live abnehmen. Neustart-/Abbruch-/Mehrspieler-Praxisfälle nicht als live bestätigt behandeln. Weitere Schematics nur nach ausdrücklicher Freigabe; Webkarte separat |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
 Kolonien bleiben Verwaltungssektionen mit gemeinsamer Dorf-XP, Lager und Konto, keine zweite Wirtschaft. Gründung ist explizit und nie automatisch bei Deko-Glocken. Fremde Claims dürfen nicht geschnitten werden. Haupt- und Kolonie-Glocken brauchen getrennte Auflösungsregeln.

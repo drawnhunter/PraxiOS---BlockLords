@@ -1,0 +1,433 @@
+package eu.praxios.blocklords.service;
+
+import eu.praxios.blocklords.config.BlockLordsConfig;
+import eu.praxios.blocklords.model.*;
+import eu.praxios.blocklords.repository.BuilderAssignmentRepository;
+import eu.praxios.blocklords.repository.BuilderWorkplaceRepository;
+import eu.praxios.blocklords.util.Msg;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Villager;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.function.Supplier;
+
+public final class BuilderService {
+    public enum Status { ZUGEWIESEN, UNTERWEGS, BAUT, WEG_BLOCKIERT, PAUSIERT, BEWOHNER_FEHLT, MATERIAL_FEHLT, FERTIG }
+
+    private final JavaPlugin plugin;
+    private final Supplier<BlockLordsConfig> config;
+    private final BuilderAssignmentRepository assignmentRepository;
+    private final BuilderWorkplaceRepository workplaceRepository;
+    private final WorkerService workers;
+    private final ResidentService residents;
+    private final ConstructionService construction;
+    private final ActiveConstructionService active;
+    private final VillageService villages;
+    private final AuditService audit;
+    private final TaskRunner tasks;
+    private final Map<Long, BuilderAssignment> bySite = new HashMap<>();
+    private final Map<Long, BuilderAssignment> byWorker = new HashMap<>();
+    private final Map<Long, BuilderWorkplace> workplaces = new HashMap<>();
+    private final Map<Long, Status> statuses = new HashMap<>();
+    private final Map<Long, RuntimeState> runtime = new HashMap<>();
+    private BukkitTask task;
+    private boolean closing;
+
+    public BuilderService(JavaPlugin plugin, Supplier<BlockLordsConfig> config,
+                          BuilderAssignmentRepository assignmentRepository,
+                          BuilderWorkplaceRepository workplaceRepository, WorkerService workers, ResidentService residents,
+                          ConstructionService construction, ActiveConstructionService active, VillageService villages,
+                          AuditService audit, TaskRunner tasks) {
+        this.plugin = plugin;
+        this.config = config;
+        this.assignmentRepository = assignmentRepository;
+        this.workplaceRepository = workplaceRepository;
+        this.workers = workers;
+        this.residents = residents;
+        this.construction = construction;
+        this.active = active;
+        this.villages = villages;
+        this.audit = audit;
+        this.tasks = tasks;
+    }
+
+    public void loadInitial() throws Exception {
+        replaceAssignments(assignmentRepository.all());
+        workplaces.clear();
+        workplaces.putAll(workplaceRepository.all());
+    }
+
+    public void start() {
+        if (task != null) task.cancel();
+        task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 5L, 5L);
+    }
+
+    public void close() {
+        closing = true;
+        if (task != null) {
+            task.cancel();
+            task = null;
+        }
+        runtime.clear();
+    }
+
+    public boolean autoEnabled(long buildingId) {
+        BuilderWorkplace workplace = workplaces.get(buildingId);
+        return workplace != null && workplace.autoEnabled();
+    }
+
+    public Optional<BuilderAssignment> assignmentForSite(long siteId) {
+        return Optional.ofNullable(bySite.get(siteId));
+    }
+
+    public Optional<BuilderAssignment> assignmentForWorker(long workerId) {
+        return Optional.ofNullable(byWorker.get(workerId));
+    }
+
+    public Status status(long workerId) {
+        return statuses.getOrDefault(workerId, Status.ZUGEWIESEN);
+    }
+
+    public int intervalTicks() {
+        return config.get().builderIntervalTicks();
+    }
+
+    public void assign(Player player, Village village, long siteId, long workerId, Runnable refreshed) {
+        if (!canManage(player, village)) return;
+        BuildSite site = construction.sites(village.id()).stream().filter(candidate -> candidate.id() == siteId)
+                .findFirst().orElse(null);
+        Worker worker = worker(village.id(), workerId);
+        if (site == null || !active.hasQueue(siteId)) {
+            Msg.error(player, "Starte zuerst die geführte Baustelle.");
+            return;
+        }
+        if (worker == null || worker.job() != Worker.Job.BUILDER) {
+            Msg.error(player, "Dieser Arbeiter ist kein freier Builder dieses Dorfs.");
+            return;
+        }
+        tasks.database(() -> assignmentRepository.assign(siteId, workerId, player.getUniqueId()), assignment -> {
+            putAssignment(assignment);
+            statuses.put(workerId, Status.ZUGEWIESEN);
+            audit.log(player, "BUILDER_ASSIGNED", "Baustelle #" + siteId + " · Arbeiter #" + workerId);
+            Msg.success(player, "Builder zugewiesen. Auto wird über die Bauhüttenkiste aktiviert.");
+            if (autoEnabled(worker.buildingId())) startAssignment(player, village, assignment);
+            refreshed.run();
+        }, error -> Msg.error(player, "Builder konnte nicht zugewiesen werden: " + error.getMessage()));
+    }
+
+    public void unassign(Player player, Village village, long siteId, Runnable refreshed) {
+        if (!canManage(player, village)) return;
+        BuilderAssignment assignment = bySite.get(siteId);
+        if (assignment == null) {
+            Msg.error(player, "Diese Baustelle hat keinen zugewiesenen Builder.");
+            return;
+        }
+        tasks.database(() -> assignmentRepository.removeSite(siteId), removed -> {
+            active.pauseBuilder(siteId);
+            removeAssignment(siteId);
+            statuses.remove(assignment.workerId());
+            audit.log(player, "BUILDER_UNASSIGNED", "Baustelle #" + siteId + " · Arbeiter #" + assignment.workerId());
+            Msg.success(player, "Builder-Auftrag gelöst. Die Arbeitsstelle in der Bauhütte bleibt erhalten.");
+            refreshed.run();
+        }, error -> Msg.error(player, "Builder-Auftrag konnte nicht gelöst werden: " + error.getMessage()));
+    }
+
+    public void setAuto(Player player, Village village, long buildingId, boolean enabled, Runnable refreshed) {
+        if (!canManage(player, village)) return;
+        Building building = construction.building(buildingId).orElse(null);
+        if (building == null || building.villageId() != village.id() || building.type() != BlueprintType.BAUHUETTE) {
+            Msg.error(player, "Gebäude #" + buildingId + " ist keine Bauhütte dieses Dorfs.");
+            return;
+        }
+        tasks.database(() -> workplaceRepository.setAuto(buildingId, enabled, player.getUniqueId()), workplace -> {
+            workplaces.put(buildingId, workplace);
+            int affected = 0;
+            for (Worker worker : workers.workers(village.id())) {
+                if (worker.buildingId() != buildingId) continue;
+                BuilderAssignment assignment = byWorker.get(worker.id());
+                if (assignment == null) continue;
+                if (enabled) {
+                    if (startAssignment(player, village, assignment)) affected++;
+                } else {
+                    active.pauseBuilder(assignment.siteId());
+                    runtime.remove(assignment.siteId());
+                    statuses.put(worker.id(), Status.PAUSIERT);
+                    affected++;
+                }
+            }
+            audit.log(player, enabled ? "BUILDER_AUTO_ENABLED" : "BUILDER_AUTO_DISABLED", "Bauhütte #" + buildingId);
+            Msg.success(player, "Build auto " + (enabled ? "aktiviert" : "deaktiviert") + " für Bauhütte #" + buildingId
+                    + " · Aufträge: " + affected + ".");
+            refreshed.run();
+        }, error -> Msg.error(player, "Build auto konnte nicht geändert werden: " + error.getMessage()));
+    }
+
+    public boolean startSelectedAutomatic(Player player, Village village) {
+        BuildSite site = construction.selectedSite(player, village).orElse(null);
+        if (site == null) return false;
+        BuilderAssignment assignment = bySite.get(site.id());
+        if (assignment == null) return false;
+        Worker worker = worker(village.id(), assignment.workerId());
+        if (worker == null) {
+            Msg.error(player, "Der zugewiesene Builder ist nicht mehr vorhanden.");
+            return true;
+        }
+        if (!autoEnabled(worker.buildingId())) {
+            Msg.error(player, "Build auto ist in Bauhütte #" + worker.buildingId()
+                    + " aus. Kistenschalter oder /bl build auto " + worker.buildingId() + " true verwenden.");
+            return true;
+        }
+        startAssignment(player, village, assignment);
+        return true;
+    }
+
+    public void callBuilder(Player player, Village village, long siteId) {
+        if (!canManage(player, village)) return;
+        BuilderAssignment assignment = bySite.get(siteId);
+        if (assignment == null) {
+            Msg.error(player, "Diese Baustelle hat keinen Builder.");
+            return;
+        }
+        Worker worker = worker(village.id(), assignment.workerId());
+        Villager villager = worker == null ? null : villager(worker);
+        if (worker == null || villager == null) {
+            Msg.error(player, "Der Builder ist nicht geladen oder nicht mehr vorhanden.");
+            return;
+        }
+        if (!autoEnabled(worker.buildingId())) {
+            Msg.error(player, "Aktiviere zuerst Build auto in Bauhütte #" + worker.buildingId() + ".");
+            return;
+        }
+        if (!active.isBuilderActive(siteId) && !active.startBuilder(player, village, siteId)) return;
+        BlockLink target = active.builderTarget(siteId);
+        Location stand = target == null ? null : workStand(location(target));
+        if (stand == null) {
+            Msg.error(player, "Kein sicherer Arbeitsplatz gefunden. Räume den Eingang und die Umgebung frei.");
+            return;
+        }
+        if (!villager.teleport(stand)) {
+            Msg.error(player, "Der Builder konnte nicht zum Arbeitsplatz teleportiert werden.");
+            return;
+        }
+        runtime.put(siteId, new RuntimeState());
+        statuses.put(worker.id(), Status.UNTERWEGS);
+        Msg.success(player, "Builder wurde zum Arbeitsplatz gerufen.");
+    }
+
+    private boolean startAssignment(Player player, Village village, BuilderAssignment assignment) {
+        if (!active.hasQueue(assignment.siteId())) {
+            statuses.put(assignment.workerId(), Status.PAUSIERT);
+            return false;
+        }
+        if (!active.startBuilder(player, village, assignment.siteId())) return false;
+        runtime.put(assignment.siteId(), new RuntimeState());
+        statuses.put(assignment.workerId(), Status.UNTERWEGS);
+        return true;
+    }
+
+    private void tick() {
+        if (closing) return;
+        for (BuilderAssignment assignment : List.copyOf(bySite.values())) {
+            long siteId = assignment.siteId();
+            if (!active.isBuilderActive(siteId)) {
+                if (statuses.get(assignment.workerId()) == Status.BAUT
+                        || statuses.get(assignment.workerId()) == Status.UNTERWEGS) {
+                    statuses.put(assignment.workerId(), Status.PAUSIERT);
+                }
+                continue;
+            }
+            BuildSite site = site(siteId);
+            Worker worker = site == null ? null : worker(site.villageId(), assignment.workerId());
+            if (site == null || worker == null || worker.job() != Worker.Job.BUILDER) {
+                active.pauseBuilder(siteId);
+                statuses.put(assignment.workerId(), Status.BEWOHNER_FEHLT);
+                notifyOnce(assignment, "Der Builder ist nicht mehr als Arbeiter registriert. Auftrag pausiert.");
+                refreshAssignments();
+                continue;
+            }
+            Villager villager = villager(worker);
+            if (villager == null || villager.isDead()) {
+                active.pauseBuilder(siteId);
+                statuses.put(worker.id(), Status.BEWOHNER_FEHLT);
+                notifyOnce(assignment, "Der Builder ist nicht geladen oder verstorben. Auftrag pausiert ohne Nachholbau.");
+                continue;
+            }
+            if (!autoEnabled(worker.buildingId())) {
+                active.pauseBuilder(siteId);
+                statuses.put(worker.id(), Status.PAUSIERT);
+                continue;
+            }
+            BlockLink target = active.builderTarget(siteId);
+            if (target == null) {
+                if (active.progress(siteId).built() == active.progress(siteId).total()
+                        && active.progress(siteId).total() > 0) completeAssignment(site, worker, villager, assignment);
+                continue;
+            }
+            Location targetLocation = location(target);
+            if (targetLocation == null) {
+                active.pauseBuilder(siteId);
+                statuses.put(worker.id(), Status.BEWOHNER_FEHLT);
+                continue;
+            }
+            Location stand = workStand(targetLocation);
+            if (stand == null) {
+                blockPath(siteId, worker.id(), assignment, "Kein sicherer Arbeitsplatz an der Baustelle gefunden.");
+                continue;
+            }
+            long now = targetLocation.getWorld().getGameTime();
+            RuntimeState state = runtime.computeIfAbsent(siteId, ignored -> new RuntimeState());
+            if (!villager.getWorld().equals(stand.getWorld())
+                    || villager.getLocation().distanceSquared(stand) > config.get().builderWorkRadius() * config.get().builderWorkRadius()) {
+                if (state.pathStarted == 0) state.pathStarted = now;
+                if (now - state.pathStarted >= config.get().builderPathTimeoutTicks()) {
+                    blockPath(siteId, worker.id(), assignment, "Der Builder findet keinen Weg zur Baustelle. Bitte freiräumen oder rufen.");
+                    continue;
+                }
+                if (now - state.lastPath >= 20) {
+                    villager.getPathfinder().moveTo(stand);
+                    state.lastPath = now;
+                }
+                statuses.put(worker.id(), Status.UNTERWEGS);
+                continue;
+            }
+            state.pathStarted = 0;
+            if (state.nextBlock == 0) {
+                state.nextBlock = now + config.get().builderIntervalTicks();
+                statuses.put(worker.id(), Status.BAUT);
+                continue;
+            }
+            if (now < state.nextBlock) {
+                statuses.put(worker.id(), Status.BAUT);
+                continue;
+            }
+            ActiveConstructionService.BuilderStep step = active.builderStep(siteId, worker.villager());
+            switch (step) {
+                case BUILT -> {
+                    villager.swingMainHand();
+                    Block built = targetLocation.getBlock();
+                    targetLocation.getWorld().playSound(targetLocation, built.getBlockData().getSoundGroup().getPlaceSound(), 0.6f, 1.0f);
+                    state.nextBlock = now + config.get().builderIntervalTicks();
+                    state.notified = false;
+                    statuses.put(worker.id(), Status.BAUT);
+                }
+                case COMPLETE -> completeAssignment(site, worker, villager, assignment);
+                case WAITING -> state.nextBlock = now + 5;
+                case MATERIAL -> {
+                    statuses.put(worker.id(), Status.MATERIAL_FEHLT);
+                    notifyOnce(assignment, "Das gemeinsame Material reicht nicht aus. Builder-Auftrag pausiert.");
+                }
+                case BLOCKED -> {
+                    statuses.put(worker.id(), Status.WEG_BLOCKIERT);
+                    notifyOnce(assignment, "Die nächste Blockposition ist blockiert. Builder-Auftrag pausiert.");
+                }
+                case PAUSED -> statuses.put(worker.id(), Status.PAUSIERT);
+            }
+        }
+    }
+
+    private void completeAssignment(BuildSite site, Worker worker, Villager villager, BuilderAssignment assignment) {
+        Village village = villages.byId(site.villageId()).orElse(null);
+        if (village == null) return;
+        Player feedback = Bukkit.getPlayer(assignment.assignedBy());
+        active.completeBuilder(feedback, assignment.assignedBy(), worker.villager(), village, site.id());
+        statuses.put(worker.id(), Status.FERTIG);
+        runtime.remove(site.id());
+        removeAssignment(site.id());
+    }
+
+    private void blockPath(long siteId, long workerId, BuilderAssignment assignment, String message) {
+        active.pauseBuilder(siteId);
+        statuses.put(workerId, Status.WEG_BLOCKIERT);
+        notifyOnce(assignment, message);
+    }
+
+    private Location location(BlockLink link) {
+        World world = Bukkit.getWorld(link.world());
+        return world == null ? null : new Location(world, link.x() + 0.5, link.y() + 0.5, link.z() + 0.5);
+    }
+
+    private Location workStand(Location target) {
+        int[][] offsets = {{0, -2}, {0, 2}, {-2, 0}, {2, 0}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}};
+        for (int dy : new int[]{0, 1, -1}) {
+            for (int[] offset : offsets) {
+                Location feet = target.clone().add(offset[0], dy, offset[1]);
+                Block body = feet.getBlock();
+                Block head = body.getRelative(0, 1, 0);
+                Block ground = body.getRelative(0, -1, 0);
+                if (body.isPassable() && head.isPassable() && ground.getType().isSolid()) return feet;
+            }
+        }
+        return null;
+    }
+
+    private void notifyOnce(BuilderAssignment assignment, String message) {
+        RuntimeState state = runtime.computeIfAbsent(assignment.siteId(), ignored -> new RuntimeState());
+        if (state.notified) return;
+        state.notified = true;
+        Player player = Bukkit.getPlayer(assignment.assignedBy());
+        if (player != null) Msg.error(player, message);
+        else Bukkit.getLogger().warning("[BlockLords] " + message);
+    }
+
+    private boolean canManage(Player player, Village village) {
+        Role role = villages.role(village.id(), player.getUniqueId());
+        if (role == Role.LANDHERR || role == Role.GEFOLGSMANN) return true;
+        Msg.error(player, "Nur Landherr oder Gefolgsmann dürfen Builder verwalten.");
+        return false;
+    }
+
+    private BuildSite site(long siteId) {
+        for (Village village : villages.all()) {
+            for (BuildSite site : construction.sites(village.id())) if (site.id() == siteId) return site;
+        }
+        return null;
+    }
+
+    private Worker worker(long villageId, long workerId) {
+        return workers.workers(villageId).stream().filter(worker -> worker.id() == workerId).findFirst().orElse(null);
+    }
+
+    private Villager villager(Worker worker) {
+        return Bukkit.getEntity(worker.villager()) instanceof Villager villager ? villager : null;
+    }
+
+    private void refreshAssignments() {
+        tasks.database(assignmentRepository::all, this::replaceAssignments,
+                error -> Bukkit.getLogger().warning("[BlockLords] Builder-Zuweisungen konnten nicht neu geladen werden: "
+                        + error.getMessage()));
+    }
+
+    private void replaceAssignments(List<BuilderAssignment> assignments) {
+        bySite.clear();
+        byWorker.clear();
+        for (BuilderAssignment assignment : assignments) putAssignment(assignment);
+    }
+
+    private void putAssignment(BuilderAssignment assignment) {
+        bySite.put(assignment.siteId(), assignment);
+        byWorker.put(assignment.workerId(), assignment);
+    }
+
+    private void removeAssignment(long siteId) {
+        BuilderAssignment removed = bySite.remove(siteId);
+        if (removed != null) byWorker.remove(removed.workerId());
+    }
+
+    private static final class RuntimeState {
+        private long nextBlock;
+        private long pathStarted;
+        private long lastPath;
+        private boolean notified;
+    }
+}

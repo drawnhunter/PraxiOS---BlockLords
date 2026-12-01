@@ -392,7 +392,13 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
                 "role", "remove", "leave", "chat", "claim", "plot", "border", "admin"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("build")) {
             return filter(List.of("list", "preview", "tools", "move", "left", "right", "confirm", "cancel",
-                    "contribute", "fund", "start", "auto", "pause", "hammer", "sites", "select"), args[1]);
+                    "contribute", "fund", "start", "auto", "builder", "pause", "hammer", "sites", "select"), args[1]);
+        }
+        if (args.length == 3 && args[0].equalsIgnoreCase("build") && args[1].equalsIgnoreCase("builder")) {
+            return filter(List.of("off"), args[2]);
+        }
+        if (args.length == 4 && args[0].equalsIgnoreCase("build") && args[1].equalsIgnoreCase("auto")) {
+            return filter(List.of("true", "false"), args[3]);
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("build") && args[1].equalsIgnoreCase("preview")) {
             return blueprints(args[2]);

@@ -849,3 +849,30 @@
 - **Nicht separat live ausgeführt:** Pause/Fortsetzen, Entfernen/Wiederanzeige, Abbruch, Neustart mit aktiver Queue und manuelle Mehrspieler-Race-Tests. Diese Punkte bleiben automatisiert abgedeckt. Alexander verschiebt den Neustarttest ausdrücklich als seltenen späteren Praxisfall; kein erfolgreicher Neustarttest wird behauptet.
 - Alexanders Verständnis des späteren Autobaus entspricht dem Plan: Ein Builder-NPC soll zeitlich limitiert (x Blöcke/Sekunde) aus derselben Queue und Kiste bauen. Das ist ein separater Folgeschritt, kein Fehler des aktuellen direkten `auto`-Modus.
 - **#246 ist mit diesem ausdrücklich abgegrenzten Umfang geschlossen**; #240/#244/#245 bleiben geschlossen. Vollständige Abnahmeakte in `verifier/runs/2026-12-01-v22-acceptance.log`.
+
+
+## 2026-12-01 — 0.3.3-alpha.1, Bauhütte und Builder-NPC (in Prüfung)
+
+### Bestätigte Ausgestaltung
+
+- Alexander bestätigt das Bauhütten-/Builder-Paket mit **Werker (`CRAFTER`)** statt Steinsäge. Keine neue Schematic-Datei; der kontrollierte Programmbauplan bleibt provisorisch.
+- Die bereits vorhandene Gebäudeinfo-Kiste bleibt der Einstieg. Keine neue Sneak-Funktion: Farm, Mine, Bauhütte und künftige `workplace`-Typen zeigen zusätzlich `Arbeiter #n` mit Villagername und Klickhinweis. Der Klick öffnet den vorhandenen Bewohnerdialog inklusive Kündigung; Zurück führt zur Gebäudekiste.
+- Nur die Bauhütte erhält den persistenten **Build-auto-Schalter**. Kiste und `/bl build auto <Bauhütten-ID> true|false` steuern alle dort angestellten Builder; keine neue Farm-/Minen-Produktionssteuerung.
+
+### Implementiert
+
+- V13 erweitert Worker-Job und Blockquelle um `BUILDER`, führt eindeutige `builder_assignments` und persistente `builder_workplaces` ein. V12-Arbeiter, IDs/Sequenzen und aktive Queue-Daten bleiben nachweislich erhalten; V1–V12 bleiben unverändert.
+- Bauhütte mit Werker, Builder-Beruf über das vorhandene Worker-/Resident-System und ein Auftrag pro Builder/Baustelle. Werker-Orientation wird gemeinsam mit übrigen Blockdaten in Vorschau, FAWE, Hammer und NPC rotiert.
+- `BuilderService` steuert Zuweisung, Bauhütten-Auto, Villager-Lebenszyklus, Navigation/Reparaturruf und Status. Standardtempo 20 Ticks beziehungsweise ein Block pro Sekunde, kein Offline-/Nachholbau.
+- NPC-Einzelblöcke verwenden Quelle `BUILDER`, Villager-Akteur, dieselbe Queue/Kiste und `autoBuilt`-Kostenformel. Spieler/Hammer/NPC/FAWE können keine doppelten Blöcke oder Items erzeugen. Der Abschluss bleibt auch bei offline auslösendem Spieler genau einmalig.
+- Ohne zugewiesenen Builder bleibt parameterloser FAWE-Sofortbau erhalten. Mit Builder respektiert parameterloses `auto` den Bauhütten-Schalter; `/bl build start` bleibt geführt.
+
+### Verifikation bisher
+
+- 44 gezielte Tests bestanden: V12→V13 mit Bestandsarbeitern/IDs/aktiver Queue, V13-Kaskaden, Werkerdaten und Rotation, Config-/Tab-Defaults, Arbeiter-Kistenmenü und Rücknavigation, persistenter Bauhütten-Schalter, NPC-Einzelblöcke mit exaktem Materialfluss sowie Offline-Abschluss.
+- Verworfene Testaufbauten waren ein Java-Typfehler und eine fehlende Klammer in neuen Tests sowie die zunächst falsche Crafter-Eigenschaft `facing`; Paper verwendet `orientation`. Diese Versuche zählen nicht als bestanden.
+- Vollständiger Java-21-Clean-Build erfolgreich in 5m 16s: **189 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `a6482f3081a44bb63c1f20a643a4670f230b3c22d47063a3122f982cf967aabc`. Build und `dist/` sind hashgleich; `plugin.yml`, V13, fehlende V14 und unveränderte Schematic-Ressourcen sind im Fat-JAR geprüft. Details in `verifier/runs/2026-12-01-v23-build.log`.
+- Paper 1.21.11/Java 21 ist bestanden: echte V12→V13-Migration, `BATCH-e7182110` mit 25 Fundamentblöcken in 4230 ms und `PASTE-feb4f3ec` für die komplette Bauhütte mit 99 Blöcken in 192 ms. Alle 26 Fundament-/Luft- und 125 Bauhüttenpositionen einschließlich Werker stimmen. TPS 18,9/18,9/18,9, sauberer Shutdown, V13 integral und Foreign-Key-frei; alte Fachdaten unverändert, neue Builder-Tabellen leer. Nachweis in `verifier/runs/2026-12-01-v23-paper121-server.log`.
+- Der erste 26.3-Versuch erreichte V13 und den Fundamentbatch, geriet danach aber beim Generieren eines neuen Bauhütten-Testchunks in einen Watchdog und zählt nicht als bestanden. Der Fehlversuch wurde erhalten, der lokale Testserver auf seinen echten V12-Pre-Snapshot zurückgesetzt und die Bauhütte auf eine bereits generierte Kontrollfläche verlegt.
+- Paper 26.3/Java 25 ist anschließend vollständig bestanden: erneute echte V12→V13-Migration, `BATCH-abfe2b0c` mit 25 Blöcken in 1352 ms, `PASTE-853a2c32` mit 99 Bauhüttenblöcken in 196 ms sowie alle 151 Positionen. TPS 19,7/19,7/19,7, sauberer Shutdown, kein `Unsupported key`, kein unerwarteter Fallback und keine neuen BlockLords-Fehler. V13/Fachdaten bleiben erhalten. Nachweis in `verifier/runs/2026-12-01-v23-paper263-server.log`.
+- CI, Release, Deployment und Live-Abnahme stehen noch aus.

@@ -20,6 +20,11 @@ public final class EconomyCommand {
     private final PlacementModeService placement;
     private final MissionService missions;
     private final ImmigrationService immigration;
+    private BuilderService builders;
+
+    public void setBuilderService(BuilderService builders) {
+        this.builders = builders;
+    }
 
     public EconomyCommand(VillageService villages, ConstructionService construction, StorageService storage,
                           WorkerService workers, ResearchService research, UiService ui,
@@ -97,7 +102,25 @@ public final class EconomyCommand {
             case "contribute" -> construction.contribute(player, village);
             case "fund" -> construction.fund(player, village);
             case "start" -> construction.start(player, village);
-            case "auto" -> construction.startAutomatic(player, village);
+            case "auto" -> {
+                if (args.length == 2) {
+                    construction.startAutomatic(player, village);
+                    return;
+                }
+                if (builders == null || args.length != 4
+                        || !args[3].equalsIgnoreCase("true") && !args[3].equalsIgnoreCase("false")) {
+                    Msg.error(player, "Verwendung: /bl build auto [<Bauhütten-ID> true|false]");
+                    return;
+                }
+                try {
+                    long buildingId = Long.parseLong(args[2]);
+                    boolean enabled = Boolean.parseBoolean(args[3]);
+                    builders.setAuto(player, village, buildingId, enabled, () -> { });
+                } catch (NumberFormatException exception) {
+                    Msg.error(player, "Bauhütten-ID muss eine Zahl sein.");
+                }
+            }
+            case "builder" -> builder(player, village, args);
             case "pause" -> construction.pause(player, village);
             case "hammer" -> construction.giveHammer(player, village);
             case "sites" -> ui.openSites(player, village);
@@ -117,7 +140,36 @@ public final class EconomyCommand {
                     Msg.error(player, "Baustellen-ID muss eine Zahl sein.");
                 }
             }
-            default -> Msg.error(player, "/bl build list|preview|tools|move|left|right|confirm|cancel|contribute|fund|start|auto|pause|hammer|sites|select");
+            default -> Msg.error(player, "/bl build list|preview|tools|move|left|right|confirm|cancel|contribute|fund|start|auto|builder|pause|hammer|sites|select");
+        }
+    }
+
+    private void builder(Player player, Village village, String[] args) {
+        if (builders == null) {
+            Msg.error(player, "Der Builder-Dienst ist nicht verfügbar.");
+            return;
+        }
+        BuildSite site = construction.selectedSite(player, village).orElse(null);
+        if (site == null) {
+            Msg.error(player, "Wähle zuerst eine Baustelle aus.");
+            return;
+        }
+        if (args.length == 2) {
+            ui.openBuilderAssign(player, village, site);
+            return;
+        }
+        if (args.length == 3 && args[2].equalsIgnoreCase("off")) {
+            builders.unassign(player, village, site.id(), () -> { });
+            return;
+        }
+        if (args.length != 3) {
+            Msg.error(player, "Verwendung: /bl build builder [<Arbeiter-ID>|off]");
+            return;
+        }
+        try {
+            builders.assign(player, village, site.id(), Long.parseLong(args[2]), () -> { });
+        } catch (NumberFormatException exception) {
+            Msg.error(player, "Arbeiter-ID muss eine Zahl sein.");
         }
     }
 

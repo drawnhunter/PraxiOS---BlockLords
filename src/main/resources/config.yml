@@ -75,6 +75,9 @@ economy:
 construction:
   guide-enabled: true
   hammer-cooldown-ticks: 5
+  builder-interval-ticks: 20
+  builder-work-radius: 8
+  builder-path-timeout-ticks: 100
 
 logging:
   # INFO: wichtige Aktionen und Fehler. DEBUG: zusätzlich Pakete, DB- und Queue-Details.

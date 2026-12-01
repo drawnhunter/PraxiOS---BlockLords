@@ -4,9 +4,11 @@
 **Auslöser:** Bus-Ticket #202 sowie Alexanders Vorschlag einer Kiste am Gebäude zur Informationsanzeige und aktiven Bauhilfe  
 **Ziel:** Eine technisch robuste, spielerfahrungsorientierte Zielarchitektur für Vorschau, Platzierung, Baustellen, NPC-Bau und aktive Mitwirkung. Dieses Dokument ist eine Entscheidungsvorlage; es enthält noch keine Codeänderung.
 
-## Umsetzungsstand 0.3.2-alpha.2 (produktiv, geführter Kern scoped live abgenommen)
+## Umsetzungsstand 0.3.3-alpha.1 (Bauhütte/Builder in Prüfung)
 
-Die aktive Baustelle ist mit V12 umgesetzt: `build_site_blocks` speichert Zielpositionen und Zustände, `build_site_material_baseline` hält die Startaufnahme der Kiste. FAWE arbeitet lagenweise. Manuelle Hilfe erfolgt über nicht kollidierende `BlockDisplay`-Hologramme; der Bauhammer nutzt dieselbe Warteschlange und Kostenbasis. `built/total` und `autoBuilt` werden getrennt. Der Sollbestand der echten Kiste wird nach jeder Aktion idempotent abgeglichen. Abbruch erfolgt nur an Batch-Grenzen und gibt Restmaterial zurück, ohne reale Baublöcke zu löschen. Builder-NPC und neue Schematics bleiben ausdrücklich zurückgestellt.
+Die aktive Baustelle verwendet V12 beziehungsweise V13: Blockwarteschlange und echte Startaufnahme der Kiste bleiben führend. FAWE arbeitet lagenweise; manuelle Hilfe und Bauhammer nutzen dieselbe Queue. V13 ergänzt Builder-Beruf/-Blockquelle, eindeutige Auftragszuweisungen und einen persistenten Auto-Schalter je Bauhütte. Die Kostenformel und der idempotente Kistenabgleich bleiben unverändert. Keine zweite Materialwahrheit und keine neuen Schematics.
+
+Der geführte Start ist vom Autobau getrennt. Die normale Gebäudeinfo-Kiste aller Arbeiterhütten zeigt nun `Arbeiter #n` mit Villagername und öffnet den vorhandenen Bewohnerdialog. Die Bauhütte enthält nach Alexanders Entscheidung einen **Werker** und zusätzlich Build auto on/off, auch über `/bl build auto <Bauhütten-ID> true|false`. Ein zugewiesener Vanilla-Builder setzt standardmäßig einen Block pro Sekunde aus derselben Queue und Kiste; ohne Builder bleibt der parameterlose FAWE-Fallback erhalten. Kein Offline-/Nachholbau und keine neue NPC-Bibliothek.
 
 Der geführte Start ist nach Alexanders Live-Rückmeldung ausdrücklich vom Autobau getrennt: `/bl build start` zeigt die Anleitung ohne automatischen Batch oder Materialverbrauch; `/bl build auto` startet den Komplettbau. Pause endet an Batch-Grenzen und zeigt die nächste Anleitung, während Hammer und manuelle Hilfe nutzbar bleiben. In alpha.1 schloss `/bl build start` die produktive Baustelle #18 in etwa zwei Sekunden über fünf Batches ab, wodurch die geführten Funktionen nicht praktisch abnehmbar waren. Dieses Verhalten wird nicht als erfolgreiche Live-Abnahme gewertet.
 

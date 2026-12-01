@@ -114,6 +114,17 @@ class BlockLordsConfigTest {
         BlockLordsConfig config = new BlockLordsConfig(yaml);
         assertTrue(config.constructionGuideEnabled());
         assertEquals(5, config.hammerCooldownTicks());
+        assertEquals(20, config.builderIntervalTicks());
+        assertEquals(8, config.builderWorkRadius());
+        assertEquals(100, config.builderPathTimeoutTicks());
+    }
+
+    @Test
+    void invalidBuilderIntervalIsRejected() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        yaml.set("construction.builder-interval-ticks", 0);
+        assertThrows(IllegalArgumentException.class, () -> new BlockLordsConfig(yaml));
     }
 
     @Test

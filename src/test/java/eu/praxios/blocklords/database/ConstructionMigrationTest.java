@@ -52,7 +52,7 @@ class ConstructionMigrationTest {
 
             new MigrationRunner(database, Logger.getLogger("test")).migrate();
 
-            assertEquals(12, database.<Integer>read(connection -> {
+            assertEquals(13, database.<Integer>read(connection -> {
                 try (Statement statement = connection.createStatement();
                      var result = statement.executeQuery("SELECT MAX(version) FROM schema_migrations")) {
                     result.next();

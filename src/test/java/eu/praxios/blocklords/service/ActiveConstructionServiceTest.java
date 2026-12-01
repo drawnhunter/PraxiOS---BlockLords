@@ -147,6 +147,56 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
+    void builderPlacesSingleBlocksWithSharedCostsAndSafePause() throws Exception {
+        BuildSite site = createPausedSite();
+        UUID builder = UUID.randomUUID();
+        assertTrue(active.startBuilder(player, village, site.id()));
+        assertTrue(active.isBuilderActive(site.id()));
+        assertFalse(active.isPaused(site.id()));
+
+        for (int index = 0; index < 4; index++) {
+            assertEquals(ActiveConstructionService.BuilderStep.BUILT, active.builderStep(site.id(), builder));
+        }
+        assertEquals(4, active.progress(site.id()).built());
+        assertEquals(4, active.progress(site.id()).autoBuilt());
+        assertEquals(31, count(site, ResourceType.HOLZ));
+        assertEquals(16, count(site, ResourceType.STEIN));
+        assertEquals(0, batches.calls);
+        await(() -> builtRows(site.id()) == 4);
+        assertTrue(queues.findBlocks(site.id()).stream().filter(block -> block.state() == ConstructionBlock.State.BUILT)
+                .allMatch(block -> block.source() == ConstructionBlock.Source.BUILDER && builder.equals(block.actor())));
+
+        active.pause(player, village);
+        assertEquals(ActiveConstructionService.BuilderStep.PAUSED, active.builderStep(site.id(), builder));
+        assertEquals(4, active.progress(site.id()).built());
+        active.start(player, village);
+        assertEquals(0, batches.calls);
+    }
+
+    @Test
+    void builderCompletesExactlyOnceWhenInitiatorIsOffline() throws Exception {
+        BuildSite site = createPausedSite();
+        UUID builder = UUID.randomUUID();
+        assertTrue(active.startBuilder(player, village, site.id()));
+        int total = active.progress(site.id()).total();
+        while (active.progress(site.id()).built() < total - 1) {
+            assertEquals(ActiveConstructionService.BuilderStep.BUILT, active.builderStep(site.id(), builder));
+        }
+        assertEquals(ActiveConstructionService.BuilderStep.COMPLETE, active.builderStep(site.id(), builder));
+
+        active.completeBuilder(null, player.getUniqueId(), builder, village, site.id());
+        await(() -> construction.buildings(village.id()).size() == 1);
+
+        assertEquals(1, construction.buildings(village.id()).size());
+        assertEquals(0, count(site, ResourceType.HOLZ));
+        assertEquals(0, count(site, ResourceType.STEIN));
+        assertTrue(queues.findBlocks(site.id()).isEmpty());
+        assertTrue(villageRepository.findById(village.id()).orElseThrow().xp() > 20);
+        active.completeBuilder(null, player.getUniqueId(), builder, village, site.id());
+        assertEquals(1, construction.buildings(village.id()).size());
+    }
+
+    @Test
     void automaticBuildPausesAtBatchBoundaryAndResumesOnlyExplicitly() throws Exception {
         var catalog = BlueprintCatalog.legacy();
         var builderChest = catalog.builderChest(BlueprintType.RATHAUS);

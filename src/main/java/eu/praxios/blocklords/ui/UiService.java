@@ -2,6 +2,7 @@ package eu.praxios.blocklords.ui;
 
 import eu.praxios.blocklords.config.BlockLordsConfig;
 import eu.praxios.blocklords.model.BlueprintType;
+import eu.praxios.blocklords.model.BuilderAssignment;
 import eu.praxios.blocklords.model.BuildSite;
 import eu.praxios.blocklords.model.Building;
 import eu.praxios.blocklords.model.ClaimRegion;
@@ -11,6 +12,7 @@ import eu.praxios.blocklords.model.ResourceType;
 import eu.praxios.blocklords.model.Village;
 import eu.praxios.blocklords.model.VillageStats;
 import eu.praxios.blocklords.model.Worker;
+import eu.praxios.blocklords.service.BuilderService;
 import eu.praxios.blocklords.service.ConstructionService;
 import eu.praxios.blocklords.service.FoundingService;
 import eu.praxios.blocklords.service.ResearchService;
@@ -58,6 +60,11 @@ public final class UiService {
     private final eu.praxios.blocklords.service.ChatPreferenceService chatPreferences;
     private final eu.praxios.blocklords.service.PersonalPlotService personalPlots;
     private final eu.praxios.blocklords.service.ChunkBorderService borders;
+    private eu.praxios.blocklords.service.BuilderService builders;
+
+    public void setBuilderService(eu.praxios.blocklords.service.BuilderService builders) {
+        this.builders = builders;
+    }
 
     public UiService(Supplier<BlockLordsConfig> config, VillageService villages, FoundingService founding,
                      VillageScanner scanner, TaskRunner tasks, ConstructionService construction,
@@ -422,15 +429,39 @@ public final class UiService {
             actions.add(UiAction.of(Material.ENDER_CHEST, "Dorfvorrat verwenden", () -> construction.fund(player, village)));
         }
         if (construction.hasActiveQueue(site.id())) {
+            BuilderAssignment assignedBuilder = builders == null ? null : builders.assignmentForSite(site.id()).orElse(null);
             if (construction.isConstructionPaused(site.id())) {
                 actions.add(UiAction.of(Material.OAK_SIGN, "Anleitung anzeigen", () -> construction.start(player, village),
                         "Kein automatischer Materialverbrauch."));
                 actions.add(UiAction.of(Material.ANVIL, "Automatisch bauen", () -> construction.startAutomatic(player, village),
-                        "FAWE verwendet denselben Fortschritt und dieselbe Kiste."));
+                        assignedBuilder == null ? "FAWE verwendet denselben Fortschritt und dieselbe Kiste."
+                                : "Der zugewiesene Builder folgt dem Auto-Schalter seiner Bauhütte."));
             } else {
                 actions.add(UiAction.of(Material.PAPER, "Pause", () -> construction.pause(player, village)));
             }
             actions.add(UiAction.of(Material.BLAZE_ROD, "Bauhammer", () -> construction.giveHammer(player, village)));
+            if (builders != null) {
+                if (assignedBuilder == null) {
+                    actions.add(UiAction.of(Material.VILLAGER_SPAWN_EGG, "Builder zuweisen",
+                            () -> openBuilderAssign(player, village, site), "Ein Builder · ein Auftrag · dieselbe Kiste."));
+                } else {
+                    Worker worker = workers.workers(village.id()).stream()
+                            .filter(candidate -> candidate.id() == assignedBuilder.workerId()).findFirst().orElse(null);
+                    Resident resident = worker == null ? null : residents.living(village.id()).stream()
+                            .filter(candidate -> candidate.villager().equals(worker.villager())).findFirst().orElse(null);
+                    String name = resident == null ? "Arbeiter #" + assignedBuilder.workerId() : resident.displayLabel();
+                    actions.add(UiAction.of(Material.NAME_TAG, "Builder: " + name, () -> { },
+                            "Status: " + builders.status(assignedBuilder.workerId()),
+                            worker == null ? "Bauhütte nicht gefunden" : "Bauhütte #" + worker.buildingId()));
+                    if (builders.status(assignedBuilder.workerId()) == BuilderService.Status.WEG_BLOCKIERT) {
+                        actions.add(UiAction.of(Material.ENDER_PEARL, "Builder rufen",
+                                () -> builders.callBuilder(player, village, site.id()), "Sicheren Arbeitsplatz erneut ansteuern."));
+                    }
+                    actions.add(UiAction.of(Material.BARRIER, "Builder lösen",
+                            () -> builders.unassign(player, village, site.id(), () -> openSite(player, village, site)),
+                            "Auftrag lösen · Arbeitsplatz in der Bauhütte bleibt."));
+                }
+            }
         } else {
             actions.add(UiAction.of(Material.OAK_SIGN, "Anleitung starten", () -> construction.start(player, village),
                     site.complete() ? "Hologramme und Hammer · kein sofortiger Autobau." : "Rest: " + remaining(site)));
@@ -449,14 +480,38 @@ public final class UiService {
                 + activeLayer + "\nRest: " + remaining(site), actions);
     }
 
+    public void openBuilderAssign(Player player, Village village, BuildSite site) {
+        if (builders == null) {
+            Msg.error(player, "Der Builder-Dienst ist nicht verfügbar.");
+            return;
+        }
+        java.util.List<UiAction> actions = new java.util.ArrayList<>();
+        for (Worker worker : workers.workers(village.id())) {
+            if (worker.job() != Worker.Job.BUILDER || builders.assignmentForWorker(worker.id()).isPresent()) continue;
+            Resident resident = residents.living(village.id()).stream()
+                    .filter(candidate -> candidate.villager().equals(worker.villager())).findFirst().orElse(null);
+            if (resident == null) continue;
+            actions.add(UiAction.of(Material.NAME_TAG, resident.displayLabel(),
+                    () -> builders.assign(player, village, site.id(), worker.id(), () -> openSite(player, village, site)),
+                    "Arbeiter-ID " + worker.id() + " · Bauhütte #" + worker.buildingId(),
+                    "Status: " + builders.status(worker.id())));
+        }
+        if (actions.isEmpty()) {
+            actions.add(UiAction.of(Material.BOOK, "Kein freier Builder", () -> { },
+                    "Zuerst einen Bewohner in einer Bauhütte als Builder zuweisen."));
+        }
+        actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openSite(player, village, site)));
+        openActions(player, "Builder für Baustelle #" + site.id(), "Ein Builder kann nur einen Auftrag gleichzeitig bearbeiten.", actions);
+    }
+
     public void openWorkers(Player player, Village village) {
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
         actions.add(UiAction.of(Material.BOOK, "Wie wird ein Bewohner Arbeiter?", () -> { },
                 "Registrierten freien Bewohner im Detail selbst zuweisen.",
-                "Voraussetzung: fertige Farm oder Mine. Farm = Bauernhaus + Feld.",
+                "Voraussetzung: fertige Farm, Mine oder Bauhütte. Farm = Bauernhaus + Feld.",
                 "Nahrung ermöglicht Produktion; ein Bett versorgt den Wohnraum."));
         for (Building building : construction.buildings(village.id())) {
-            if (building.type() == BlueprintType.FARM || building.type() == BlueprintType.MINE) {
+            if (building.type().workplace()) {
                 long assigned = workers.workers(village.id()).stream().filter(worker -> worker.buildingId() == building.id()).count();
                 long free = Math.max(0, workers.capacity() - assigned);
                 actions.add(UiAction.of(Material.VILLAGER_SPAWN_EGG,
@@ -506,11 +561,15 @@ public final class UiService {
     }
 
     public void openResident(Player player, Village village, Resident resident) {
+        openResident(player, village, resident, () -> openWorkers(player, village));
+    }
+
+    public void openResident(Player player, Village village, Resident resident, Runnable back) {
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
         actions.add(UiAction.of(Material.RED_BED, "Bett zuweisen", () -> residents.assignBed(player, village, resident),
                 resident.hasBed() ? "Neues freies Bett suchen" : "Bett ist erforderlich"));
-        actions.add(UiAction.of(Material.ANVIL, "Als Arbeiter zuweisen", () -> openResidentAssign(player, village, resident),
-                "Farm oder Mine im Dorf wählen"));
+        actions.add(UiAction.of(Material.ANVIL, "Als Arbeiter zuweisen", () -> openResidentAssign(player, village, resident, back),
+                "Arbeiterhütte im Dorf wählen"));
         actions.add(UiAction.of(Material.ENDER_PEARL, "Zur Glocke teleportieren", () -> {
             player.closeInventory();
             residents.teleportToBell(player, village, resident);
@@ -528,21 +587,25 @@ public final class UiService {
             actions.add(UiAction.of(Material.BARRIER, "Arbeitszuweisung aufheben",
                     () -> workers.unassign(player, village, assigned.id())));
         }
-        actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openWorkers(player, village)));
+        actions.add(UiAction.of(Material.ARROW, "Zurück", back));
         openActions(player, resident.displayLabel(), residentText(village, resident, assigned), actions);
     }
 
     public void openResidentAssign(Player player, Village village, Resident resident) {
+        openResidentAssign(player, village, resident, () -> openResident(player, village, resident));
+    }
+
+    private void openResidentAssign(Player player, Village village, Resident resident, Runnable back) {
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
         for (Building building : construction.buildings(village.id())) {
-            if (building.type() == BlueprintType.FARM || building.type() == BlueprintType.MINE) {
+            if (building.type().workplace()) {
                 actions.add(UiAction.of(Material.ANVIL, "Zuweisen: " + building.type().displayName(),
                         () -> workers.assignResident(player, village, building.id(), resident.villager()),
                         "Gebäude #" + building.id()));
             }
         }
-        actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openResident(player, village, resident)));
-        openActions(player, "Arbeitsplatz wählen", "Nur vorhandene Farmen und Minen werden angeboten.", actions);
+        actions.add(UiAction.of(Material.ARROW, "Zurück", back));
+        openActions(player, "Arbeitsplatz wählen", "Vorhandene Arbeiterhütten werden angeboten.", actions);
     }
 
     private String residentText(Village village, Resident resident, Worker assigned) {
@@ -587,6 +650,46 @@ public final class UiService {
         actions.add(UiAction.of(Material.BOOK, "Gebäudeinformationen", () -> { },
                 "Typ: " + building.type().displayName(), "Gebäude-Level: " + building.level(),
                 "Dorf-Level: " + village.level() + " · XP: " + village.xp()));
+        if (building.type() == BlueprintType.BAUHUETTE && builders != null) {
+            boolean enabled = builders.autoEnabled(building.id());
+            actions.add(UiAction.of(Material.LEVER, "Build auto: " + (enabled ? "ON" : "OFF"),
+                    () -> builders.setAuto(player, village, building.id(), !enabled,
+                            () -> openBuildingInfo(player, village, building)),
+                    "Steuert alle Angestellten dieser Bauhütte.",
+                    "Befehl: /bl build auto " + building.id() + " " + !enabled));
+        }
+        if (building.type().workplace()) {
+            java.util.List<Worker> assigned = workers.workers(village.id()).stream()
+                    .filter(worker -> worker.buildingId() == building.id())
+                    .sorted(java.util.Comparator.comparingLong(Worker::id)).toList();
+            if (assigned.isEmpty()) {
+                actions.add(UiAction.of(Material.BOOK, "Noch keine Arbeiter", () -> { },
+                        "Bewohner über das Bewohnermenü dieser Hütte zuweisen."));
+            }
+            int number = 1;
+            for (Worker worker : assigned) {
+                Resident resident = residents.living(village.id()).stream()
+                        .filter(candidate -> candidate.villager().equals(worker.villager())).findFirst().orElse(null);
+                String itemName = "Arbeiter #" + number++;
+                if (resident == null) {
+                    actions.add(UiAction.of(Material.NAME_TAG, itemName, () -> { },
+                            "Bewohner nicht mehr im Register · Arbeiter-ID " + worker.id()));
+                } else {
+                    java.util.List<String> lore = new java.util.ArrayList<>();
+                    lore.add(resident.displayLabel());
+                    lore.add("Anklicken, um das Menü des Villagers zu öffnen.");
+                    if (worker.job() == Worker.Job.BUILDER && builders != null) {
+                        builders.assignmentForWorker(worker.id()).ifPresentOrElse(
+                                assignment -> lore.add("Auftrag: Baustelle #" + assignment.siteId()),
+                                () -> lore.add("Noch kein Baustellenauftrag"));
+                        lore.add("Status: " + builders.status(worker.id()));
+                    }
+                    actions.add(UiAction.of(Material.NAME_TAG, itemName,
+                            () -> openResident(player, village, resident, () -> openBuildingInfo(player, village, building)),
+                            lore.toArray(new String[0])));
+                }
+            }
+        }
         actions.add(UiAction.of(Material.ARROW, "Zurück zum Dorf", () -> openVillage(player, village)));
         openActions(player, building.type().displayName() + " · " + village.name(),
                 "Baustelle abgeschlossen. Die Kiste bleibt als Informations- und Restmaterialpunkt erhalten.", actions);

@@ -66,6 +66,9 @@ public final class BlockLordsConfig {
     private final long formerAccessMillis;
     private final boolean constructionGuideEnabled;
     private final int hammerCooldownTicks;
+    private final int builderIntervalTicks;
+    private final int builderWorkRadius;
+    private final int builderPathTimeoutTicks;
 
     public BlockLordsConfig(FileConfiguration config) {
         radius = positive(config, "claims.radius-blocks", 1, 256);
@@ -136,6 +139,9 @@ public final class BlockLordsConfig {
         immigrationCheckTicks = positiveOrDefault(config, "immigration.check-ticks", 20, 72_000, 100);
         constructionGuideEnabled = config.getBoolean("construction.guide-enabled", true);
         hammerCooldownTicks = positiveOrDefault(config, "construction.hammer-cooldown-ticks", 1, 200, 5);
+        builderIntervalTicks = positiveOrDefault(config, "construction.builder-interval-ticks", 1, 7_200, 20);
+        builderWorkRadius = positiveOrDefault(config, "construction.builder-work-radius", 2, 64, 8);
+        builderPathTimeoutTicks = positiveOrDefault(config, "construction.builder-path-timeout-ticks", 20, 72_000, 100);
         logLevel = config.getString("logging.level", "INFO").toUpperCase(java.util.Locale.ROOT);
         if (!logLevel.equals("INFO") && !logLevel.equals("DEBUG")) {
             throw new IllegalArgumentException("logging.level muss INFO oder DEBUG sein.");
@@ -272,4 +278,7 @@ public final class BlockLordsConfig {
     public long formerAccessMillis() { return formerAccessMillis; }
     public boolean constructionGuideEnabled() { return constructionGuideEnabled; }
     public int hammerCooldownTicks() { return hammerCooldownTicks; }
+    public int builderIntervalTicks() { return builderIntervalTicks; }
+    public int builderWorkRadius() { return builderWorkRadius; }
+    public int builderPathTimeoutTicks() { return builderPathTimeoutTicks; }
 }

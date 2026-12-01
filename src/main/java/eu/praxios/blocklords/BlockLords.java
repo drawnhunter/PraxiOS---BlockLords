@@ -45,6 +45,7 @@ public final class BlockLords extends JavaPlugin {
     private PlacementModeService placement;
     private ChunkBorderService chunkBorders;
     private ActiveConstructionService activeConstruction;
+    private BuilderService builderService;
 
     @Override
     public void onEnable() {
@@ -117,6 +118,11 @@ public final class BlockLords extends JavaPlugin {
             residents.loadInitial(villages.all());
             WorkerService workers = new WorkerService(workerRepository, storageRepository, construction, villages, residents, tasks, audit, this::settings);
             workers.loadInitial(villages.all());
+            builderService = new BuilderService(this, this::settings, new BuilderAssignmentRepository(database),
+                    new BuilderWorkplaceRepository(database), workers, residents, construction, activeConstruction,
+                    villages, audit, tasks);
+            builderService.loadInitial();
+            construction.setBuilderService(builderService);
             research = new ResearchService(this, this::settings, researchRepository, villageRepository,
                     storage, villages, construction, tasks, audit);
             research.loadInitial(villages.all());
@@ -133,6 +139,7 @@ public final class BlockLords extends JavaPlugin {
             UiService ui = new UiService(this::settings, villages, founding, scanner, tasks,
                     construction, storage, workers, research, residents, placement, missions, immigration, production, members,
                     chatPreferences, personalPlots, chunkBorders);
+            ui.setBuilderService(builderService);
             founding.setQuestUpdateHandler(ui::handleQuestUpdate);
 
             getServer().getPluginManager().registerEvents(new BellListener(ui, founding, villages, residents), this);
@@ -149,6 +156,7 @@ public final class BlockLords extends JavaPlugin {
             getServer().getPluginManager().registerEvents(new ChatListener(this::settings, chatPreferences), this);
 
             EconomyCommand economy = new EconomyCommand(villages, construction, storage, workers, research, ui, placement, missions, immigration);
+            economy.setBuilderService(builderService);
             MemberCommand memberCommand = new MemberCommand(members, villages, ui);
             ChatCommand chatCommand = new ChatCommand(chatPreferences, ui);
             ClaimCommand claimCommand = new ClaimCommand(chunkClaims, villages);
@@ -168,6 +176,7 @@ public final class BlockLords extends JavaPlugin {
             production.start();
             research.start();
             residents.start();
+            builderService.start();
             immigration.start();
 
             getLogger().info("BlockLords " + getPluginMeta().getVersion()
@@ -189,6 +198,7 @@ public final class BlockLords extends JavaPlugin {
         if (research != null) research.stop();
         if (residents != null) residents.stop();
         if (scanner != null) scanner.close();
+        if (builderService != null) builderService.close();
         if (activeConstruction != null) activeConstruction.close();
         if (placement != null) placement.closeAll();
         if (tasks != null) tasks.close();

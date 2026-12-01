@@ -23,10 +23,14 @@ public final class AuditService {
 
     public void log(CommandSender actor, String action, String details) {
         UUID actorId = actor instanceof Player player ? player.getUniqueId() : null;
+        log(actorId, actor.getName(), action, details);
+    }
+
+    public void log(UUID actorId, String actorName, String action, String details) {
         String id = logs.actionId("AUDIT");
-        logs.action(id, action, actor.getName() + " | " + details);
+        logs.action(id, action, actorName + " | " + details);
         tasks.databaseVoid(() -> {
-            repository.log(actorId, action, actor.getName() + ": " + details);
+            repository.log(actorId, action, actorName + ": " + details);
             return null;
         }, error -> logs.error(id, "Audit-Schreiben fehlgeschlagen: " + action, error));
     }

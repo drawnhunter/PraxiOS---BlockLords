@@ -101,7 +101,7 @@ public final class ActiveConstructionService {
 
     public boolean isPaused(long siteId) {
         SiteState state = states.get(siteId);
-        return state == null || state.paused;
+        return state == null || state.paused && !state.builderActive;
     }
 
     public ConstructionProgress progress(long siteId) {
@@ -134,10 +134,12 @@ public final class ActiveConstructionService {
         if (current != null) {
             closeChestInventories(current.site);
             if (automatic) {
+                current.builderActive = false;
                 current.paused = false;
                 Msg.info(player, current.inFlight ? "Automatischer Bau läuft bereits." : "Automatischer Bau wird fortgesetzt.");
                 resumeNext(player, village, current);
             } else {
+                current.builderActive = false;
                 current.paused = true;
                 if (!current.inFlight) {
                     reconcileWorld(player, current);
@@ -173,6 +175,7 @@ public final class ActiveConstructionService {
         }, initialized -> {
             states.put(site.id(), initialized);
             initialized.paused = !automatic;
+            initialized.builderActive = false;
             construction.refresh(village.id());
             closeChestInventories(site);
             if (automatic) {
@@ -190,6 +193,98 @@ public final class ActiveConstructionService {
         }, error -> Msg.error(player, "Aktive Baustelle konnte nicht gestartet werden: " + error.getMessage()));
     }
 
+    public boolean startBuilder(Player player, Village village, long siteId) {
+        SiteState state = states.get(siteId);
+        if (state == null || state.completing) {
+            Msg.error(player, "Die Baustelle ist nicht mehr aktiv.");
+            return false;
+        }
+        if (state.inFlight) {
+            Msg.error(player, "Der Builder kann erst nach dem aktuellen FAWE-Batch starten.");
+            return false;
+        }
+        state.paused = true;
+        state.builderActive = true;
+        closeChestInventories(state.site);
+        reconcileWorld(player, state);
+        if (state.builtCount() == state.blocks.size()) {
+            complete(player, village, state);
+            return true;
+        }
+        showPendingGuide(state);
+        Msg.success(player, "Builder-Autobau aktiviert. Pause: /bl build pause.");
+        return true;
+    }
+
+    public void pauseBuilder(long siteId) {
+        SiteState state = states.get(siteId);
+        if (state == null) return;
+        state.builderActive = false;
+        state.paused = true;
+        showPendingGuide(state);
+    }
+
+    public boolean isBuilderActive(long siteId) {
+        SiteState state = states.get(siteId);
+        return state != null && state.builderActive && !state.completing;
+    }
+
+    public BlockLink builderTarget(long siteId) {
+        SiteState state = states.get(siteId);
+        if (state == null || !state.builderActive || state.completing) return null;
+        ConstructionBlock target = nextPending(state);
+        return target == null ? null : target.link();
+    }
+
+    public enum BuilderStep { BUILT, WAITING, PAUSED, COMPLETE, BLOCKED, MATERIAL }
+
+    public BuilderStep builderStep(long siteId, UUID builderUuid) {
+        SiteState state = states.get(siteId);
+        if (state == null || state.completing) return BuilderStep.COMPLETE;
+        if (!state.builderActive) return BuilderStep.PAUSED;
+        if (state.inFlight) return BuilderStep.WAITING;
+        ConstructionBlock target = nextPending(state);
+        if (target == null) return state.builtCount() == state.blocks.size() ? BuilderStep.COMPLETE : BuilderStep.WAITING;
+        Block block = block(target);
+        if (!isReplaceable(block)) {
+            markBlocked(null, null, state, target, block.getBlockData());
+            state.builderActive = false;
+            return BuilderStep.BLOCKED;
+        }
+        if (!materials.supportsNextAutomaticBlock(state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size())) {
+            state.paused = true;
+            state.builderActive = false;
+            return BuilderStep.MATERIAL;
+        }
+        BlockData previous = block.getBlockData();
+        block.setBlockData(target.data().clone());
+        if (!block.getBlockData().equals(target.data())) {
+            block.setBlockData(previous);
+            return BuilderStep.BLOCKED;
+        }
+        replace(state, target.withState(ConstructionBlock.State.BUILT, ConstructionBlock.Source.BUILDER, builderUuid));
+        materials.reconcileBuilder(builderUuid, state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size());
+        tasks.databaseVoid(() -> {
+            queues.markBuilt(state.site.id(), target.ordinal(), ConstructionBlock.Source.BUILDER, builderUuid, null);
+            return null;
+        }, error -> fail(null, state, "Builderplatzierung konnte nicht persistiert werden", error));
+        guides.remove(state.site.id(), target.link());
+        audit.log(builderUuid, "Builder " + builderUuid, "CONSTRUCTION_BUILDER",
+                "Baustelle #" + state.site.id() + " · " + describe(target));
+        if (state.builtCount() == state.blocks.size()) return BuilderStep.COMPLETE;
+        showPendingGuide(state);
+        return BuilderStep.BUILT;
+    }
+
+    public void completeBuilder(Player feedback, UUID responsible, UUID builderUuid, Village village, long siteId) {
+        SiteState state = states.get(siteId);
+        if (state != null && state.builtCount() == state.blocks.size()) {
+            complete(feedback, responsible, builderUuid, "Builder " + builderUuid, builderUuid, village, state);
+        }
+    }
+
     public void pause(Player player, Village village) {
         BuildSite site = construction.selectedSite(player, village).orElse(null);
         if (site == null) {
@@ -202,6 +297,7 @@ public final class ActiveConstructionService {
             return;
         }
         state.paused = true;
+        state.builderActive = false;
         if (!state.inFlight) showPendingGuide(state);
         Msg.info(player, state.inFlight
                 ? "Pause nach dem aktuellen Batch. Anleitung und Hammer bleiben möglich."
@@ -490,11 +586,22 @@ public final class ActiveConstructionService {
     }
 
     private void complete(Player player, Village village, SiteState state) {
+        complete(player, player.getUniqueId(), player.getUniqueId(), player.getName(), null, village, state);
+    }
+
+    private void complete(Player feedback, UUID activityActor, UUID auditActor, String auditName, UUID builderActor,
+                          Village village, SiteState state) {
         if (state.completing) return;
         state.completing = true;
         state.paused = true;
-        materials.reconcile(player, state.site, construction.chestFor(state.site), state.baseline,
-                state.autoBuiltCount(), state.blocks.size());
+        state.builderActive = false;
+        if (builderActor == null) {
+            materials.reconcile(feedback, state.site, construction.chestFor(state.site), state.baseline,
+                    state.autoBuiltCount(), state.blocks.size());
+        } else {
+            materials.reconcileBuilder(builderActor, state.site, construction.chestFor(state.site), state.baseline,
+                    state.autoBuiltCount(), state.blocks.size());
+        }
         guides.clear(state.site.id());
         int previousLevel = village.level();
         tasks.database(() -> {
@@ -506,27 +613,32 @@ public final class ActiveConstructionService {
             states.remove(state.site.id());
             construction.refresh(village.id());
             villages.updateVillage(completion.village());
-            villages.markActivity(village, player.getUniqueId());
-            audit.log(player, "BUILDING_COMPLETED", completion.building().type() + " #" + completion.building().id());
-            Msg.success(player, completion.building().type().displayName() + " fertiggestellt: " + state.builtCount() + " Blöcke.");
-            int gainedXp = state.site.type().xp();
-            Msg.success(player, "+" + gainedXp + " Dorf-XP · Gesamt " + completion.village().xp()
-                    + " · Level " + completion.village().level() + ".");
-            if (completion.village().level() > previousLevel) {
-                player.showTitle(net.kyori.adventure.title.Title.title(
-                        Component.text("Dorf-Level " + completion.village().level(), NamedTextColor.GOLD),
-                        Component.text("+" + gainedXp + " Dorf-XP", NamedTextColor.YELLOW)));
-                player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.0f);
-            } else {
-                player.sendActionBar(Component.text("+" + gainedXp + " Dorf-XP · " + state.site.type().displayName(),
-                        NamedTextColor.GOLD));
-                player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.2f);
+            villages.markActivity(village, activityActor);
+            audit.log(auditActor, auditName, "BUILDING_COMPLETED",
+                    completion.building().type() + " #" + completion.building().id());
+            if (feedback != null) {
+                Msg.success(feedback, completion.building().type().displayName() + " fertiggestellt: " + state.builtCount() + " Blöcke.");
+                int gainedXp = state.site.type().xp();
+                Msg.success(feedback, "+" + gainedXp + " Dorf-XP · Gesamt " + completion.village().xp()
+                        + " · Level " + completion.village().level() + ".");
+                if (completion.village().level() > previousLevel) {
+                    feedback.showTitle(net.kyori.adventure.title.Title.title(
+                            Component.text("Dorf-Level " + completion.village().level(), NamedTextColor.GOLD),
+                            Component.text("+" + gainedXp + " Dorf-XP", NamedTextColor.YELLOW)));
+                    feedback.playSound(feedback.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.0f);
+                } else {
+                    feedback.sendActionBar(Component.text("+" + gainedXp + " Dorf-XP · " + state.site.type().displayName(),
+                            NamedTextColor.GOLD));
+                    feedback.playSound(feedback.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.2f);
+                }
+                if (state.site.type().workplace()) Msg.info(feedback, "Nächster Schritt: /bl workers öffnen.");
             }
-            if (state.site.type().workplace()) Msg.info(player, "Nächster Schritt: /bl workers öffnen.");
         }, error -> {
             state.completing = false;
-            Msg.error(player, "Abschluss konnte nicht gespeichert werden. Baustelle und Fortschritt bleiben erhalten: "
-                    + error.getMessage());
+            String message = "Abschluss konnte nicht gespeichert werden. Baustelle und Fortschritt bleiben erhalten: "
+                    + error.getMessage();
+            if (feedback != null) Msg.error(feedback, message);
+            else Bukkit.getLogger().warning("[BlockLords] " + message);
         });
     }
 
@@ -562,13 +674,16 @@ public final class ActiveConstructionService {
 
     private void markBlocked(Player player, Village village, SiteState state, ConstructionBlock target, BlockData actual) {
         state.paused = true;
+        state.builderActive = false;
         replace(state, target.withState(ConstructionBlock.State.BLOCKED, null, null));
         tasks.databaseVoid(() -> {
             queues.updateState(state.site.id(), target.ordinal(), ConstructionBlock.State.BLOCKED, null, null);
             return null;
         }, error -> fail(player, state, "Blockierte Position konnte nicht gespeichert werden", error));
-        Msg.error(player, "Kollision bei " + target.link().x() + "/" + target.link().y() + "/" + target.link().z()
-                + ": " + actual.getMaterial() + ". Bitte Bereich freiräumen oder Block korrigieren.");
+        String message = "Kollision bei " + target.link().x() + "/" + target.link().y() + "/" + target.link().z()
+                + ": " + actual.getMaterial() + ". Bitte Bereich freiräumen oder Block korrigieren.";
+        if (player != null) Msg.error(player, message);
+        else Bukkit.getLogger().warning("[BlockLords] " + message);
     }
 
     private ConstructionBlock nextPending(SiteState state) {
@@ -620,7 +735,10 @@ public final class ActiveConstructionService {
 
     private void fail(Player player, SiteState state, String message, Throwable error) {
         state.paused = true;
-        Msg.error(player, message + ": " + error.getMessage() + " · Baustelle bleibt für den Weltabgleich pausiert.");
+        state.builderActive = false;
+        String text = message + ": " + error.getMessage() + " · Baustelle bleibt für den Weltabgleich pausiert.";
+        if (player != null) Msg.error(player, text);
+        else Bukkit.getLogger().warning("[BlockLords] " + text);
     }
 
     private static final class SiteState {
@@ -628,6 +746,7 @@ public final class ActiveConstructionService {
         private final List<ConstructionBlock> blocks;
         private final Map<ResourceType, Integer> baseline;
         private boolean paused = true;
+        private boolean builderActive;
         private boolean inFlight;
         private boolean cancelRequested;
         private boolean completing;

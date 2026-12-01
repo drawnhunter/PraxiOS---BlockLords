@@ -213,21 +213,7 @@ public final class FaweBuilder implements ConstructionBatchExecutor {
     }
 
     private BlockData rotateData(eu.praxios.blocklords.model.OffsetBlock block, int rotation) {
-        BlockData data = block.data().clone();
-        if (data instanceof Directional directional) {
-            BlockFace face = directional.getFacing();
-            for (int step = 0; step < ((rotation % 360) + 360) % 360 / 90; step++) {
-                face = switch (face) {
-                    case NORTH -> BlockFace.EAST;
-                    case EAST -> BlockFace.SOUTH;
-                    case SOUTH -> BlockFace.WEST;
-                    case WEST -> BlockFace.NORTH;
-                    default -> face;
-                };
-            }
-            directional.setFacing(face);
-        }
-        return data;
+        return ConstructionService.rotateData(block, rotation);
     }
 
     private Set<Long> requiredChunks(BlueprintType type, BuildLocation location, Set<BlockVector3> excluded) {

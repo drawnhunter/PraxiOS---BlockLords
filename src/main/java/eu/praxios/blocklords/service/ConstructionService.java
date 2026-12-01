@@ -391,9 +391,14 @@ public final class ConstructionService {
     }
 
     private ActiveConstructionService active;
+    private BuilderService builders;
 
     public void setActiveConstruction(ActiveConstructionService active) {
         this.active = active;
+    }
+
+    public void setBuilderService(BuilderService builders) {
+        this.builders = builders;
     }
 
     public boolean hasActiveQueue(long siteId) {
@@ -421,6 +426,7 @@ public final class ConstructionService {
             Msg.error(player, "Die aktive Baustelle ist nicht initialisiert.");
             return;
         }
+        if (builders != null && builders.startSelectedAutomatic(player, village)) return;
         active.startAutomatic(player, village);
     }
 
@@ -478,6 +484,7 @@ public final class ConstructionService {
         Material jobMaterial = switch (building.type()) {
             case FARM -> Material.COMPOSTER;
             case MINE -> Material.SMITHING_TABLE;
+            case BAUHUETTE -> Material.CRAFTER;
             default -> null;
         };
         if (jobMaterial == null) return null;
@@ -749,9 +756,15 @@ public final class ConstructionService {
 
     static BlockData rotateData(eu.praxios.blocklords.model.OffsetBlock offset, int rotation) {
         BlockData data = offset.data().clone();
+        int steps = ((rotation % 360) + 360) % 360 / 90;
+        if (data instanceof org.bukkit.block.data.type.Crafter crafter) {
+            org.bukkit.block.Orientation orientation = crafter.getOrientation();
+            for (int step = 0; step < steps; step++) orientation = rotate(orientation);
+            crafter.setOrientation(orientation);
+        }
         if (data instanceof Directional directional) {
             BlockFace face = directional.getFacing();
-            for (int step = 0; step < ((rotation % 360) + 360) % 360 / 90; step++) {
+            for (int step = 0; step < steps; step++) {
                 face = switch (face) {
                     case NORTH -> BlockFace.EAST;
                     case EAST -> BlockFace.SOUTH;
@@ -763,6 +776,23 @@ public final class ConstructionService {
             directional.setFacing(face);
         }
         return data;
+    }
+
+    private static org.bukkit.block.Orientation rotate(org.bukkit.block.Orientation orientation) {
+        return switch (orientation) {
+            case NORTH_UP -> org.bukkit.block.Orientation.EAST_UP;
+            case EAST_UP -> org.bukkit.block.Orientation.SOUTH_UP;
+            case SOUTH_UP -> org.bukkit.block.Orientation.WEST_UP;
+            case WEST_UP -> org.bukkit.block.Orientation.NORTH_UP;
+            case UP_NORTH -> org.bukkit.block.Orientation.UP_EAST;
+            case UP_EAST -> org.bukkit.block.Orientation.UP_SOUTH;
+            case UP_SOUTH -> org.bukkit.block.Orientation.UP_WEST;
+            case UP_WEST -> org.bukkit.block.Orientation.UP_NORTH;
+            case DOWN_NORTH -> org.bukkit.block.Orientation.DOWN_EAST;
+            case DOWN_EAST -> org.bukkit.block.Orientation.DOWN_SOUTH;
+            case DOWN_SOUTH -> org.bukkit.block.Orientation.DOWN_WEST;
+            case DOWN_WEST -> org.bukkit.block.Orientation.DOWN_NORTH;
+        };
     }
 
     private boolean matches(Block block, BuildLocation location, eu.praxios.blocklords.model.OffsetBlock offset) {

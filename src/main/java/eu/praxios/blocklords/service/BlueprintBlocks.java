@@ -37,6 +37,8 @@ public final class BlueprintBlocks {
         switch (type) {
             case RATHAUS -> blocks.add(new OffsetBlock(2, 1, 2, data(Material.LECTERN)));
             case WOHNHAUS -> addBeds(blocks, 2);
+            case BAUHUETTE -> blocks.add(new OffsetBlock(2, 1, 2,
+                    data("minecraft:crafter[orientation=north_up,crafting=false,triggered=false]")));
             case WOHNHAUS_II -> addBeds(blocks, 3);
             case FARM -> {
                 addBeds(blocks, 1);
@@ -96,5 +98,9 @@ public final class BlueprintBlocks {
 
     private static BlockData data(Material material) {
         return Bukkit.createBlockData(material);
+    }
+
+    private static BlockData data(String value) {
+        return Bukkit.createBlockData(value);
     }
 }

@@ -33,6 +33,15 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
+### Neuerungen in 0.3.3-alpha.1 (Bauhütte und Builder-NPC, in Prüfung)
+
+- **Bauhütte mit Werker:** Neuer provisorischer Programmbauplan mit `CRAFTER`, korrekter Orientation und V13. Keine neue Schematic-Datei oder Änderung an Alexanders Modellen.
+- **Bestehende Gebäudeinfo-Kisten erweitert:** Farm, Mine, Bauhütte und künftige Arbeiterhütten zeigen `Arbeiter #n` mit Villagername. Der Klick öffnet den vorhandenen Bewohnerdialog inklusive Kündigung und führt korrekt zurück.
+- **Build auto je Bauhütte:** Persistenter Kistenschalter plus `/bl build auto <Bauhütten-ID> true|false`. `false` stoppt nur die Aufträge dieser Bauhütte und wird nicht durch FAWE umgangen.
+- **Zeitlich begrenzter NPC-Bau:** Ein Builder pro Auftrag, standardmäßig ein Block pro Sekunde, echte Blockdaten, Villager-Navigation und verständliche Status. Queue, Kiste und Kostenformel bleiben gemeinsam; Abschluss funktioniert auch bei offline auslösendem Spieler.
+- **Bewusste Grenzen:** Kein Offline-/Nachholbau, keine neuen NPC-Bibliotheken, keine neue Farm-/Minenlogik und keine Änderung am parameterlosen FAWE-Fallback ohne Builder.
+- **Prüfstand:** 44 gezielte Tests und vollständiger Java-21-Clean-Build mit **189 Tests ohne Failure/Error/Skip** bestanden. Paper 1.21.11 und 26.3 bestehen echte V12→V13-Migration, Fundamentkontrolle und komplette Bauhütte mit Werker. Build und Dist sind hashgleich. CI, Release und Deployment folgen. Details in `verifier/v23/acceptance.md`.
+
 ### Neuerungen in 0.3.2-alpha.2 (geführter Baustart)
 
 - **Sofort sichtbare Anleitung:** `/bl build start` initialisiert V12 und zeigt die aktive Baulage als Hologramme, ohne automatisch einen FAWE-Batch oder Materialverbrauch auszulösen. Hammer und manuelle Hilfe können unmittelbar getestet werden.

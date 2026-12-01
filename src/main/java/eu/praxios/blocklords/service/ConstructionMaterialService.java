@@ -8,6 +8,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.UUID;
 
 public final class ConstructionMaterialService {
     private final AuditService audit;
@@ -18,6 +19,16 @@ public final class ConstructionMaterialService {
 
     public void reconcile(Player player, BuildSite site, Chest chest, Map<ResourceType, Integer> baseline,
                           int autoBuilt, int totalBlocks) {
+        reconcile(player.getUniqueId(), player.getName(), site, chest, baseline, autoBuilt, totalBlocks);
+    }
+
+    public void reconcileBuilder(UUID builder, BuildSite site, Chest chest, Map<ResourceType, Integer> baseline,
+                                 int autoBuilt, int totalBlocks) {
+        reconcile(builder, "Builder " + builder, site, chest, baseline, autoBuilt, totalBlocks);
+    }
+
+    private void reconcile(UUID actorId, String actorName, BuildSite site, Chest chest, Map<ResourceType, Integer> baseline,
+                           int autoBuilt, int totalBlocks) {
         if (chest == null || totalBlocks <= 0) return;
         Map<ResourceType, Integer> removed = new EnumMap<>(ResourceType.class);
         Map<ResourceType, Integer> refunded = new EnumMap<>(ResourceType.class);
@@ -36,7 +47,7 @@ public final class ConstructionMaterialService {
             }
         }
         if (!removed.isEmpty() || !refunded.isEmpty()) {
-            audit.log(player, "CONSTRUCTION_MATERIAL_RECONCILE", "Baustelle #" + site.id()
+            audit.log(actorId, actorName, "CONSTRUCTION_MATERIAL_RECONCILE", "Baustelle #" + site.id()
                     + " entnommen=" + removed + " zurückgegeben=" + refunded);
         }
     }

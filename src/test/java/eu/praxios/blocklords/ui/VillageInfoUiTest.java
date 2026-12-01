@@ -32,6 +32,12 @@ class VillageInfoUiTest {
     private VillageScanner scanner;
     private ChunkBorderService borders;
     private VillageService villages;
+    private ConstructionService construction;
+    private ResidentService residents;
+    private ResidentRepository residentRepository;
+    private WorkerService workers;
+    private WorkerRepository workerRepository;
+    private BuilderService builderService;
     private Village village;
     private PlayerMock player;
     private UiService ui;
@@ -64,22 +70,29 @@ class VillageInfoUiTest {
         StorageService storage = new StorageService(() -> settings, storageRepository,
                 new ConstructionRepository(database), tasks, audit, villages);
         storage.loadInitial(villages.all());
-        ConstructionService construction = new ConstructionService(new ConstructionRepository(database), villageRepository,
+        this.construction = new ConstructionService(new ConstructionRepository(database), villageRepository,
                 villages, storage, storageRepository, null, tasks, audit);
-        construction.loadInitial(villages.all());
-        ResidentService residents = new ResidentService(plugin, () -> settings, new ResidentRepository(database),
-                villages, tasks, audit, scanner);
+        this.construction.loadInitial(villages.all());
+        residentRepository = new ResidentRepository(database);
+        residents = new ResidentService(plugin, () -> settings, residentRepository, villages, tasks, audit, scanner);
         residents.loadInitial(villages.all());
-        WorkerService workers = new WorkerService(new WorkerRepository(database), storageRepository, construction,
+        workerRepository = new WorkerRepository(database);
+        workers = new WorkerService(workerRepository, storageRepository, this.construction,
                 villages, residents, tasks, audit, () -> settings);
         workers.loadInitial(villages.all());
         borders = new ChunkBorderService(plugin, villages, () -> settings);
-        ui = new UiService(() -> settings, villages, null, scanner, tasks, construction, storage, workers, null,
+        ui = new UiService(() -> settings, villages, null, scanner, tasks, this.construction, storage, workers, null,
                 residents, null, null, null, null, null, null, null, borders);
+        builderService = new BuilderService(plugin, () -> settings, new BuilderAssignmentRepository(database),
+                new BuilderWorkplaceRepository(database), workers, residents, this.construction, null,
+                villages, audit, tasks);
+        builderService.loadInitial();
+        ui.setBuilderService(builderService);
     }
 
     @AfterEach
     void close() throws Exception {
+        if (builderService != null) builderService.close();
         if (scanner != null) scanner.close();
         if (tasks != null) tasks.close();
         if (database != null) database.close();
@@ -107,6 +120,69 @@ class VillageInfoUiTest {
         assertFalse(borders.enabledFor(player));
         assertNotNull(action("Dorfgrenze anzeigen"));
         assertNotNull(action("Dorf vermessen"));
+    }
+
+    @Test
+    void buildingInfoListsWorkersAndOpensExistingResidentMenu() throws Exception {
+        java.util.UUID residentId = java.util.UUID.randomUUID();
+        var resident = new eu.praxios.blocklords.model.Resident(village.id(), residentId,
+                eu.praxios.blocklords.model.Resident.Status.CONFIRMED, true,
+                new eu.praxios.blocklords.model.BlockLink(player.getWorld().getUID(), 1, 64, 1),
+                null, 1, 1, "Ingrid", 7, false);
+        residentRepository.touchAll(village.id(), java.util.List.of(resident));
+        residents.loadInitial(villages.all());
+        long buildingId = insertBuilding(eu.praxios.blocklords.model.BlueprintType.FARM);
+        construction.refresh(village.id());
+        await(() -> !construction.buildings(village.id()).isEmpty());
+        var building = construction.buildings(village.id()).getFirst();
+        workerRepository.assign(village.id(), residentId, buildingId, eu.praxios.blocklords.model.Worker.Job.FARMER);
+        workers.refresh(village.id());
+        await(() -> workers.workers(village.id()).size() == 1);
+
+        ui.openBuildingInfo(player, village, building);
+        UiAction worker = action("Arbeiter #1");
+        assertNotNull(worker);
+        assertTrue(worker.lore().stream().anyMatch(line -> line.contains("Ingrid #7")));
+        worker.action().run();
+        assertNotNull(action("Arbeitszuweisung aufheben"));
+        action("Zurück").action().run();
+        assertNotNull(action("Arbeiter #1"));
+    }
+
+    @Test
+    void builderHutChestPersistsAutoSwitch() throws Exception {
+        long buildingId = insertBuilding(eu.praxios.blocklords.model.BlueprintType.BAUHUETTE);
+        construction.refresh(village.id());
+        await(() -> !construction.buildings(village.id()).isEmpty());
+        var building = construction.buildings(village.id()).getFirst();
+
+        ui.openBuildingInfo(player, village, building);
+        UiAction toggle = action("Build auto: OFF");
+        assertNotNull(toggle);
+        toggle.action().run();
+        await(() -> builderService.autoEnabled(buildingId));
+        assertNotNull(action("Build auto: ON"));
+
+        action("Build auto: ON").action().run();
+        await(() -> !builderService.autoEnabled(buildingId));
+        assertNotNull(action("Build auto: OFF"));
+    }
+
+    private long insertBuilding(eu.praxios.blocklords.model.BlueprintType type) throws Exception {
+        return database.inTransaction(connection -> {
+            try (var statement = connection.prepareStatement(
+                    "INSERT INTO buildings(village_id, type, level, world_uuid, x, y, z, rotation, created_at) "
+                            + "VALUES (?, ?, 1, ?, 20, 65, 20, 0, 1)", java.sql.Statement.RETURN_GENERATED_KEYS)) {
+                statement.setLong(1, village.id());
+                statement.setString(2, type.name());
+                statement.setString(3, player.getWorld().getUID().toString());
+                statement.executeUpdate();
+                try (var keys = statement.getGeneratedKeys()) {
+                    keys.next();
+                    return keys.getLong(1);
+                }
+            }
+        });
     }
 
     private UiAction action(String name) {

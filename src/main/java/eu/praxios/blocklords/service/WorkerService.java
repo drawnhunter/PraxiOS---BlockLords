@@ -84,6 +84,7 @@ public final class WorkerService {
         Worker.Job job = switch (building.type()) {
             case FARM -> Worker.Job.FARMER;
             case MINE -> Worker.Job.MINER;
+            case BAUHUETTE -> Worker.Job.BUILDER;
             default -> null;
         };
         if (job == null) {
@@ -117,14 +118,18 @@ public final class WorkerService {
             refresh(village.id());
             if (villager != null) {
                 villager.setProfession(job == Worker.Job.FARMER ? Villager.Profession.FARMER : Villager.Profession.MASON);
-                villager.setMemory(MemoryKey.JOB_SITE, jobSiteLocation(building));
-                villager.customName(Component.text((job == Worker.Job.FARMER ? "Bauer · " : "Minenarbeiter · ")
+                if (job != Worker.Job.BUILDER) villager.setMemory(MemoryKey.JOB_SITE, jobSiteLocation(building));
+                else villager.setMemory(MemoryKey.JOB_SITE, null);
+                villager.customName(Component.text((job == Worker.Job.FARMER ? "Bauer · "
+                        : job == Worker.Job.MINER ? "Minenarbeiter · " : "Builder · ")
                         + residentName(village, villager.getUniqueId())));
                 villager.setCustomNameVisible(true);
             }
             villages.markActivity(village, player.getUniqueId());
             audit.log(player, "WORKER_ASSIGNED", job + " " + candidate.villager() + " Gebäude #" + buildingId);
-            Msg.success(player, (job == Worker.Job.FARMER ? "Bauer" : "Minenarbeiter") + " zugewiesen. Nächstes: Nahrung einlagern.");
+            Msg.success(player, (job == Worker.Job.FARMER ? "Bauer"
+                    : job == Worker.Job.MINER ? "Minenarbeiter" : "Builder") + " zugewiesen. "
+                    + (job == Worker.Job.BUILDER ? "Nächstes: Baustellenauftrag zuweisen." : "Nächstes: Nahrung einlagern."));
         }, error -> Msg.error(player, "Arbeiter konnte nicht zugewiesen werden: " + error.getMessage()));
     }
 
@@ -148,6 +153,7 @@ public final class WorkerService {
         Worker.Job job = switch (building.type()) {
             case FARM -> Worker.Job.FARMER;
             case MINE -> Worker.Job.MINER;
+            case BAUHUETTE -> Worker.Job.BUILDER;
             default -> null;
         };
         if (job == null) {
@@ -168,14 +174,18 @@ public final class WorkerService {
             refresh(village.id());
             if (villager != null) {
                 villager.setProfession(job == Worker.Job.FARMER ? Villager.Profession.FARMER : Villager.Profession.MASON);
-                villager.setMemory(MemoryKey.JOB_SITE, jobSiteLocation(building));
-                villager.customName(Component.text((job == Worker.Job.FARMER ? "Bauer · " : "Minenarbeiter · ")
+                if (job != Worker.Job.BUILDER) villager.setMemory(MemoryKey.JOB_SITE, jobSiteLocation(building));
+                else villager.setMemory(MemoryKey.JOB_SITE, null);
+                villager.customName(Component.text((job == Worker.Job.FARMER ? "Bauer · "
+                        : job == Worker.Job.MINER ? "Minenarbeiter · " : "Builder · ")
                         + residentName(village, villager.getUniqueId())));
                 villager.setCustomNameVisible(true);
             }
             villages.markActivity(village, player.getUniqueId());
             audit.log(player, "WORKER_ASSIGNED", job + " " + residentId + " Gebäude #" + buildingId);
-            Msg.success(player, (job == Worker.Job.FARMER ? "Bauer" : "Minenarbeiter") + " zugewiesen. Nächstes: Nahrung einlagern.");
+            Msg.success(player, (job == Worker.Job.FARMER ? "Bauer"
+                    : job == Worker.Job.MINER ? "Minenarbeiter" : "Builder") + " zugewiesen. "
+                    + (job == Worker.Job.BUILDER ? "Nächstes: Baustellenauftrag zuweisen." : "Nächstes: Nahrung einlagern."));
         }, error -> Msg.error(player, "Arbeiter konnte nicht zugewiesen werden: " + error.getMessage()));
     }
 
