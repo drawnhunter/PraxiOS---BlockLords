@@ -1,0 +1,31 @@
+2026-12-01 — BlockLords 0.3.4-alpha.2 Produktivnachweis (ohne Zugangsdaten)
+
+Code, CI und Release
+- Code-Commit: b74f344129a7df99e370ecd024b4882bb1e3c8d1.
+- GitHub-CI 46739982630 erfolgreich auf exakt diesem Commit.
+- Prerelease v0.3.4-alpha.2 zeigt auf denselben Commit.
+- SHA256 von Build, dist, öffentlichem Download, Remote-Upload und Produktiv-JAR: e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22.
+
+Vor Deployment
+- Kein Spieler online. Silberbrück Level 6 ACTIVE, Nebelbrück Level 2 ACTIVE; Chunks 40/41.
+- Konsistenter Online-Snapshot per node:sqlite backup nach plugins/BlockLords/backups/pre-v0342-20261201.db und lokal gesichert.
+- Integrität ok, Foreign Keys frei, Schema V13, keine BUILDING-Baustelle, keine Queue-Zeilen und keine Builder-Aufträge.
+- Bestehender Auto-Schalter der Bauhütte #18 bleibt aktiviert.
+- Aktive alpha.1-JAR remote mit SHA256 3dc8d01e06ae1097d8f14375b308cc7c592433d10994b18de665565c3b8149cc bestätigt.
+- Original-Config SHA256 611a07fc9af9b00b734ae02a8f73921f95a1c170498532266b94c44a5e82b6e1; unverändert.
+
+Deployment
+- Upload als BlockLords-0.3.4-alpha.2.jar und erneuter Remote-Download mit exaktem Zielhash.
+- Vor dem Dateiwechsel beide Remote-JARs per sha256sum geprüft. Keine bestehende Rollbackdatei überschrieben.
+- alpha.1 als BlockLords-0.3.4-alpha.1.jar.bak-20261201-v0342 deaktiviert erhalten; neue Datei über BlockLords.jar.uploading atomar zu BlockLords.jar umbenannt. Keine gestufte Restdatei.
+- Neustart nach 60 Sekunden Ingame-Ankündigung und save-all.
+
+Nach Deployment
+- Paper 26.3/Java 25 lädt BlockLords 0.3.4-alpha.2. Echte RCON-Antworten bestätigen Version, beide Dörfer ACTIVE und TPS 20,4/20,4/20,4.
+- Keine neue SQL-Migration, kein Unsupported key, kein Legacy-Fallback und keine BlockLords-Exception. Bekannte OSHI-/JNA- und Essentials-Startmeldungen bleiben unverändert keine BlockLords-Regression.
+- Produktiv-JAR erneut hashgeprüft; Config bytegleich.
+- Konsistenter Post-Snapshot plugins/BlockLords/backups/post-v0342-20261201.db: Integrität ok, Foreign Keys frei, V13, keine aktive Queue oder Builder-Aufträge.
+- Tabellenmenge unverändert; alle nicht zur Produktionslaufzeit gehörenden Tabellen zeilenidentisch. Landherren, Dörfer, Mitglieder, Einladungen, Chat-Auswahl, Chunks, Parzellen, Arbeiter, Gebäude, Baustellen, Forschung und Builder-Schalter bleiben erhalten.
+- Keine neuen Produktions-/Upkeep-Transaktionen zwischen den Snapshots. Keine Fach- oder Testaktion durch den Agenten auf Produktivdaten; der externe Verifier wurde nicht produktiv installiert.
+
+Die sichtbare Java-Abnahme des Rezepts, Direktfokus/Hologramm-Klicks, Sneak-Pause und der Überlappungssperre erfolgt erneut durch Alexander in #252 und direkt im Chat. #251/#246 und ältere Themen bleiben geschlossen.

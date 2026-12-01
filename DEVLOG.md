@@ -946,4 +946,11 @@
 - Verworfene neue Testaufbauten waren eine checked Repository-Exception in einer Lambda sowie eine doppelt vorhandene alte Shape-Assertion. Kein Produktionsfehler in diesen Versuchen.
 - Erster Clean Build vor der Hologramm-Erweiterung mit **199 Tests** in 7m 9s bestanden. Finaler Build mit **200 Tests ohne Failure/Error/Skip** in 6m 36s bestanden. JAR-SHA256 `e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22`; Build/Dist hashgleich. Details in `verifier/runs/2026-12-01-v25-build.log`.
 - Paper 1.21.11/Java 21 bestanden: `PASTE-642fd6ba` mit 99 Blöcken in 4030 ms, 125 Positionen, TPS 19,2/19,2/19,2 und sauberer Shutdown. Paper 26.3/Java 25: `PASTE-8988a8e2` mit 99 Blöcken in 2688 ms, 125 Positionen, TPS 19,6/19,6/19,6 und sauberer Shutdown. Beide bestehen das neue Rezept, Event-/Brennstoffschutz und Werker-/Tür-Blockdaten; V13 bleibt integral und Foreign-Key-frei. Nachweise in `verifier/runs/2026-12-01-v25-paper121-server.log` und `2026-12-01-v25-paper263-server.log`.
-- CI, Prerelease, Produktivdeployment und sichtbare Abnahme werden separat ergänzt. Kriterien in `verifier/v25/acceptance.md`; #252 bleibt offen.
+### Release und Produktivdeployment
+
+- GitHub-CI `46739982630` auf Commit `b74f344129a7df99e370ecd024b4882bb1e3c8d1` ist erfolgreich; Prerelease `v0.3.4-alpha.2` zeigt auf denselben Commit. Build, Dist, öffentlicher Download, Remote-Upload und Produktiv-JAR haben SHA256 `e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22`.
+- Vor Deployment: kein Spieler online, konsistenter V13-Snapshot, Integrität `ok`, Foreign Keys frei, keine aktive Queue. Silberbrück Level 6, Nebelbrück Level 2, Auto-Schalter #18 aktiviert. alpha.1-JAR und Original-Config gesichert.
+- alpha.1 bleibt als `BlockLords-0.3.4-alpha.1.jar.bak-20261201-v0342` erhalten. Remote-Hash vor Dateiwechsel, gestufte Umbenennung ohne Restdatei, Neustart nach 60 Sekunden Ankündigung und `save-all`.
+- Paper 26.3/Java 25 lädt alpha.2, beide Dörfer ACTIVE, TPS 20,4/20,4/20,4. Keine neue Migration oder BlockLords-Exception; Config bytegleich und Produktiv-JAR erneut hashgeprüft.
+- Post-Snapshot integer, Foreign-Key-frei, V13, Fachdaten und Auto-Schalter unverändert; keine neuen Produktions-/Upkeep-Transaktionen. Keine Testaktion auf Produktivdaten und kein externer Verifier auf dem Produktivserver. Details in `verifier/runs/2026-12-01-v25-production.log`.
+- Die erneute sichtbare Java-Abnahme erfolgt in **#252** und steht noch aus; #251/#246 bleiben geschlossen.

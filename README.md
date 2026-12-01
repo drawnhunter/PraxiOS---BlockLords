@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.4-alpha.1 (Phase 2)
+## Aktueller Stand: 0.3.4-alpha.2 (Phase 2)
 
 Enthalten:
 
@@ -33,13 +33,13 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
-### Neuerungen in 0.3.4-alpha.2 (Hotfix in Prüfung)
+### Neuerungen in 0.3.4-alpha.2 (produktiv, Live-Abnahme in #252)
 
 - **Rezeptkonflikt behoben:** Neues Muster `Holzbretter – Bruchstein – Holzbretter` oben und mittig darunter zwei Stöcke. Die Steinspitzhacke bleibt erhalten; Recipe-Book-Key und vorhandene universelle Hämmer bleiben gültig.
 - **Direktfokus:** Ein Klick auf einen Block der aktiven Baustelle wählt diese und setzt denselben nächsten Block. Ein Klick auf ein vorhandenes Hologramm wird über dessen `construction_guide`-PDC ebenfalls eindeutig aufgelöst. Fremde Blöcke/Entities verändern nichts. Sneak+Rechtsklick pausiert oder setzt fort und respektiert den Bauhütten-Auto-Schalter.
 - **Keine Baustellenüberlappung:** Vorschau, Verschieben, Rotieren und Bestätigung prüfen alle rotierten Planpositionen vorhandener Baustellen. Auch offene Hologrammpositionen reservieren ihre Fläche; die Ablehnung nennt ID und Koordinate.
 - **Unverändert:** Queue, Kiste, Materialformel, Schutz, NPC-/FAWE-Bau, V13 und die bereits bestätigte Werker-/Tür-Normalisierung. Keine neue Migration, Abhängigkeit oder Schematic-Datei.
-- **Prüfstand:** 31 gezielte Hotfix-Tests und finaler Clean Build mit **200 Tests ohne Failure/Error/Skip** bestanden. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen das neue Rezept, Crafting-/Brennstoffschutz, Werker-/Tür-Blockdaten und die komplette Bauhütte mit 99 Blöcken/125 Positionen. JAR-SHA256 `e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22`, Build/Dist hashgleich. CI, Release, Produktivnachweis und Live-Abnahme werden separat ergänzt. Details in `verifier/v25/acceptance.md`; #252 bleibt offen.
+- **Prüfstand und Produktiv:** 31 gezielte Hotfix-Tests und finaler Clean Build mit **200 Tests ohne Failure/Error/Skip**; beide Paper-Generationen bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte. CI `46739982630` und Prerelease auf Commit `b74f344129a7df99e370ecd024b4882bb1e3c8d1` erfolgreich. Build/Dist/Download/Produktiv hashgleich (`e9579fb9…02a22`). V13 ohne neue Migration, Fachdaten/Auto-Schalter und Config erhalten; keine neuen Produktionsbuchungen. Die erneute Java-Abnahme in **#252** steht noch aus. Details in `verifier/v25/acceptance.md` und `verifier/runs/2026-12-01-v25-production.log`.
 
 ### Neuerungen in 0.3.4-alpha.1 (produktiv, Live-Abnahme in #252)
 

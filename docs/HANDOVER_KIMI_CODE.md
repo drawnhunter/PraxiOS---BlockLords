@@ -4,11 +4,11 @@
 **Von:** BLWB / Kimi, fortgeschrieben von Brix
 **Für:** Kimi Code (Brix), Alexander
 **Repo:** https://github.com/drawnhunter/PraxiOS---BlockLords
-**Aktueller Produktstand:** **0.3.4-alpha.1**
-**Release-Commit:** `5f19cae480cb6e3bcde8be53b74ee1e267afbac0`
-**JAR-SHA256:** `3dc8d01e06ae1097d8f14375b308cc7c592433d10994b18de665565c3b8149cc`
-**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/5f19cae480cb6e3bcde8be53b74ee1e267afbac0/dist/BlockLords-0.3.4-alpha.1.jar
-**Abnahme:** alpha.1 enthält den universellen craftbaren Stock-Hammer mit Rezeptmenü, Alt-Hammer-Kompatibilität sowie manuelle Werker-/Tür-Normalisierung ohne Materialschuld. **196 Tests**, beide Paper-Generationen und CI `46713097588` sind grün; Release und produktiver V13-Snapshotvergleich bestanden. Fachdaten, Auto-Schalter #18 und Config bleiben erhalten, Produktionsbuchungen sind exakt abgeglichen. Die sichtbare Java-Abnahme in **#252** steht noch aus. **#251/#246/#240/#244/#245/#235/#238/#239 bleiben geschlossen.** Neue Schematics, Webkarte und Bedrock bleiben zurückgestellt. Nachweise stehen in `verifier/v24/acceptance.md`, `verifier/runs/2026-12-01-v24-production.log` und den Paper-Protokollen.
+**Aktueller Produktstand:** **0.3.4-alpha.2**
+**Release-Commit:** `b74f344129a7df99e370ecd024b4882bb1e3c8d1`
+**JAR-SHA256:** `e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22`
+**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/b74f344129a7df99e370ecd024b4882bb1e3c8d1/dist/BlockLords-0.3.4-alpha.2.jar
+**Abnahme:** alpha.2 behebt den Steinspitzhacken-Rezeptkonflikt, ergänzt Hammer-Direktfokus einschließlich Hologramm-PDC und Sneak-Pause/Fortsetzen und sperrt Baustellenüberlappung. **200 Tests**, beide Paper-Generationen und CI `46739982630` sind grün; Release und produktiver V13-Snapshotvergleich bestanden. Fachdaten, Auto-Schalter #18 und Config bleiben erhalten; keine neuen Produktionsbuchungen. Die erneute sichtbare Java-Abnahme in **#252** steht noch aus. **#251/#246/#240/#244/#245/#235/#238/#239 bleiben geschlossen.** Neue Schematics, Webkarte und Bedrock bleiben zurückgestellt. Nachweise stehen in `verifier/v25/acceptance.md`, `verifier/runs/2026-12-01-v25-production.log` und den Paper-Protokollen.
 
 ## 1. Zweck und Prioritäten
 
@@ -215,8 +215,9 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12; technisch verifiziert, aber der geführte Start löste sofort den Komplettbau aus. Durch alpha.2 ersetzt; **#246** blieb offen |
 | **0.3.2-alpha.2** | Geführter Start ohne Sofortbau und ausdrücklicher `/bl build auto`-Komplettbau; **182 Tests**, beide Paper-Kontrollen, CI `46635154990` und Prerelease erfolgreich. Produktiv mit unverändertem V12 aktiv; geführter Kern live abgenommen und **#246 scoped geschlossen** |
 | **0.3.3-alpha.1** | Bauhütte mit **Werker**, Builder-Beruf/V13, Arbeiterlisten in bestehenden Gebäudeinfo-Kisten, Build auto je Bauhütte und NPC-Bau mit 1 Block/Sekunde. **189 Tests**, Paper, CI `46666817535`, Release und Produktivsnapshot grün; NPC-Bau, Hammer-Zusammenarbeit, Auto-Stopp/Fortsetzen und Abschluss live bestätigt; **#251 scoped geschlossen** |
-| **0.3.4-alpha.1** | Universeller craftbarer Stock-Hammer mit Rezeptmenü, Alt-Hammer-Kompatibilität und manuelle Werker-/Tür-Normalisierung ohne Materialschuld. **196 Tests**, beide Paper-Kontrollen, CI `46713097588`, Release und Produktivsnapshot grün; Java-Abnahme in **#252** offen |
-| **Danach** | 0.3.4 sichtbar abnehmen. Automatische Builder-Vergabe, admin-only FAWE, Bewohner→Gebäude und Villager-Wanderbegrenzung separat priorisieren. Neustart-/Abbruch-/Mehrspieler-Praxisfälle nicht als live bestätigt behandeln. Weitere Schematics nur nach ausdrücklicher Freigabe; Webkarte separat |
+| **0.3.4-alpha.1** | Universeller craftbarer Stock-Hammer mit Rezeptmenü, Alt-Hammer-Kompatibilität und manuelle Werker-/Tür-Normalisierung. Technisch verifiziert, aber in der ersten Live-Runde Rezeptkonflikt, unzureichender Fokus und Überlappung; durch alpha.2 ersetzt |
+| **0.3.4-alpha.2** | Korrigiertes Rezept, Hammer-Direktfokus einschließlich Hologramm-PDC, Sneak-Pause/Fortsetzen und Überlappungssperre. **200 Tests**, beide Paper-Kontrollen, CI `46739982630`, Release und Produktivsnapshot grün; Java-Abnahme in **#252** offen |
+| **Danach** | 0.3.4-alpha.2 sichtbar abnehmen. Automatische Builder-Vergabe, admin-only FAWE, Bewohner→Gebäude und Villager-Wanderbegrenzung separat priorisieren. Neustart-/Abbruch-/Mehrspieler-Praxisfälle nicht als live bestätigt behandeln. Weitere Schematics nur nach ausdrücklicher Freigabe; Webkarte separat |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
 Kolonien bleiben Verwaltungssektionen mit gemeinsamer Dorf-XP, Lager und Konto, keine zweite Wirtschaft. Gründung ist explizit und nie automatisch bei Deko-Glocken. Fremde Claims dürfen nicht geschnitten werden. Haupt- und Kolonie-Glocken brauchen getrennte Auflösungsregeln.
@@ -251,9 +252,10 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Eigener Verifier
 
-- Aktuelle Kriterien: `verifier/v24/acceptance.md`; `verifier/v1/` bis `verifier/v23/` bleiben historisch erhalten.
-- Build-/Testskript: `verifier/v24/check.sh`; echte Protokolle unter `verifier/runs/`.
+- Aktuelle Kriterien: `verifier/v25/acceptance.md`; `verifier/v1/` bis `verifier/v24/` bleiben historisch erhalten.
+- Build-/Testskript: `verifier/v25/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
+- 0.3.4-alpha.2 korrigiert das Hammerrezept, Direktfokus einschließlich Hologramm-PDC, Sneak-Pause/Fortsetzen und Überlappungssperre. **200 Tests**, beide Paper-Generationen und CI `46739982630` sind grün; Build-/Dist-/Download-/Produktiv-Hash `e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22`. Produktiv bleibt V13 ohne neue Migration, Fachdaten/Auto-Schalter #18 und Config sind erhalten; keine neuen Produktionsbuchungen. Java-Abnahme in **#252** offen. Details in `verifier/runs/2026-12-01-v25-production.log`.
 - 0.3.4-alpha.1 ergänzt den universellen Stock-Hammer, Rezeptmenü, Alt-Hammer-Kompatibilität und manuelle Werker-/Tür-Normalisierung. **196 Tests**, beide Paper-Generationen und CI `46713097588` sind grün; Build-/Dist-/Download-/Produktiv-Hash `3dc8d01e06ae1097d8f14375b308cc7c592433d10994b18de665565c3b8149cc`. Produktiv bleibt V13 ohne neue Migration, Fachdaten/Auto-Schalter #18 und Config sind erhalten; drei Produktions-/Upkeep-Buchungen exakt abgeglichen. Java-Abnahme in **#252** offen. Details in `verifier/runs/2026-12-01-v24-production.log`.
 - 0.3.3-alpha.1 ergänzt Bauhütte/Werker, V13, Arbeiter-Kistenmenüs und zeitlich begrenzten Builder-NPC. **189 Tests**, beide Paper-Generationen und CI `46666817535` sind grün; Build-/Dist-/Download-/Produktiv-Hash `a6482f3081a44bb63c1f20a643a4670f230b3c22d47063a3122f982cf967aabc`. Produktiv ist V13 aktiv, Arbeiter/IDs und Fachdaten bleiben erhalten, TPS 20,0/20,0/20,0. Vier Produktions-/Upkeep-Buchungen samt Berichtsdaten exakt abgeglichen. Die Live-Abnahme bestätigt 102 NPC-Blöcke an #21 sowie 98 NPC- + 4 Hammer-Blöcke an #22, jeweils exakten Materialverbrauch und Abschluss. Auto-Stopp ohne FAWE-Umgehung und Fortsetzung sind bestätigt; **#251 ist scoped geschlossen**. Details und Abgrenzung in `verifier/runs/2026-12-01-v23-production.log` und `2026-12-01-v23-acceptance.log`.
 - 0.3.2-alpha.2 trennt den geführten Start ohne Batch/Materialverbrauch vom ausdrücklichen `/bl build auto`. Der Clean Build besteht mit **182 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `fe8dfb0022b2838e4f517fa9b439babc8472550aa9586acafbe7863237eef356`. Beide Paper-Versionen und CI `46635154990` sind erfolgreich; Build-/Dist-/Download-/Produktiv-Hash stimmen überein. Produktiv bleibt V12 unverändert. Alexander hat Hologramme/Layer, Hammer, falsche Blöcke, Tür, explizites Auto und den gemischten Abschluss mit **43 Hammer + 2 manuell + 57 FAWE = 102 Blöcken** live bestätigt. **#246 ist scoped geschlossen**; nicht separat manuell getestete Pause-/Entfernen-/Abbruch-/Neustart-/Mehrspielerfälle bleiben automatisiert abgedeckt, Neustart ist verschoben. Details in `verifier/runs/2026-12-01-v22-production.log` und `2026-12-01-v22-acceptance.log`.
@@ -267,9 +269,9 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Live-Abnahme auf dem OnePlus
 
-Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme; die aktuellen Kriterien stehen in `verifier/v24/acceptance.md`, neue Pakete erhalten eine neue Verifier-Version. Die 0.3.3-Abnahme bestätigte zuvor echte NPC-Navigation und Einzelblöcke, Hammer-Zusammenarbeit, Auto-Stopp ohne FAWE-Umgehung, Fortsetzung, Reparaturruf und zwei Abschlüsse mit exaktem Materialfluss.
+Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme; die aktuellen Kriterien stehen in `verifier/v25/acceptance.md`, neue Pakete erhalten eine neue Verifier-Version. Die 0.3.3-Abnahme bestätigte zuvor echte NPC-Navigation und Einzelblöcke, Hammer-Zusammenarbeit, Auto-Stopp ohne FAWE-Umgehung, Fortsetzung, Reparaturruf und zwei Abschlüsse mit exaktem Materialfluss.
 
-Für 0.3.4 sind Rezeptfenster, tatsächliches Crafting, derselbe universelle Hammer an zwei Baustellen, Alt-Hammer-Verhalten sowie manuelle Werker-/Türplatzierung in **#252** live abzunehmen. Der externe Verifier und RCON gelten nicht als sichtbare Client-Abnahme. Nicht separat live bestätigte Neustart-, Abbruch-, Bewohnerverlust- und Mehrspielerfälle bleiben ausdrücklich abgegrenzt.
+Für 0.3.4-alpha.2 sind Steinspitzhacke und neues Hammerrezept, Direktfokus per Block/Hologramm, Sneak-Pause/Fortsetzen und Überlappungssperre in **#252** live abzunehmen. Der externe Verifier und RCON gelten nicht als sichtbare Client-Abnahme. Nicht separat live bestätigte Neustart-, Abbruch-, Bewohnerverlust- und Mehrspielerfälle bleiben ausdrücklich abgegrenzt.
 
 #230, #233, #234, **#235**, **#238**, **#239**, **#240**, **#244**, **#245**, **#246** und **#251** sind mit ihrem dokumentierten Umfang abgenommen und geschlossen. Eine Web-/Regionskarte wird später separat geplant. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
 
@@ -285,7 +287,7 @@ Für 0.3.4 sind Rezeptfenster, tatsächliches Crafting, derselbe universelle Ham
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
 3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235/#240/#244/#245/#246/#251 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
-4. 0.3.4-alpha.1 mit universellem craftbarem Hammer, Rezeptmenü und manueller Werker-/Tür-Normalisierung ist technisch verifiziert und produktiv aktiv; die Java-Abnahme erfolgt in **#252** und steht noch aus. **#251/#246 bleiben geschlossen.** Neue Schematics bleiben zurückgestellt.
-5. Zuerst Rezept, Crafting-Schutz, Baustellenwechsel, Alt-Hammer, Werker und beide Türhälften live abnehmen. Danach automatische Builder-Vergabe, admin-only FAWE, Bewohner→Gebäude und Villager-Wanderbegrenzung separat priorisieren; Queue und Materialformel nicht grundlos umbauen.
+4. 0.3.4-alpha.2 mit korrigiertem Rezept, Hammer-Direktfokus, Sneak-Pause/Fortsetzen und Überlappungssperre ist technisch verifiziert und produktiv aktiv; die erneute Java-Abnahme erfolgt in **#252** und steht noch aus. **#251/#246 bleiben geschlossen.** Neue Schematics bleiben zurückgestellt.
+5. Zuerst Steinspitzhacke/Rezept, Direktfokus per Block/Hologramm, Sneak-Pause und Überlappung live abnehmen; danach Werker-/Tür-Kurzregression. Automatische Builder-Vergabe, admin-only FAWE, Bewohner→Gebäude und Villager-Wanderbegrenzung separat priorisieren; Queue und Materialformel nicht grundlos umbauen.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.
