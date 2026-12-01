@@ -42,7 +42,7 @@ Enthalten:
 - **Sichere Materialabstimmung:** `baseline - floor(required * autoBuilt / totalBlocks)` wird idempotent mit der echten Kiste abgeglichen. Vollautomatischer Bau verbraucht exakt die bisherigen Kosten; manuelle Hilfe verursacht keine zusätzliche Kistenbelastung.
 - **Pause, Abbruch und Neustart:** `/bl build pause` stoppt neue automatische Batches, manuelle Hilfe und Hammer bleiben möglich. Abbruch an Batch-Grenzen gibt nur Restmaterial zurück und lässt reale Baublöcke stehen. V12 stellt Fortschritt und Kostenbasis nach Neustart ohne Duplikate wieder her.
 - **Unverändert:** Keine neue Bibliothek, keine Builder-NPCs und keine Integration neuer Schematics. Kosten, Freischaltungen, Claims, Parzellen und Abschluss-Features bleiben erhalten.
-- **Prüfstand:** Java-21-Clean-Build mit **179 Tests ohne Failure/Error/Skip**. Paper 1.21.11 und 26.3 bestehen jeweils V11→V12 und die isolierte 25-Block-Fundamentlage mit Luftkontrolle darüber, beide Piloten, sauberem Shutdown und erhaltenen Fachdaten. CI, Release, Deployment und sichtbare Java-Abnahme stehen noch aus. Details in `verifier/v21/acceptance.md`.
+- **Prüfstand:** Java-21-Clean-Build mit **179 Tests ohne Failure/Error/Skip**. Paper 1.21.11 und 26.3 bestehen jeweils V11→V12 und die isolierte 25-Block-Fundamentlage mit Luftkontrolle darüber, beide Piloten, sauberem Shutdown und erhaltenen Fachdaten. CI `46602246977` und Prerelease `v0.3.2-alpha.1` sind erfolgreich; alpha.1 ist produktiv mit V12 aktiv, und der Snapshot-Vergleich ist bestanden. Die sichtbare Java-Abnahme erfolgt in **#246** und steht noch aus. Details in `verifier/v21/acceptance.md`.
 
 ### Neuerungen in 0.3.1-alpha.3 (Platzierungs- und Tab-UX)
 

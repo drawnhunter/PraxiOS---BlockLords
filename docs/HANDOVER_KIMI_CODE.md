@@ -1,14 +1,14 @@
 # BlockLords — Übergabeprotokoll an Kimi Code
 
-**Datum:** 30.11.2026
+**Datum:** 01.12.2026
 **Von:** BLWB / Kimi, fortgeschrieben von Brix
 **Für:** Kimi Code (Brix), Alexander
 **Repo:** https://github.com/drawnhunter/PraxiOS---BlockLords
-**Aktueller Produktstand:** **0.3.1-alpha.3**
-**Release-Commit:** `687f3888686acfd94d18f56d56883433de950457`
-**JAR-SHA256:** `ac8691761fd595d04dfd85627313308b4ff4c5cf8a1bae8639e40d586f5b2179`
-**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/687f3888686acfd94d18f56d56883433de950457/dist/BlockLords-0.3.1-alpha.3.jar
-**Abnahme:** alpha.3 ist technisch verifiziert, produktiv deployed und von Alexander im Java-Spiel abgenommen. Zentriertes Drehen, Ablehnen/Bestätigen, weitreichende Tab-Vervollständigung und wiederkehrende Preview-Blöcke sind bestätigt; **#245 ist geschlossen**. Auch #240/#244/#235/#238/#239 bleiben geschlossen. Neue Schematics sind bis zu Alexanders ausdrücklicher Freigabe zurückgestellt; Webkarte und Bedrock bleiben ebenfalls zurückgestellt. Nachweise stehen in `verifier/v20/acceptance.md`, `verifier/runs/2026-11-30-v20-production.log` und `verifier/runs/2026-11-30-v20-acceptance.log`.
+**Aktueller Produktstand:** **0.3.2-alpha.1**
+**Release-Commit:** `f8a2fa92dc0b0b4b9984647f5fc26f10973f959c`
+**JAR-SHA256:** `a0c7d0f4a9fc6c68a72dd7e6c54c503a7889d417e04315febdb37eb699a1fc1b`
+**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/f8a2fa92dc0b0b4b9984647f5fc26f10973f959c/dist/BlockLords-0.3.2-alpha.1.jar
+**Abnahme:** alpha.1 ist technisch verifiziert, per CI `46602246977` bestätigt, als Prerelease veröffentlicht und produktiv auf Paper 26.3/Java 25 mit V12 aktiv. Die sichtbare Java-Abnahme durch Alexander steht noch aus. Die vorherige alpha.3 ist abgenommen; **#245 bleibt geschlossen**. Auch #240/#244/#235/#238/#239 bleiben geschlossen. Neue Schematics sind bis zu Alexanders ausdrücklicher Freigabe zurückgestellt; Webkarte und Bedrock bleiben ebenfalls zurückgestellt. Nachweise stehen in `verifier/v21/acceptance.md` und `verifier/runs/2026-12-01-v21-production.log`.
 
 ## 1. Zweck und Prioritäten
 
@@ -67,8 +67,9 @@ Die Herrschaftskampfregel ist bewusst nicht implementiert und darf nicht versehe
 | **0.3.1-alpha.1** | Schematic-Pilot für Rathaus und Wohnhaus; initial veröffentlicht, aber 26.3-NBT-Fehler | `fc5c7e9` |
 | **0.3.1-alpha.2** | Paper-26.3-Hotfix, gesicherte Wohnhaus-Migration und korrekte Versionsersetzung | `03b7679` |
 | **0.3.1-alpha.3** | Zentrierte Preview-Rotation, gebündelte Geisterblöcke und tiefere Tab-Vervollständigung | `687f388` |
+| **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12 | `f8a2fa9` |
 
-Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.1-alpha.3.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
+Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.2-alpha.1.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
 
 ## 4. Aktuelle Architektur
 
@@ -209,7 +210,7 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.3.1-alpha.1** | Schematic-Pilot für Rathaus/Wohnhaus mit Metadaten, Herkunfts-/Inhaltsprüfsumme und gemeinsamem Katalog; veröffentlicht und zunächst produktiv aktiv, aber wegen des 26.3-NBT-Fehlers nicht final abgenommen |
 | **0.3.1-alpha.2** | Paper-26.3-Hotfix für Standard-Blockentity-Metadaten, gesicherte Wohnhaus-Ressourcenmigration und verlässliche Versionsersetzung; produktiv deployed und von Alexander live abgenommen, #244 geschlossen |
 | **0.3.1-alpha.3** | Zentrierte Preview-Rotation, gebündelte und kontrolliert aufgefrischte Geisterblöcke sowie tiefere Tab-Vervollständigung; produktiv deployed und von Alexander live abgenommen, #245 geschlossen |
-| **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12; Clean Build, 179 Tests und beide Paper-Kontrollen bestanden. CI, Release, Deployment und sichtbare Abnahme stehen noch aus |
+| **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12; Clean Build, 179 Tests und beide Paper-Kontrollen bestanden. CI `46602246977` und Prerelease sind erfolgreich; produktiv aktiv mit V12, sichtbare Abnahme in **#246** offen |
 | **Danach** | Aktive Baustelle zunächst live abnehmen; weitere Schematics nur nach Alexanders ausdrücklicher Freigabe, Bauhütte und Kolonien getrennt später; Webkarte separat |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
@@ -248,7 +249,7 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 - Aktuelle Kriterien: `verifier/v21/acceptance.md`; `verifier/v1/` bis `verifier/v20/` bleiben historisch erhalten.
 - Build-/Testskript: `verifier/v21/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
-- 0.3.2-alpha.1 implementiert die aktive lagenweise Blockwarteschlange mit V12, manuelle Hilfe über `BlockDisplay`-Hologramme, Bauhammer und idempotenten Kistenabgleich. Der Clean Build besteht mit **179 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `a0c7d0f4a9fc6c68a72dd7e6c54c503a7889d417e04315febdb37eb699a1fc1b`. Beide Paper-Versionen bestehen V11→V12, beide Piloten und die isolierte Fundamentlage mit 25 Blöcken plus Luftkontrolle; alte Migrationen und Fachdaten bleiben erhalten. CI, Release, Deployment und sichtbare Abnahme stehen noch aus. Keine neuen Schematics, Builder-NPCs oder Bauhütte in dieser Runde.
+- 0.3.2-alpha.1 implementiert die aktive lagenweise Blockwarteschlange mit V12, manuelle Hilfe über `BlockDisplay`-Hologramme, Bauhammer und idempotenten Kistenabgleich. Der Clean Build besteht mit **179 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `a0c7d0f4a9fc6c68a72dd7e6c54c503a7889d417e04315febdb37eb699a1fc1b`. Beide Paper-Versionen bestehen V11→V12, beide Piloten und die isolierte Fundamentlage mit 25 Blöcken plus Luftkontrolle; alte Migrationen und Fachdaten bleiben erhalten. CI `46602246977` und Prerelease sind erfolgreich; produktiv aktiv mit V12, sichtbare Abnahme in **#246** offen. Keine neuen Schematics, Builder-NPCs oder Bauhütte in dieser Runde.
 - 0.3.1-alpha.3 zentriert die Vorschau-Rotation um einen aus den Blockgrenzen berechneten ganzzahligen Pivot, bündelt Geisterblöcke mit `sendMultiBlockChange` und frischt sie bei Bewegung höchstens alle zehn Ticks auf. Tiefere Befehle und Enum-Werte werden per Tab vervollständigt. Der Clean Build besteht mit **165 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `ac8691761fd595d04dfd85627313308b4ff4c5cf8a1bae8639e40d586f5b2179`. Beide Paper-Versionen bestehen je zwei Kontrollbauten mit 250 Positionen, sauberem Shutdown und unveränderten V11-Fachdaten. CI `46500776597` und Prerelease `v0.3.1-alpha.3` sind erfolgreich; Build-/Dist-/Download-/Produktiv-Hash stimmen überein. Produktiv sind beide Piloten und Dörfer aktiv, TPS 20,1/20,1/20,1; Integrität `ok`, V11 und 40/41 Chunks. Vier reguläre Offline-Produktions-/Upkeep-Transaktionen sind exakt abgeglichen, übrige Fachdaten unverändert. Alexander hat zentriertes Drehen, Ablehnen/Bestätigen, weitreichende Tab-Vervollständigung und wiederkehrende Geisterblöcke live bestätigt. **#245 ist geschlossen**; Details stehen in `verifier/runs/2026-11-30-v20-acceptance.log`. Die POI-Meldung betrifft den von Alexander selbst versetzten Schmiedetisch und ist kein Pluginfehler. Neue Schematics bleiben ausdrücklich zurückgestellt.
 - 0.3.1-alpha.2 behebt den Paper-26.3-Fehler `Unsupported key: minecraft:bed` ohne Spieländerung. Der Clean Build besteht mit **159 Tests ohne Failure, Error oder Skip**, `plugin.yml` und Schematic-Ressourcen im Fat-JAR sind geprüft. JAR-SHA256: `46d0b8f7598c747fce5998ff4a88306f6691474716960787a94a25e1d9e4288d`. Die Ressourcenmigration erhält die alpha.1-Datei als Backup und lässt Nutzeränderungen unangetastet. Beide vollständigen Bauläufe mit je 1.125 Positionen sind bestanden. CI `46453134157` und Prerelease `v0.3.1-alpha.2` sind erfolgreich; Download-/Dist-/Produktiv-Hash stimmen überein. Produktiv sind beide Piloten und die Migration aktiv, ohne `Unsupported key` oder Legacy-Fallback; Post-Snapshot mit Integrität `ok`, V11 und 40/41 Chunks. Alexander hat Rathaus in 180° und Wohnhaus in 0° live erfolgreich gebaut und die Runde abgenommen. **#244 ist geschlossen**; Details und nicht separat live ausgeführte Punkte stehen in `verifier/runs/2026-11-30-v19-acceptance.log`.
 - 0.3.1-alpha.1 besteht den Java-21-Clean-Build mit **157 Tests ohne Failure, Error oder Skip**, `git diff --check` sowie Ressourcen-/Hashprüfungen. JAR-SHA256: `7cad16a8e5a60afa67615a331c21cda951378cfe0a443eaa1d968d83a6f20aa7`. Beide Piloten entsprechen exakt den bisherigen 99/102 Blockdaten; zehn Loader-Tests umfassen NBT, Entities, Metadaten, Papers Standard-Blockentity-Metadaten und negative Chunk-Rotationen. Echte Paper-Läufe belegen 1.000 reale Pilotpositionen plus 125 Legacy-Positionen mit Exitcode 0; V11 und Fachdaten bleiben erhalten. Auf Paper 26.3 traten vier `Unsupported key`-Fehler auf; alpha.1 wird deshalb nicht als final abgenommen und durch alpha.2 ersetzt.
@@ -281,7 +282,7 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
 3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235/#240/#244/#245 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
-4. 0.3.1-alpha.3 ist abgenommen und #245 geschlossen. Die aktive Baustelle und der Bauhammer werden in 0.3.2-alpha.1 mit V12 umgesetzt. Die Integration weiterer eigener Schematics bleibt ausdrücklich zurückgestellt, bis Alexander Stil, Anzahl und Größe der Modelle final festgelegt und ihre Übernahme freigegeben hat. Kein voreiliger Export-, Metadaten- oder Kostenabgleich und kein Rückbau des vorhandenen Piloten.
+4. 0.3.2-alpha.1 mit aktiver Baustelle, Bauhammer und V12 ist technisch verifiziert und produktiv aktiv; die sichtbare Java-Abnahme erfolgt in **#246** und steht noch aus. 0.3.1-alpha.3 ist abgenommen und #245 bleibt geschlossen. Die Integration weiterer eigener Schematics bleibt ausdrücklich zurückgestellt, bis Alexander Stil, Anzahl und Größe der Modelle final festgelegt und ihre Übernahme freigegeben hat. Kein voreiliger Export-, Metadaten- oder Kostenabgleich und kein Rückbau des vorhandenen Piloten.
 5. Nach der aktiven Baustelle können Bauhütte und Builder-NPC mit derselben Kiste/Warteschlange folgen; zuerst muss die neue Mechanik inklusive Materialabgleich, Pause, Abbruch und Neustart stabil abgenommen sein. Webkarte separat planen und keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.
