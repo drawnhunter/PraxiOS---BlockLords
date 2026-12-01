@@ -100,6 +100,10 @@ public final class ConstructionService {
         return sites(village.id()).stream().filter(site -> Objects.equals(site.id(), id)).findFirst();
     }
 
+    public Optional<Long> selectedSiteId(Player player) {
+        return Optional.ofNullable(selectedSites.get(player.getUniqueId()));
+    }
+
     public List<BlueprintType> available(Village village) {
         return available(village, features.getOrDefault(village.id(), Map.of()));
     }
@@ -434,8 +438,8 @@ public final class ConstructionService {
         if (active != null) active.pause(player, village);
     }
 
-    public void giveHammer(Player player, Village village) {
-        if (active != null) active.giveHammer(player, village);
+    public ConstructionHammerRecipe hammerRecipe() {
+        return active == null ? null : active.hammerRecipe();
     }
 
     public void cancelSite(Player player, Village village, long siteId) {

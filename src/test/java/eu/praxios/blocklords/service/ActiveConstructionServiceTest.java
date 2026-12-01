@@ -267,9 +267,7 @@ class ActiveConstructionServiceTest {
     @Test
     void hammerWorksWhilePausedAndReconcilesAfterBreak() throws Exception {
         BuildSite site = createPausedSite();
-        active.giveHammer(player, village);
-        ItemStack hammer = Arrays.stream(player.getInventory().getContents()).filter(Objects::nonNull)
-                .filter(active::isHammer).findFirst().orElseThrow();
+        ItemStack hammer = active.hammerRecipe().create();
 
         active.useHammer(player, hammer);
         assertEquals(1, active.progress(site.id()).built());
@@ -296,11 +294,130 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
+    void universalHammerFollowsSelectedSite() throws Exception {
+        BuildSite first = createPausedSite();
+        BuildSite second = createPausedSite(BlueprintType.RATHAUS,
+                new BuildLocation(world.getUID(), 20, 65, 0, 0));
+        ItemStack hammer = active.hammerRecipe().create();
+
+        active.useHammer(player, hammer);
+        assertEquals(0, active.progress(first.id()).built());
+        assertEquals(1, active.progress(second.id()).built());
+
+        construction.selectSite(player, first);
+        world.setGameTime(world.getGameTime() + 10);
+        active.useHammer(player, hammer);
+
+        assertEquals(1, active.progress(first.id()).built());
+        assertEquals(1, active.progress(second.id()).built());
+        assertEquals(Material.COBBLESTONE, world.getBlockAt(6, 65, 0).getType());
+        assertEquals(Material.COBBLESTONE, world.getBlockAt(20, 65, 0).getType());
+        assertEquals(32, count(first, ResourceType.HOLZ));
+        assertEquals(32, count(second, ResourceType.HOLZ));
+    }
+
+    @Test
+    void legacyHammerKeepsItsOriginalSiteBinding() throws Exception {
+        BuildSite first = createPausedSite();
+        BuildSite second = createPausedSite(BlueprintType.RATHAUS,
+                new BuildLocation(world.getUID(), 20, 65, 0, 0));
+        ItemStack legacy = new ItemStack(Material.BLAZE_ROD);
+        var meta = legacy.getItemMeta();
+        meta.getPersistentDataContainer().set(new org.bukkit.NamespacedKey(plugin, "construction_hammer"),
+                org.bukkit.persistence.PersistentDataType.STRING, Long.toString(first.id()));
+        legacy.setItemMeta(meta);
+
+        active.useHammer(player, legacy);
+
+        assertTrue(active.isHammer(legacy));
+        assertFalse(active.hammerRecipe().isUniversal(legacy));
+        assertEquals(1, active.progress(first.id()).built());
+        assertEquals(0, active.progress(second.id()).built());
+    }
+
+    @Test
+    void manualCrafterUsesBlueprintOrientationWithoutChargingChest() throws Exception {
+        village = villageRepository.addXp(village.id(), VillageRepository.xpForNextLevel(village.level()));
+        villages.updateVillage(village);
+        BuildSite site = createPausedSite(BlueprintType.BAUHUETTE,
+                new BuildLocation(world.getUID(), 20, 65, 0, 0));
+        ConstructionBlock target = queues.findBlocks(site.id()).stream()
+                .filter(block -> block.data().getMaterial() == Material.CRAFTER).findFirst().orElseThrow();
+        Block block = world.getBlockAt(target.link().x(), target.link().y(), target.link().z());
+        BlockData placed = org.bukkit.Bukkit.createBlockData(
+                "minecraft:crafter[orientation=up_east,crafting=false,triggered=false]");
+
+        BlockPlaceEvent event = place(player, block, placed);
+
+        assertTrue(active.handlePlace(event));
+        assertFalse(event.isCancelled());
+        assertEquals(target.data(), block.getBlockData());
+        assertEquals(1, active.progress(site.id()).built());
+        assertEquals(0, active.progress(site.id()).autoBuilt());
+        assertEquals(32, count(site, ResourceType.HOLZ));
+        assertEquals(16, count(site, ResourceType.STEIN));
+        assertEquals(4, count(site, ResourceType.SMARAGD));
+    }
+
+    @Test
+    void manualDoorNormalizesAndCountsBothHalvesOnce() throws Exception {
+        BuildSite site = createPausedSite();
+        ConstructionBlock lower = queues.findBlocks(site.id()).stream()
+                .filter(block -> block.data() instanceof org.bukkit.block.data.type.Door door
+                        && door.getHalf() == org.bukkit.block.data.Bisected.Half.BOTTOM).findFirst().orElseThrow();
+        ConstructionBlock upper = queues.findBlocks(site.id()).stream()
+                .filter(block -> block.link().x() == lower.link().x() && block.link().z() == lower.link().z()
+                        && block.link().y() == lower.link().y() + 1).findFirst().orElseThrow();
+        Block lowerBlock = world.getBlockAt(lower.link().x(), lower.link().y(), lower.link().z());
+        Block upperBlock = world.getBlockAt(upper.link().x(), upper.link().y(), upper.link().z());
+        upperBlock.setBlockData(org.bukkit.Bukkit.createBlockData(
+                "minecraft:oak_door[facing=south,half=upper,hinge=right,open=false,powered=false]"), false);
+        BlockPlaceEvent event = place(player, lowerBlock, org.bukkit.Bukkit.createBlockData(
+                "minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]"));
+
+        assertTrue(active.handlePlace(event));
+        assertFalse(event.isCancelled());
+        assertEquals(lower.data(), lowerBlock.getBlockData());
+        assertEquals(upper.data(), upperBlock.getBlockData());
+        assertEquals(2, active.progress(site.id()).built());
+        assertEquals(0, active.progress(site.id()).autoBuilt());
+        assertEquals(32, count(site, ResourceType.HOLZ));
+        assertEquals(16, count(site, ResourceType.STEIN));
+        await(() -> builtRows(site.id()) == 2);
+        assertTrue(queues.findBlocks(site.id()).stream()
+                .filter(block -> block.ordinal() == lower.ordinal() || block.ordinal() == upper.ordinal())
+                .allMatch(block -> block.state() == ConstructionBlock.State.BUILT
+                        && block.source() == ConstructionBlock.Source.MANUAL
+                        && player.getUniqueId().equals(block.actor())));
+    }
+
+    @Test
+    void recipeMenuExplainsGridWithoutGivingFreeHammer() throws Exception {
+        BuildSite site = createPausedSite();
+        active.hammerRecipe().register();
+        player.getInventory().clear();
+
+        ui.openHammerRecipe(player, village, site);
+
+        var holder = (eu.praxios.blocklords.ui.ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
+        assertEquals(45, holder.actions().size());
+        assertEquals(Material.COBBLESTONE, holder.actions().get(10).icon());
+        assertEquals(Material.COBBLESTONE, holder.actions().get(12).icon());
+        assertEquals(Material.STICK, holder.actions().get(20).icon());
+        assertEquals(Material.STICK, holder.actions().get(29).icon());
+        assertEquals("Universeller Bauhammer", holder.actions().get(24).name());
+        assertTrue(holder.actions().get(24).glint());
+        assertTrue(Arrays.stream(player.getInventory().getContents()).noneMatch(active::isHammer));
+
+        holder.actions().get(40).action().run();
+        holder = (eu.praxios.blocklords.ui.ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
+        assertTrue(holder.actions().stream().anyMatch(action -> action.name().equals("Bauhammer-Rezept")));
+    }
+
+    @Test
     void reloadRestoresProgressWithoutDuplicatingGuides() throws Exception {
         BuildSite site = createPausedSite();
-        active.giveHammer(player, village);
-        ItemStack hammer = Arrays.stream(player.getInventory().getContents()).filter(Objects::nonNull)
-                .filter(active::isHammer).findFirst().orElseThrow();
+        ItemStack hammer = active.hammerRecipe().create();
         active.useHammer(player, hammer);
         await(() -> builtRows(site.id()) == 1);
         assertEquals(24, guides.count(site.id()));
@@ -318,9 +435,7 @@ class ActiveConstructionServiceTest {
     @Test
     void cancelReturnsOnlyRemainingMaterialsAndKeepsBuiltBlocks() throws Exception {
         BuildSite site = createPausedSite();
-        active.giveHammer(player, village);
-        ItemStack hammer = Arrays.stream(player.getInventory().getContents()).filter(Objects::nonNull)
-                .filter(active::isHammer).findFirst().orElseThrow();
+        ItemStack hammer = active.hammerRecipe().create();
         active.useHammer(player, hammer);
 
         active.requestCancel(player, village, site);
@@ -378,21 +493,33 @@ class ActiveConstructionServiceTest {
     }
 
     private BuildSite createReadySite() throws Exception {
-        BuildLocation origin = new BuildLocation(world.getUID(), 6, 65, 0, 0);
-        assertTrue(construction.previewAt(player, village, BlueprintType.RATHAUS, origin));
+        return createReadySite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 6, 65, 0, 0));
+    }
+
+    private BuildSite createReadySite(BlueprintType type, BuildLocation origin) throws Exception {
+        world.loadChunk(origin.x() >> 4, origin.z() >> 4);
+        assertTrue(construction.previewAt(player, village, type, origin));
         assertTrue(construction.confirmPreview(player));
-        await(() -> !construction.sites(village.id()).isEmpty());
-        BuildSite site = construction.sites(village.id()).getFirst();
-        Chest chest = (Chest) world.getBlockAt(8, 66, 3).getState();
+        await(() -> construction.sites(village.id()).stream().anyMatch(candidate ->
+                candidate.location().x() == origin.x() && candidate.location().z() == origin.z()));
+        BuildSite site = construction.sites(village.id()).stream().filter(candidate ->
+                candidate.location().x() == origin.x() && candidate.location().z() == origin.z()).findFirst().orElseThrow();
+        Chest chest = construction.chestFor(site);
         site.required().forEach((resource, amount) -> chest.getInventory().addItem(new ItemStack(resource.canonicalItem(), amount)));
         constructionRepository.reconcileFromChest(site.id(), site.required());
         construction.refresh(village.id());
-        await(() -> construction.selectedSite(player, village).orElseThrow().complete());
-        return construction.selectedSite(player, village).orElseThrow();
+        await(() -> construction.sites(village.id()).stream().anyMatch(candidate -> candidate.id() == site.id()
+                && candidate.complete()));
+        return construction.sites(village.id()).stream().filter(candidate -> candidate.id() == site.id())
+                .findFirst().orElseThrow();
     }
 
     private BuildSite createPausedSite() throws Exception {
-        BuildSite site = createReadySite();
+        return createPausedSite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 6, 65, 0, 0));
+    }
+
+    private BuildSite createPausedSite(BlueprintType type, BuildLocation origin) throws Exception {
+        BuildSite site = createReadySite(type, origin);
         active.start(player, village);
         await(() -> active.hasQueue(site.id()) && active.isPaused(site.id()) && !active.isInFlight(site.id()));
         return site;
@@ -403,6 +530,13 @@ class ActiveConstructionServiceTest {
         block.setType(material);
         return new BlockPlaceEvent(block, previous, block.getRelative(0, -1, 0),
                 new ItemStack(material), actor, true, EquipmentSlot.HAND);
+    }
+
+    private BlockPlaceEvent place(PlayerMock actor, Block block, BlockData data) {
+        var previous = block.getState();
+        block.setBlockData(data, false);
+        return new BlockPlaceEvent(block, previous, block.getRelative(0, -1, 0),
+                new ItemStack(data.getMaterial()), actor, true, EquipmentSlot.HAND);
     }
 
     private void addCitizen(PlayerMock citizen) throws Exception {

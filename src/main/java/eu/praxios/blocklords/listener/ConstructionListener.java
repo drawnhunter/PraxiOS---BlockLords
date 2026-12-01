@@ -7,6 +7,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.inventory.FurnaceBurnEvent;
+import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -34,6 +36,18 @@ public final class ConstructionListener implements Listener {
         if (!construction.isHammer(event.getItem())) return;
         event.setCancelled(true);
         construction.useHammer(event.getPlayer(), event.getItem());
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPrepareCraft(PrepareItemCraftEvent event) {
+        if (construction.hammerRecipe().containsHammer(event.getInventory().getMatrix())) {
+            event.getInventory().setResult(null);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onFurnaceBurn(FurnaceBurnEvent event) {
+        if (construction.isHammer(event.getFuel())) event.setCancelled(true);
     }
 
     @EventHandler

@@ -113,6 +113,7 @@ public final class BlockLords extends JavaPlugin {
                     new ConstructionGuideService(this, this::settings), new ConstructionMaterialService(audit), this::settings);
             construction.setActiveConstruction(activeConstruction);
             activeConstruction.loadInitial();
+            activeConstruction.hammerRecipe().register();
             placement = new PlacementModeService(this, placementRepository, construction, tasks, logs, audit);
             residents = new ResidentService(this, this::settings, residentRepository, villages, tasks, audit, scanner);
             residents.loadInitial(villages.all());
@@ -199,7 +200,10 @@ public final class BlockLords extends JavaPlugin {
         if (residents != null) residents.stop();
         if (scanner != null) scanner.close();
         if (builderService != null) builderService.close();
-        if (activeConstruction != null) activeConstruction.close();
+        if (activeConstruction != null) {
+            activeConstruction.hammerRecipe().unregister();
+            activeConstruction.close();
+        }
         if (placement != null) placement.closeAll();
         if (tasks != null) tasks.close();
         if (database != null) {

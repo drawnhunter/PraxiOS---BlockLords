@@ -892,3 +892,27 @@
 - **Abgrenzung:** Sichtbare Menütexte/Rücknavigation in allen drei Arbeiterhütten, Restmaterial-/XP-Anzeige, Abbruch, Bewohnerverlust, Mehrspieler-Race und Neustart mit aktivem Builder-Auftrag sind nicht separat live bestätigt. Diese Fälle bleiben automatisiert abgedeckt beziehungsweise offen und werden nicht aus Alexanders Zufriedenheit als Einzelnachweise abgeleitet.
 - Als separate Folgearbeiten sind notiert: universeller craftbarer Hammer mit Rezept-Kistenmenü, tolerantere manuelle Ausrichtung einschließlich Mehrblock-Türen, automatische Builder-Vergabe nach Finanzierung/Start, parameterloser FAWE-Bau später admin-only, direkter Gebäudezugang aus dem Bewohnermenü und eine Villager-Wanderbegrenzung. Keine dieser Erweiterungen ist Bestandteil von alpha.1.
 - **#251 ist mit diesem Umfang scoped geschlossen.** Vollständige Abnahmeakte in `verifier/runs/2026-12-01-v23-acceptance.log`.
+
+
+## 2026-12-01 — 0.3.4-alpha.1, universeller Bauhammer und manuelle Platzierungs-UX (in Prüfung)
+
+### Bestätigte Ausgestaltung und Implementierung
+
+- Alexander hat den kleinen UX-Patch mit **GO** freigegeben. `ConstructionHammerRecipe` erzeugt einen billigen `STICK` mit Namen, Glanz und `construction_hammer=*`. Das shaped Rezept verwendet 3 Bruchstein und 2 Stöcke, wird beim Start registriert, beim Shutdown entfernt und über das Menü im Recipe Book freigeschaltet.
+- Der universelle Hammer besitzt keine Baustellen-ID und verwendet die aktuell im bestehenden Baustellenmenü ausgewählte aktive Baustelle. Alte numerisch gebundene Lohenruten bleiben kompatibel und werden nicht auf eine andere Auswahl umgeleitet. Ungültige IDs werden ohne Exception erklärt.
+- `/bl build hammer` sowie der Baustellenmenüpunkt öffnen nur noch das Rezept statt ein Gratisitem zu geben. Der allgemeine Baumenüzugang funktioniert ohne Baustelle. Java zeigt ein 45-Slot-3×3-Rezeptfenster mit Rücknavigation; Bedrock erhält eine kompakte Textform.
+- `ConstructionListener` blockiert ausschließlich markierte Hämmer als Crafting-Zutat und Ofenbrennstoff. Normale Stöcke und Lohenruten bleiben unverändert.
+- Die manuelle Platzierung normalisiert nur `CRAFTER` und `Door`, weiterhin bei identischem Material und unverändertem Schutz. Eine reale Türplatzierung erfasst die vorhandene andere Hälfte desselben Bauplans gemeinsam als MANUAL, ohne zusätzliche Kistenbelastung oder Materialschuld. Reservierte/falsche Gegenstücke werden abgelehnt.
+- Keine neue Migration, Schematic-Datei, Abhängigkeit oder Änderung an Queue, Kostenformel, NPC-/FAWE-Bau, automatischer Builder-Vergabe, Villager-Wanderung oder Farm-/Minenproduktion.
+
+### Verifikation bisher
+
+- 18 gezielte Tests bestehen für Baustellenwechsel, Alt-Hämmer, Rezeptlayout/-registry, PDC/Glanz, Schutz nur für markierte Items, Werker-Orientation, beide Türhälften ohne Kistenverbrauch und Menü/Rücknavigation ohne Gratisitem.
+- Verworfene Aufbauten: zunächst Papers Enum `Bisected.Half.BOTTOM` fälschlich als `LOWER` bezeichnet, danach im neuen Bauhüttentest die korrekte Level-2-Freischaltung nicht hergestellt. Beide Fehler lagen im neuen Testcode beziehungsweise Testaufbau und wurden ohne Änderung der Spielregeln korrigiert.
+- Erster vollständiger Java-21-Clean-Build in 2m 54s mit **196 Tests ohne Failure/Error/Skip** bestanden; `git diff --check` grün. JAR-SHA256 `a60f2f534e7203f4179c83c891c06d5db471b5c8e70115f5d91965e184bc770e`. Details in `verifier/runs/2026-12-01-v24-build.log`.
+- Für echte Paper-Läufe wird ein separates, nur auf dem isolierten Testserver installiertes Verifier-Plugin verwendet. Es prüft Rezept-Registry, PDC-Serialisierung, Crafting-/Brennstoffschutz sowie echte Werker-/Tür-Normalisierung und stellt Originalblöcke wieder her. Kein Testbefehl wird in das Produktiv-Plugin eingebaut.
+- Finaler Clean Build nach Review und bereinigtem Rezepttest: **196 Tests, 0 Failures, 0 Errors, 0 Skipped** in 15m 26s unter gleichzeitiger Paper-Last. Finale JAR-SHA256 `3dc8d01e06ae1097d8f14375b308cc7c592433d10994b18de665565c3b8149cc`; Build und Dist hashgleich. Details in `verifier/runs/2026-12-01-v24-build.log`.
+- Paper 1.21.11/Java 21 bestanden: Rezeptpositionen über Papers normalisierte Shape `[abc, def, ghi]`, PDC/Glanz/Serialisierung, Crafting-/Brennstoffschutz durch echten Event-Dispatch, Werker-/Tür-Normalisierung mit Weltwiederherstellung. `PASTE-b103b32d` mit 99 Blöcken in 1743 ms, alle 125 Positionen, TPS 20,0/20,0/20,0, sauberer Shutdown und V13 integral. Nachweis in `verifier/runs/2026-12-01-v24-paper121-server.log`.
+- Paper 26.3/Java 25 bestanden mit derselben Matrix: `PASTE-2fb55fbf` mit 99 Blöcken in 795 ms, 125 Positionen, TPS 20,0/20,0/20,0, sauberer Shutdown, keine neue Migration oder Fachdatenänderung außerhalb erlaubter Produktionslaufzeit. Nachweis in `verifier/runs/2026-12-01-v24-paper263-server.log`.
+- Verworfene Paper-Aufbauten waren unnormalisierte Shape-Erwartungen, eine spielerlose Werkbank und eine nicht leere Bestandsfläche. Der bestandene Lauf nutzt bekannte Chunks, semantische RecipeChoice-Positionsprüfung, ein kontrolliertes CraftingInventory für den echten Event-Dispatch und gezieltes Leeren derselben 5×5-Fläche. Keine Client- oder Sichtabnahme wird daraus abgeleitet.
+- CI, Prerelease, Produktivdeployment und sichtbare Java-Abnahme werden erst nach ihren tatsächlichen Ergebnissen ergänzt. Bus-Thema **#252** ist geöffnet; #251/#246 bleiben geschlossen.

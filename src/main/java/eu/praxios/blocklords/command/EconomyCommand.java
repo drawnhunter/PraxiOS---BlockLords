@@ -122,7 +122,7 @@ public final class EconomyCommand {
             }
             case "builder" -> builder(player, village, args);
             case "pause" -> construction.pause(player, village);
-            case "hammer" -> construction.giveHammer(player, village);
+            case "hammer" -> ui.openHammerRecipe(player, village);
             case "sites" -> ui.openSites(player, village);
             case "select" -> {
                 if (args.length < 3) {

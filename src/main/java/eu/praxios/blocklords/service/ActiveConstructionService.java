@@ -11,7 +11,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
 import org.bukkit.block.data.BlockData;
@@ -19,8 +18,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
@@ -48,7 +45,7 @@ public final class ActiveConstructionService {
     private final ConstructionGuideService guides;
     private final ConstructionMaterialService materials;
     private final Supplier<BlockLordsConfig> config;
-    private final NamespacedKey hammerKey;
+    private final ConstructionHammerRecipe hammerRecipe;
     private final Map<Long, SiteState> states = new ConcurrentHashMap<>();
     private final Map<UUID, Long> nextHammerUse = new ConcurrentHashMap<>();
     private boolean closing;
@@ -74,7 +71,11 @@ public final class ActiveConstructionService {
         this.guides = guides;
         this.materials = materials;
         this.config = config;
-        this.hammerKey = new NamespacedKey(plugin, "construction_hammer");
+        this.hammerRecipe = new ConstructionHammerRecipe(plugin);
+    }
+
+    public ConstructionHammerRecipe hammerRecipe() {
+        return hammerRecipe;
     }
 
     public void loadInitial() throws Exception {
@@ -319,35 +320,34 @@ public final class ActiveConstructionService {
         }
     }
 
-    public void giveHammer(Player player, Village village) {
-        BuildSite site = construction.selectedSite(player, village).orElse(null);
-        if (site == null || !states.containsKey(site.id())) {
-            Msg.error(player, "Starte zuerst eine Baustelle.");
-            return;
-        }
-        ItemStack hammer = new ItemStack(Material.BLAZE_ROD);
-        ItemMeta meta = hammer.getItemMeta();
-        meta.displayName(Component.text("Bauhammer · Baustelle #" + site.id(), NamedTextColor.GOLD));
-        meta.lore(List.of(Component.text("Rechtsklick: nächster Block der aktiven Lage", NamedTextColor.GRAY),
-                Component.text("Material kommt aus der Baustellenkiste", NamedTextColor.GRAY)));
-        meta.getPersistentDataContainer().set(hammerKey, PersistentDataType.STRING, Long.toString(site.id()));
-        hammer.setItemMeta(meta);
-        Map<Integer, ItemStack> left = player.getInventory().addItem(hammer);
-        left.values().forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
-        Msg.success(player, "Bauhammer erhalten: Rechtsklick setzt den nächsten Block.");
-    }
-
     public boolean isHammer(ItemStack item) {
-        return item != null && item.hasItemMeta()
-                && item.getItemMeta().getPersistentDataContainer().has(hammerKey, PersistentDataType.STRING);
+        return hammerRecipe.isHammer(item);
     }
 
     public void useHammer(Player player, ItemStack item) {
-        if (!isHammer(item)) return;
-        long siteId = Long.parseLong(item.getItemMeta().getPersistentDataContainer().get(hammerKey, PersistentDataType.STRING));
+        String binding = hammerRecipe.binding(item);
+        if (binding == null) return;
+        Long siteId;
+        if (hammerRecipe.isUniversal(item)) {
+            siteId = construction.selectedSiteId(player).orElse(null);
+            if (siteId == null) {
+                Msg.error(player, "Wähle zuerst über /bl build → Meine Baustellen eine aktive Baustelle aus.");
+                return;
+            }
+        } else {
+            try {
+                siteId = Long.parseLong(binding);
+            } catch (NumberFormatException exception) {
+                Msg.error(player, "Dieser alte Bauhammer ist ungültig. Stelle einen universellen Hammer her.");
+                return;
+            }
+        }
         SiteState state = states.get(siteId);
         if (state == null || state.completing) {
-            Msg.error(player, "Diese Baustelle ist nicht mehr aktiv.");
+            Msg.error(player, hammerRecipe.isUniversal(item)
+                    ? "Die ausgewählte Baustelle ist nicht mehr aktiv. Wähle unter /bl build → Meine Baustellen eine andere aus."
+                    : "Dieser Hammer gehört zur nicht mehr aktiven Baustelle #" + siteId
+                            + ". Stelle einen universellen Hammer her; das Rezept steht unter /bl build.");
             return;
         }
         Village village = villages.byId(state.site.villageId()).orElse(null);
@@ -421,27 +421,68 @@ public final class ActiveConstructionService {
             Msg.error(event.getPlayer(), "Du darfst an dieser Position nicht bauen.");
             return true;
         }
-        BlockData actual = event.getBlock().getBlockData();
-        if (!actual.equals(target.data())) {
+        List<ConstructionBlock> placed = new ArrayList<>();
+        placed.add(target);
+        ConstructionBlock otherDoorHalf = doorCounterpart(state, target);
+        if (otherDoorHalf != null && otherDoorHalf.state() != ConstructionBlock.State.BUILT) {
+            if (otherDoorHalf.state() == ConstructionBlock.State.RESERVED
+                    || block(otherDoorHalf).getType() != target.data().getMaterial()) {
+                event.setCancelled(true);
+                Msg.error(event.getPlayer(), "Die andere Türhälfte wird gerade gebaut oder ist nicht korrekt platziert.");
+                return true;
+            }
+            placed.add(otherDoorHalf);
+        }
+        List<BlockData> previous = new ArrayList<>();
+        for (ConstructionBlock current : placed) {
+            Block block = block(current);
+            previous.add(block.getBlockData());
+            if (normalizeManualPlacement(block, current.data())) continue;
+            for (int index = 0; index < previous.size(); index++) {
+                block(placed.get(index)).setBlockData(previous.get(index), false);
+            }
             event.setCancelled(true);
-            Msg.error(event.getPlayer(), "Hier gehört: " + target.data().getAsString() + " · nicht: " + actual.getAsString());
+            Msg.error(event.getPlayer(), "Hier gehört: " + target.data().getAsString()
+                    + " · nicht: " + event.getBlock().getBlockData().getAsString());
             return true;
         }
-        replace(state, target.withState(ConstructionBlock.State.BUILT, ConstructionBlock.Source.MANUAL,
-                event.getPlayer().getUniqueId()));
-        tasks.databaseVoid(() -> {
-            queues.markBuilt(state.site.id(), target.ordinal(), ConstructionBlock.Source.MANUAL, event.getPlayer().getUniqueId(),
-                    ResourceType.from(target.data().getMaterial()).orElse(null));
-            return null;
-        }, error -> fail(event.getPlayer(), state, "Manuelle Platzierung konnte nicht persistiert werden", error));
-        guides.remove(state.site.id(), target.link());
-        audit.log(event.getPlayer(), "CONSTRUCTION_MANUAL", "Baustelle #" + state.site.id() + " · " + describe(target));
+        for (ConstructionBlock current : placed) {
+            replace(state, current.withState(ConstructionBlock.State.BUILT, ConstructionBlock.Source.MANUAL,
+                    event.getPlayer().getUniqueId()));
+            tasks.databaseVoid(() -> {
+                queues.markBuilt(state.site.id(), current.ordinal(), ConstructionBlock.Source.MANUAL,
+                        event.getPlayer().getUniqueId(), ResourceType.from(current.data().getMaterial()).orElse(null));
+                return null;
+            }, error -> fail(event.getPlayer(), state, "Manuelle Platzierung konnte nicht persistiert werden", error));
+            guides.remove(state.site.id(), current.link());
+            audit.log(event.getPlayer(), "CONSTRUCTION_MANUAL", "Baustelle #" + state.site.id() + " · " + describe(current));
+        }
         event.getPlayer().sendActionBar(Component.text("Manuell verbaut: " + state.builtCount() + "/" + state.blocks.size(),
                 NamedTextColor.GOLD));
         if (state.builtCount() == state.blocks.size()) complete(event.getPlayer(), village, state);
         else if (state.paused) showPendingGuide(state);
         else resumeNext(event.getPlayer(), village, state);
         return true;
+    }
+
+    private ConstructionBlock doorCounterpart(SiteState state, ConstructionBlock target) {
+        if (!(target.data() instanceof org.bukkit.block.data.type.Door door)) return null;
+        int offset = door.getHalf() == org.bukkit.block.data.Bisected.Half.BOTTOM ? 1 : -1;
+        BlockLink link = new BlockLink(target.link().world(), target.link().x(), target.link().y() + offset, target.link().z());
+        ConstructionBlock counterpart = findBlock(state, link);
+        if (counterpart == null || !(counterpart.data() instanceof org.bukkit.block.data.type.Door other)
+                || other.getHalf() == door.getHalf() || counterpart.data().getMaterial() != target.data().getMaterial()) return null;
+        return counterpart;
+    }
+
+    private boolean normalizeManualPlacement(Block block, BlockData target) {
+        BlockData actual = block.getBlockData();
+        if (actual.equals(target)) return true;
+        if (actual.getMaterial() != target.getMaterial()) return false;
+        if (target.getMaterial() != Material.CRAFTER
+                && !(target instanceof org.bukkit.block.data.type.Door)) return false;
+        block.setBlockData(target.clone(), false);
+        return block.getBlockData().equals(target);
     }
 
     public void handleBreak(BlockBreakEvent event) {

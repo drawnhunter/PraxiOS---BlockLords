@@ -1,0 +1,35 @@
+# Verifier v24 — Universeller Bauhammer und manuelle Platzierungs-UX
+
+Zielversion: **0.3.4-alpha.1**. Das Paket ersetzt die Neuausgabe baustellenbezogener Hammer durch ein einfach craftbares universelles Werkzeug und entschärft ausschließlich die manuelle Platzierung von Werker und Türen. #251/#246 und ältere Themen bleiben geschlossen. Keine neue Migration, Schematic-Datei oder Laufzeitbibliothek.
+
+## Automatisierte Kriterien
+
+- Der neue Hammer ist ein `STICK` mit eindeutigem Namen, Glanz und dem bestehenden PDC-Namespace `construction_hammer=*`. Das shaped Rezept lautet `CCC /  S  /  S ` mit drei Bruchsteinen und zwei Stöcken. Es wird beim Pluginstart einmal registriert, beim Schließen entfernt und über das Rezeptmenü im Recipe Book freigeschaltet.
+- `/bl build hammer` und der Baustellenmenüpunkt öffnen die Rezept-Erklärung statt ein Item zu geben. Der allgemeine Baumenüzugang funktioniert auch ohne aktive Baustelle. Java zeigt ein 45-Slot-Rezeptfenster; Bedrock erhält eine kompakte Textform ohne zusätzliche Sichtabnahmebehauptung.
+- Der universelle Hammer verwendet die aktuell ausgewählte aktive Baustelle. Derselbe Gegenstand funktioniert nach Auswahlwechsel an zwei Baustellen. Fehlende/abgeschlossene Auswahl erzeugt eine verständliche Nachricht. Schutz, Cooldown, aktive Lage, Audit und Materialverbrauch bleiben unverändert.
+- Alte Lohenruten mit numerischer `construction_hammer`-ID bleiben erkannt und an ihre ursprüngliche Baustelle gebunden. Ungültige alte IDs werden ohne Exception abgefangen. Keine Altitem-Migration ist erforderlich.
+- Das markierte Hammer-Item wird weder als Crafting-Zutat noch als Ofenbrennstoff verbraucht. Gewöhnliche Stöcke und Lohenruten bleiben unverändert. Die Verifier-Prüfung darf nicht pauschal Vanilla-Rezepte deaktivieren.
+- Manuelle Platzierung verlangt weiterhin das richtige Material und die Schutzrechte. Nur `CRAFTER` und `Door` dürfen abweichende Platzierungsdaten normalisieren. Der Werker erhält exakt die Bauplan-Orientation.
+- Eine manuelle Tür normalisiert `facing`/`hinge` und bucht die vorhandene andere Hälfte desselben Bauplans ebenfalls als MANUAL. Beide Queue-Zeilen und realen Blockdaten stimmen; keine Materialschuld, doppelte Buchung oder künstliche Verzögerung bis zur nächsten Lage. Reservierte/falsche Gegenstücke bleiben gesperrt.
+- FAWE-/NPC-Bau und `autoBuilt`-Kostenformel bleiben unverändert. Schema V13 bleibt ohne V14 und ohne Fachdatenmigration erhalten.
+- Java-21-Clean-Build mit **196 Tests ohne Failure/Error/Skip**, `git diff --check`, Test-XML, Fat-JAR, Schematic-Hashes und Versionsprüfung.
+- Paper 1.21.11/Java 21 und 26.3/Java 25 mit externem, nicht produktivem Verifier-Plugin: echte Rezept-Registry/Choice-Prüfung, PDC-/Glanz-/Serialisierung, Crafting-/Brennstoffschutz für markierte und normale Items, echte Werker-/Tür-Normalisierung mit Weltwiederherstellung. Zusätzlich kompletter FAWE-Bauhüttenbau mit 99 Blöcken und 125 Positionen einschließlich erwarteter Luft.
+- Der externe Verifier und MockBukkit ersetzen keine menschliche Rezept-, Menü- oder Ingame-Bedienungsabnahme. Deployment erst nach Clean Build, beiden Paper-Läufen, CI und Prerelease mit Hash-/Datenbankbackups.
+
+## Live-Abnahme durch Alexander
+
+1. `/bl build` → **Bauhammer-Rezept** ohne aktive Baustelle öffnen. Das 3×3-Layout, Ergebnis und Zurück-Navigation prüfen. Dasselbe Fenster über `/bl build hammer` und aus einer Baustelle öffnen.
+2. Mit 3 Bruchstein und 2 Stöcken im gezeigten Layout genau einen glänzenden **Universellen Bauhammer** herstellen. Es wird kein zusätzlicher Gratis-Hammer ausgegeben.
+3. Prüfen, dass ein normaler Stock weiterhin beispielsweise eine Fackel craften lässt, der spezielle Hammer aber nicht als Stock-Zutat oder Brennstoff verbraucht wird. Normale Lohenruten bleiben unverändert.
+4. Zwei geführte Baustellen nacheinander über **Meine Baustellen** auswählen und mit demselben Hammer je einen Block setzen. Zielbaustelle, Hologramm, Material und Audit müssen wechseln. Nach Abschluss/Auswahlverlust muss eine verständliche Nachricht erscheinen.
+5. Einen alten baustellenbezogenen Hammer prüfen, sofern noch vorhanden: Er bleibt an seine alte ID gebunden; bei abgeschlossener Baustelle verweist die Meldung auf den universellen Hammer.
+6. Eine Bauhütte geführt starten und den Werker mit beliebiger Platzierungsrichtung setzen. Er wird auf die Bauplan-Orientation gedreht und zählt ohne zusätzliche Kistenbelastung.
+7. Eine Tür mit beliebiger Blickrichtung/Türseite setzen. Beide Hälften werden auf den Bauplan normalisiert und gemeinsam gezählt; der nächste Layer verlangt keine zweite Tür oder Materialnachschuld.
+8. Hammer, manuelle Hilfe und Builder an einer Baustelle kombinieren. Fortschritt, Kistenbestand und Abschluss bleiben exakt; kein FAWE-/NPC-Verhalten wird daraus als verändert erwartet.
+9. Optionaler Praxisfall Neustart: Rezept und universelles Item bleiben erhalten; die Baustelle nach dem Neustart erneut auswählen. Kein automatischer Builder-Neustart wird behauptet.
+
+**Technischer Stand:** Die 18 gezielten Hammer-/Platzierungstests bestehen. Der erste Kompilierversuch verwendete fälschlich `Bisected.Half.LOWER` statt Papers `BOTTOM`; ein weiterer Testaufbau berücksichtigte zunächst die korrekte Bauhütten-Freischaltung ab Level 2 nicht. Beide verworfenen Versuche zählen nicht als bestanden. Der erste vollständige Java-21-Clean-Build bestand mit **196 Tests ohne Failure/Error/Skip** in 2m 54s. Der finale Build nach Review und bereinigtem Rezepttest bestand mit denselben 196 Tests in 15m 26s unter gleichzeitiger Paper-Last. Finale JAR-SHA256: `3dc8d01e06ae1097d8f14375b308cc7c592433d10994b18de665565c3b8149cc`; Build und Dist sind hashgleich.
+
+**Paper bestanden:** Auf 1.21.11/Java 21 und 26.3/Java 25 ist das Rezept mit Papers normalisierter Shape `[abc, def, ghi]` positionsgenau über die tatsächlichen `RecipeChoice`-Symbole verifiziert. PDC, Universalmarker, Glanz und Serialisierung bestehen. Der Crafting-/Brennstoffschutz wurde über echten Paper-Event-Dispatch mit kontrolliertem `CraftingInventory` und realem Block geprüft; keine Client-Crafting-Behauptung. Werker und beide Türhälften erhalten echte Ziel-Blockdaten, die Originalwelt wird wiederhergestellt. Anschließend besteht jeder Lauf die komplette Bauhütte mit 99 Blöcken und allen 125 Positionen. `PASTE-b103b32d` 1743 ms auf 1.21.11; `PASTE-2fb55fbf` 795 ms auf 26.3. Beide TPS 20,0/20,0/20,0, sauberer Shutdown, V13 integral/Foreign-Key-frei, keine neue Migration oder Fachdatenänderung außerhalb erlaubter Produktionslaufzeit. Nachweise: `verifier/runs/2026-12-01-v24-paper121-server.log` und `2026-12-01-v24-paper263-server.log`.
+
+Die zuvor verworfenen Paper-Aufbauten erwarteten unnormalisierte Shape-Buchstaben beziehungsweise eine spielerlose Werkbank und einmal eine nicht leere Bestandsfläche; keiner wird als bestanden gezählt. Der bestandene Lauf nutzt ausschließlich bekannte Chunks und leert gezielt die 5×5-Kontrollfläche. CI, Release und Produktivnachweis werden erst nach ihren tatsächlichen Ergebnissen ergänzt.

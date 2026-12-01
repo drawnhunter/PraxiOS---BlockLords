@@ -33,6 +33,15 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
+### Neuerungen in 0.3.4-alpha.1 (in Prüfung)
+
+- **Universeller Bauhammer:** Billiger, glänzender Stock mit PDC statt Lohenrute; Rezept aus 3 Bruchstein und 2 Stöcken. Derselbe Hammer folgt der aktuell im Baustellenmenü ausgewählten aktiven Baustelle. Alte baustellenbezogene Hämmer bleiben kompatibel.
+- **Rezept statt Gratisitem:** `/bl build hammer`, der Baustellenmenüpunkt und der neue allgemeine Baumenüeintrag öffnen eine Rezept-Erklärung. Java zeigt das 3×3-Layout; Bedrock eine kompakte Textform. Das Rezept wird im Recipe Book freigeschaltet.
+- **Nur das Spezialitem geschützt:** Markierte Hämmer werden nicht als fremde Crafting-Zutat oder Ofenbrennstoff verbraucht; normale Stöcke und Lohenruten bleiben unverändert.
+- **Manuelle Werker und Türen:** Werker erhalten unabhängig von der Platzierungsrichtung die Bauplan-Orientation. Eine reale Tür normalisiert Ausrichtung/Türseite und bucht beide Hälften gemeinsam, ohne Materialschuld oder zusätzliche Kistenbelastung.
+- **Unverändert:** Queue, Kiste, Materialformel, NPC-/FAWE-Bau, Schutz und Schema V13. Keine neue Migration, Abhängigkeit oder Schematic-Datei. Automatische Builder-Vergabe und Villager-Wanderbegrenzung bleiben separate Schritte.
+- **Prüfstand:** 18 gezielte Tests und finaler Clean Build mit **196 Tests ohne Failure/Error/Skip** bestanden. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen Rezept-Registry, Crafting-/Brennstoffschutz, Werker-/Tür-Normalisierung sowie die komplette Bauhütte mit 99 Blöcken/125 Positionen. JAR-SHA256 `3dc8d01e06ae1097d8f14375b308cc7c592433d10994b18de665565c3b8149cc`, Build/Dist hashgleich. Release, Produktivdeployment und Live-Abnahme werden separat nachgewiesen. Details in `verifier/v24/acceptance.md`; Bus-Thema **#252**.
+
 ### Neuerungen in 0.3.3-alpha.1 (Bauhütte und Builder-NPC)
 
 - **Bauhütte mit Werker:** Neuer provisorischer Programmbauplan mit `CRAFTER`, korrekter Orientation und V13. Keine neue Schematic-Datei oder Änderung an Alexanders Modellen.
