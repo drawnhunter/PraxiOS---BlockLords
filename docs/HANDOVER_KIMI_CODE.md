@@ -211,6 +211,7 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.3.1-alpha.2** | Paper-26.3-Hotfix für Standard-Blockentity-Metadaten, gesicherte Wohnhaus-Ressourcenmigration und verlässliche Versionsersetzung; produktiv deployed und von Alexander live abgenommen, #244 geschlossen |
 | **0.3.1-alpha.3** | Zentrierte Preview-Rotation, gebündelte und kontrolliert aufgefrischte Geisterblöcke sowie tiefere Tab-Vervollständigung; produktiv deployed und von Alexander live abgenommen, #245 geschlossen |
 | **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12; Clean Build, 179 Tests und beide Paper-Kontrollen bestanden. CI `46602246977` und Prerelease sind erfolgreich; produktiv aktiv mit V12, sichtbare Abnahme in **#246** offen |
+| **0.3.2-alpha.2** | Hotfix in Prüfung: `/bl build start` zeigt ausschließlich die geführte Anleitung; `/bl build auto` startet ausdrücklich den bisherigen FAWE-Komplettbau. Keine neue Migration oder Kostenänderung. Live-Befund aus #246: alpha.1 schloss Baustelle #18 in etwa zwei Sekunden automatisch ab |
 | **Danach** | Aktive Baustelle zunächst live abnehmen; weitere Schematics nur nach Alexanders ausdrücklicher Freigabe, Bauhütte und Kolonien getrennt später; Webkarte separat |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 

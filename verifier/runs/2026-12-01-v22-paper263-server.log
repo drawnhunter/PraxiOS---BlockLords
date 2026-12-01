@@ -1,0 +1,375 @@
+=== BATCH-LAGE 0: Rathaus 90° ===
+Starting org.bukkit.craftbukkit.Main
+[12:14:33 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Windows 11 10.0 (amd64)
+[12:14:33 INFO]: [bootstrap] Loading Paper 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) for Minecraft 26.3
+[12:14:33 INFO]: [PluginInitializerManager] Initializing plugins...
+[12:14:37 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[12:14:37 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+ - BlockLords (0.3.2-alpha.2), FastAsyncWorldEdit (2.16.3+44adc13)
+[12:15:06 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[12:15:07 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[12:15:10 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 3.994,4ms
+[12:15:29 INFO]: Loaded 1866 advancements
+[12:15:29 INFO]: Starting minecraft server version 26.3
+[12:15:29 INFO]: Loading properties
+[12:15:29 INFO]: This server is running Paper version 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) (Implementing API version 26.3.build.258-stable)
+[12:15:30 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[12:15:30 INFO]: Server Ping Player Sample Count: 12
+[12:15:30 INFO]: Using 4 threads for Netty based IO
+[12:15:32 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[12:15:33 INFO]: Default game type: SURVIVAL
+[12:15:33 INFO]: Generating keypair
+[12:15:33 INFO]: Starting Minecraft server on *:25567
+> 
+  
+[12:15:33 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[12:15:33 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[12:15:34 INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[12:15:39 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@3828bb07]
+> 
+  
+[12:15:39 INFO]: [BlockLords] Loading server plugin BlockLords v0.3.2-alpha.2
+> 
+  
+[12:15:39 INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[12:15:39 INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+> 
+  
+[12:15:40 INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+> 
+  
+[12:15:40 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[12:15:40 INFO]: WEPIF: Using the Bukkit Permissions API.
+> 
+  
+[12:15:41 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_3.PaperweightFaweAdapter as the Bukkit adapter
+> 
+  
+[33;1m[12:15:46 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[12:15:46 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[12:15:46 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[12:15:46 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[12:15:46 INFO]: Preparing level "world"
+> 
+  
+[12:15:55 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: false as determined by performance comparison test
+> 
+  
+[12:15:57 INFO]: Loading 30 persistent chunks for level 'minecraft:overworld'...
+> 
+  
+[12:15:57 INFO]: Preparing spawn area: 25%
+> 
+  
+[12:15:57 INFO]: Preparing spawn area: 25%
+> 
+  
+[12:16:00 INFO]: Prepared spawn area in 3436 ms
+> 
+  
+[12:16:00 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+> 
+  
+[12:16:00 INFO]: Prepared spawn area in 7 ms
+> 
+  
+[12:16:00 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+> 
+  
+[12:16:00 INFO]: Preparing spawn area: 100%
+> 
+  
+[12:16:00 INFO]: Prepared spawn area in 14 ms
+> 
+  
+[12:16:00 INFO]: Done preparing level "world" (14.404s)
+> 
+  
+[12:16:00 INFO]: [BlockLords] Enabling BlockLords v0.3.2-alpha.2
+> WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by com.fastasyncworldedit.core.extent.clipboard.DiskOptimizedClipboard (file:/C:/Kimi%20Code/.tools/blocklords-v031-paper263/plugins/FastAsyncWorldEdit-Paper-2.16.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.fastasyncworldedit.core.extent.clipboard.DiskOptimizedClipboard
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+
+  
+[12:16:02 INFO]: [BlockLords] Schematic-Blaupause aktiviert: RATHAUS · 99 Blöcke
+> 
+  
+[12:16:02 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS · 102 Blöcke
+> 
+  
+[12:16:02 INFO]: [BlockLords] BlockLords 0.3.2-alpha.2 aktiviert: Phase 2, 0 Dörfer, Java 25.0.5.1.
+> 
+  
+[12:16:03 INFO]: [spark] Starting background profiler...
+> 
+  
+[12:16:03 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[12:16:04 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[12:16:07 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> 
+  
+[12:16:07 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> 
+  
+[12:16:07 INFO]: Running delayed init tasks
+> 
+  
+[12:16:07 INFO]: Done (101.707s)! For help, type "help"
+> > > > 
+  
+[12:16:08 INFO]: System chat: Unmarked all force loaded chunks in minecraft:overworld
+> > 
+  
+[12:16:08 INFO]: System chat: Marked 2 chunks in minecraft:overworld from [-5, -2] to [-4, -2] to be force loaded
+> 
+  
+[12:16:09 INFO]: System chat: Successfully filled 25 block(s)
+> 
+  
+[12:16:09 INFO]: System chat: Test passed
+> > 
+  
+[12:16:09 INFO]: [BlockLords] [BlockLords] Batch-Selbsttest akzeptiert: RATHAUS @ world -64/240/-32 Rotation 90
+> 
+  
+[12:16:09 INFO]: [33mBlockLords · [93mFAWE-Batch-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[12:16:09 INFO]: [BlockLords] [BlockLords][BATCH-29e504a8] START | 25 Blöcke @ BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=-64, y=240, z=-32]
+> 
+  
+[12:16:09 INFO]: [BlockLords] [BlockLords][BATCH-29e504a8] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[12:16:09 INFO]: [BlockLords] [BlockLords][BATCH-29e504a8] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[12:16:11 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_3.PaperweightStarlightRelighterFactory as relighter factory.
+> 
+  
+[12:16:12 INFO]: [BlockLords] [BlockLords][BATCH-29e504a8] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[12:16:12 INFO]: *** Currently you are 15 builds behind ***
+> 
+  
+[12:16:12 INFO]: *** It is highly recommended to download the latest build from https://papermc.io/downloads/paper ***
+> 
+  
+[12:16:14 INFO]: [BlockLords] [BlockLords][BATCH-29e504a8] QUEUED | 25 Blöcke
+> 
+  
+[12:16:15 INFO]: [BlockLords] [BlockLords][BATCH-29e504a8] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[12:16:15 INFO]: [BlockLords] [BlockLords][BATCH-29e504a8] SUCCESS | 25 Blöcke, 6270 ms
+> 
+  
+[12:16:15 INFO]: [33mBlockLords · [92mFAWE-Batch erfolgreich: 25 Blöcke für RATHAUS.[0m
+> > 
+  
+[12:16:16 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:17 INFO]: System chat: Test passed
+> > 
+  
+[12:16:18 INFO]: System chat: Test passed
+> > 
+  
+[12:16:18 INFO]: System chat: Test passed
+> > 
+  
+[12:16:18 INFO]: System chat: Test passed
+> > 
+  
+[12:16:18 INFO]: System chat: Test passed
+> > 
+  
+[12:16:18 INFO]: System chat: Test passed
+> > 
+  
+[12:16:18 INFO]: System chat: Test passed
+> > 
+  
+[12:16:50 INFO]: [33mTPS from last 1m, 5m, 15m: [0m[93m17,9[0m, [93m17,9[0m, [93m17,9[0m
+> > 
+  
+[12:16:50 INFO]: System chat: Stopping the server
+> 
+  
+[12:16:50 INFO]: Stopping server
+> 
+  
+[12:16:50 INFO]: [BlockLords] Disabling BlockLords v0.3.2-alpha.2
+> 
+  
+[12:16:50 INFO]: [BlockLords] BlockLords deaktiviert.
+> 
+  
+[12:16:50 INFO]: [FastAsyncWorldEdit] Disabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[12:16:50 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[12:16:50 INFO]: Saving players
+> 
+  
+[12:16:50 INFO]: Saving worlds
+> 
+  
+[12:16:50 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Saved 12 block chunks, 2 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0,06s
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+> 
+  
+[12:16:50 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0,00s
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+> 
+  
+[12:16:50 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0,00s
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+> 
+  
+[12:16:50 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+> 
+  
+[12:16:50 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[12:16:50 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[12:16:50 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[12:16:50 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== DATENBANK ===
+V12, Integrität ok, Foreign Keys frei, Fachdaten unverändert: {'schema_migrations': 12, 'villages': 0, 'members': 0, 'founding_quests': 0, 'legacy_plots': 0, 'block_ownership': 0, 'village_features': 0, 'audit': 0, 'buildings': 0, 'build_sites': 0, 'build_site_resources': 0, 'build_site_contributors': 0, 'storage': 0, 'storage_transactions': 0, 'workers': 0, 'production_state': 0, 'production_totals': 0, 'research': 0, 'residents': 0, 'placement_sessions': 0, 'missions': 0, 'mission_events': 0, 'mission_event_links': 0, 'mission_xp_grants': 0, 'immigration_state': 0, 'immigration_candidates': 0, 'production_reports': 0, 'production_report_resources': 0, 'member_invitations': 0, 'player_chat_preferences': 0, 'village_chunks': 0, 'personal_plots': 0, 'build_site_blocks': 0, 'build_site_material_baseline': 0}
+Nur Laufzeit-Zeitstempel in production_state/production_reports aktualisiert; Status und alle übrigen Werte identisch.

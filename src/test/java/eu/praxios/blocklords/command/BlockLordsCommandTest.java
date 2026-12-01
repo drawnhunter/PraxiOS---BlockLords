@@ -65,6 +65,7 @@ class BlockLordsCommandTest {
         assertEquals(List.of("assign"), command.onTabComplete(player, null, "bl", new String[]{"workers", "a"}));
         assertEquals(List.of("start"), command.onTabComplete(player, null, "bl", new String[]{"research", "s"}));
         assertEquals(List.of("hammer"), command.onTabComplete(player, null, "bl", new String[]{"build", "ham"}));
+        assertEquals(List.of("auto"), command.onTabComplete(player, null, "bl", new String[]{"build", "au"}));
         assertEquals(List.of("pause"), command.onTabComplete(player, null, "bl", new String[]{"build", "pa"}));
     }
 

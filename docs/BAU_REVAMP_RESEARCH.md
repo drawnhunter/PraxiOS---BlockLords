@@ -4,9 +4,11 @@
 **Auslöser:** Bus-Ticket #202 sowie Alexanders Vorschlag einer Kiste am Gebäude zur Informationsanzeige und aktiven Bauhilfe  
 **Ziel:** Eine technisch robuste, spielerfahrungsorientierte Zielarchitektur für Vorschau, Platzierung, Baustellen, NPC-Bau und aktive Mitwirkung. Dieses Dokument ist eine Entscheidungsvorlage; es enthält noch keine Codeänderung.
 
-## Umsetzungsstand 0.3.2-alpha.1 (in Prüfung)
+## Umsetzungsstand 0.3.2-alpha.2 (in Prüfung)
 
-Die empfohlene aktive Baustelle wird mit V12 umgesetzt: `build_site_blocks` speichert Zielpositionen und Zustände, `build_site_material_baseline` hält die Startaufnahme der Kiste. FAWE arbeitet lagenweise. Manuelle Hilfe erfolgt über nicht kollidierende `BlockDisplay`-Hologramme; der Bauhammer nutzt dieselbe Warteschlange und Kostenbasis. `built/total` und `autoBuilt` werden getrennt. Der Sollbestand der echten Kiste wird nach jeder Aktion idempotent abgeglichen. Pause stoppt automatische Batches, manuelle Hilfe und Hammer bleiben möglich. Abbruch erfolgt nur an Batch-Grenzen und gibt Restmaterial zurück, ohne reale Baublöcke zu löschen. Builder-NPC und neue Schematics bleiben ausdrücklich zurückgestellt.
+Die aktive Baustelle ist mit V12 umgesetzt: `build_site_blocks` speichert Zielpositionen und Zustände, `build_site_material_baseline` hält die Startaufnahme der Kiste. FAWE arbeitet lagenweise. Manuelle Hilfe erfolgt über nicht kollidierende `BlockDisplay`-Hologramme; der Bauhammer nutzt dieselbe Warteschlange und Kostenbasis. `built/total` und `autoBuilt` werden getrennt. Der Sollbestand der echten Kiste wird nach jeder Aktion idempotent abgeglichen. Abbruch erfolgt nur an Batch-Grenzen und gibt Restmaterial zurück, ohne reale Baublöcke zu löschen. Builder-NPC und neue Schematics bleiben ausdrücklich zurückgestellt.
+
+Der geführte Start ist nach Alexanders Live-Rückmeldung ausdrücklich vom Autobau getrennt: `/bl build start` zeigt die Anleitung ohne automatischen Batch oder Materialverbrauch; `/bl build auto` startet den Komplettbau. Pause endet an Batch-Grenzen und zeigt die nächste Anleitung, während Hammer und manuelle Hilfe nutzbar bleiben. In alpha.1 schloss `/bl build start` die produktive Baustelle #18 in etwa zwei Sekunden über fünf Batches ab, wodurch die geführten Funktionen nicht praktisch abnehmbar waren. Dieses Verhalten wird nicht als erfolgreiche Live-Abnahme gewertet.
 
 ## Executive Summary
 

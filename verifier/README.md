@@ -158,3 +158,12 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Build-Protokoll: `verifier/runs/2026-12-01-v21-build.log`; Java-21-Clean-Build in 7m 1s mit **179 Tests ohne Failure/Error/Skip**, JAR-SHA256 `a0c7d0f4…1fc1b`, V12 und Schematic-Ressourcen geprüft.
 - Paper-Nachweise: `verifier/runs/2026-12-01-v21-paper121-server.log` und `2026-12-01-v21-paper263-server.log`; jeweils V11→V12, beide Piloten, 25 reale Fundamentblöcke plus Luftkontrolle, 32 Sekunden ohne späte Ergebnisse und sauberer Shutdown. Alte Migrationen und Fachdaten bleiben unverändert, neue Queue und Materialbasis sind leer. Verworfene Testaufbau-/Snapshotprüfungen zählen nicht als bestanden.
 - Produktivnachweis: `verifier/runs/2026-12-01-v21-production.log`; CI `46602246977` und Prerelease `v0.3.2-alpha.1` erfolgreich, Build-/Dist-/Download-/Produktiv-Hash `a0c7d0f4…1fc1b`. Paper 26.3/Java 25 mit V12 und beiden Piloten, TPS 20,0/20,0/20,0. Beide Dörfer, Chunks 40/41, alte `COLLECTING`-Baustelle und übrige Fachdaten bleiben erhalten; neue Queue und Materialbasis leer. Die sichtbare Java-Abnahme erfolgt in **#246** und steht noch aus; #240/#244/#245 bleiben geschlossen.
+
+## v22 — 2026-12-01
+
+- Datei: `verifier/v22/acceptance.md`
+- Zweck: Geführter Start ohne Sofortbau, ausdrücklicher Autobau über `/bl build auto` und kontrollierter Wechsel an Batch-Grenzen. Keine neue Migration oder Kostenänderung.
+- Live-Befund: alpha.1 schloss Baustelle #18 in etwa zwei Sekunden über fünf Batches ab; Hologramme, Hammer und manuelle Hilfe waren dadurch nicht praktisch abnehmbar. **#246 bleibt offen.**
+- Prüfungen: 25 Fundament-Hologramme bei null Batchaufrufen/Materialverbrauch nach `start()`, unverändert exakter Komplettbau über `auto`, Pause/Fortsetzen nur durch die jeweils ausdrückliche Aktion, echte Menüaktionen und Tab-Vervollständigung.
+- Build-Protokoll: `verifier/runs/2026-12-01-v22-build.log`; Java-21-Clean-Build in 13m 56s mit **182 Tests ohne Failure/Error/Skip**, JAR-SHA256 `fe8dfb00…f356`, Build/Dist hashgleich, V12 und fehlende V13 geprüft.
+- Paper-Nachweise: `verifier/runs/2026-12-01-v22-paper121-server.log` und `2026-12-01-v22-paper263-server.log`; jeweils beide Piloten, 25 reale Fundamentblöcke plus Luftkontrolle, 32 Sekunden ohne späte Ergebnisse, sauberer Shutdown und unveränderte V12-Fachdaten. CI, Release und Deployment stehen noch aus.

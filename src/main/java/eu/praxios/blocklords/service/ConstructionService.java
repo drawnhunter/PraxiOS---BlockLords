@@ -416,6 +416,14 @@ public final class ConstructionService {
         active.start(player, village);
     }
 
+    public void startAutomatic(Player player, Village village) {
+        if (active == null) {
+            Msg.error(player, "Die aktive Baustelle ist nicht initialisiert.");
+            return;
+        }
+        active.startAutomatic(player, village);
+    }
+
     public void pause(Player player, Village village) {
         if (active != null) active.pause(player, village);
     }

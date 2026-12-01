@@ -33,6 +33,15 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
+### Neuerungen in 0.3.2-alpha.2 (geführter Baustart)
+
+- **Sofort sichtbare Anleitung:** `/bl build start` initialisiert V12 und zeigt die aktive Baulage als Hologramme, ohne automatisch einen FAWE-Batch oder Materialverbrauch auszulösen. Hammer und manuelle Hilfe können unmittelbar getestet werden.
+- **Autobau nur ausdrücklich:** `/bl build auto` und der separate Menüpunkt **Automatisch bauen** starten oder setzen den bisherigen vollautomatischen Ablauf fort. `/bl build start` kehrt dagegen immer nur zur Anleitung zurück.
+- **Pause an Batch-Grenzen:** Ein laufender Batch endet kontrolliert; danach erscheint die nächste Anleitung. `/bl build pause` verhindert neue automatische Batches, Hammer und manuelle Hilfe bleiben möglich.
+- **Unverändert:** V12, Kostenformel, Materialbuchung, XP, Abschluss, Claims und Parzellen. Keine neue Migration, keine neuen Schematics und keine Builder-NPCs.
+- **Anlass:** Der Live-Test von alpha.1 bestätigte, dass Baustelle #18 nach `/bl build start` in etwa zwei Sekunden über fünf FAWE-Batches abgeschlossen wurde und dadurch die geführten Funktionen nicht praktisch getestet werden konnten. **#246 bleibt offen.**
+- **Prüfstand:** Java-21-Clean-Build mit **182 Tests ohne Failure/Error/Skip** bestanden; Build und Dist sind hashgleich, V12 und fehlende V13 geprüft. Paper 1.21.11 und 26.3 bestehen jeweils beide Piloten, 25 reale Fundamentblöcke plus Luftkontrolle und unveränderte V12-Fachdaten. CI, Release und Deployment von alpha.2 folgen. Details in `verifier/v22/acceptance.md`.
+
 ### Neuerungen in 0.3.2-alpha.1 (aktive Baustelle und Bauhammer)
 
 - **Lagenweiser Bau:** Neue Baustellen erhalten eine persistente Block-Warteschlange aus `build_site_blocks` mit `OPEN`, `RESERVED`, `BUILT` und `BLOCKED`. Fundament, Wände und Dach entstehen in FAWE-Batches mit echten Zielpositionen und Blockdaten.
@@ -307,7 +316,7 @@ Entwicklung, Veröffentlichung, Deployment und Konsolenauswertung erfolgen über
 9. **Altbesitz prüfen:** Mit `/bl admin alt pos1` und `pos2` einen Bereich markieren, registrieren und anschließend einen kollidierenden Claim versuchen. Dieser muss mit konkreter Fehlerursache abgelehnt werden.
 10. **Zerfall prüfen:** `/bl admin decay` darf Statuswerte ändern, niemals jedoch den Schutz öffnen. Mit `decay.enabled: false` bleibt Zerfall vollständig deaktiviert.
 11. **FAWE-Diagnose:** In einer freien, vollständig geladenen Testfläche `/bl admin selftest RATHAUS <x> <y> <z>` ausführen. Der direkte Baupfad muss ohne Fehler 99 Blöcke erzeugen. Ungeladene Chunks müssen sofort eine verständliche Fehlermeldung mit Aktions-ID erzeugen; `/bl admin auditselftest` muss anschließend sichtbar sein.
-12. **Bauplan testen:** Im Dorf `/bl build preview RATHAUS`, Vorschau mit `/bl build confirm` bestätigen, Material mit `/bl build contribute` oder `/bl build fund` vollständig bestücken und danach `/bl build start` ausführen.
+12. **Bauplan testen:** Im Dorf `/bl build preview RATHAUS`, Vorschau mit `/bl build confirm` bestätigen, Material mit `/bl build contribute` oder `/bl build fund` vollständig bestücken und danach `/bl build start` ausführen. Die Hologramme bleiben für Hammer/manuelle Hilfe sichtbar; `/bl build auto` startet ausdrücklich den vollautomatischen Bau.
 13. **Lager testen:** `/bl storage deposit` und anschließend `/bl storage` verwenden. Volle Lager dürfen keine Ressourcen vernichten; Entnahmen und Baustellenfinanzierung müssen im Audit erscheinen.
 14. **Arbeiter testen:** Farm und Mine bauen, Bewohner in der Nähe platzieren und über `/bl workers` zuweisen. Nahrung einlagern und Produktionsbericht prüfen.
 15. **Forschung testen:** Bibliothek bauen, `/bl research start` ausführen und anschließend Wohnhaus II als Bauplan bestätigen.

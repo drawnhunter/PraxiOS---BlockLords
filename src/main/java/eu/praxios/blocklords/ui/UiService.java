@@ -423,14 +423,17 @@ public final class UiService {
         }
         if (construction.hasActiveQueue(site.id())) {
             if (construction.isConstructionPaused(site.id())) {
-                actions.add(UiAction.of(Material.ANVIL, "Bau fortsetzen", () -> construction.start(player, village)));
+                actions.add(UiAction.of(Material.OAK_SIGN, "Anleitung anzeigen", () -> construction.start(player, village),
+                        "Kein automatischer Materialverbrauch."));
+                actions.add(UiAction.of(Material.ANVIL, "Automatisch bauen", () -> construction.startAutomatic(player, village),
+                        "FAWE verwendet denselben Fortschritt und dieselbe Kiste."));
             } else {
                 actions.add(UiAction.of(Material.PAPER, "Pause", () -> construction.pause(player, village)));
             }
             actions.add(UiAction.of(Material.BLAZE_ROD, "Bauhammer", () -> construction.giveHammer(player, village)));
         } else {
-            actions.add(UiAction.of(Material.ANVIL, "Bau starten", () -> construction.start(player, village),
-                    site.complete() ? "Alle Materialien vorhanden." : "Rest: " + remaining(site)));
+            actions.add(UiAction.of(Material.OAK_SIGN, "Anleitung starten", () -> construction.start(player, village),
+                    site.complete() ? "Hologramme und Hammer · kein sofortiger Autobau." : "Rest: " + remaining(site)));
         }
         actions.add(UiAction.of(Material.BARRIER, "Baustelle abbrechen", () -> {
             player.closeInventory();

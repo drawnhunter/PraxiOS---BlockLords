@@ -48,6 +48,7 @@ class ActiveConstructionServiceTest {
     private VillageService villages;
     private ConstructionService construction;
     private ActiveConstructionService active;
+    private eu.praxios.blocklords.ui.UiService ui;
     private ConstructionGuideService guides;
     private ConstructionMaterialService materials;
     private BatchExecutorStub batches;
@@ -92,6 +93,8 @@ class ActiveConstructionServiceTest {
                 villages, new ProtectionService(villages, audit, () -> settings), new OwnershipRepository(database),
                 BlueprintCatalog.legacy(), batches, tasks, audit, guides, materials, () -> settings);
         construction.setActiveConstruction(active);
+        ui = new eu.praxios.blocklords.ui.UiService(() -> settings, villages, null, null, tasks, construction,
+                storage, null, null, null, null, null);
         active.loadInitial();
     }
 
@@ -104,10 +107,27 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
-    void automaticBuildUsesExactCostsAndCompletesOnce() throws Exception {
+    void guidedStartShowsFoundationWithoutAutomaticWork() throws Exception {
         BuildSite site = createReadySite();
 
         active.start(player, village);
+        await(() -> active.hasQueue(site.id()) && active.isPaused(site.id()));
+
+        assertEquals(0, batches.calls);
+        assertFalse(active.isInFlight(site.id()));
+        assertEquals(0, active.progress(site.id()).built());
+        assertEquals(0, active.progress(site.id()).autoBuilt());
+        assertEquals(25, guides.count(site.id()));
+        assertEquals(32, count(site, ResourceType.HOLZ));
+        assertEquals(16, count(site, ResourceType.STEIN));
+        assertEquals(0, builtRows(site.id()));
+    }
+
+    @Test
+    void automaticBuildUsesExactCostsAndCompletesOnce() throws Exception {
+        BuildSite site = createReadySite();
+
+        active.startAutomatic(player, village);
         await(() -> construction.buildings(village.id()).size() == 1);
 
         assertEquals(0, count(site, ResourceType.HOLZ));
@@ -124,6 +144,47 @@ class ActiveConstructionServiceTest {
                 .filter(offset -> offset.x() == 2 && offset.y() == 2 && offset.z() == 0)
                 .findFirst().orElseThrow().data(), world.getBlockAt(8, 67, 0).getBlockData());
         assertTrue(villageRepository.findById(village.id()).orElseThrow().xp() > 20);
+    }
+
+    @Test
+    void automaticBuildPausesAtBatchBoundaryAndResumesOnlyExplicitly() throws Exception {
+        var catalog = BlueprintCatalog.legacy();
+        var builderChest = catalog.builderChest(BlueprintType.RATHAUS);
+        int[] layers = new int[5];
+        for (var block : catalog.blocks(BlueprintType.RATHAUS)) {
+            if (block.x() == builderChest.x() && block.y() == builderChest.y() && block.z() == builderChest.z()) continue;
+            layers[block.y()]++;
+        }
+        BuildSite site = createReadySite();
+        active.start(player, village);
+        await(() -> active.hasQueue(site.id()) && active.isPaused(site.id()));
+        batches.defer = true;
+
+        active.startAutomatic(player, village);
+        assertEquals(1, batches.calls);
+        active.pause(player, village);
+        batches.completeNextBatch();
+        assertEquals(layers[0], active.progress(site.id()).built());
+        assertEquals(1, batches.calls);
+        assertEquals(layers[1], guides.count(site.id()));
+
+        active.start(player, village);
+        assertTrue(active.isPaused(site.id()));
+        assertEquals(1, batches.calls);
+        assertEquals(layers[1], guides.count(site.id()));
+
+        active.startAutomatic(player, village);
+        assertEquals(2, batches.calls);
+        batches.completeNextBatch();
+        assertEquals(layers[0] + layers[1], active.progress(site.id()).built());
+        assertEquals(3, batches.calls);
+
+        active.start(player, village);
+        batches.completeNextBatch();
+        assertEquals(layers[0] + layers[1] + layers[2], active.progress(site.id()).built());
+        assertTrue(active.isPaused(site.id()));
+        assertEquals(3, batches.calls);
+        assertEquals(layers[3], guides.count(site.id()));
     }
 
     @Test
@@ -225,6 +286,32 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
+    void pausedMenuSeparatesGuidedAndAutomaticBuild() throws Exception {
+        BuildSite site = createPausedSite();
+        ui.openSite(player, village, site);
+        var holder = (eu.praxios.blocklords.ui.ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
+        var guide = holder.actions().stream().filter(action -> action.name().equals("Anleitung anzeigen"))
+                .findFirst().orElseThrow();
+        assertTrue(holder.actions().stream().anyMatch(action -> action.name().equals("Automatisch bauen")));
+        assertFalse(holder.actions().stream().anyMatch(action -> action.name().equals("Bau fortsetzen")));
+
+        guide.action().run();
+        assertEquals(0, batches.calls);
+        assertTrue(active.isPaused(site.id()));
+        assertEquals(25, guides.count(site.id()));
+
+        ui.openSite(player, village, site);
+        holder = (eu.praxios.blocklords.ui.ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
+        var automatic = holder.actions().stream().filter(action -> action.name().equals("Automatisch bauen"))
+                .findFirst().orElseThrow();
+        batches.defer = true;
+        automatic.action().run();
+        assertEquals(1, batches.calls);
+        assertFalse(active.isPaused(site.id()));
+        assertTrue(active.isInFlight(site.id()));
+    }
+
+    @Test
     void physicalChestIsLockedDuringConstruction() throws Exception {
         BuildSite site = createPausedSite();
         var listener = new eu.praxios.blocklords.listener.BuilderChestProtectionListener(construction);
@@ -256,7 +343,6 @@ class ActiveConstructionServiceTest {
 
     private BuildSite createPausedSite() throws Exception {
         BuildSite site = createReadySite();
-        batches.fail = true;
         active.start(player, village);
         await(() -> active.hasQueue(site.id()) && active.isPaused(site.id()) && !active.isInFlight(site.id()));
         return site;
@@ -330,20 +416,28 @@ class ActiveConstructionServiceTest {
     }
 
     private final class BatchExecutorStub implements ConstructionBatchExecutor {
-        private boolean fail;
+        private int calls;
+        private boolean defer;
+        private final List<Runnable> pending = new java.util.ArrayList<>();
 
         @Override
         public void pasteBatch(List<WorldBlock> blocks, java.util.function.Consumer<Integer> success,
                                java.util.function.Consumer<Throwable> failure) {
-            if (fail) {
-                failure.accept(new IllegalStateException("pause"));
-                return;
-            }
-            for (WorldBlock block : blocks) {
-                world.getBlockAt(block.location().x(), block.location().y(), block.location().z())
-                        .setBlockData(block.data());
-            }
-            success.accept(blocks.size());
+            calls++;
+            Runnable complete = () -> {
+                for (WorldBlock block : blocks) {
+                    world.getBlockAt(block.location().x(), block.location().y(), block.location().z())
+                            .setBlockData(block.data());
+                }
+                success.accept(blocks.size());
+            };
+            if (defer) pending.add(complete);
+            else complete.run();
+        }
+
+        private void completeNextBatch() {
+            assertFalse(pending.isEmpty());
+            pending.removeFirst().run();
         }
     }
 }

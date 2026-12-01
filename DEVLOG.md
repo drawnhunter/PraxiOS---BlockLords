@@ -811,3 +811,28 @@
 - Paper 26.3/Java 25 lädt ausschließlich alpha.1 und wendet `V12__active_construction.sql` einmal an. Beide Piloten laden, Silberbrück Level 5 und Nebelbrück Level 2 bleiben ACTIVE, TPS 20,0/20,0/20,0. Kein `Unsupported key`, kein Legacy-Fallback und keine neue BlockLords-Exception. Die bereits bekannten OSHI-/JNA-, Essentials- und Geyser-Startmeldungen sind keine BlockLords-Regressionen.
 - Der produktive V12-Snapshot ist integral und Foreign-Key-frei. Beide neuen Tabellen sind leer, die alte `COLLECTING`-Baustelle ist unverändert. V1–V11-Migrationen, Landherren, Dorfpositionen, Mitglieder, Einladungen, Chat-Auswahl, Chunks 40/41, Parzellen und übrige Fachdaten sind identisch; es gab keine neuen Produktions-/Upkeep-Transaktionen. Keine Testbaustelle oder andere Fachaktion auf Produktivdaten durch den Agenten. Details in `verifier/runs/2026-12-01-v21-production.log`.
 - Die sichtbare Java-Abnahme durch Alexander wird in **Bus-Thema #246** und direkt im Chat bereitgestellt; das Thema bleibt bis zu seiner Bestätigung offen, #240/#244/#245 bleiben geschlossen.
+
+
+## 2026-12-01 — 0.3.2-alpha.2, geführter Baustart (in Prüfung)
+
+### Live-Befund aus alpha.1
+
+- Alexander konnte Hologramme, Bauhammer und manuelle Hilfe nach `/bl build start` nicht praktisch testen, weil die Mine bei vorhandenem Material unmittelbar fertiggestellt wurde.
+- Das Live-Log bestätigt den Ablauf: Baustelle #18 erhielt `{HOLZ=16, STEIN=32, SMARAGD=4}`. Nach `/bl build start` folgten ohne weitere Spieleraktion fünf Batches mit 25/18/17/17/25 Blöcken und anschließend `BUILDING_COMPLETED` für Mine #16 in etwa zwei Sekunden.
+- Ursache ist die Implementierung von `ActiveConstructionService.start()`: neue Baustellen wurden ausdrücklich auf `paused = false` gesetzt und sofort an `resumeNext()` übergeben. Kein Datenbank-, Kosten- oder FAWE-Fehler, sondern eine ungeeignete Startsteuerung für die geführte Abnahme.
+
+### Implementiert
+
+- `/bl build start` initialisiert und öffnet nun ausschließlich den geführten Zustand: Weltabgleich und aktive Hologramme ohne automatischen Batch oder Materialverbrauch. Auch bei einer bereits pausierten Baustelle bleibt dieser Aufruf geführt.
+- `/bl build auto` und `ConstructionService.startAutomatic(...)` erhalten den bisherigen vollautomatischen FAWE-Bau einschließlich exakter Kosten, XP und einmaligem Abschluss.
+- Das Menü trennt **Anleitung anzeigen** und **Automatisch bauen**. Pause endet an Batch-Grenzen und zeigt die nächste Anleitung; Hammer und manuelle Hilfe bleiben möglich. Hilfe, Fehlertexte und Tab-Vervollständigung kennen `auto`.
+- Keine V13-Migration, keine neuen Schematics, keine Kosten-/Claim-/Parzellenänderung und keine Builder-NPCs.
+- Neue Tests decken den normalen geführten Start mit 25 Fundament-Guides bei null Batchaufrufen und unveränderter Kiste, expliziten Auto-Start/Pause/Fortsetzen, echte Menüaktionen und den unveränderten vollautomatischen Abschluss ab.
+
+### Verifikation
+
+- Der erste gezielte Testlauf kompilierte alle Haupt- und Testquellen; 13 von 14 ausgewählten Tests bestanden sofort. Der einzige Fehler war eine falsch aus der Mine übernommene Lagenzahl im neuen Wechseltest. Der Test leitet die Rathaus-Lagen nun aus demselben validierten Katalog ab und berücksichtigt die ausgeschlossene Baustellenkiste. Kein Produktcode wurde wegen dieser Testannahme geändert.
+- Vollständiger Java-21-Clean-Build erfolgreich in 13m 56s: **182 Tests, 0 Failures, 0 Errors, 0 Skipped**; `git diff --check` bestanden. JAR-SHA256: `fe8dfb0022b2838e4f517fa9b439babc8472550aa9586acafbe7863237eef356`. Build und `dist/` sind hashgleich; `plugin.yml`, V12, fehlende V13 und unveränderte Schematic-Ressourcen sind im Fat-JAR geprüft. Details in `verifier/runs/2026-12-01-v22-build.log`.
+- Paper 1.21.11/Java 21 ist bestanden: alpha.2 aktiv, beide Piloten, `BATCH-b97aa74f` mit 25 Blöcken in 5525 ms, 25 reale Fundamentpositionen plus Luftkontrolle darüber. TPS 18,6/18,6/18,6, 32 Sekunden ohne späte Ergebnisse und sauberer Shutdown. V12 bleibt integral und Foreign-Key-frei; Queue und Materialbasis leer, Fachdaten unverändert. Nachweis in `verifier/runs/2026-12-01-v22-paper121-server.log`.
+- Paper 26.3/Java 25 ist bestanden: alpha.2 und beide Piloten aktiv, `BATCH-29e504a8` mit 25 Blöcken in 6270 ms sowie identische Fundament-/Luftkontrolle. TPS 17,9/17,9/17,9, sauberer Shutdown, kein `Unsupported key`, kein unerwarteter Legacy-Fallback und keine neuen BlockLords-Fehler. V12 und Fachdaten bleiben unverändert. Nachweis in `verifier/runs/2026-12-01-v22-paper263-server.log`.
+- CI, Release, Deployment und erneute sichtbare Abnahme stehen noch aus.

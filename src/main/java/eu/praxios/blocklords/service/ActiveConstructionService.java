@@ -111,6 +111,14 @@ public final class ActiveConstructionService {
     }
 
     public void start(Player player, Village village) {
+        start(player, village, false);
+    }
+
+    public void startAutomatic(Player player, Village village) {
+        start(player, village, true);
+    }
+
+    private void start(Player player, Village village, boolean automatic) {
         BuildSite site = construction.selectedSite(player, village).orElse(null);
         if (site == null) {
             Msg.error(player, "Wähle zuerst eine Baustelle aus.");
@@ -124,10 +132,25 @@ public final class ActiveConstructionService {
         SiteState current = states.get(site.id());
         if (current != null && current.completing) return;
         if (current != null) {
-            current.paused = false;
             closeChestInventories(current.site);
-            Msg.info(player, current.inFlight ? "Baustelle läuft bereits." : "Baustelle wird fortgesetzt.");
-            resumeNext(player, village, current);
+            if (automatic) {
+                current.paused = false;
+                Msg.info(player, current.inFlight ? "Automatischer Bau läuft bereits." : "Automatischer Bau wird fortgesetzt.");
+                resumeNext(player, village, current);
+            } else {
+                current.paused = true;
+                if (!current.inFlight) {
+                    reconcileWorld(player, current);
+                    if (current.builtCount() == current.blocks.size()) {
+                        complete(player, village, current);
+                        return;
+                    }
+                    showPendingGuide(current);
+                }
+                Msg.info(player, current.inFlight
+                        ? "Geführter Bau nach dem aktuellen Batch. Hammer und manuelle Hilfe bleiben möglich."
+                        : "Anleitung aktiv. Hammer: /bl build hammer · Autobau: /bl build auto.");
+            }
             return;
         }
         Chest chest = construction.chestFor(site);
@@ -149,11 +172,21 @@ public final class ActiveConstructionService {
             return new SiteState(site, blocks, baseline);
         }, initialized -> {
             states.put(site.id(), initialized);
-            initialized.paused = false;
+            initialized.paused = !automatic;
             construction.refresh(village.id());
             closeChestInventories(site);
-            Msg.info(player, "Baustart: Fundament → Wände → Dach. Bauhammer: /bl build hammer · Pause: /bl build pause.");
-            resumeNext(player, village, initialized);
+            if (automatic) {
+                Msg.info(player, "Automatischer Baustart: Fundament → Wände → Dach. Pause: /bl build pause.");
+                resumeNext(player, village, initialized);
+                return;
+            }
+            reconcileWorld(player, initialized);
+            if (initialized.builtCount() == initialized.blocks.size()) {
+                complete(player, village, initialized);
+                return;
+            }
+            showPendingGuide(initialized);
+            Msg.info(player, "Baustelle aktiv: Hologramme zeigen die aktive Lage. Hammer: /bl build hammer · Autobau: /bl build auto.");
         }, error -> Msg.error(player, "Aktive Baustelle konnte nicht gestartet werden: " + error.getMessage()));
     }
 
@@ -169,9 +202,10 @@ public final class ActiveConstructionService {
             return;
         }
         state.paused = true;
+        if (!state.inFlight) showPendingGuide(state);
         Msg.info(player, state.inFlight
-                ? "Pause nach dem aktuellen Batch. Manuelles Bauen bleibt möglich."
-                : "Baustelle pausiert. /bl build start setzt fort; manuelles Bauen bleibt möglich.");
+                ? "Pause nach dem aktuellen Batch. Anleitung und Hammer bleiben möglich."
+                : "Autobau pausiert. Anleitung: /bl build start · Autobau: /bl build auto.");
     }
 
     public void requestCancel(Player player, Village village, BuildSite site) {
@@ -398,8 +432,10 @@ public final class ActiveConstructionService {
         audit.log(player, "CONSTRUCTION_BATCH", "Baustelle #" + state.site.id() + " · " + pending.size() + " Blöcke");
         if (state.cancelRequested) cancelNow(player, village, state);
         else if (state.builtCount() == state.blocks.size()) complete(player, village, state);
-        else if (state.paused) Msg.info(player, "Baustelle pausiert. /bl build start setzt fort.");
-        else resumeNext(player, village, state);
+        else if (state.paused) {
+            showPendingGuide(state);
+            Msg.info(player, "Autobau pausiert. Anleitung: /bl build start · Autobau: /bl build auto.");
+        } else resumeNext(player, village, state);
     }
 
     private void batchFailed(Player player, Village village, SiteState state,
@@ -421,7 +457,7 @@ public final class ActiveConstructionService {
             cancelNow(player, village, state);
         } else {
             Msg.error(player, (error instanceof TimeoutException ? "Batch-Timeout. " : "Batch fehlgeschlagen. ")
-                    + error.getMessage() + " · /bl build start nach Prüfung fortsetzen.");
+                    + error.getMessage() + " · /bl build start zur Prüfung · /bl build auto zum automatischen Fortsetzen.");
         }
     }
 
