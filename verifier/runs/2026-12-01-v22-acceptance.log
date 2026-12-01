@@ -1,0 +1,32 @@
+2026-12-01 — BlockLords 0.3.2-alpha.2, scoped Live-Abnahme durch Alexander
+
+Freigabe und Umfang
+
+Alexander hat die Konsole als vollständige Testrückmeldung freigegeben. Sein Fazit im Spiel lautet „für mein verständnis voller erfolg“. Hologramme bewertet er als „siiick“, die Staffelung in Steps/Layers ausdrücklich als „sehr gut“. #246 wurde mit dem unten abgegrenzten Umfang geschlossen; #240/#244/#245 bleiben geschlossen.
+
+Tatsächlich live bestätigt
+
+- Sichtbare und lagenweise gestaffelte Hologramme der geführten Baustelle.
+- Hammer und falsche Blöcke: „mit hamer und falsch setzen etc hat alles geklappt“.
+- Auch eine zunächst nur halb vorhandene Tür verursachte keine Probleme.
+- `/bl build auto` wurde ausdrücklich ausgelöst; der aktuelle direkte Komplettbau ist laut Alexander derzeit nicht falsch.
+- Baustelle #19 (WOHNHAUS) wurde mit `{HOLZ=32, STEIN=16}` bestückt.
+- 43 `CONSTRUCTION_HAMMER`, 2 `CONSTRUCTION_MANUAL` und 3 FAWE-Batches mit 16/16/25 = 57 Blöcken ergeben zusammen exakt 102 Blöcke.
+- Genau ein `BUILDING_COMPLETED` für WOHNHAUS #17.
+- Ein falscher `grass_block` wurde verständlich als nicht passend zu `minecraft:cobblestone` abgelehnt.
+- Keine BlockLords-Exception, kein `Unsupported key`, kein Legacy-Fallback und keine späten FAWE-Ergebnisse im Testlog.
+- Abschlusskontrolle: alpha.2 aktiv, beide Dörfer ACTIVE, TPS 20,0/20,0/19,9.
+
+Nicht separat live ausgeführt
+
+Pause/Fortsetzen, Entfernen mit Wiederanzeige, Abbruch, Neustart mit aktiver Queue und manuelle Mehrspieler-Race-Tests. Diese Abläufe bleiben automatisiert abgedeckt und werden nicht als sichtbar abgenommen ausgegeben.
+
+Alexander verschiebt den Neustarttest ausdrücklich: Das Plugin soll jetzt stehen; solche seltenen Fälle können später mit realen Nutzungsberichten weiter geprüft werden. Dies ist eine bewusste Abnahmegrenze, kein behaupteter erfolgreicher Neustarttest.
+
+Zukünftiger Builder-NPC
+
+Alexanders Einordnung entspricht dem Plan: Der spätere Builder-NPC soll zeitlich limitiert (x Blöcke pro Sekunde) aus derselben Queue und Kiste bauen. Dadurch wird der NPC-Autobau sichtbar zeitlich begrenzt. Das ist ein separater zukünftiger Schritt und kein Fehler von alpha.2.
+
+Ergebnis
+
+Der geführte Kernablauf von 0.3.2-alpha.2 ist im beschriebenen Umfang live abgenommen. Builder-NPC, Bauhütte, neue Schematics und Bedrock bleiben separate spätere Schritte.

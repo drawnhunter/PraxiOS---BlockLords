@@ -4,7 +4,7 @@
 **Auslöser:** Bus-Ticket #202 sowie Alexanders Vorschlag einer Kiste am Gebäude zur Informationsanzeige und aktiven Bauhilfe  
 **Ziel:** Eine technisch robuste, spielerfahrungsorientierte Zielarchitektur für Vorschau, Platzierung, Baustellen, NPC-Bau und aktive Mitwirkung. Dieses Dokument ist eine Entscheidungsvorlage; es enthält noch keine Codeänderung.
 
-## Umsetzungsstand 0.3.2-alpha.2 (in Prüfung)
+## Umsetzungsstand 0.3.2-alpha.2 (produktiv, geführter Kern scoped live abgenommen)
 
 Die aktive Baustelle ist mit V12 umgesetzt: `build_site_blocks` speichert Zielpositionen und Zustände, `build_site_material_baseline` hält die Startaufnahme der Kiste. FAWE arbeitet lagenweise. Manuelle Hilfe erfolgt über nicht kollidierende `BlockDisplay`-Hologramme; der Bauhammer nutzt dieselbe Warteschlange und Kostenbasis. `built/total` und `autoBuilt` werden getrennt. Der Sollbestand der echten Kiste wird nach jeder Aktion idempotent abgeglichen. Abbruch erfolgt nur an Batch-Grenzen und gibt Restmaterial zurück, ohne reale Baublöcke zu löschen. Builder-NPC und neue Schematics bleiben ausdrücklich zurückgestellt.
 
