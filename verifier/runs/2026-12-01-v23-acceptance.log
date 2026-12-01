@@ -1,0 +1,45 @@
+2026-12-01 — BlockLords 0.3.3-alpha.1, scoped Live-Abnahme durch Alexander
+
+Freigabe und Umfang
+
+Alexander hat die Live-Runde mit „ich bin soweit zufrieden“ bestätigt. Die Auswertung erfolgt ausschließlich aus seinen konkreten Spielmeldungen, den produktiven Audit-Einträgen und echten RCON-Antworten. #251 wird mit dem unten abgegrenzten Umfang geschlossen; #240/#244/#245/#246 bleiben geschlossen.
+
+Tatsächlich live bestätigt
+
+Bauhütte, FAWE-Fallback und erster NPC-Abschluss
+- Bauhütten-Baustelle #20 wurde mit `{HOLZ=32, STEIN=16, SMARAGD=4}` finanziert. Nach manuellem Bau und ausdrücklichem `/bl build auto` ohne zugewiesenen Builder folgten FAWE-Batches und genau ein `BUILDING_COMPLETED | BAUHUETTE #18`.
+- Der Bauhütten-Auto-Schalter wurde über `/bl build auto 18 true` aktiviert; Builder-Arbeitsplätze wurden über das vorhandene Bewohner-/Worker-System zugewiesen.
+- Wohnhaus-Baustelle #21 wurde mit `{HOLZ=32, STEIN=16}` finanziert und Arbeiter #12 als Auftrags-Builder zugewiesen.
+- Von 15:41:18 bis 15:43:03 erscheinen exakt 102 `CONSTRUCTION_BUILDER`-Ereignisse. Die `CONSTRUCTION_MATERIAL_RECONCILE`-Buchungen summieren sich auf exakt HOLZ=32 und STEIN=16. Danach folgt genau ein `BUILDING_COMPLETED | WOHNHAUS #19`.
+- Alexander bestätigt ausdrücklich: „das bauen hat richtig gut geklappt“ und dass der Villager immer wieder um die Baustelle zu den Zielstellen lief sowie auch bei nicht perfektem Stand baute. Damit sind echte sichtbare Vanilla-Navigation, Einzelblockbau und NPC-Abschluss bestätigt; dies geht über die MockBukkit-/Paper-Kontrollbauten hinaus.
+
+Frischer Hammer, Auto-Stopp und zweiter NPC-Abschluss
+- Wohnhaus-Baustelle #22 wurde mit `{HOLZ=32, STEIN=16}` finanziert, geführt gestartet und demselben Builder zugewiesen.
+- Nach `/bl build hammer` erscheinen vier `CONSTRUCTION_HAMMER`-Ereignisse. Alexander bestätigt ausdrücklich, dass er zuvor den falschen Gegenstand verwendet hatte und der Hammer wie programmiert funktioniert. Die früheren Meldungen „Diese Baustelle ist nicht mehr aktiv“ sind damit als Verwendung eines alten baustellenbezogenen Hammers erklärt, nicht als Fehler der aktiven Queue.
+- Um 16:56:19 stoppt `/bl build auto 18 false` den laufenden Auftrag (`BUILDER_AUTO_DISABLED`). Bis zum erneuten Aktivieren erscheinen keine weiteren Builder-Blöcke.
+- Parameterloses `/bl build auto` um 16:56:49 wird mit „Build auto ist in Bauhütte #18 aus“ abgelehnt. Es folgen weder ein FAWE-Batch noch ein Builder-Block; der Schalter kann daher im geprüften Fall nicht umgangen werden.
+- `/bl build auto 18 true` um 16:57:33 setzt denselben Auftrag fort; ab 16:57:38 erscheinen wieder Builder-Blöcke. Alexander bestätigt: „clean. hat funktioniert, der vilalger macht weiter“.
+- Baustelle #22 endet um 16:59:05 mit genau einem `BUILDING_COMPLETED | WOHNHAUS #20`. Insgesamt sind es 98 `CONSTRUCTION_BUILDER` plus 4 `CONSTRUCTION_HAMMER` = 102 Blöcke. Sämtliche Materialabgleiche dieser Baustelle summieren sich auf exakt HOLZ=32 und STEIN=16.
+
+Weg-Timeout und Reparaturruf
+- Nach der Zuweisung von Baustelle #22 erscheint verständlich „Der Builder findet keinen Weg zur Baustelle. Bitte freiräumen oder rufen.“ Es gibt während der Blockade weder Builder-Blöcke noch Materialverbrauch.
+- Alexander fand den entfernten Villager und bestätigt, dass die Enderperlen-Aktion in der Baustellenkiste ihn an die Baustelle holen konnte. Danach lief und baute derselbe Builder erfolgreich weiter. Ein gezielter Test mit vollständig blockiertem Arbeitsplatz wurde nicht durchgeführt.
+
+Technische Gegenprobe
+- Echte RCON-Antworten nach der Abnahme: ausschließlich BlockLords 0.3.3-alpha.1, Silberbrück Level 5 ACTIVE und Nebelbrück Level 2 ACTIVE, TPS 20,0/20,0/20,0.
+- In der ausgewerteten Live-Folge gibt es keine BlockLords-Exception und keinen FAWE-Bau innerhalb der beiden NPC-Aufträge. Die bekannten OSHI-/JNA-, Essentials- und Geyser-Startmeldungen sind keine BlockLords-Regressionen.
+
+Ausdrücklich nicht als live bestätigt behauptet
+- Die konkrete sichtbare Darstellung von `Arbeiter #n`, Villagername und Klickhinweis sowie die Zurück-Navigation in Farm/Mine/Bauhütte wurde nicht separat beschrieben. Diese Menüpfade und ihre Klicks sind automatisiert getestet; Alexander bestätigte die tatsächliche Worker-Zuweisung, nicht jeden sichtbaren Menütext einzeln.
+- Restmaterial-/XP-Anzeige wurde nicht separat abgeglichen. Beide Wohnhäuser verbrauchten ihre vollständige Startfinanzierung; es ist daher kein positives Restmaterial zu erwarten. Der Offline-Abschluss und die genau einmalige XP-Buchung bleiben automatisiert abgedeckt.
+- Kein gezielter Live-Test von Abbruch, Bewohnerverlust/Tod während eines Auftrags, Mehrspieler-Race oder Neustart mit aktivem Builder-Auftrag. Der Auto-Auftrag startet nach Reload nicht selbst; ein solcher Neustart wurde nicht als erfolgreich behauptet.
+- Keine Änderung an Farm-/Minenproduktion, neuen Schematics, Citizens/Denizen/ModelEngine oder Pflicht-Clientmods.
+
+Gemeldete UX-Punkte und separate Folgearbeiten
+- Strikte vollständige Blockdaten beim manuellen Platzieren behindern Türen (`facing`/`hinge`) und den Werker (`orientation`). Das ist ein Bedienproblem, kein NPC-Fehler. Eine spätere Änderung soll nur geeignete Ausrichtungsdetails tolerieren beziehungsweise normalisieren und Mehrblock-Türen korrekt behandeln, ohne Materialschuld oder pauschale Abschaffung der Blockprüfung.
+- Gewünscht ist ein universeller, einfach craftbarer Bauhammer mit Rezept-Erklärung in einem eigenen Kistenmenü. Die bisherige Queue/Kiste/Materialformel soll nicht verändert werden. Alte baustellenbezogene Hämmer sollen kompatibel bleiben.
+- Gewünscht sind außerdem automatische Auftragsvergabe an freie Builder nach Finanzierung/Start, parameterloser FAWE-Sofortbau später nur noch für Admins, direkter Gebäudezugang aus dem Bewohnermenü mit individueller Arbeitsplatzvergabe sowie eine Lösung gegen das Weglaufen von Dorfbewohnern. Diese Punkte sind nicht Bestandteil von 0.3.3-alpha.1.
+
+Ergebnis
+
+0.3.3-alpha.1 ist im beschriebenen Umfang live abgenommen. Der zentrale NPC-Bau, Hammer-Zusammenarbeit, Bauhütten-Auto-Stopp ohne FAWE-Umgehung, Fortsetzung, Materialfluss und beide Gebäudeabschlüsse sind belegt. #251 wird scoped geschlossen. Folgewünsche und nicht live getestete Praxisfälle bleiben ausdrücklich getrennt.

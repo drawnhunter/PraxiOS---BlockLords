@@ -851,7 +851,7 @@
 - **#246 ist mit diesem ausdrücklich abgegrenzten Umfang geschlossen**; #240/#244/#245 bleiben geschlossen. Vollständige Abnahmeakte in `verifier/runs/2026-12-01-v22-acceptance.log`.
 
 
-## 2026-12-01 — 0.3.3-alpha.1, Bauhütte und Builder-NPC (in Prüfung)
+## 2026-12-01 — 0.3.3-alpha.1, Bauhütte und Builder-NPC (abgenommen)
 
 ### Bestätigte Ausgestaltung
 
@@ -882,4 +882,13 @@
 - Paper 26.3/Java 25 lädt ausschließlich alpha.1 und wendet `V13__builder_npc.sql` genau einmal an. Beide Piloten/Dörfer bleiben aktiv, TPS 20,0/20,0/20,0, kein `Unsupported key`, kein Legacy-Fallback und keine neue BlockLords-Exception. Original-Config nach dem Post-Snapshot bytegleich wiederhergestellt.
 - V13-Post-Snapshot: Integrität `ok`, Foreign Keys frei, Arbeiter/IDs, V1–V12-Migrationen, Landherren, Mitglieder, Einladungen, Chat-Auswahl, Chunks 40/41, Parzellen und übrige Fachdaten unverändert. Bestehende Queue sowie neue Builder-Zuweisungen/-Schalter bleiben leer; keine Testbaustelle durch den Agenten.
 - Vier reguläre Produktions-/Upkeep-Transaktionen sind exakt mit Lager, Produktionssummen, aktuellem Berichtstext und Berichtsressourcen abgeglichen: +6 Nahrung, −2 Upkeep, +3 Stein, +1 Smaragd; netto +4 Nahrung, +3 Stein, +1 Smaragd. Keine pauschale Ausnahme für veränderte Berichtsdaten. Details in `verifier/runs/2026-12-01-v23-production.log`.
-- Die Java-Abnahme wurde in **#251** und direkt im Chat bereitgestellt und steht noch aus; #240/#244/#245/#246 bleiben geschlossen.
+- Die Java-Abnahme wurde in **#251** und direkt im Chat bereitgestellt und anschließend von Alexander bestätigt; #240/#244/#245/#246 bleiben geschlossen.
+
+### Live-Abnahme
+
+- Alexander bestätigt die Runde mit **„ich bin soweit zufrieden“**. Baustelle #21 wurde von 15:41:18 bis 15:43:03 mit exakt **102 `CONSTRUCTION_BUILDER`-Ereignissen** abgeschlossen; die Materialabgleiche ergeben exakt 32 Holz/16 Stein, danach genau ein `BUILDING_COMPLETED` für Wohnhaus #19. Die sichtbare Vanilla-Navigation und der Abschluss werden ausdrücklich von Alexander bestätigt.
+- An Baustelle #22 funktionierte ein frisch ausgegebener Hammer mit vier Blöcken; der vorherige Fehler lag am alten baustellenbezogenen Werkzeug. `/bl build auto 18 false` stoppte den laufenden Auftrag, parameterloses `auto` wurde ohne FAWE-Batch abgelehnt und `auto 18 true` setzte denselben Auftrag fort. **98 Builder- + 4 Hammer-Blöcke = 102 Blöcke**, erneut exakt 32 Holz/16 Stein und genau ein Abschluss für Wohnhaus #20.
+- Der Weg-Timeout wurde verständlich gemeldet; Alexander bestätigt den Reparaturruf per Enderperle und die anschließende Fortsetzung. Abschlusskontrolle: alpha.1, beide Dörfer ACTIVE, TPS 20,0/20,0/20,0, keine BlockLords-Exception in der ausgewerteten Folge.
+- **Abgrenzung:** Sichtbare Menütexte/Rücknavigation in allen drei Arbeiterhütten, Restmaterial-/XP-Anzeige, Abbruch, Bewohnerverlust, Mehrspieler-Race und Neustart mit aktivem Builder-Auftrag sind nicht separat live bestätigt. Diese Fälle bleiben automatisiert abgedeckt beziehungsweise offen und werden nicht aus Alexanders Zufriedenheit als Einzelnachweise abgeleitet.
+- Als separate Folgearbeiten sind notiert: universeller craftbarer Hammer mit Rezept-Kistenmenü, tolerantere manuelle Ausrichtung einschließlich Mehrblock-Türen, automatische Builder-Vergabe nach Finanzierung/Start, parameterloser FAWE-Bau später admin-only, direkter Gebäudezugang aus dem Bewohnermenü und eine Villager-Wanderbegrenzung. Keine dieser Erweiterungen ist Bestandteil von alpha.1.
+- **#251 ist mit diesem Umfang scoped geschlossen.** Vollständige Abnahmeakte in `verifier/runs/2026-12-01-v23-acceptance.log`.

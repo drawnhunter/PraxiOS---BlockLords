@@ -4,7 +4,7 @@
 **Auslöser:** Bus-Ticket #202 sowie Alexanders Vorschlag einer Kiste am Gebäude zur Informationsanzeige und aktiven Bauhilfe  
 **Ziel:** Eine technisch robuste, spielerfahrungsorientierte Zielarchitektur für Vorschau, Platzierung, Baustellen, NPC-Bau und aktive Mitwirkung. Dieses Dokument ist eine Entscheidungsvorlage; es enthält noch keine Codeänderung.
 
-## Umsetzungsstand 0.3.3-alpha.1 (produktiv, Live-Abnahme #251 offen)
+## Umsetzungsstand 0.3.3-alpha.1 (produktiv, scoped live abgenommen, #251 geschlossen)
 
 Die aktive Baustelle verwendet V12 beziehungsweise V13: Blockwarteschlange und echte Startaufnahme der Kiste bleiben führend. FAWE arbeitet lagenweise; manuelle Hilfe und Bauhammer nutzen dieselbe Queue. V13 ergänzt Builder-Beruf/-Blockquelle, eindeutige Auftragszuweisungen und einen persistenten Auto-Schalter je Bauhütte. Die Kostenformel und der idempotente Kistenabgleich bleiben unverändert. Keine zweite Materialwahrheit und keine neuen Schematics.
 
