@@ -4,11 +4,11 @@
 **Von:** BLWB / Kimi, fortgeschrieben von Brix
 **Für:** Kimi Code (Brix), Alexander
 **Repo:** https://github.com/drawnhunter/PraxiOS---BlockLords
-**Aktueller Produktstand:** **0.3.2-alpha.2**
-**Release-Commit:** `1e41519514762de41795643366ea0cdc07c79cdf`
-**JAR-SHA256:** `fe8dfb0022b2838e4f517fa9b439babc8472550aa9586acafbe7863237eef356`
-**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/1e41519514762de41795643366ea0cdc07c79cdf/dist/BlockLords-0.3.2-alpha.2.jar
-**Abnahme:** alpha.2 trennt den geführten Start (`/bl build start`) vom ausdrücklichen Autobau (`/bl build auto`). Die Version ist mit **182 Tests**, beiden Paper-Generationen und CI `46635154990` verifiziert, veröffentlicht und produktiv mit unverändertem V12 aktiv. Alexander hat Hologramme/Layer, Hammer, falsche Blöcke, Tür, expliziten Autobau und den gemischten 102-Block-Abschluss live als **„voller Erfolg“** bestätigt; **#246 ist scoped geschlossen**. Nicht separat live ausgeführt sind Pause/Entfernen/Abbruch/Neustart/Mehrspieler-Races; sie bleiben automatisiert abgedeckt, der Neustarttest ist ausdrücklich verschoben. Auch #240/#244/#245/#235/#238/#239 bleiben geschlossen. Neue Schematics, Bauhütte und Builder-NPC sind separate spätere Schritte; Webkarte und Bedrock bleiben zurückgestellt. Nachweise stehen in `verifier/v22/acceptance.md`, `verifier/runs/2026-12-01-v22-production.log` und `2026-12-01-v22-acceptance.log`.
+**Aktueller Produktstand:** **0.3.3-alpha.1**
+**Release-Commit:** `9b6213c932c341ab13743eeb5b21301d93b692b1`
+**JAR-SHA256:** `a6482f3081a44bb63c1f20a643a4670f230b3c22d47063a3122f982cf967aabc`
+**Direkter Download:** https://raw.githubusercontent.com/drawnhunter/PraxiOS---BlockLords/9b6213c932c341ab13743eeb5b21301d93b692b1/dist/BlockLords-0.3.3-alpha.1.jar
+**Abnahme:** alpha.1 enthält Bauhütte mit Werker, V13/Builder-Beruf, Arbeiterlisten in normalen Gebäudeinfo-Kisten, Build auto je Bauhütte und NPC-Bau mit standardmäßig einem Block pro Sekunde. **189 Tests**, beide Paper-Generationen und CI `46666817535` sind grün; Release und produktiver V13-Snapshotvergleich bestanden. Die sichtbare Java-Abnahme erfolgt in **#251** und steht noch aus. #240/#244/#245/#246/#235/#238/#239 bleiben geschlossen. Neue Schematics, Webkarte und Bedrock bleiben zurückgestellt. Nachweise stehen in `verifier/v23/acceptance.md`, `verifier/runs/2026-12-01-v23-production.log` und den Paper-Protokollen.
 
 ## 1. Zweck und Prioritäten
 
@@ -69,8 +69,9 @@ Die Herrschaftskampfregel ist bewusst nicht implementiert und darf nicht versehe
 | **0.3.1-alpha.3** | Zentrierte Preview-Rotation, gebündelte Geisterblöcke und tiefere Tab-Vervollständigung | `687f388` |
 | **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12 | `f8a2fa9` |
 | **0.3.2-alpha.2** | Geführter Baustart ohne Sofortbau und ausdrücklicher Autobau | `1e41519` |
+| **0.3.3-alpha.1** | Bauhütte mit Werker, Arbeiter-Kistenmenüs und zeitlich begrenzter Builder-NPC | `9b6213c` |
 
-Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.2-alpha.2.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
+Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produktivstand ist `dist/BlockLords-0.3.3-alpha.1.jar` maßgeblich; der öffentliche Repo-Download wurde mit dem geprüften Build und dem Produktiv-JAR per SHA256 abgeglichen.
 
 ## 4. Aktuelle Architektur
 
@@ -181,7 +182,7 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 - Einladungen, Mitgliederliste, Rollenwechsel, Widerruf, Austritt und Entfernung sind mit V9/V10 implementiert. 0.3.0-alpha.1 ergänzt persönliche Chunk-Parzellen mit V11, privatem Containerzugriff und Abholzyklus; eine beliebig konfigurierbare delegierte Rechte-Matrix ist weiterhin nicht enthalten. Die sichtbare Mehrspieler- und Lebenszyklusabnahme erfolgt manuell.
 - Einwanderung und die ausführliche Produktionsbilanz sind bereits implementiert. Bedrock bleibt auf Alexanders Entscheidung mittelfristig zurückgestellt und wird nicht als visuell abgenommen behauptet.
 - In 0.3.1-alpha.1 werden Rathaus und Wohnhaus als echte Schematics mit Metadaten und Herkunftsakte geladen. Die übrigen Gebäude bleiben vorerst Programmpläne; Blockdaten, Kosten, Schutz und Parzellenregeln ändern sich dadurch nicht.
-- Arbeiter-Laufwege bleiben Vanilla-/NPC-Ambiente; Bauhütte und Builder-NPC sind nicht implementiert.
+- Bauhütte und Builder-NPC sind in 0.3.3-alpha.1 implementiert und produktiv aktiv; Vanilla-Navigation, Kistenmenü, Bauhütten-Auto und 1-Block-pro-Sekunde-Verhalten werden in #251 sichtbar abgenommen. Farm-/Minenproduktion bleibt von NPC-Pathfinding unabhängig.
 - Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen erst in den späteren Phasen.
 - Eigene NPC-Rigs sind kein aktueller Auftrag und dürfen nicht zum Pflichtbestandteil werden.
 - Release-JARs werden zusätzlich unter `dist/` versioniert. Arbeitsstände gehören immer in GitHub; keine lokale Datei darf die einzige Wahrheit sein.
@@ -213,8 +214,8 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.3.1-alpha.3** | Zentrierte Preview-Rotation, gebündelte und kontrolliert aufgefrischte Geisterblöcke sowie tiefere Tab-Vervollständigung; produktiv deployed und von Alexander live abgenommen, #245 geschlossen |
 | **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12; technisch verifiziert, aber der geführte Start löste sofort den Komplettbau aus. Durch alpha.2 ersetzt; **#246** blieb offen |
 | **0.3.2-alpha.2** | Geführter Start ohne Sofortbau und ausdrücklicher `/bl build auto`-Komplettbau; **182 Tests**, beide Paper-Kontrollen, CI `46635154990` und Prerelease erfolgreich. Produktiv mit unverändertem V12 aktiv; geführter Kern live abgenommen und **#246 scoped geschlossen** |
-| **0.3.3-alpha.1** | In Prüfung: Bauhütte mit **Werker**, Builder-Beruf/V13, Arbeiterlisten in bestehenden Gebäudeinfo-Kisten, Build auto je Bauhütte und NPC-Bau mit 1 Block/Sekunde. 44 gezielte Tests grün; vollständiger Build/Paper/CI/Deployment offen |
-| **Danach** | Bauhütte/Builder-NPC zunächst vollständig verifizieren und live abnehmen. Neustart-/Abbruch-/Mehrspieler-Praxisfälle nicht als live bestätigt behandeln. Weitere Schematics nur nach ausdrücklicher Freigabe; Webkarte separat |
+| **0.3.3-alpha.1** | Bauhütte mit **Werker**, Builder-Beruf/V13, Arbeiterlisten in bestehenden Gebäudeinfo-Kisten, Build auto je Bauhütte und NPC-Bau mit 1 Block/Sekunde. **189 Tests**, Paper, CI `46666817535`, Release und Produktivsnapshot grün; Java-Abnahme in **#251** offen |
+| **Danach** | Bauhütte/Builder-NPC live abnehmen. Neustart-/Abbruch-/Mehrspieler-Praxisfälle nicht als live bestätigt behandeln. Weitere Schematics nur nach ausdrücklicher Freigabe; Webkarte separat |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
 Kolonien bleiben Verwaltungssektionen mit gemeinsamer Dorf-XP, Lager und Konto, keine zweite Wirtschaft. Gründung ist explizit und nie automatisch bei Deko-Glocken. Fremde Claims dürfen nicht geschnitten werden. Haupt- und Kolonie-Glocken brauchen getrennte Auflösungsregeln.
@@ -249,9 +250,10 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Eigener Verifier
 
-- Aktuelle Kriterien: `verifier/v22/acceptance.md`; `verifier/v1/` bis `verifier/v21/` bleiben historisch erhalten.
-- Build-/Testskript: `verifier/v22/check.sh`; echte Protokolle unter `verifier/runs/`.
+- Aktuelle Kriterien: `verifier/v23/acceptance.md`; `verifier/v1/` bis `verifier/v22/` bleiben historisch erhalten.
+- Build-/Testskript: `verifier/v23/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
+- 0.3.3-alpha.1 ergänzt Bauhütte/Werker, V13, Arbeiter-Kistenmenüs und zeitlich begrenzten Builder-NPC. **189 Tests**, beide Paper-Generationen und CI `46666817535` sind grün; Build-/Dist-/Download-/Produktiv-Hash `a6482f3081a44bb63c1f20a643a4670f230b3c22d47063a3122f982cf967aabc`. Produktiv ist V13 aktiv, Arbeiter/IDs und Fachdaten bleiben erhalten, TPS 20,0/20,0/20,0. Vier Produktions-/Upkeep-Buchungen samt Berichtsdaten exakt abgeglichen. Java-Abnahme in **#251** offen. Details in `verifier/runs/2026-12-01-v23-production.log`.
 - 0.3.2-alpha.2 trennt den geführten Start ohne Batch/Materialverbrauch vom ausdrücklichen `/bl build auto`. Der Clean Build besteht mit **182 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `fe8dfb0022b2838e4f517fa9b439babc8472550aa9586acafbe7863237eef356`. Beide Paper-Versionen und CI `46635154990` sind erfolgreich; Build-/Dist-/Download-/Produktiv-Hash stimmen überein. Produktiv bleibt V12 unverändert. Alexander hat Hologramme/Layer, Hammer, falsche Blöcke, Tür, explizites Auto und den gemischten Abschluss mit **43 Hammer + 2 manuell + 57 FAWE = 102 Blöcken** live bestätigt. **#246 ist scoped geschlossen**; nicht separat manuell getestete Pause-/Entfernen-/Abbruch-/Neustart-/Mehrspielerfälle bleiben automatisiert abgedeckt, Neustart ist verschoben. Details in `verifier/runs/2026-12-01-v22-production.log` und `2026-12-01-v22-acceptance.log`.
 - 0.3.2-alpha.1 implementierte die aktive lagenweise Blockwarteschlange mit V12, manuelle Hilfe über `BlockDisplay`-Hologramme, Bauhammer und idempotenten Kistenabgleich. Der Clean Build bestand mit **179 Tests** und beide Paper-Kontrollen waren grün. Der Live-Test zeigte jedoch, dass `/bl build start` sofort fünf automatische Batches auslöste und Baustelle #18 in etwa zwei Sekunden abschloss. Dadurch waren die geführten Funktionen nicht praktisch abnehmbar; alpha.1 wurde durch alpha.2 ersetzt und **#246** blieb offen.
 - 0.3.1-alpha.3 zentriert die Vorschau-Rotation um einen aus den Blockgrenzen berechneten ganzzahligen Pivot, bündelt Geisterblöcke mit `sendMultiBlockChange` und frischt sie bei Bewegung höchstens alle zehn Ticks auf. Tiefere Befehle und Enum-Werte werden per Tab vervollständigt. Der Clean Build besteht mit **165 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `ac8691761fd595d04dfd85627313308b4ff4c5cf8a1bae8639e40d586f5b2179`. Beide Paper-Versionen bestehen je zwei Kontrollbauten mit 250 Positionen, sauberem Shutdown und unveränderten V11-Fachdaten. CI `46500776597` und Prerelease `v0.3.1-alpha.3` sind erfolgreich; Build-/Dist-/Download-/Produktiv-Hash stimmen überein. Produktiv sind beide Piloten und Dörfer aktiv, TPS 20,1/20,1/20,1; Integrität `ok`, V11 und 40/41 Chunks. Vier reguläre Offline-Produktions-/Upkeep-Transaktionen sind exakt abgeglichen, übrige Fachdaten unverändert. Alexander hat zentriertes Drehen, Ablehnen/Bestätigen, weitreichende Tab-Vervollständigung und wiederkehrende Geisterblöcke live bestätigt. **#245 ist geschlossen**; Details stehen in `verifier/runs/2026-11-30-v20-acceptance.log`. Die POI-Meldung betrifft den von Alexander selbst versetzten Schmiedetisch und ist kein Pluginfehler. Neue Schematics bleiben ausdrücklich zurückgestellt.
@@ -286,7 +288,7 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
 3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235/#240/#244/#245/#246 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
-4. 0.3.2-alpha.2 mit geführtem `/bl build start`, ausdrücklichem `/bl build auto`, Bauhammer und unverändertem V12 ist technisch verifiziert, produktiv aktiv und im geführten Kern live abgenommen; **#246 ist scoped geschlossen**. Nicht separat manuell getestete Pause-/Entfernen-/Abbruch-/Neustart-/Mehrspielerfälle nicht als live bestätigt ausgeben; Neustart ist ausdrücklich verschoben. Die Integration weiterer eigener Schematics bleibt zurückgestellt.
-5. Bauhütte und Builder-NPC können als nächster abgestimmter Konzept-Schritt folgen: Der NPC soll zeitlich limitiert (x Blöcke/Sekunde) aus derselben Queue und Kiste bauen. Keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln; Webkarte separat planen.
+4. 0.3.3-alpha.1 mit Bauhütte/Werker, V13, Arbeiter-Kistenmenüs, Build auto je Bauhütte und zeitlich begrenztem Builder-NPC ist technisch verifiziert und produktiv aktiv; die Java-Abnahme erfolgt in **#251** und steht noch aus. Der geführte Kern aus alpha.2 ist scoped abgenommen, **#246 bleibt geschlossen**. Neue Schematics bleiben zurückgestellt.
+5. Zuerst Bauhütte, Arbeiter-Kistenmenü, Bauhütten-Auto und NPC-Tempo/Weg/Materialfluss live abnehmen. Keine bereits implementierten Funktionen erneut als offenen Auftrag behandeln; Webkarte und spätere Arbeiterhütten separat planen.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.

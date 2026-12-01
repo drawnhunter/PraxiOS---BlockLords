@@ -1,0 +1,29 @@
+2026-12-01 — BlockLords 0.3.3-alpha.1 Produktivnachweis (ohne Zugangsdaten)
+
+Code-Commit: 9b6213c932c341ab13743eeb5b21301d93b692b1
+GitHub-CI: 46666817535, success auf exakt diesem Commit.
+Prerelease: v0.3.3-alpha.1; Tag und Release zeigen auf denselben Commit.
+SHA256 von Build, dist, öffentlichem Download und Produktiv-JAR: a6482f3081a44bb63c1f20a643a4670f230b3c22d47063a3122f982cf967aabc
+
+Vor Deployment:
+- Frischer Live-Snapshot per JDBC VACUUM INTO, lokal geprüft: Integrität ok, Foreign Keys frei, zwei Dörfer, Schema V12 und keine laufende Baustelle.
+- alpha.2-JAR und Config separat gesichert; alpha.2-SHA256 fe8dfb0022b2838e4f517fa9b439babc8472550aa9586acafbe7863237eef356. Config nach temporär erhöhter Backup-Aufbewahrung bytegleich wiederhergestellt.
+- Upload als BlockLords.jar.uploading; Remote-SHA256 vor dem Dateiwechsel exakt a6482f3081a44bb63c1f20a643a4670f230b3c22d47063a3122f982cf967aabc.
+- alpha.2 als BlockLords-0.3.2-alpha.2.jar.bak-20261201-v0331 deaktiviert erhalten; kontrollierter Neustart nach Ingame-Ankündigung.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.3.3-alpha.1 wird geladen; Aktivierung auf Paper 26.3/Java 25 mit zwei Dörfern.
+- V13__builder_npc.sql wurde genau einmal angewendet; beide Schematic-Piloten bleiben aktiv.
+- Kein `Unsupported key`, kein Legacy-Fallback und keine neue BlockLords-Exception.
+- Version, Dörfer und TPS per echten RCON-Antworten geprüft; keine Testaktion mit Live-Spielerdaten.
+- TPS from last 1m, 5m, 15m: 20.0, 20.0, 20.0
+- Produktiver Post-Snapshot: Integrität ok, Foreign-Key-Prüfung leer und Schema V13.
+- Bestehende Queue/Materialbasis sowie neue Builder-Zuweisungen/-Schalter sind leer; kein Baufortschritt wurde produktiv angestoßen.
+- V1–V12-Migrationszeilen, Arbeiter/IDs, Landherren, Dorfpositionen, Mitglieder, Einladungen, Chat-Auswahl, Claim-Chunks, Parzellen und übrige Fachdaten sind unverändert.
+- Reguläre Produktions-Zeitstempel und dazu exakt passende Ertrags-/Verbrauchsbuchungen sind zugelassen. Geprüft wurden 4 neue PRODUCTION/WORKER_UPKEEP-Transaktionen ohne Spieleraktion; Nettobewegungen: {'Dorf 1 / NAHRUNG': 4, 'Dorf 1 / SMARAGD': 1, 'Dorf 1 / STEIN': 3}. Aktuelle Berichtsressourcen transaktionsweise bestätigt für Dörfer: [1]. Alle übrigen Werte und Fachdaten sind identisch.
+- Keine Bau-, Mitglieder-, Chat-Auswahl-, Parzellen- oder Claim-Testaktionen mit Live-Daten durch den Agenten. Keine sichtbare Abnahme durch RCON behauptet.
+
+Dörfer: [(1, 'Silberbrück', 5, 'ACTIVE'), (2, 'Nebelbrück', 2, 'ACTIVE')]
+Chunks: [(1, 40), (2, 41)]
+
+Die sichtbare Java-Abnahme durch Alexander erfolgt in einem neuen BlockLords-Thema und direkt im Chat. #240/#244/#245/#246 bleiben geschlossen; neue Schematics bleiben bis zu Alexanders ausdrücklicher Freigabe zurückgestellt, Bedrock ebenfalls.
