@@ -1,0 +1,29 @@
+2026-12-01 — BlockLords 0.3.2-alpha.2 Produktivnachweis (ohne Zugangsdaten)
+
+Code-Commit: 1e41519514762de41795643366ea0cdc07c79cdf
+GitHub-CI: 46635154990, success auf exakt diesem Commit.
+Prerelease: v0.3.2-alpha.2; Tag und Release zeigen auf denselben Commit.
+SHA256 von Build, dist, öffentlichem Download und Produktiv-JAR: fe8dfb0022b2838e4f517fa9b439babc8472550aa9586acafbe7863237eef356
+
+Vor Deployment:
+- Frischer Live-Snapshot per JDBC VACUUM INTO, lokal geprüft: Integrität ok, Foreign Keys frei, zwei Dörfer, Schema V12 und keine laufende Baustelle.
+- alpha.1-JAR und Config separat gesichert; alpha.1-SHA256 a0c7d0f4a9fc6c68a72dd7e6c54c503a7889d417e04315febdb37eb699a1fc1b. Config nach temporär erhöhter Backup-Aufbewahrung bytegleich wiederhergestellt.
+- Upload als BlockLords.jar.uploading; Remote-SHA256 vor dem Dateiwechsel exakt fe8dfb0022b2838e4f517fa9b439babc8472550aa9586acafbe7863237eef356.
+- alpha.1 als BlockLords-0.3.2-alpha.1.jar.bak-20261201-v0322 deaktiviert erhalten; kontrollierter Neustart nach Ingame-Ankündigung.
+
+Nach Deployment:
+- Ausschließlich BlockLords 0.3.2-alpha.2 wird geladen; Aktivierung auf Paper 26.3/Java 25 mit zwei Dörfern.
+- Keine neue SQL-Migration; V12 und beide Schematic-Piloten bleiben aktiv.
+- Kein `Unsupported key`, kein Legacy-Fallback und keine neue BlockLords-Exception.
+- Version, Dörfer und TPS per echten RCON-Antworten geprüft; keine Testaktion mit Live-Spielerdaten.
+- TPS from last 1m, 5m, 15m: 20.1, 20.1, 20.1
+- Produktiver Post-Snapshot: Integrität ok, Foreign-Key-Prüfung leer und Schema V12.
+- Queue und Materialbasis sind weiterhin leer; kein Baufortschritt wurde produktiv angestoßen.
+- Sämtliche Migrationszeilen, Landherren, Dorfpositionen, Mitglieder, Einladungen, Chat-Auswahl, Claim-Chunks, Parzellen und übrige Fachdaten sind unverändert.
+- Reguläre Produktions-Zeitstempel und dazu exakt passende Ertrags-/Verbrauchsbuchungen sind zugelassen. Geprüft wurden 0 neue PRODUCTION/WORKER_UPKEEP-Transaktionen ohne Spieleraktion; Nettobewegungen: {}. Alle übrigen Werte und Fachdaten sind identisch.
+- Keine Bau-, Mitglieder-, Chat-Auswahl-, Parzellen- oder Claim-Testaktionen mit Live-Daten durch den Agenten. Keine sichtbare Abnahme durch RCON behauptet.
+
+Dörfer: [(1, 'Silberbrück', 5, 'ACTIVE'), (2, 'Nebelbrück', 2, 'ACTIVE')]
+Chunks: [(1, 40), (2, 41)]
+
+Die erneute sichtbare Java-Abnahme durch Alexander erfolgt im weiterhin offenen Thema #246 und direkt im Chat. #240/#244/#245 bleiben geschlossen; neue Schematics bleiben bis zu Alexanders ausdrücklicher Freigabe zurückgestellt, Bedrock ebenfalls.

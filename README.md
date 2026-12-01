@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.2-alpha.1 (Phase 2)
+## Aktueller Stand: 0.3.2-alpha.2 (Phase 2)
 
 Enthalten:
 
@@ -40,7 +40,7 @@ Enthalten:
 - **Pause an Batch-Grenzen:** Ein laufender Batch endet kontrolliert; danach erscheint die nächste Anleitung. `/bl build pause` verhindert neue automatische Batches, Hammer und manuelle Hilfe bleiben möglich.
 - **Unverändert:** V12, Kostenformel, Materialbuchung, XP, Abschluss, Claims und Parzellen. Keine neue Migration, keine neuen Schematics und keine Builder-NPCs.
 - **Anlass:** Der Live-Test von alpha.1 bestätigte, dass Baustelle #18 nach `/bl build start` in etwa zwei Sekunden über fünf FAWE-Batches abgeschlossen wurde und dadurch die geführten Funktionen nicht praktisch getestet werden konnten. **#246 bleibt offen.**
-- **Prüfstand:** Java-21-Clean-Build mit **182 Tests ohne Failure/Error/Skip** bestanden; Build und Dist sind hashgleich, V12 und fehlende V13 geprüft. Paper 1.21.11 und 26.3 bestehen jeweils beide Piloten, 25 reale Fundamentblöcke plus Luftkontrolle und unveränderte V12-Fachdaten. CI, Release und Deployment von alpha.2 folgen. Details in `verifier/v22/acceptance.md`.
+- **Prüfstand:** Java-21-Clean-Build mit **182 Tests ohne Failure/Error/Skip** bestanden; Build, Dist, öffentlicher Download und Produktiv-JAR sind hashgleich. Paper 1.21.11 und 26.3 bestehen beide Piloten, reale Batchkontrolle und unveränderte V12-Fachdaten. CI `46635154990` und Prerelease `v0.3.2-alpha.2` sind erfolgreich; alpha.2 ist produktiv ohne neue Migration aktiv und der Snapshot-Vergleich bestanden. Die erneute Java-Abnahme erfolgt in **#246**. Details in `verifier/v22/acceptance.md`.
 
 ### Neuerungen in 0.3.2-alpha.1 (aktive Baustelle und Bauhammer)
 
@@ -51,7 +51,7 @@ Enthalten:
 - **Sichere Materialabstimmung:** `baseline - floor(required * autoBuilt / totalBlocks)` wird idempotent mit der echten Kiste abgeglichen. Vollautomatischer Bau verbraucht exakt die bisherigen Kosten; manuelle Hilfe verursacht keine zusätzliche Kistenbelastung.
 - **Pause, Abbruch und Neustart:** `/bl build pause` stoppt neue automatische Batches, manuelle Hilfe und Hammer bleiben möglich. Abbruch an Batch-Grenzen gibt nur Restmaterial zurück und lässt reale Baublöcke stehen. V12 stellt Fortschritt und Kostenbasis nach Neustart ohne Duplikate wieder her.
 - **Unverändert:** Keine neue Bibliothek, keine Builder-NPCs und keine Integration neuer Schematics. Kosten, Freischaltungen, Claims, Parzellen und Abschluss-Features bleiben erhalten.
-- **Prüfstand:** Java-21-Clean-Build mit **179 Tests ohne Failure/Error/Skip**. Paper 1.21.11 und 26.3 bestehen jeweils V11→V12 und die isolierte 25-Block-Fundamentlage mit Luftkontrolle darüber, beide Piloten, sauberem Shutdown und erhaltenen Fachdaten. CI `46602246977` und Prerelease `v0.3.2-alpha.1` sind erfolgreich; alpha.1 ist produktiv mit V12 aktiv, und der Snapshot-Vergleich ist bestanden. Die sichtbare Java-Abnahme erfolgt in **#246** und steht noch aus. Details in `verifier/v21/acceptance.md`.
+- **Prüfstand:** Java-21-Clean-Build mit **179 Tests ohne Failure/Error/Skip** und beide Paper-Kontrollen bestanden. CI `46602246977` und Prerelease `v0.3.2-alpha.1` waren erfolgreich; auch der produktive V12-Snapshotvergleich bestand. Der Live-Test zeigte jedoch den sofortigen Komplettbau nach `/bl build start`, wodurch die geführten Funktionen nicht praktisch abnehmbar waren. alpha.1 wurde durch **0.3.2-alpha.2** ersetzt; **#246** blieb offen. Details in `verifier/v21/acceptance.md` und `verifier/v22/acceptance.md`.
 
 ### Neuerungen in 0.3.1-alpha.3 (Platzierungs- und Tab-UX)
 
