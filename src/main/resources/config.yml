@@ -72,6 +72,10 @@ economy:
   offline-rate-percent: 50
   research-duration-seconds: 300
 
+construction:
+  guide-enabled: true
+  hammer-cooldown-ticks: 5
+
 logging:
   # INFO: wichtige Aktionen und Fehler. DEBUG: zusätzlich Pakete, DB- und Queue-Details.
   level: INFO

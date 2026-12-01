@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.1-alpha.3 (Phase 2)
+## Aktueller Stand: 0.3.2-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -32,6 +32,17 @@ Enthalten:
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.3.2-alpha.1 (aktive Baustelle und Bauhammer)
+
+- **Lagenweiser Bau:** Neue Baustellen erhalten eine persistente Block-Warteschlange aus `build_site_blocks` mit `OPEN`, `RESERVED`, `BUILT` und `BLOCKED`. Fundament, Wände und Dach entstehen in FAWE-Batches mit echten Zielpositionen und Blockdaten.
+- **Getrennte Fortschrittswerte:** `geliefert/benötigt` und `verbaut/gesamt` werden unabhängig angezeigt. Die Baustellenkiste bleibt während `BUILDING` für direkte Inventarzugriffe gesperrt.
+- **Manuelle Bauanleitung:** Die aktive Lage erscheint als nicht kollidierende `BlockDisplay`-Hologramme mit korrekten Blockdaten. Korrekt gesetzte Blöcke entfernen ihre Anleitung; falsche Blöcke werden verständlich abgelehnt.
+- **Bauhammer:** `/bl build hammer` liefert ein PDC-Werkzeug, das den nächsten offenen Block der aktiven Lage mit Cooldown setzt. Hammer und FAWE teilen denselben automatischen Fortschritt.
+- **Sichere Materialabstimmung:** `baseline - floor(required * autoBuilt / totalBlocks)` wird idempotent mit der echten Kiste abgeglichen. Vollautomatischer Bau verbraucht exakt die bisherigen Kosten; manuelle Hilfe verursacht keine zusätzliche Kistenbelastung.
+- **Pause, Abbruch und Neustart:** `/bl build pause` stoppt neue automatische Batches, manuelle Hilfe und Hammer bleiben möglich. Abbruch an Batch-Grenzen gibt nur Restmaterial zurück und lässt reale Baublöcke stehen. V12 stellt Fortschritt und Kostenbasis nach Neustart ohne Duplikate wieder her.
+- **Unverändert:** Keine neue Bibliothek, keine Builder-NPCs und keine Integration neuer Schematics. Kosten, Freischaltungen, Claims, Parzellen und Abschluss-Features bleiben erhalten.
+- **Prüfstand:** Java-21-Clean-Build mit **179 Tests ohne Failure/Error/Skip**. Paper 1.21.11 und 26.3 bestehen jeweils V11→V12 und die isolierte 25-Block-Fundamentlage mit Luftkontrolle darüber, beide Piloten, sauberem Shutdown und erhaltenen Fachdaten. CI, Release, Deployment und sichtbare Java-Abnahme stehen noch aus. Details in `verifier/v21/acceptance.md`.
 
 ### Neuerungen in 0.3.1-alpha.3 (Platzierungs- und Tab-UX)
 

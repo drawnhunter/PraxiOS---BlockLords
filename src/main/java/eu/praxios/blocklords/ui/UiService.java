@@ -393,8 +393,11 @@ public final class UiService {
     public void openSites(Player player, Village village) {
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
         for (BuildSite site : construction.sites(village.id())) {
+            var progress = construction.constructionProgress(site.id());
             actions.add(UiAction.of(Material.CRAFTING_TABLE, "#" + site.id() + " " + site.type().displayName(),
-                    () -> openSite(player, village, site), "Status: " + site.status(), "Rest: " + remaining(site)));
+                    () -> openSite(player, village, site), "Status: " + site.status(),
+                    construction.hasActiveQueue(site.id()) ? "Verbaut: " + progress.built() + "/" + progress.total()
+                            : "Rest: " + remaining(site)));
         }
         actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openBuild(player, village)));
         openActions(player, "Baustellen · " + village.name(), construction.sites(village.id()).isEmpty()
@@ -414,20 +417,33 @@ public final class UiService {
     public void openSite(Player player, Village village, BuildSite site) {
         construction.selectSite(player, site);
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
-        actions.add(UiAction.of(Material.CHEST, "Inventar beisteuern", () -> construction.contribute(player, village)));
-        actions.add(UiAction.of(Material.ENDER_CHEST, "Dorfvorrat verwenden", () -> construction.fund(player, village)));
-        actions.add(UiAction.of(Material.ANVIL, "FAWE-Bau starten", () -> construction.start(player, village),
-                site.complete() ? "Alle Materialien vorhanden." : "Rest: " + remaining(site)));
+        if (!construction.hasActiveQueue(site.id())) {
+            actions.add(UiAction.of(Material.CHEST, "Inventar beisteuern", () -> construction.contribute(player, village)));
+            actions.add(UiAction.of(Material.ENDER_CHEST, "Dorfvorrat verwenden", () -> construction.fund(player, village)));
+        }
+        if (construction.hasActiveQueue(site.id())) {
+            if (construction.isConstructionPaused(site.id())) {
+                actions.add(UiAction.of(Material.ANVIL, "Bau fortsetzen", () -> construction.start(player, village)));
+            } else {
+                actions.add(UiAction.of(Material.PAPER, "Pause", () -> construction.pause(player, village)));
+            }
+            actions.add(UiAction.of(Material.BLAZE_ROD, "Bauhammer", () -> construction.giveHammer(player, village)));
+        } else {
+            actions.add(UiAction.of(Material.ANVIL, "Bau starten", () -> construction.start(player, village),
+                    site.complete() ? "Alle Materialien vorhanden." : "Rest: " + remaining(site)));
+        }
         actions.add(UiAction.of(Material.BARRIER, "Baustelle abbrechen", () -> {
             player.closeInventory();
             construction.cancelSite(player, village, site.id());
-        }, "Gibt das gesamte Kistenmaterial zurück und entfernt die Baustelle."));
+        }, "Restmaterial zurück · bereits gesetzte Blöcke bleiben stehen."));
         actions.add(UiAction.of(Material.ARROW, "Schließen", player::closeInventory));
         int required = site.required().values().stream().mapToInt(Integer::intValue).sum();
         int supplied = site.contributed().values().stream().mapToInt(Integer::intValue).sum();
+        var progress = construction.constructionProgress(site.id());
+        String activeLayer = progress.activeY() == null ? "" : " · Ebene " + progress.activeY();
         openActions(player, "Baustelle #" + site.id(), site.type().displayName()
-                + "\nMaterial: " + supplied + "/" + required + " · Baufortschritt: " + site.status()
-                + "\nRest: " + remaining(site), actions);
+                + "\nMaterial: " + supplied + "/" + required + " · Verbaut: " + progress.built() + "/" + progress.total()
+                + activeLayer + "\nRest: " + remaining(site), actions);
     }
 
     public void openWorkers(Player player, Village village) {

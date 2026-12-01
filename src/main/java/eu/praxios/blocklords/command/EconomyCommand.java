@@ -97,6 +97,8 @@ public final class EconomyCommand {
             case "contribute" -> construction.contribute(player, village);
             case "fund" -> construction.fund(player, village);
             case "start" -> construction.start(player, village);
+            case "pause" -> construction.pause(player, village);
+            case "hammer" -> construction.giveHammer(player, village);
             case "sites" -> ui.openSites(player, village);
             case "select" -> {
                 if (args.length < 3) {
@@ -114,7 +116,7 @@ public final class EconomyCommand {
                     Msg.error(player, "Baustellen-ID muss eine Zahl sein.");
                 }
             }
-            default -> Msg.error(player, "/bl build list|preview|tools|move|left|right|confirm|cancel|contribute|fund|start|sites|select");
+            default -> Msg.error(player, "/bl build list|preview|tools|move|left|right|confirm|cancel|contribute|fund|start|pause|hammer|sites|select");
         }
     }
 

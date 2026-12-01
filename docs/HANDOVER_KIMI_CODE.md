@@ -77,10 +77,10 @@ Release-JARs werden direkt unter `dist/` versioniert. Für den aktuellen Produkt
 - `BlockLords.java`: Plugin-Lebenszyklus, Start, Migration, Verkabelung, Backup, Reload, Diagnose.
 - `config/BlockLordsConfig.java`: vollständige Validierung der `config.yml`.
 - `database/Database.java`: kontrollierte SQLite-Verbindung, Transaktionen, WAL, Backups.
-- `database/MigrationRunner.java`: explizit versionierte Migrationen V1–V11.
+- `database/MigrationRunner.java`: explizit versionierte Migrationen V1–V12.
 - `model/`: Dorf, ClaimRegion, ChunkKey, ClaimedChunk, PersonalPlot, Rollen, Einladungen, Chat-Auswahl, Altparzellen, Baupläne, Baustellen, Bewohner, Ressourcen, Missionen und Snapshots.
 - `repository/`: SQLite-Zugriffe und Transaktionen; keine versteckte zweite Wahrheit für Kistenmaterial.
-- `service/`: Gründung, Chunk-Claims, lokale Partikelgrenzen, persönliche Parzellen, Schutz, Bau, FAWE, Produktion, Forschung, Bewohner, Missionen, Mitglieder, Chat-Auswahl, Hotbar-Session, Audit und Logging.
+- `service/`: Gründung, Chunk-Claims, lokale Partikelgrenzen, persönliche Parzellen, Schutz, Bau, FAWE, Produktion, Forschung, Bewohner, Missionen, Mitglieder, Chat-Auswahl, Hotbar-Session, Audit und Logging. `ActiveConstructionService` verarbeitet die V12-Blockwarteschlange; `ConstructionGuideService` steuert Hologramme und `ConstructionMaterialService` den idempotenten Kistenabgleich.
 - `ui/`: Chest-GUI, Aktionsmenüs, Chunk-Karte, Parzellenverwaltung, Floodgate-Formulare und Menü-Listener.
 - `listener/`: Glocke, Schutz, Kiste, Hotbar, Bewohner-Lebenszyklus, Chat-Prefix und Besitzer-Tracking.
 
@@ -105,8 +105,9 @@ SQLite verwendet WAL, `foreign_keys=ON`, `busy_timeout=5000` und kontrollierte T
 | **V9** | Persistente Dorfeinladungen mit Opt-in, Rollen, Status und Entscheidungszeitpunkten; keine automatische Mitgliedschaft |
 | **V10** | Persistente, bewusst gewählte Chat-Dörfer; keine automatische Änderung durch Ortswechsel |
 | **V11** | Global eindeutige Village-Chunks und persönliche Chunk-Parzellen mit Zustand und Abholfrist |
+| **V12** | Aktive Baublöcke mit Zustand, Quelle, Akteur und einmaligem Beitragsvermerk sowie Startaufnahme der Baustellenkiste |
 
-Bei neuen Migrationen niemals bereits veröffentlichte SQL-Versionen nachträglich verändern. Neue Regeln kommen in V12 usw. Die bisherigen Dateien bleiben reproduzierbar. Besondere Schutzregeln, Claims, Zustimmungen und Audit brauchen Transaktionen und Tests, keine nachträglichen Datenbank-Hacks.
+Bei neuen Migrationen niemals bereits veröffentlichte SQL-Versionen nachträglich verändern. Neue Regeln kommen in V13 usw. Die bisherigen Dateien bleiben reproduzierbar. Besondere Schutzregeln, Claims, Zustimmungen und Audit brauchen Transaktionen und Tests, keine nachträglichen Datenbank-Hacks.
 
 ## 5. Aktuelle Spielmechaniken
 
@@ -120,7 +121,11 @@ Persönliche Parzellen sind zugewiesene, bereits geclaimte Chunks. `/bl plot` un
 
 ### 5.2 Baustellenkiste und Baupläne
 
-Nach Preview-Confirm entsteht eine echte Kiste im hinteren Innenraum des Bauplans `(2, 1, 3)`, außerhalb von Türweg, Betten und Arbeitsblöcken. Sie kann nicht versehentlich abgebaut, explodiert, verbrannt oder per Kolben verschoben werden; der bewusste Abbruch erfolgt über `/bl build cancel <ID>` oder das Baustellenmenü und gibt alle Items zurück. Rechtsklick öffnet das Auftragsmenü, Sneak + Rechtsklick das reale Inventar. Inventar- und Rathausvorratstransfers landen als echte Items in der Kiste; der reale Bestand wird ausschließlich im Hauptthread gelesen. `reconcileFromChest` leitet den Status aus diesen erfassten Zahlen ab. Beim Bau wird Material committet; normale Fehler geben es zurück, Timeouts lassen es sicher reserviert. FAWE überspringt die gespeicherte Kistenposition. Nach Abschluss bleibt die Kiste als Informations- und Restmaterialpunkt erhalten; ihre Koordinaten werden auch in das Gebäude übernommen.
+Nach Preview-Confirm entsteht eine echte Kiste im hinteren Innenraum des Bauplans `(2, 1, 3)`, außerhalb von Türweg, Betten und Arbeitsblöcken. Sie kann nicht versehentlich abgebaut, explodiert, verbrannt oder per Kolben verschoben werden; der bewusste Abbruch erfolgt über `/bl build cancel <ID>` oder das Baustellenmenü. Rechtsklick öffnet das Auftragsmenü, Sneak + Rechtsklick während der Sammlung das reale Inventar. Inventar- und Rathausvorratstransfers landen als echte Items in der Kiste; der reale Bestand wird ausschließlich im Hauptthread gelesen. `reconcileFromChest` leitet den Sammelstatus aus diesen erfassten Zahlen ab. FAWE überspringt die gespeicherte Kistenposition.
+
+In 0.3.2-alpha.1 erzeugt `/bl build start` bei vollständigem Material aus V12 eine aktive Blockwarteschlange und die tatsächliche Startaufnahme der Kiste. Fundament, Wände und Dach entstehen in FAWE-Batches. Direkte Kistenzugriffe und neue Beiträge sind während `BUILDING` gesperrt; `geliefert/benötigt` und `verbaut/gesamt` werden getrennt angezeigt. Die aktive Lage erscheint als nicht kollidierende `BlockDisplay`-Hologramme. Manuelle Platzierungen nutzen eigene Items aus dem eigenen Inventar und belasten die Kiste nicht zusätzlich. `/bl build hammer` setzt den nächsten Block aus demselben automatischen Fortschritt und derselben Kiste.
+
+`baseline - floor(required * autoBuilt / totalBlocks)` bestimmt den Sollbestand, der idempotent mit der echten Kiste abgeglichen wird. Vollautomatischer Bau verbraucht weiterhin exakt die bisherigen abstrakten Gesamtkosten. `/bl build pause` verhindert neue automatische Batches, erlaubt aber manuelle Hilfe und Hammer; `/bl build start` setzt fort. Abbruch erfolgt nur an Batch-Grenzen, gibt Restmaterial zurück und lässt bereits reale Baublöcke stehen. Nach Abschluss bleibt die Kiste als Informations- und Restmaterialpunkt erhalten; ihre Koordinaten werden auch in das Gebäude übernommen. Neustart stellt Queue und Kostenbasis aus SQLite wieder her.
 
 Der Dorfvorrat nutzt echte Items und klare Fehlermeldungen: voller Vorrat und leere Entnahme sind kein Erfolg `0`, sondern werden mit Lösung und vollständiger Erstattung gemeldet. Die Kapazität gilt pro Ressource, nicht mehr als Gesamtlimit über alle Ressourcen; eine volle Ressource blockiert andere nicht. Ressourcen: Linksklick 64 einlagern, Rechtsklick 64 entnehmen. Eigene Items: Linksklick Stack, Rechtsklick einzeln. Bestand und Aktionen stehen im Itemtext; die Ansicht wird nach der Transaktion aktualisiert und erklärt das Limit pro Ressource. Dorfinfos starten bei fehlender/alter Vermessung einen Bettscan und zeigen danach die echte Zahl. Arbeiter-Items öffnen das Bewohnerdetail statt sofort die Zuweisung zu lösen; „Schließen“ an der Baustellenkiste schließt nur das Fenster.
 
@@ -204,7 +209,8 @@ Der aktuelle Produktionszyklus beträgt 300 Sekunden, also 12 Zyklen/Stunde. Pro
 | **0.3.1-alpha.1** | Schematic-Pilot für Rathaus/Wohnhaus mit Metadaten, Herkunfts-/Inhaltsprüfsumme und gemeinsamem Katalog; veröffentlicht und zunächst produktiv aktiv, aber wegen des 26.3-NBT-Fehlers nicht final abgenommen |
 | **0.3.1-alpha.2** | Paper-26.3-Hotfix für Standard-Blockentity-Metadaten, gesicherte Wohnhaus-Ressourcenmigration und verlässliche Versionsersetzung; produktiv deployed und von Alexander live abgenommen, #244 geschlossen |
 | **0.3.1-alpha.3** | Zentrierte Preview-Rotation, gebündelte und kontrolliert aufgefrischte Geisterblöcke sowie tiefere Tab-Vervollständigung; produktiv deployed und von Alexander live abgenommen, #245 geschlossen |
-| **Danach** | Aktive Baustelle und Bauhammer als nächsten abgestimmten Schritt planen; weitere Schematics nur nach Alexanders ausdrücklicher Freigabe, Bauhütte und Kolonien getrennt später; Webkarte separat |
+| **0.3.2-alpha.1** | Aktive Baustelle, manuelle Hilfe, Bauhammer und V12; Clean Build, 179 Tests und beide Paper-Kontrollen bestanden. CI, Release, Deployment und sichtbare Abnahme stehen noch aus |
+| **Danach** | Aktive Baustelle zunächst live abnehmen; weitere Schematics nur nach Alexanders ausdrücklicher Freigabe, Bauhütte und Kolonien getrennt später; Webkarte separat |
 | **Spätere Phase 3/4** | Militär, Diplomatie, reguläre Kriege und Herrschaftskampf nach stabilem Phase-2-Kern |
 
 Kolonien bleiben Verwaltungssektionen mit gemeinsamer Dorf-XP, Lager und Konto, keine zweite Wirtschaft. Gründung ist explizit und nie automatisch bei Deko-Glocken. Fremde Claims dürfen nicht geschnitten werden. Haupt- und Kolonie-Glocken brauchen getrennte Auflösungsregeln.
@@ -239,9 +245,10 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Eigener Verifier
 
-- Aktuelle Kriterien: `verifier/v20/acceptance.md`; `verifier/v1/` bis `verifier/v19/` bleiben historisch erhalten.
-- Build-/Testskript: `verifier/v20/check.sh`; echte Protokolle unter `verifier/runs/`.
+- Aktuelle Kriterien: `verifier/v21/acceptance.md`; `verifier/v1/` bis `verifier/v20/` bleiben historisch erhalten.
+- Build-/Testskript: `verifier/v21/check.sh`; echte Protokolle unter `verifier/runs/`.
 - Bei geänderten Kriterien eine neue Verifier-Version anlegen, alte Kriterien nicht überschreiben.
+- 0.3.2-alpha.1 implementiert die aktive lagenweise Blockwarteschlange mit V12, manuelle Hilfe über `BlockDisplay`-Hologramme, Bauhammer und idempotenten Kistenabgleich. Der Clean Build besteht mit **179 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `a0c7d0f4a9fc6c68a72dd7e6c54c503a7889d417e04315febdb37eb699a1fc1b`. Beide Paper-Versionen bestehen V11→V12, beide Piloten und die isolierte Fundamentlage mit 25 Blöcken plus Luftkontrolle; alte Migrationen und Fachdaten bleiben erhalten. CI, Release, Deployment und sichtbare Abnahme stehen noch aus. Keine neuen Schematics, Builder-NPCs oder Bauhütte in dieser Runde.
 - 0.3.1-alpha.3 zentriert die Vorschau-Rotation um einen aus den Blockgrenzen berechneten ganzzahligen Pivot, bündelt Geisterblöcke mit `sendMultiBlockChange` und frischt sie bei Bewegung höchstens alle zehn Ticks auf. Tiefere Befehle und Enum-Werte werden per Tab vervollständigt. Der Clean Build besteht mit **165 Tests ohne Failure, Error oder Skip**; JAR-SHA256 `ac8691761fd595d04dfd85627313308b4ff4c5cf8a1bae8639e40d586f5b2179`. Beide Paper-Versionen bestehen je zwei Kontrollbauten mit 250 Positionen, sauberem Shutdown und unveränderten V11-Fachdaten. CI `46500776597` und Prerelease `v0.3.1-alpha.3` sind erfolgreich; Build-/Dist-/Download-/Produktiv-Hash stimmen überein. Produktiv sind beide Piloten und Dörfer aktiv, TPS 20,1/20,1/20,1; Integrität `ok`, V11 und 40/41 Chunks. Vier reguläre Offline-Produktions-/Upkeep-Transaktionen sind exakt abgeglichen, übrige Fachdaten unverändert. Alexander hat zentriertes Drehen, Ablehnen/Bestätigen, weitreichende Tab-Vervollständigung und wiederkehrende Geisterblöcke live bestätigt. **#245 ist geschlossen**; Details stehen in `verifier/runs/2026-11-30-v20-acceptance.log`. Die POI-Meldung betrifft den von Alexander selbst versetzten Schmiedetisch und ist kein Pluginfehler. Neue Schematics bleiben ausdrücklich zurückgestellt.
 - 0.3.1-alpha.2 behebt den Paper-26.3-Fehler `Unsupported key: minecraft:bed` ohne Spieländerung. Der Clean Build besteht mit **159 Tests ohne Failure, Error oder Skip**, `plugin.yml` und Schematic-Ressourcen im Fat-JAR sind geprüft. JAR-SHA256: `46d0b8f7598c747fce5998ff4a88306f6691474716960787a94a25e1d9e4288d`. Die Ressourcenmigration erhält die alpha.1-Datei als Backup und lässt Nutzeränderungen unangetastet. Beide vollständigen Bauläufe mit je 1.125 Positionen sind bestanden. CI `46453134157` und Prerelease `v0.3.1-alpha.2` sind erfolgreich; Download-/Dist-/Produktiv-Hash stimmen überein. Produktiv sind beide Piloten und die Migration aktiv, ohne `Unsupported key` oder Legacy-Fallback; Post-Snapshot mit Integrität `ok`, V11 und 40/41 Chunks. Alexander hat Rathaus in 180° und Wohnhaus in 0° live erfolgreich gebaut und die Runde abgenommen. **#244 ist geschlossen**; Details und nicht separat live ausgeführte Punkte stehen in `verifier/runs/2026-11-30-v19-acceptance.log`.
 - 0.3.1-alpha.1 besteht den Java-21-Clean-Build mit **157 Tests ohne Failure, Error oder Skip**, `git diff --check` sowie Ressourcen-/Hashprüfungen. JAR-SHA256: `7cad16a8e5a60afa67615a331c21cda951378cfe0a443eaa1d968d83a6f20aa7`. Beide Piloten entsprechen exakt den bisherigen 99/102 Blockdaten; zehn Loader-Tests umfassen NBT, Entities, Metadaten, Papers Standard-Blockentity-Metadaten und negative Chunk-Rotationen. Echte Paper-Läufe belegen 1.000 reale Pilotpositionen plus 125 Legacy-Positionen mit Exitcode 0; V11 und Fachdaten bleiben erhalten. Auf Paper 26.3 traten vier `Unsupported key`-Fehler auf; alpha.1 wird deshalb nicht als final abgenommen und durch alpha.2 ersetzt.
@@ -251,15 +258,16 @@ export GRADLE_OPTS="-Djava.net.preferIPv4Stack=true"
 
 ### Live-Abnahme auf dem OnePlus
 
-Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v20/acceptance.md`:
+Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer, Bestände, TPS und Logs. Alexander übernimmt die spielerische Abnahme gemäß `verifier/v21/acceptance.md`:
 
-1. Eine freie Vorschau viermal um 90° drehen: Der mittige Bereich bleibt stehen und die Ausgangsrichtung kehrt zurück; kein großer Wendekreis um den Eckanker mehr.
-2. Auf Geisterblöcke stellen und die Vorschau bewegen: kurz überschriebene Blöcke erscheinen zeitnah erneut; nach Abbrechen bleibt die reale Welt unverändert.
-3. Eine zentriert rotierte Vorschau bestätigen und mit Material abschließen: Tür, Kiste und Gebäude entsprechen der Vorschau; Kosten, XP und Schutz bleiben unverändert.
-4. Tab-Vervollständigung für `/bl build fund`, `/bl build preview …`, `/bl storage withdraw …`, `workers`, `research` und berechtigte Admin-Unterbefehle prüfen.
-5. Konsole auf alpha.3, beide Piloten, keine neuen BlockLords-Fehler, kein `Unsupported key`, keinen unerwarteten Fallback und keine späten FAWE-Ergebnisse prüfen.
+1. Neue Baustelle mit vollem Material starten: aktive Lage als Hologramme, getrennte Werte für geliefert und verbaut sowie gesperrte direkte Kistenzugriffe prüfen.
+2. `/bl build hammer` und mehrere Blöcke: Blockdaten, Ausrichtung, Cooldown und Lagenfortschritt ohne doppelten Materialverbrauch prüfen.
+3. Richtige und falsche manuelle Blöcke aus dem eigenen Inventar: Fortschritt nur bei exakt passendem Block, keine zusätzliche Kistenbelastung, verständliche Ablehnung.
+4. `/bl build pause` und `start`: automatische Batches stoppen und fortsetzen; manuelle Hilfe und Hammer bleiben möglich. Entfernen öffnet die Anleitung erneut.
+5. Abbruch und Abschluss: nur Restmaterial zurück, reale Blöcke bleiben stehen; Gebäude, XP und Features korrekt. Neustart erhält Fortschritt und Kostenbasis ohne Duplikate.
+6. Konsole auf alpha.1, V12, beide Piloten, keine neuen BlockLords-Fehler, kein `Unsupported key`, keinen unerwarteten Fallback und keine späten FAWE-Ergebnisse prüfen.
 
-#230, #233, #234, **#235**, **#238**, **#239**, **#240** und **#244** sind abgenommen und geschlossen. Alexander hat Rathaus in 180° und Wohnhaus in 0° live gebaut und die Runde bestätigt; weitere Rotationen hat er bewusst nicht manuell wiederholt. Der genaue Umfang steht in `verifier/runs/2026-11-30-v19-acceptance.log`. Eine Web-/Regionskarte wird später separat geplant. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
+#230, #233, #234, **#235**, **#238**, **#239**, **#240**, **#244** und **#245** sind abgenommen und geschlossen. Alexander hat Rathaus in 180° und Wohnhaus in 0° live gebaut und die Runde bestätigt; weitere Rotationen hat er bewusst nicht manuell wiederholt. Der genaue Umfang steht in `verifier/runs/2026-11-30-v19-acceptance.log`. Eine Web-/Regionskarte wird später separat geplant. Bedrock ist mittelfristig zurückgestellt und wird nicht als abgenommen behauptet.
 
 ## 10. Rollen- und Sicherheitsregeln
 
@@ -273,7 +281,7 @@ Brix deployt mit JAR-, Config- und DB-Backup, prüft Version, Migration, Dörfer
 1. Aktuellen `master` und neuesten `DEVLOG`-Eintrag lesen; keine alte 0.2.6-Checkliste als aktuellen Auftrag übernehmen.
 2. Java-21-Build und die zuletzt dokumentierten Tests bestätigen.
 3. Neues Feedback von Alexander prüfen; geschlossene Themen wie #235/#240/#244/#245 nicht wieder öffnen. Bedrock bleibt bis zur ausdrücklichen Reaktivierung zurückgestellt.
-4. 0.3.1-alpha.3 ist abgenommen und #245 geschlossen. Die Integration weiterer eigener Schematics ist ausdrücklich zurückgestellt, bis Alexander Stil, Anzahl und Größe der Modelle final festgelegt und ihre Übernahme freigegeben hat. Kein voreiliger Export-, Metadaten- oder Kostenabgleich und kein Rückbau des vorhandenen Piloten.
-5. Nach alpha.3 kann die aktive Baustelle mit geordneter Block-Warteschlange, manueller Blockerkennung und Bauhammer folgen; dafür sind die finalen Modelle nicht erforderlich. Erst danach Bauhütte und Builder-NPC mit derselben Kiste/Warteschlange. Webkarte separat planen und keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
+4. 0.3.1-alpha.3 ist abgenommen und #245 geschlossen. Die aktive Baustelle und der Bauhammer werden in 0.3.2-alpha.1 mit V12 umgesetzt. Die Integration weiterer eigener Schematics bleibt ausdrücklich zurückgestellt, bis Alexander Stil, Anzahl und Größe der Modelle final festgelegt und ihre Übernahme freigegeben hat. Kein voreiliger Export-, Metadaten- oder Kostenabgleich und kein Rückbau des vorhandenen Piloten.
+5. Nach der aktiven Baustelle können Bauhütte und Builder-NPC mit derselben Kiste/Warteschlange folgen; zuerst muss die neue Mechanik inklusive Materialabgleich, Pause, Abbruch und Neustart stabil abgenommen sein. Webkarte separat planen und keine bereits fertigen Funktionen erneut als offenen Auftrag behandeln.
 
 Damit bleiben Projektgeschichte, Designabsicht, technische Architektur, Testbarkeit und die tatsächliche Verantwortungsverteilung erhalten.

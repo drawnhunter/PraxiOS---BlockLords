@@ -107,6 +107,24 @@ class BlockLordsConfigTest {
     }
 
     @Test
+    void missingConstructionSectionUsesDefaults() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        yaml.set("construction", null);
+        BlockLordsConfig config = new BlockLordsConfig(yaml);
+        assertTrue(config.constructionGuideEnabled());
+        assertEquals(5, config.hammerCooldownTicks());
+    }
+
+    @Test
+    void invalidHammerCooldownIsRejected() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        yaml.set("construction.hammer-cooldown-ticks", 0);
+        assertThrows(IllegalArgumentException.class, () -> new BlockLordsConfig(yaml));
+    }
+
+    @Test
     void invalidBorderValuesAreRejected() throws Exception {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.load(new File("src/main/resources/config.yml"));

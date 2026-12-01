@@ -230,7 +230,7 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(11, schemaVersion);
+            assertEquals(12, schemaVersion);
         }
     }
 
@@ -262,7 +262,7 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(11, schemaVersion);
+            assertEquals(12, schemaVersion);
         }
     }
 
@@ -313,7 +313,7 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(11, schemaVersion);
+            assertEquals(12, schemaVersion);
         }
     }
 

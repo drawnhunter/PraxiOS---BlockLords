@@ -67,6 +67,34 @@ public final class BuilderChestProtectionListener implements Listener {
         if (isBuilderChest(event.getBlock())) event.setCancelled(true);
     }
 
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onOpen(org.bukkit.event.inventory.InventoryOpenEvent event) {
+        if (!isLockedBuildingChest(event.getInventory())) return;
+        event.setCancelled(true);
+        Msg.error(event.getPlayer(), "Während des aktiven Baus kann nur die Baustellenlogik die Kiste verändern.");
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onClick(org.bukkit.event.inventory.InventoryClickEvent event) {
+        if (isLockedBuildingChest(event.getInventory())) event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onDrag(org.bukkit.event.inventory.InventoryDragEvent event) {
+        if (isLockedBuildingChest(event.getInventory())) event.setCancelled(true);
+    }
+
+    private boolean isLockedBuildingChest(org.bukkit.inventory.Inventory inventory) {
+        Block block = null;
+        if (inventory.getHolder() instanceof org.bukkit.block.Chest chest) {
+            block = chest.getBlock();
+        } else if (inventory.getLocation() != null) {
+            block = inventory.getLocation().getBlock();
+        }
+        if (block == null) return false;
+        return construction.siteAtChest(block).filter(site -> construction.hasActiveQueue(site.id())).isPresent();
+    }
+
     private boolean isBuilderChest(Block block) {
         return construction.siteAtChest(block).isPresent() || construction.buildingAtChest(block).isPresent();
     }

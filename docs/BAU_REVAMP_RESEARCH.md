@@ -4,6 +4,10 @@
 **Auslöser:** Bus-Ticket #202 sowie Alexanders Vorschlag einer Kiste am Gebäude zur Informationsanzeige und aktiven Bauhilfe  
 **Ziel:** Eine technisch robuste, spielerfahrungsorientierte Zielarchitektur für Vorschau, Platzierung, Baustellen, NPC-Bau und aktive Mitwirkung. Dieses Dokument ist eine Entscheidungsvorlage; es enthält noch keine Codeänderung.
 
+## Umsetzungsstand 0.3.2-alpha.1 (in Prüfung)
+
+Die empfohlene aktive Baustelle wird mit V12 umgesetzt: `build_site_blocks` speichert Zielpositionen und Zustände, `build_site_material_baseline` hält die Startaufnahme der Kiste. FAWE arbeitet lagenweise. Manuelle Hilfe erfolgt über nicht kollidierende `BlockDisplay`-Hologramme; der Bauhammer nutzt dieselbe Warteschlange und Kostenbasis. `built/total` und `autoBuilt` werden getrennt. Der Sollbestand der echten Kiste wird nach jeder Aktion idempotent abgeglichen. Pause stoppt automatische Batches, manuelle Hilfe und Hammer bleiben möglich. Abbruch erfolgt nur an Batch-Grenzen und gibt Restmaterial zurück, ohne reale Baublöcke zu löschen. Builder-NPC und neue Schematics bleiben ausdrücklich zurückgestellt.
+
 ## Executive Summary
 
 Die zentrale Empfehlung lautet: **Jede Baustelle erhält eine echte, geschützte Baustellenkiste als physischen Anker.** Die Kiste markiert den Bauplan, hält die gelieferten Materialien und öffnet ein Menü mit benötigten, gelieferten und tatsächlich verbauten Ressourcen. Sie bleibt während des gesamten Bauens bestehen und wird nach Abschluss zu einem Informations- und Restmaterialpunkt. Die Vorschau wird clientseitig gerendert und besitzt serverseitig einen eigenen Session-Zustand; bei der Bestätigung wird die Welt validiert und die Preview korrekt geschlossen. Spieler können fehlende Blöcke entweder nur liefern, selbst in die Vorschau setzen oder mit einem Bauhammer gezielt aus der gemeinsamen Block-Warteschlange platzieren. Ein späterer Builder-NPC verwendet exakt dieselbe Warteschlange und denselben Kistenbestand, sodass keine getrennte oder konkurrierende Wirtschaft entsteht.

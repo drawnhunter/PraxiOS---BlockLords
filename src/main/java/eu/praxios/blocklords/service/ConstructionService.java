@@ -299,6 +299,10 @@ public final class ConstructionService {
             Msg.error(player, "Wähle zuerst eine Baustelle aus.");
             return;
         }
+        if (hasActiveQueue(site.id())) {
+            Msg.error(player, "Während des aktiven Baus ist die Baustellenkiste für direkte Einzahlungen gesperrt.");
+            return;
+        }
         Chest chest = chestFor(site);
         if (chest == null) {
             Msg.error(player, "Die Baustellenkiste fehlt oder ist nicht geladen. Bitte Admin prüfen lassen.");
@@ -335,6 +339,10 @@ public final class ConstructionService {
         BuildSite site = selectedSite(player, village).orElse(null);
         if (site == null) {
             Msg.error(player, "Wähle zuerst eine Baustelle aus.");
+            return;
+        }
+        if (hasActiveQueue(site.id())) {
+            Msg.error(player, "Während des aktiven Baus ist die Baustellenkiste für direkte Einzahlungen gesperrt.");
             return;
         }
         Chest chest = chestFor(site);
@@ -382,82 +390,38 @@ public final class ConstructionService {
         }, error -> Msg.error(player, "Dorfvorrat konnte nicht verwendet werden: " + error.getMessage()));
     }
 
+    private ActiveConstructionService active;
+
+    public void setActiveConstruction(ActiveConstructionService active) {
+        this.active = active;
+    }
+
+    public boolean hasActiveQueue(long siteId) {
+        return active != null && active.hasQueue(siteId);
+    }
+
+    public boolean isConstructionPaused(long siteId) {
+        return active == null || active.isPaused(siteId);
+    }
+
+    public ConstructionProgress constructionProgress(long siteId) {
+        return active == null ? new ConstructionProgress(0, 0, 0, null) : active.progress(siteId);
+    }
+
     public void start(Player player, Village village) {
-        BuildSite site = selectedSite(player, village).orElse(null);
-        if (site == null) {
-            Msg.error(player, "Wähle zuerst eine Baustelle aus.");
+        if (active == null) {
+            Msg.error(player, "Die aktive Baustelle ist nicht initialisiert.");
             return;
         }
-        Chest chest = chestFor(site);
-        if (chest == null) {
-            Msg.error(player, "Die Baustellenkiste fehlt oder ist nicht geladen.");
-            return;
-        }
-        Map<ResourceType, Integer> counts = chestCounts(site);
-        boolean complete = site.required().keySet().stream()
-                .allMatch(resource -> counts.getOrDefault(resource, 0) >= site.required().get(resource));
-        if (!complete) {
-            Msg.error(player, "Es fehlt noch Material: " + remainingFromCounts(site, counts));
-            return;
-        }
-        int previousLevel = village.level();
-        tasks.database(() -> {
-            repository.markBuilding(site.id());
-            return site;
-        }, marked -> {
-            Map<ResourceType, Integer> committed = commitMaterials(chest, site);
-            if (committed == null) {
-                repositorySafeReady(site.id());
-                Msg.error(player, "Materialcommit fehlgeschlagen; kein Bau gestartet.");
-                return;
-            }
-            Msg.info(player, "Bau läuft: Fundament → Wände → Dach.");
-            Set<com.sk89q.worldedit.math.BlockVector3> excluded = Set.of(chestVector(site));
-            builder.paste(site.type(), site.location(), excluded, count -> tasks.database(() -> {
-                Building building = repository.completeSite(site.id());
-                Village updated = villageRepository.addXp(village.id(), site.type().xp());
-                setCompletionFeatures(building);
-                return new Completion(building, updated);
-            }, completion -> {
-                refresh(village.id());
-                villages.updateVillage(completion.village());
-                villages.markActivity(village, player.getUniqueId());
-                audit.log(player, "BUILDING_COMPLETED", completion.building().type() + " #" + completion.building().id());
-                Msg.success(player, completion.building().type().displayName() + " fertiggestellt: " + count + " Blöcke.");
-                int gainedXp = site.type().xp();
-                Msg.success(player, "+" + gainedXp + " Dorf-XP · Gesamt " + completion.village().xp()
-                        + " · Level " + completion.village().level() + ".");
-                if (completion.village().level() > previousLevel) {
-                    player.showTitle(net.kyori.adventure.title.Title.title(
-                            net.kyori.adventure.text.Component.text("Dorf-Level " + completion.village().level(),
-                                    net.kyori.adventure.text.format.NamedTextColor.GOLD),
-                            net.kyori.adventure.text.Component.text("+" + gainedXp + " Dorf-XP",
-                                    net.kyori.adventure.text.format.NamedTextColor.YELLOW),
-                            net.kyori.adventure.title.Title.Times.times(
-                                    java.time.Duration.ofMillis(500), java.time.Duration.ofMillis(3000), java.time.Duration.ofMillis(1000))));
-                    player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.0f);
-                } else {
-                    player.sendActionBar(net.kyori.adventure.text.Component.text("+" + gainedXp + " Dorf-XP · "
-                            + site.type().displayName(), net.kyori.adventure.text.format.NamedTextColor.GOLD));
-                    player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.2f);
-                }
-                if (site.type().workplace()) {
-                    Msg.info(player, "Nächster Schritt: /bl workers öffnen, registrierte Bewohner zuweisen und Nahrung einlagern.");
-                }
-            }, error -> {
-                returnMaterials(chest, committed);
-                repositorySafeReady(site.id());
-                Msg.error(player, "Abschluss nach dem Bau fehlgeschlagen; Material wurde zurückgegeben: " + error.getMessage());
-            }), error -> {
-                if (error instanceof TimeoutException) {
-                    Msg.error(player, "FAWE-Timeout: Material bleibt sicher reserviert. Bitte Aktions-ID im Log prüfen.");
-                } else {
-                    returnMaterials(chest, committed);
-                    repositorySafeReady(site.id());
-                    Msg.error(player, "FAWE-Bau fehlgeschlagen; Material zurückgegeben und Baustelle freigegeben: " + error.getMessage());
-                }
-            });
-        }, error -> Msg.error(player, "Baustart fehlgeschlagen: " + error.getMessage()));
+        active.start(player, village);
+    }
+
+    public void pause(Player player, Village village) {
+        if (active != null) active.pause(player, village);
+    }
+
+    public void giveHammer(Player player, Village village) {
+        if (active != null) active.giveHammer(player, village);
     }
 
     public void cancelSite(Player player, Village village, long siteId) {
@@ -472,16 +436,24 @@ public final class ConstructionService {
             Msg.error(player, "Baustelle #" + siteId + " gehört nicht zu diesem Dorf.");
             return;
         }
+        if (active != null && active.hasQueue(site.id())) {
+            active.requestCancel(player, village, site);
+            return;
+        }
         if (site.status() == BuildSite.Status.BUILDING) {
             Msg.error(player, "Diese Baustelle wird bereits gebaut. Warte auf Abschluss oder Fehlermeldung.");
             return;
         }
+        deleteCancelledSite(player, village, site);
+    }
+
+    void deleteCancelledSite(Player player, Village village, BuildSite site) {
         Chest chest = chestFor(site);
         List<ItemStack> items = chest == null ? List.of() : Arrays.stream(chest.getInventory().getContents())
                 .filter(Objects::nonNull).map(ItemStack::clone).toList();
         Block chestBlock = chestBlock(site);
         tasks.database(() -> {
-            repository.deleteSite(siteId);
+            repository.deleteSite(site.id());
             return true;
         }, deleted -> {
             items.forEach(item -> player.getInventory().addItem(item).values()
@@ -489,8 +461,8 @@ public final class ConstructionService {
             if (chestBlock != null && chestBlock.getType() == Material.CHEST) chestBlock.setType(Material.AIR);
             selectedSites.remove(player.getUniqueId());
             refresh(village.id());
-            audit.log(player, "BUILD_SITE_CANCELLED", "Baustelle #" + siteId + " " + site.type());
-            Msg.success(player, "Baustelle #" + siteId + " abgebrochen. Das gesamte Kistenmaterial wurde zurückgegeben.");
+            audit.log(player, "BUILD_SITE_CANCELLED", "Baustelle #" + site.id() + " " + site.type());
+            Msg.success(player, "Baustelle #" + site.id() + " abgebrochen. Das gesamte Kistenmaterial wurde zurückgegeben.");
         }, error -> Msg.error(player, "Baustelle konnte nicht abgebrochen werden: " + error.getMessage()));
     }
 
@@ -528,7 +500,7 @@ public final class ConstructionService {
         });
     }
 
-    private void setCompletionFeatures(Building building) throws Exception {
+    void setCompletionFeatures(Building building) throws Exception {
         switch (building.type()) {
             case RATHAUS -> villageRepository.setFeature(building.villageId(), "TOWN_HALL", true);
             case WOHNHAUS, WOHNHAUS_II -> villageRepository.setFeature(building.villageId(), "HOUSING", true);
@@ -618,7 +590,7 @@ public final class ConstructionService {
         return block == null ? null : com.sk89q.worldedit.math.BlockVector3.at(block.getX(), block.getY(), block.getZ());
     }
 
-    private Chest chestFor(BuildSite site) {
+    Chest chestFor(BuildSite site) {
         Block block = chestBlock(site);
         if (block == null || block.getType() != Material.CHEST) return null;
         return block.getState() instanceof Chest chest ? chest : null;
@@ -639,7 +611,7 @@ public final class ConstructionService {
                 && first.getX() == second.getX() && first.getY() == second.getY() && first.getZ() == second.getZ();
     }
 
-    private Map<ResourceType, Integer> chestCounts(BuildSite site) {
+    Map<ResourceType, Integer> chestCounts(BuildSite site) {
         if (!Bukkit.isPrimaryThread()) {
             throw new IllegalStateException("Kistenzugriff muss im Hauptthread erfolgen");
         }
@@ -767,7 +739,7 @@ public final class ConstructionService {
                 .reduce((a, b) -> a + ", " + b).orElse("bereit");
     }
 
-    private BlockData rotateData(eu.praxios.blocklords.model.OffsetBlock offset, int rotation) {
+    static BlockData rotateData(eu.praxios.blocklords.model.OffsetBlock offset, int rotation) {
         BlockData data = offset.data().clone();
         if (data instanceof Directional directional) {
             BlockFace face = directional.getFacing();

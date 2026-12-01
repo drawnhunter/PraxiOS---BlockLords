@@ -22,7 +22,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /** FAWE-Bau mit Chunk-Prüfung, Aktions-ID, vollständigem Fortschrittslog und genau einem Ergebnis-Callback. */
-public final class FaweBuilder {
+public final class FaweBuilder implements ConstructionBatchExecutor {
     private final JavaPlugin plugin;
     private final TaskRunner tasks;
     private final LogService logs;
@@ -102,6 +102,96 @@ public final class FaweBuilder {
                         if (excluded.contains(destination)) continue;
                         session.setBlock(destination,
                                 (com.sk89q.worldedit.function.pattern.Pattern) BukkitAdapter.adapt(rotateData(block, location.rotation())));
+                        count++;
+                    }
+                    logs.action(id, "QUEUED", count + " Blöcke");
+                    session.flushQueue();
+                    logs.action(id, "FLUSH_DONE", "EditSession wird geschlossen");
+                    return count;
+                } catch (Exception exception) {
+                    logs.action(id, "UNDO_START", exception.getMessage());
+                    try {
+                        session.undo(session);
+                        logs.action(id, "UNDO_DONE", "Rollback abgeschlossen");
+                    } catch (Exception undoError) {
+                        exception.addSuppressed(undoError);
+                    }
+                    throw exception;
+                }
+            }
+        }, succeed, fail);
+    }
+
+    public void pasteLayer(BlueprintType type, BuildLocation location, int layer,
+                           Consumer<Integer> success, Consumer<Throwable> failure) {
+        java.util.List<eu.praxios.blocklords.model.WorldBlock> blocks = new java.util.ArrayList<>();
+        for (var offset : blueprints.blocks(type)) {
+            if (offset.y() != layer) continue;
+            int[] rotated = rotate(offset.x(), offset.z(), location.rotation());
+            blocks.add(new eu.praxios.blocklords.model.WorldBlock(
+                    new eu.praxios.blocklords.model.BlockLink(location.world(), location.x() + rotated[0],
+                            location.y() + offset.y(), location.z() + rotated[1]), rotateData(offset, location.rotation())));
+        }
+        pasteBatch(blocks, success, failure);
+    }
+
+    @Override
+    public void pasteBatch(java.util.List<eu.praxios.blocklords.model.WorldBlock> blocks,
+                           Consumer<Integer> success, Consumer<Throwable> failure) {
+        if (blocks.isEmpty()) {
+            success.accept(0);
+            return;
+        }
+        String id = logs.actionId("BATCH");
+        long started = System.nanoTime();
+        AtomicBoolean finished = new AtomicBoolean(false);
+        Consumer<Integer> succeed = count -> {
+            if (finished.compareAndSet(false, true)) {
+                logs.action(id, "SUCCESS", count + " Blöcke, " + elapsedMillis(started) + " ms");
+                success.accept(count);
+            } else {
+                logs.action(id, "LATE_SUCCESS_IGNORED", count + " Blöcke nach Timeout/Fehler");
+            }
+        };
+        Consumer<Throwable> fail = throwable -> {
+            if (finished.compareAndSet(false, true)) {
+                logs.error(id, "FAILED nach " + elapsedMillis(started) + " ms: " + throwable.getMessage(), throwable);
+                failure.accept(throwable);
+            } else {
+                logs.action(id, "LATE_FAILURE_IGNORED", throwable.getMessage());
+            }
+        };
+        var first = blocks.getFirst().location();
+        World world = Bukkit.getWorld(first.world());
+        if (world == null || blocks.stream().anyMatch(block -> !block.location().world().equals(first.world()))) {
+            fail.accept(new IllegalStateException("Die Batchwelt ist nicht eindeutig geladen."));
+            return;
+        }
+        Set<Long> requiredChunks = new HashSet<>();
+        for (var block : blocks) {
+            requiredChunks.add(pack(Math.floorDiv(block.location().x(), 16), Math.floorDiv(block.location().z(), 16)));
+        }
+        long loaded = requiredChunks.stream().filter(chunk -> world.isChunkLoaded(chunkX(chunk), chunkZ(chunk))).count();
+        logs.action(id, "START", blocks.size() + " Blöcke @ " + first);
+        logs.action(id, "CHUNK_CHECK", loaded + "/" + requiredChunks.size() + " geladen");
+        if (loaded != requiredChunks.size()) {
+            fail.accept(new IllegalStateException("Nicht alle Ziel-Chunks sind geladen (" + loaded + "/"
+                    + requiredChunks.size() + "). Bitte Gebiet vollständig betreten."));
+            return;
+        }
+
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            if (!finished.get()) fail.accept(new TimeoutException("FAWE-Batch hat das Zeitlimit überschritten."));
+        }, config.get().actionTimeoutTicks());
+        tasks.scan(() -> {
+            logs.action(id, "EXECUTOR_START", Thread.currentThread().getName());
+            int count = 0;
+            try (EditSession session = WorldEdit.getInstance().newEditSession(BukkitAdapter.adapt(world))) {
+                try {
+                    logs.action(id, "EDIT_SESSION_OPEN", "Welt " + world.getName());
+                    for (var block : blocks) {
+                        session.setBlock(BlockVector3.at(block.location().x(), block.location().y(), block.location().z()),
+                                (com.sk89q.worldedit.function.pattern.Pattern) BukkitAdapter.adapt(block.data()));
                         count++;
                     }
                     logs.action(id, "QUEUED", count + " Blöcke");

@@ -44,6 +44,7 @@ public final class BlockLords extends JavaPlugin {
     private ResidentService residents;
     private PlacementModeService placement;
     private ChunkBorderService chunkBorders;
+    private ActiveConstructionService activeConstruction;
 
     @Override
     public void onEnable() {
@@ -105,6 +106,12 @@ public final class BlockLords extends JavaPlugin {
                     blueprints);
             storage.loadInitial(villages.all());
             construction.loadInitial(villages.all());
+            activeConstruction = new ActiveConstructionService(this, construction, constructionRepository,
+                    new ConstructionQueueRepository(database, missionRepository), villageRepository, villages, protection,
+                    ownershipRepository, blueprints, faweBuilder, tasks, audit,
+                    new ConstructionGuideService(this, this::settings), new ConstructionMaterialService(audit), this::settings);
+            construction.setActiveConstruction(activeConstruction);
+            activeConstruction.loadInitial();
             placement = new PlacementModeService(this, placementRepository, construction, tasks, logs, audit);
             residents = new ResidentService(this, this::settings, residentRepository, villages, tasks, audit, scanner);
             residents.loadInitial(villages.all());
@@ -135,6 +142,7 @@ public final class BlockLords extends JavaPlugin {
             getServer().getPluginManager().registerEvents(new GuideItemListener(guide, villages, ui), this);
             getServer().getPluginManager().registerEvents(new BuilderChestListener(construction, villages, ui), this);
             getServer().getPluginManager().registerEvents(new BuilderChestProtectionListener(construction), this);
+            getServer().getPluginManager().registerEvents(new ConstructionListener(activeConstruction), this);
             getServer().getPluginManager().registerEvents(new PlacementModeListener(placement, construction), this);
             getServer().getPluginManager().registerEvents(new ResidentLifecycleListener(residents, workers, immigration), this);
             getServer().getPluginManager().registerEvents(new PlayerLifecycleListener(founding, decay, production, villages, this, missions, members), this);
@@ -181,6 +189,7 @@ public final class BlockLords extends JavaPlugin {
         if (research != null) research.stop();
         if (residents != null) residents.stop();
         if (scanner != null) scanner.close();
+        if (activeConstruction != null) activeConstruction.close();
         if (placement != null) placement.closeAll();
         if (tasks != null) tasks.close();
         if (database != null) {
@@ -272,6 +281,17 @@ public final class BlockLords extends JavaPlugin {
         faweBuilder.paste(type, new BuildLocation(world.getUID(), x, y, z, rotation),
                 count -> Msg.success(sender, "FAWE-Diagnose erfolgreich: " + count + " Blöcke für " + type + "."),
                 error -> Msg.error(sender, "FAWE-Diagnose fehlgeschlagen: " + error.getMessage()));
+    }
+
+    public void selfTestBatch(CommandSender sender, BlueprintType type, int x, int y, int z, int rotation) {
+        org.bukkit.World world = sender instanceof org.bukkit.entity.Player player
+                ? player.getWorld() : getServer().getWorlds().getFirst();
+        logs.info("Batch-Selbsttest akzeptiert: " + type + " @ " + world.getName() + " " + x + "/" + y + "/" + z
+                + " Rotation " + rotation);
+        Msg.info(sender, "FAWE-Batch-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.");
+        faweBuilder.pasteLayer(type, new BuildLocation(world.getUID(), x, y, z, rotation), 0,
+                count -> Msg.success(sender, "FAWE-Batch erfolgreich: " + count + " Blöcke für " + type + "."),
+                error -> Msg.error(sender, "FAWE-Batch fehlgeschlagen: " + error.getMessage()));
     }
 
     private BlockLordsConfig settings() {

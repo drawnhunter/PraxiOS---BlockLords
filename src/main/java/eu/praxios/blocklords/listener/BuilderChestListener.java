@@ -26,6 +26,7 @@ public final class BuilderChestListener implements Listener {
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
+        if (event.useInteractedBlock() == Event.Result.DENY || event.useItemInHand() == Event.Result.DENY) return;
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getClickedBlock() == null || event.getPlayer().isSneaking()) return;
         Block block = event.getClickedBlock();
         if (block.getType() != Material.CHEST) return;

@@ -1,0 +1,623 @@
+package eu.praxios.blocklords.service;
+
+import eu.praxios.blocklords.config.BlockLordsConfig;
+import eu.praxios.blocklords.model.*;
+import eu.praxios.blocklords.repository.ConstructionQueueRepository;
+import eu.praxios.blocklords.repository.ConstructionRepository;
+import eu.praxios.blocklords.repository.OwnershipRepository;
+import eu.praxios.blocklords.repository.VillageRepository;
+import eu.praxios.blocklords.util.Msg;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.block.Block;
+import org.bukkit.block.Chest;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.entity.Player;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeoutException;
+import java.util.function.Supplier;
+
+public final class ActiveConstructionService {
+    private final ConstructionService construction;
+    private final ConstructionRepository constructionRepository;
+    private final ConstructionQueueRepository queues;
+    private final VillageRepository villageRepository;
+    private final VillageService villages;
+    private final ProtectionService protection;
+    private final OwnershipRepository ownership;
+    private final BlueprintCatalog blueprints;
+    private final ConstructionBatchExecutor builder;
+    private final TaskRunner tasks;
+    private final AuditService audit;
+    private final ConstructionGuideService guides;
+    private final ConstructionMaterialService materials;
+    private final Supplier<BlockLordsConfig> config;
+    private final NamespacedKey hammerKey;
+    private final Map<Long, SiteState> states = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> nextHammerUse = new ConcurrentHashMap<>();
+    private boolean closing;
+
+    public ActiveConstructionService(JavaPlugin plugin, ConstructionService construction,
+                                     ConstructionRepository constructionRepository, ConstructionQueueRepository queues,
+                                     VillageRepository villageRepository, VillageService villages,
+                                     ProtectionService protection, OwnershipRepository ownership,
+                                     BlueprintCatalog blueprints, ConstructionBatchExecutor builder, TaskRunner tasks,
+                                     AuditService audit, ConstructionGuideService guides,
+                                     ConstructionMaterialService materials, Supplier<BlockLordsConfig> config) {
+        this.construction = construction;
+        this.constructionRepository = constructionRepository;
+        this.queues = queues;
+        this.villageRepository = villageRepository;
+        this.villages = villages;
+        this.protection = protection;
+        this.ownership = ownership;
+        this.blueprints = blueprints;
+        this.builder = builder;
+        this.tasks = tasks;
+        this.audit = audit;
+        this.guides = guides;
+        this.materials = materials;
+        this.config = config;
+        this.hammerKey = new NamespacedKey(plugin, "construction_hammer");
+    }
+
+    public void loadInitial() throws Exception {
+        for (long siteId : queues.activeSiteIds()) {
+            BuildSite site = constructionRepository.findSite(siteId).orElseThrow();
+            states.put(siteId, new SiteState(site, queues.findBlocks(siteId), queues.baseline(siteId)));
+        }
+    }
+
+    public void close() {
+        closing = true;
+        guides.clearAll();
+        nextHammerUse.clear();
+    }
+
+    public boolean hasQueue(long siteId) {
+        return states.containsKey(siteId);
+    }
+
+    public boolean isInFlight(long siteId) {
+        SiteState state = states.get(siteId);
+        return state != null && state.inFlight;
+    }
+
+    public boolean isPaused(long siteId) {
+        SiteState state = states.get(siteId);
+        return state == null || state.paused;
+    }
+
+    public ConstructionProgress progress(long siteId) {
+        SiteState state = states.get(siteId);
+        if (state == null) return new ConstructionProgress(0, 0, 0, null);
+        return new ConstructionProgress(state.builtCount(), state.autoBuiltCount(), state.blocks.size(), state.activeY());
+    }
+
+    public void start(Player player, Village village) {
+        BuildSite site = construction.selectedSite(player, village).orElse(null);
+        if (site == null) {
+            Msg.error(player, "Wähle zuerst eine Baustelle aus.");
+            return;
+        }
+        Role role = villages.role(village.id(), player.getUniqueId());
+        if (role != Role.LANDHERR && role != Role.GEFOLGSMANN) {
+            Msg.error(player, "Nur Landherr oder Gefolgsmann dürfen den Bau starten oder fortsetzen.");
+            return;
+        }
+        SiteState current = states.get(site.id());
+        if (current != null && current.completing) return;
+        if (current != null) {
+            current.paused = false;
+            closeChestInventories(current.site);
+            Msg.info(player, current.inFlight ? "Baustelle läuft bereits." : "Baustelle wird fortgesetzt.");
+            resumeNext(player, village, current);
+            return;
+        }
+        Chest chest = construction.chestFor(site);
+        if (chest == null) {
+            Msg.error(player, "Die Baustellenkiste fehlt oder ist nicht geladen.");
+            return;
+        }
+        Map<ResourceType, Integer> baseline = construction.chestCounts(site);
+        for (ResourceType resource : site.required().keySet()) {
+            int missing = site.required().get(resource) - baseline.getOrDefault(resource, 0);
+            if (missing > 0) {
+                Msg.error(player, "Es fehlen noch " + missing + " " + resource.displayName() + " in der Baustellenkiste.");
+                return;
+            }
+        }
+        List<ConstructionBlock> blocks = createQueue(site);
+        tasks.database(() -> {
+            queues.initialize(site.id(), blocks, baseline);
+            return new SiteState(site, blocks, baseline);
+        }, initialized -> {
+            states.put(site.id(), initialized);
+            initialized.paused = false;
+            construction.refresh(village.id());
+            closeChestInventories(site);
+            Msg.info(player, "Baustart: Fundament → Wände → Dach. Bauhammer: /bl build hammer · Pause: /bl build pause.");
+            resumeNext(player, village, initialized);
+        }, error -> Msg.error(player, "Aktive Baustelle konnte nicht gestartet werden: " + error.getMessage()));
+    }
+
+    public void pause(Player player, Village village) {
+        BuildSite site = construction.selectedSite(player, village).orElse(null);
+        if (site == null) {
+            Msg.error(player, "Wähle zuerst eine Baustelle aus.");
+            return;
+        }
+        SiteState state = states.get(site.id());
+        if (state == null || state.completing) {
+            Msg.error(player, "Diese Baustelle hat keinen aktiven Bauprozess.");
+            return;
+        }
+        state.paused = true;
+        Msg.info(player, state.inFlight
+                ? "Pause nach dem aktuellen Batch. Manuelles Bauen bleibt möglich."
+                : "Baustelle pausiert. /bl build start setzt fort; manuelles Bauen bleibt möglich.");
+    }
+
+    public void requestCancel(Player player, Village village, BuildSite site) {
+        SiteState state = states.get(site.id());
+        if (state == null) {
+            construction.deleteCancelledSite(player, village, site);
+            return;
+        }
+        state.cancelRequested = true;
+        state.paused = true;
+        if (state.inFlight) {
+            Msg.info(player, "Abbruch wird nach dem aktuellen Batch ausgeführt.");
+        } else {
+            cancelNow(player, village, state);
+        }
+    }
+
+    public void giveHammer(Player player, Village village) {
+        BuildSite site = construction.selectedSite(player, village).orElse(null);
+        if (site == null || !states.containsKey(site.id())) {
+            Msg.error(player, "Starte zuerst eine Baustelle.");
+            return;
+        }
+        ItemStack hammer = new ItemStack(Material.BLAZE_ROD);
+        ItemMeta meta = hammer.getItemMeta();
+        meta.displayName(Component.text("Bauhammer · Baustelle #" + site.id(), NamedTextColor.GOLD));
+        meta.lore(List.of(Component.text("Rechtsklick: nächster Block der aktiven Lage", NamedTextColor.GRAY),
+                Component.text("Material kommt aus der Baustellenkiste", NamedTextColor.GRAY)));
+        meta.getPersistentDataContainer().set(hammerKey, PersistentDataType.STRING, Long.toString(site.id()));
+        hammer.setItemMeta(meta);
+        Map<Integer, ItemStack> left = player.getInventory().addItem(hammer);
+        left.values().forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
+        Msg.success(player, "Bauhammer erhalten: Rechtsklick setzt den nächsten Block.");
+    }
+
+    public boolean isHammer(ItemStack item) {
+        return item != null && item.hasItemMeta()
+                && item.getItemMeta().getPersistentDataContainer().has(hammerKey, PersistentDataType.STRING);
+    }
+
+    public void useHammer(Player player, ItemStack item) {
+        if (!isHammer(item)) return;
+        long siteId = Long.parseLong(item.getItemMeta().getPersistentDataContainer().get(hammerKey, PersistentDataType.STRING));
+        SiteState state = states.get(siteId);
+        if (state == null || state.completing) {
+            Msg.error(player, "Diese Baustelle ist nicht mehr aktiv.");
+            return;
+        }
+        Village village = villages.byId(state.site.villageId()).orElse(null);
+        if (village == null) return;
+        long now = player.getWorld().getGameTime();
+        if (now < nextHammerUse.getOrDefault(player.getUniqueId(), 0L)) return;
+        ConstructionBlock target = nextPending(state);
+        if (target == null) {
+            Msg.error(player, state.inFlight ? "Der aktuelle Batch läuft noch." : "Kein offener Block in dieser Lage.");
+            return;
+        }
+        if (!protection.canBuild(player, block(target).getLocation())) {
+            Msg.error(player, "Du darfst an dieser Position nicht bauen.");
+            return;
+        }
+        Block block = block(target);
+        if (!isReplaceable(block)) {
+            markBlocked(player, village, state, target, block.getBlockData());
+            return;
+        }
+        if (!materials.supportsNextAutomaticBlock(state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size())) {
+            state.paused = true;
+            Msg.error(player, "Das gemeinsame Material reicht für den nächsten automatischen Block nicht aus.");
+            return;
+        }
+        BlockData previous = block.getBlockData();
+        block.setBlockData(target.data().clone());
+        if (!block.getBlockData().equals(target.data())) {
+            block.setBlockData(previous);
+            Msg.error(player, "Der Block konnte nicht gesetzt werden. Die Position wurde nicht verändert.");
+            return;
+        }
+        replace(state, target.withState(ConstructionBlock.State.BUILT, ConstructionBlock.Source.HAMMER, player.getUniqueId()));
+        materials.reconcile(player, state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size());
+        tasks.databaseVoid(() -> {
+            queues.markBuilt(state.site.id(), target.ordinal(), ConstructionBlock.Source.HAMMER, player.getUniqueId(), null);
+            ownership.recordPlacements(List.of(OwnershipRepository.BlockPosition.from(block)), player.getUniqueId());
+            return null;
+        }, error -> fail(player, state, "Hammerplatzierung konnte nicht persistiert werden", error));
+        guides.remove(state.site.id(), target.link());
+        nextHammerUse.put(player.getUniqueId(), now + config.get().hammerCooldownTicks());
+        audit.log(player, "CONSTRUCTION_HAMMER", "Baustelle #" + state.site.id() + " · " + describe(target));
+        player.sendActionBar(Component.text("Verbaut: " + state.builtCount() + "/" + state.blocks.size(), NamedTextColor.GOLD));
+        if (state.builtCount() == state.blocks.size()) complete(player, village, state);
+        else if (state.paused) showPendingGuide(state);
+        else resumeNext(player, village, state);
+    }
+
+    public boolean handlePlace(BlockPlaceEvent event) {
+        BlockLink link = new BlockLink(event.getBlock().getWorld().getUID(), event.getBlock().getX(),
+                event.getBlock().getY(), event.getBlock().getZ());
+        SiteState state = findState(link);
+        if (state == null) return false;
+        Village village = villages.byId(state.site.villageId()).orElse(null);
+        if (village == null) {
+            event.setCancelled(true);
+            return true;
+        }
+        ConstructionBlock target = findBlock(state, link);
+        if (target == null) return false;
+        if (state.completing || target.state() == ConstructionBlock.State.RESERVED) {
+            event.setCancelled(true);
+            Msg.error(event.getPlayer(), "Diese Position wird gerade gebaut.");
+            return true;
+        }
+        if (target.state() == ConstructionBlock.State.BUILT) return true;
+        if (!protection.canBuild(event.getPlayer(), event.getBlock().getLocation())) {
+            event.setCancelled(true);
+            Msg.error(event.getPlayer(), "Du darfst an dieser Position nicht bauen.");
+            return true;
+        }
+        BlockData actual = event.getBlock().getBlockData();
+        if (!actual.equals(target.data())) {
+            event.setCancelled(true);
+            Msg.error(event.getPlayer(), "Hier gehört: " + target.data().getAsString() + " · nicht: " + actual.getAsString());
+            return true;
+        }
+        replace(state, target.withState(ConstructionBlock.State.BUILT, ConstructionBlock.Source.MANUAL,
+                event.getPlayer().getUniqueId()));
+        tasks.databaseVoid(() -> {
+            queues.markBuilt(state.site.id(), target.ordinal(), ConstructionBlock.Source.MANUAL, event.getPlayer().getUniqueId(),
+                    ResourceType.from(target.data().getMaterial()).orElse(null));
+            return null;
+        }, error -> fail(event.getPlayer(), state, "Manuelle Platzierung konnte nicht persistiert werden", error));
+        guides.remove(state.site.id(), target.link());
+        audit.log(event.getPlayer(), "CONSTRUCTION_MANUAL", "Baustelle #" + state.site.id() + " · " + describe(target));
+        event.getPlayer().sendActionBar(Component.text("Manuell verbaut: " + state.builtCount() + "/" + state.blocks.size(),
+                NamedTextColor.GOLD));
+        if (state.builtCount() == state.blocks.size()) complete(event.getPlayer(), village, state);
+        else if (state.paused) showPendingGuide(state);
+        else resumeNext(event.getPlayer(), village, state);
+        return true;
+    }
+
+    public void handleBreak(BlockBreakEvent event) {
+        BlockLink link = new BlockLink(event.getBlock().getWorld().getUID(), event.getBlock().getX(),
+                event.getBlock().getY(), event.getBlock().getZ());
+        if (findState(link) == null) return;
+        tasks.syncLater(() -> {
+            SiteState state = findState(link);
+            if (state == null) return;
+            Village village = villages.byId(state.site.villageId()).orElse(null);
+            if (village != null) {
+                reconcileWorld(event.getPlayer(), state);
+                if (state.paused) showPendingGuide(state);
+                else resumeNext(event.getPlayer(), village, state);
+            }
+        }, 1L);
+    }
+
+    public void onChunkLoad(org.bukkit.Chunk chunk) {
+        guides.onChunkLoad(chunk);
+    }
+
+    public void onChunkUnload(org.bukkit.Chunk chunk) {
+        guides.onChunkUnload(chunk);
+    }
+
+    private void resumeNext(Player player, Village village, SiteState state) {
+        if (closing || state.paused || state.inFlight || state.completing) return;
+        reconcileWorld(player, state);
+        if (state.builtCount() == state.blocks.size()) {
+            complete(player, village, state);
+            return;
+        }
+        Integer activeY = state.activeY();
+        if (activeY == null) return;
+        List<ConstructionBlock> pending = state.blocks.stream()
+                .filter(block -> block.link().y() == activeY && block.state() != ConstructionBlock.State.BUILT).toList();
+        if (pending.isEmpty()) {
+            state.paused = true;
+            return;
+        }
+        for (ConstructionBlock target : pending) {
+            BlockData actual = block(target).getBlockData();
+            if (!actual.getMaterial().isAir() && !isReplaceable(actual.getMaterial())) {
+                markBlocked(player, village, state, target, actual);
+                return;
+            }
+        }
+        List<Integer> ordinals = pending.stream().map(ConstructionBlock::ordinal).toList();
+        tasks.databaseVoid(() -> {
+            queues.reserve(state.site.id(), ordinals, ConstructionBlock.Source.FAWE, player.getUniqueId());
+            return null;
+        }, error -> fail(player, state, "Batch konnte nicht reserviert werden", error));
+        state.inFlight = true;
+        pending.forEach(target -> replace(state, target.withState(ConstructionBlock.State.RESERVED,
+                ConstructionBlock.Source.FAWE, player.getUniqueId())));
+        guides.show(state.site.id(), pending);
+        List<WorldBlock> worldBlocks = pending.stream()
+                .map(target -> new WorldBlock(target.link(), target.data())).toList();
+        builder.pasteBatch(worldBlocks, count -> batchSucceeded(player, village, state, pending),
+                error -> batchFailed(player, village, state, pending, error));
+    }
+
+    private void batchSucceeded(Player player, Village village, SiteState state, List<ConstructionBlock> pending) {
+        if (!state.inFlight) return;
+        state.inFlight = false;
+        for (ConstructionBlock target : pending) {
+            if (!block(target).getBlockData().equals(target.data())) {
+                state.paused = true;
+                markBlocked(player, village, state, target, block(target).getBlockData());
+                return;
+            }
+        }
+        for (ConstructionBlock target : pending) {
+            replace(state, target.withState(ConstructionBlock.State.BUILT, ConstructionBlock.Source.FAWE, player.getUniqueId()));
+            tasks.databaseVoid(() -> {
+                queues.markBuilt(state.site.id(), target.ordinal(), ConstructionBlock.Source.FAWE, player.getUniqueId(), null);
+                return null;
+            }, error -> fail(player, state, "Batch konnte nicht gebucht werden", error));
+            guides.remove(state.site.id(), target.link());
+        }
+        materials.reconcile(player, state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size());
+        audit.log(player, "CONSTRUCTION_BATCH", "Baustelle #" + state.site.id() + " · " + pending.size() + " Blöcke");
+        if (state.cancelRequested) cancelNow(player, village, state);
+        else if (state.builtCount() == state.blocks.size()) complete(player, village, state);
+        else if (state.paused) Msg.info(player, "Baustelle pausiert. /bl build start setzt fort.");
+        else resumeNext(player, village, state);
+    }
+
+    private void batchFailed(Player player, Village village, SiteState state,
+                             List<ConstructionBlock> pending, Throwable error) {
+        if (!state.inFlight) return;
+        state.inFlight = false;
+        state.paused = true;
+        if (!(error instanceof TimeoutException)) {
+            List<Integer> ordinals = pending.stream().map(ConstructionBlock::ordinal).toList();
+            tasks.databaseVoid(() -> {
+                queues.release(state.site.id(), ordinals);
+                return null;
+            }, releaseError -> fail(player, state, "Reservierung konnte nicht freigegeben werden", releaseError));
+            pending.forEach(target -> replace(state, target.withState(ConstructionBlock.State.OPEN, null, null)));
+        }
+        materials.reconcile(player, state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size());
+        if (state.cancelRequested) {
+            cancelNow(player, village, state);
+        } else {
+            Msg.error(player, (error instanceof TimeoutException ? "Batch-Timeout. " : "Batch fehlgeschlagen. ")
+                    + error.getMessage() + " · /bl build start nach Prüfung fortsetzen.");
+        }
+    }
+
+    private void reconcileWorld(Player player, SiteState state) {
+        for (ConstructionBlock target : List.copyOf(state.blocks)) {
+            BlockData actual = block(target).getBlockData();
+            if (actual.equals(target.data())) {
+                if (target.state() != ConstructionBlock.State.BUILT) {
+                    ConstructionBlock.Source source = target.source() == null ? ConstructionBlock.Source.MANUAL : target.source();
+                    replace(state, target.withState(ConstructionBlock.State.BUILT, source, target.actor()));
+                    tasks.databaseVoid(() -> {
+                        ResourceType contribution = source == ConstructionBlock.Source.MANUAL
+                                ? ResourceType.from(target.data().getMaterial()).orElse(null) : null;
+                        queues.markBuilt(state.site.id(), target.ordinal(), source, target.actor(), contribution);
+                        return null;
+                    }, error -> fail(player, state, "Weltabgleich konnte nicht gebucht werden", error));
+                }
+            } else if (target.state() == ConstructionBlock.State.BUILT || target.state() == ConstructionBlock.State.RESERVED) {
+                ConstructionBlock.State next = isReplaceable(actual.getMaterial())
+                        ? ConstructionBlock.State.OPEN : ConstructionBlock.State.BLOCKED;
+                replace(state, target.withState(next, null, null));
+                tasks.databaseVoid(() -> {
+                    queues.updateState(state.site.id(), target.ordinal(), next, null, null);
+                    return null;
+                }, error -> fail(player, state, "Weltabgleich konnte nicht gespeichert werden", error));
+            }
+        }
+        materials.reconcile(player, state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size());
+    }
+
+    private void complete(Player player, Village village, SiteState state) {
+        if (state.completing) return;
+        state.completing = true;
+        state.paused = true;
+        materials.reconcile(player, state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size());
+        guides.clear(state.site.id());
+        int previousLevel = village.level();
+        tasks.database(() -> {
+            Building building = constructionRepository.completeSite(state.site.id());
+            Village updated = villageRepository.addXp(village.id(), state.site.type().xp());
+            construction.setCompletionFeatures(building);
+            return new Completion(building, updated);
+        }, completion -> {
+            states.remove(state.site.id());
+            construction.refresh(village.id());
+            villages.updateVillage(completion.village());
+            villages.markActivity(village, player.getUniqueId());
+            audit.log(player, "BUILDING_COMPLETED", completion.building().type() + " #" + completion.building().id());
+            Msg.success(player, completion.building().type().displayName() + " fertiggestellt: " + state.builtCount() + " Blöcke.");
+            int gainedXp = state.site.type().xp();
+            Msg.success(player, "+" + gainedXp + " Dorf-XP · Gesamt " + completion.village().xp()
+                    + " · Level " + completion.village().level() + ".");
+            if (completion.village().level() > previousLevel) {
+                player.showTitle(net.kyori.adventure.title.Title.title(
+                        Component.text("Dorf-Level " + completion.village().level(), NamedTextColor.GOLD),
+                        Component.text("+" + gainedXp + " Dorf-XP", NamedTextColor.YELLOW)));
+                player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.0f);
+            } else {
+                player.sendActionBar(Component.text("+" + gainedXp + " Dorf-XP · " + state.site.type().displayName(),
+                        NamedTextColor.GOLD));
+                player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.2f);
+            }
+            if (state.site.type().workplace()) Msg.info(player, "Nächster Schritt: /bl workers öffnen.");
+        }, error -> {
+            state.completing = false;
+            Msg.error(player, "Abschluss konnte nicht gespeichert werden. Baustelle und Fortschritt bleiben erhalten: "
+                    + error.getMessage());
+        });
+    }
+
+    private void cancelNow(Player player, Village village, SiteState state) {
+        materials.reconcile(player, state.site, construction.chestFor(state.site), state.baseline,
+                state.autoBuiltCount(), state.blocks.size());
+        guides.clear(state.site.id());
+        states.remove(state.site.id());
+        construction.deleteCancelledSite(player, village, state.site);
+    }
+
+    private List<ConstructionBlock> createQueue(BuildSite site) {
+        List<ConstructionBlock> blocks = new ArrayList<>();
+        var chest = blueprints.builderChest(site.type());
+        int ordinal = 0;
+        for (var offset : blueprints.blocks(site.type())) {
+            if (offset.x() == chest.x() && offset.y() == chest.y() && offset.z() == chest.z()) continue;
+            int[] rotated = ChunkGeometry.rotate(offset.x(), offset.z(), site.location().rotation());
+            BlockLink link = new BlockLink(site.location().world(), site.location().x() + rotated[0],
+                    site.location().y() + offset.y(), site.location().z() + rotated[1]);
+            blocks.add(new ConstructionBlock(ordinal++, link, ConstructionService.rotateData(offset, site.location().rotation()),
+                    ConstructionBlock.State.OPEN, null, null, false));
+        }
+        return blocks;
+    }
+
+    private void showPendingGuide(SiteState state) {
+        Integer activeY = state.activeY();
+        if (activeY == null) return;
+        guides.show(state.site.id(), state.blocks.stream()
+                .filter(block -> block.link().y() == activeY && block.state() != ConstructionBlock.State.BUILT).toList());
+    }
+
+    private void markBlocked(Player player, Village village, SiteState state, ConstructionBlock target, BlockData actual) {
+        state.paused = true;
+        replace(state, target.withState(ConstructionBlock.State.BLOCKED, null, null));
+        tasks.databaseVoid(() -> {
+            queues.updateState(state.site.id(), target.ordinal(), ConstructionBlock.State.BLOCKED, null, null);
+            return null;
+        }, error -> fail(player, state, "Blockierte Position konnte nicht gespeichert werden", error));
+        Msg.error(player, "Kollision bei " + target.link().x() + "/" + target.link().y() + "/" + target.link().z()
+                + ": " + actual.getMaterial() + ". Bitte Bereich freiräumen oder Block korrigieren.");
+    }
+
+    private ConstructionBlock nextPending(SiteState state) {
+        Integer activeY = state.activeY();
+        if (activeY == null) return null;
+        return state.blocks.stream().filter(block -> block.link().y() == activeY
+                && block.state() != ConstructionBlock.State.BUILT
+                && block.state() != ConstructionBlock.State.RESERVED).findFirst().orElse(null);
+    }
+
+    private ConstructionBlock findBlock(SiteState state, BlockLink link) {
+        return state.blocks.stream().filter(block -> block.link().equals(link)).findFirst().orElse(null);
+    }
+
+    private SiteState findState(BlockLink link) {
+        return states.values().stream().filter(state -> findBlock(state, link) != null).findFirst().orElse(null);
+    }
+
+    private Block block(ConstructionBlock block) {
+        return Objects.requireNonNull(Bukkit.getWorld(block.link().world()))
+                .getBlockAt(block.link().x(), block.link().y(), block.link().z());
+    }
+
+    private void replace(SiteState state, ConstructionBlock updated) {
+        state.blocks.replaceAll(block -> block.ordinal() == updated.ordinal() ? updated : block);
+    }
+
+    private void closeChestInventories(BuildSite site) {
+        Chest chest = construction.chestFor(site);
+        if (chest == null) return;
+        for (Player online : Bukkit.getOnlinePlayers()) {
+            var top = online.getOpenInventory().getTopInventory();
+            if (top != null && chest.getLocation().equals(top.getLocation())) online.closeInventory();
+        }
+    }
+
+    private boolean isReplaceable(Block block) {
+        return block.getType().isAir() || isReplaceable(block.getType());
+    }
+
+    private boolean isReplaceable(Material material) {
+        return material == Material.SHORT_GRASS || material == Material.TALL_GRASS
+                || material == Material.FERN || material == Material.LARGE_FERN;
+    }
+
+    private String describe(ConstructionBlock block) {
+        return block.link().x() + "/" + block.link().y() + "/" + block.link().z() + " " + block.data().getMaterial();
+    }
+
+    private void fail(Player player, SiteState state, String message, Throwable error) {
+        state.paused = true;
+        Msg.error(player, message + ": " + error.getMessage() + " · Baustelle bleibt für den Weltabgleich pausiert.");
+    }
+
+    private static final class SiteState {
+        private final BuildSite site;
+        private final List<ConstructionBlock> blocks;
+        private final Map<ResourceType, Integer> baseline;
+        private boolean paused = true;
+        private boolean inFlight;
+        private boolean cancelRequested;
+        private boolean completing;
+
+        private SiteState(BuildSite site, List<ConstructionBlock> blocks, Map<ResourceType, Integer> baseline) {
+            this.site = site;
+            this.blocks = new ArrayList<>(blocks);
+            this.baseline = new EnumMap<>(ResourceType.class);
+            this.baseline.putAll(baseline);
+        }
+
+        private int builtCount() {
+            return (int) blocks.stream().filter(block -> block.state() == ConstructionBlock.State.BUILT).count();
+        }
+
+        private int autoBuiltCount() {
+            return (int) blocks.stream().filter(block -> block.state() == ConstructionBlock.State.BUILT
+                    && block.source() != ConstructionBlock.Source.MANUAL).count();
+        }
+
+        private Integer activeY() {
+            return blocks.stream().filter(block -> block.state() != ConstructionBlock.State.BUILT)
+                    .map(block -> block.link().y()).min(Integer::compareTo).orElse(null);
+        }
+    }
+
+    private record Completion(Building building, Village village) {
+    }
+}

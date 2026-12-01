@@ -64,6 +64,8 @@ public final class BlockLordsConfig {
     private final boolean plotsEnabled;
     private final int maxPersonalPerVillage;
     private final long formerAccessMillis;
+    private final boolean constructionGuideEnabled;
+    private final int hammerCooldownTicks;
 
     public BlockLordsConfig(FileConfiguration config) {
         radius = positive(config, "claims.radius-blocks", 1, 256);
@@ -132,6 +134,8 @@ public final class BlockLordsConfig {
         immigrationFirstXp = positiveOrDefault(config, "immigration.first-xp", 0, 100_000, 30);
         immigrationRepeatXp = positiveOrDefault(config, "immigration.repeat-xp", 0, 100_000, 5);
         immigrationCheckTicks = positiveOrDefault(config, "immigration.check-ticks", 20, 72_000, 100);
+        constructionGuideEnabled = config.getBoolean("construction.guide-enabled", true);
+        hammerCooldownTicks = positiveOrDefault(config, "construction.hammer-cooldown-ticks", 1, 200, 5);
         logLevel = config.getString("logging.level", "INFO").toUpperCase(java.util.Locale.ROOT);
         if (!logLevel.equals("INFO") && !logLevel.equals("DEBUG")) {
             throw new IllegalArgumentException("logging.level muss INFO oder DEBUG sein.");
@@ -266,4 +270,6 @@ public final class BlockLordsConfig {
     public boolean plotsEnabled() { return plotsEnabled; }
     public int maxPersonalPerVillage() { return maxPersonalPerVillage; }
     public long formerAccessMillis() { return formerAccessMillis; }
+    public boolean constructionGuideEnabled() { return constructionGuideEnabled; }
+    public int hammerCooldownTicks() { return hammerCooldownTicks; }
 }

@@ -233,8 +233,14 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
         }
         try {
             int rotation = args.length >= 7 ? Integer.parseInt(args[6]) : 0;
-            plugin.selfTest(sender, BlueprintType.valueOf(args[2].toUpperCase(Locale.ROOT)),
-                    Integer.parseInt(args[3]), Integer.parseInt(args[4]), Integer.parseInt(args[5]), rotation);
+            BlueprintType type = BlueprintType.valueOf(args[2].toUpperCase(Locale.ROOT));
+            if (args.length >= 8 && args[7].equalsIgnoreCase("batch")) {
+                plugin.selfTestBatch(sender, type, Integer.parseInt(args[3]), Integer.parseInt(args[4]),
+                        Integer.parseInt(args[5]), rotation);
+            } else {
+                plugin.selfTest(sender, type, Integer.parseInt(args[3]), Integer.parseInt(args[4]),
+                        Integer.parseInt(args[5]), rotation);
+            }
         } catch (IllegalArgumentException exception) {
             Msg.error(sender, "Unbekannter Bauplantyp oder ungültige Koordinaten.");
         }
@@ -386,7 +392,7 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
                 "role", "remove", "leave", "chat", "claim", "plot", "border", "admin"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("build")) {
             return filter(List.of("list", "preview", "tools", "move", "left", "right", "confirm", "cancel",
-                    "contribute", "fund", "start", "sites", "select"), args[1]);
+                    "contribute", "fund", "start", "pause", "hammer", "sites", "select"), args[1]);
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("build") && args[1].equalsIgnoreCase("preview")) {
             return blueprints(args[2]);
