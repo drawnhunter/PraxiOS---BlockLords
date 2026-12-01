@@ -198,3 +198,12 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Paper: `verifier/runs/2026-12-01-v25-paper121-server.log` und `2026-12-01-v25-paper263-server.log`. `PASTE-642fd6ba` 4030 ms/TPS 19,2 beziehungsweise `PASTE-8988a8e2` 2688 ms/TPS 19,6; beide 99 Blöcke/125 Positionen, Rezept-/Event-/Blockdatenprüfung und sauberer Shutdown. Keine Client- oder Sichtabnahme durch den Verifier.
 - CI/Release/Produktiv: CI `46739982630` und Prerelease auf Commit `b74f344…c8d1` erfolgreich; Build-/Dist-/Download-/Produktiv-Hash `e9579fb9…02a22`. Paper 26.3/Java 25, beide Dörfer ACTIVE, TPS 20,4/20,4/20,4, V13 ohne neue Migration. Snapshots integer/Foreign-Key-frei, Fachdaten/Auto-Schalter #18 erhalten, Config bytegleich; keine neuen Transaktionen. Details in `verifier/runs/2026-12-01-v25-production.log`.
 - Die erneute Live-Abnahme in **#252** steht noch aus und wird nicht aus dem externen Verifier abgeleitet; #251/#246 bleiben geschlossen.
+- Zweite Live-Runde: `verifier/runs/2026-12-01-v25-live-round.log`. Rezept und Überlappungssperre bestanden, aber Baustelle #31 erzeugte keine Hammerblöcke; kein Planziel/fremder Untergrund und durchschlagene Hologramme. alpha.2 ist nicht final abgenommen; alpha.3 ergänzt den eindeutigen Nahbereichs-Fokus.
+
+## v26 — 2026-12-01
+
+- Datei: `verifier/v26/acceptance.md`
+- Zweck: eindeutige Nahbereichs-Auflösung bis 8 Blöcke bei fehlendem/fremdem Klickziel, mit direktem Plan- und Hologramm-Vorrang, Gleichstandsablehnung und Baustellen-ID in der Actionbar. Keine neue Migration oder Abhängigkeit.
+- Gezielte Prüfungen: 33 Tests bestehen nach Korrektur eines fehlenden Java-Imports. Finaler Build mit **202 Tests ohne Failure/Error/Skip** in 10m 54s, JAR-SHA256 `a6669646…18ba`, Build/Dist hashgleich.
+- Paper: `verifier/runs/2026-12-01-v26-paper121-server.log` und `2026-12-01-v26-paper263-server.log`. `PASTE-782aaf50` 4421 ms/TPS 19,0 beziehungsweise `PASTE-6644bc1b` 2517 ms/TPS 18,6; beide 99 Blöcke/125 Positionen, Rezept-/Event-/Blockdatenprüfung und sauberer Shutdown. V13 integral/Foreign-Key-frei.
+- CI, Release und Produktivnachweis werden ergänzt; #252 bleibt offen.

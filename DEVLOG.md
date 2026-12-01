@@ -954,3 +954,25 @@
 - Paper 26.3/Java 25 lädt alpha.2, beide Dörfer ACTIVE, TPS 20,4/20,4/20,4. Keine neue Migration oder BlockLords-Exception; Config bytegleich und Produktiv-JAR erneut hashgeprüft.
 - Post-Snapshot integer, Foreign-Key-frei, V13, Fachdaten und Auto-Schalter unverändert; keine neuen Produktions-/Upkeep-Transaktionen. Keine Testaktion auf Produktivdaten und kein externer Verifier auf dem Produktivserver. Details in `verifier/runs/2026-12-01-v25-production.log`.
 - Die erneute sichtbare Java-Abnahme erfolgt in **#252** und steht noch aus; #251/#246 bleiben geschlossen.
+
+
+## 2026-12-01 — 0.3.4-alpha.3, Nahbereichs-Fokus-Hotfix (in Prüfung)
+
+### Live-Befund aus alpha.2
+
+- Rezept und Überlappungssperre wurden live bestätigt. Baustelle #30 wurde bei Überlappung korrekt abgelehnt; die anschließende Baustelle #31 ist lediglich angrenzend und zulässig.
+- Bei #31 erschienen keine `CONSTRUCTION_HAMMER`-Blöcke. Der Client lieferte teils kein Planziel, teils fremden Untergrund; Hologramme wurden nach Alexanders Beobachtung durchschlagen. Seine Position stand unmittelbar vor der Baustelle, aber außerhalb der gespeicherten Planpositionen.
+- Die zweite Runde ist deshalb nicht final abgenommen. Details in `verifier/runs/2026-12-01-v25-live-round.log`.
+
+### Implementiert
+
+- Direkte Plan-Treffer und der bestehende Hologramm-PDC-Pfad bleiben vorrangig. Bei verfehltem oder fremdem Klickziel wird die eindeutig nächstgelegene aktive Baustelle derselben Welt bis 8 Blöcke zur vollständigen 3D-Bounding-Box verwendet.
+- Ein Gleichstand mehrerer Baustellen und jede Position außerhalb der Reichweite werden ohne Welt-, Auswahl- oder Materialänderung abgelehnt. Die Actionbar zeigt die tatsächlich verwendete Baustellen-ID.
+- Keine Rückkehr zur unbeschränkten globalen/letzten Menüwahl. Alte ID-Hämmer, Schutz, Cooldown, Materialverbrauch, Sneak-Pause und Bauhütten-Auto bleiben unverändert. Keine neue Migration, Abhängigkeit, Rezept- oder Schematic-Änderung.
+
+### Verifikation bisher
+
+- 33 gezielte Tests bestehen für direkten Fokus, Nahbereich nach Zielverfehlung, zu große Entfernung, Gleichstand, Hologramm-PDC, Sneak-Steuerung, Rezept, Werker/Tür und Überlappung. Ein verworfener Versuch fehlte zunächst nur der Java-Import `Location`; danach wurde dieselbe Matrix erfolgreich wiederholt.
+- Vollständiger Build mit **202 Tests ohne Failure/Error/Skip** in 10m 54s bestanden. JAR-SHA256 `a666964667dd49378bd14d6f13f6103bd289330a98cd074ec92222c773aa18ba`; Build/Dist hashgleich. Details in `verifier/runs/2026-12-01-v26-build.log`.
+- Paper 1.21.11/Java 21 bestanden: `PASTE-782aaf50` mit 99 Blöcken in 4421 ms, 125 Positionen, TPS 19,0/19,0/19,0 und sauberer Shutdown. Paper 26.3/Java 25: `PASTE-6644bc1b` mit 99 Blöcken in 2517 ms, 125 Positionen, TPS 18,6/18,6/18,6 und sauberer Shutdown. Beide bestehen Rezept, Event-/Brennstoffschutz und Werker-/Tür-Blockdaten; V13 bleibt integral/Foreign-Key-frei. Nachweise in `verifier/runs/2026-12-01-v26-paper121-server.log` und `2026-12-01-v26-paper263-server.log`.
+- CI, Prerelease, Produktivdeployment und sichtbare Abnahme werden separat ergänzt. Kriterien in `verifier/v26/acceptance.md`; #252 bleibt offen.

@@ -439,7 +439,7 @@ public final class UiService {
         grid.set(20, UiAction.of(Material.STICK, "Stock", () -> { }, "Mittlere Reihe · Mitte"));
         grid.set(29, UiAction.of(Material.STICK, "Stock", () -> { }, "Untere Reihe · Mitte"));
         grid.set(24, UiAction.glowing(Material.STICK, "Universeller Bauhammer", () -> { },
-                "Rechtsklick auf eine Baustelle: auswählen und nächsten Block setzen.",
+                "Rechtsklick: Baustelle direkt oder eindeutig bis 8 Blöcke fokussieren.",
                 "Sneak+Rechtsklick: Bauprozess pausieren oder fortsetzen.",
                 "Builder respektieren weiterhin den Bauhütten-Auto-Schalter."));
         grid.set(40, UiAction.of(Material.ARROW, "Zurück", back));

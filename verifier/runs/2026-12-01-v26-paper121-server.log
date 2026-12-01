@@ -1,0 +1,715 @@
+=== V24 EXTERNER PAPER-VERIFIER + KOMPLETTE BAUHÜTTE ===
+Starting org.bukkit.craftbukkit.Main
+[22:41:33 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Windows 11 10.0 (amd64)
+[22:41:33 INFO]: [bootstrap] Loading Paper 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) for Minecraft 1.21.11
+[22:41:49 INFO]: [PluginInitializerManager] Initializing plugins...
+[22:41:58 INFO]: [PluginRemapper] Remapping plugin 'plugins\BlockLords.jar'...
+[22:42:31 INFO]: [PluginRemapper] Done remapping plugin 'plugins\BlockLords.jar' in 33435ms.
+[22:42:33 INFO]: [PluginInitializerManager] Initialized 3 plugins
+[22:42:33 INFO]: [PluginInitializerManager] Bukkit plugins (3):
+ - BlockLords (0.3.4-alpha.3), BlockLordsV24Verifier (1.0), FastAsyncWorldEdit (2.16.3+44adc13)
+[22:43:26 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[22:43:58 INFO]: Loaded 1470 recipes
+[22:43:58 INFO]: Loaded 1584 advancements
+[22:43:58 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[22:44:02 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 4.323,3ms
+[22:44:03 INFO]: Starting minecraft server version 1.21.11
+[22:44:03 INFO]: Loading properties
+[22:44:04 INFO]: This server is running Paper version 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[22:44:04 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[22:44:04 INFO]: Using 4 threads for Netty based IO
+[22:44:04 INFO]: Server Ping Player Sample Count: 12
+[22:44:09 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[22:44:10 INFO]: Default game type: SURVIVAL
+[22:44:10 INFO]: Generating keypair
+[22:44:10 INFO]: Starting Minecraft server on 127.0.0.1:25566
+> 
+  
+[22:44:11 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[22:44:11 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[22:44:12 INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[22:44:19 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@95651a9]
+> 
+  
+[22:44:19 INFO]: [BlockLords] Loading server plugin BlockLords v0.3.4-alpha.3
+> 
+  
+[22:44:19 INFO]: [BlockLordsV24Verifier] Loading server plugin BlockLordsV24Verifier v1.0
+> 
+  
+[22:44:19 INFO]: Server permissions file permissions.yml is empty, ignoring it
+> 
+  
+[22:44:19 INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[22:44:20 INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+> 
+  
+[22:44:20 INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+> 
+  
+[22:44:20 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[22:44:21 INFO]: WEPIF: Using the Bukkit Permissions API.
+> 
+  
+[22:44:22 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v1_21_11.PaperweightFaweAdapter as the Bukkit adapter
+> 
+  
+[33;1m[22:44:27 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[22:44:27 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[22:44:27 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[22:44:27 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[22:44:27 INFO]: Preparing level "world"
+> 
+  
+[22:44:31 INFO]: Loading 25 persistent chunks for world 'minecraft:overworld'...
+> 
+  
+[22:44:31 INFO]: Preparing spawn area: 28%
+> 
+  
+[22:44:31 INFO]: Preparing spawn area: 28%
+> 
+  
+[22:44:32 INFO]: Preparing spawn area: 28%
+> 
+  
+[22:44:35 INFO]: Prepared spawn area in 4214 ms
+> 
+  
+[22:44:35 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+> 
+  
+[22:44:35 INFO]: Preparing spawn area: 100%
+> 
+  
+[22:44:35 INFO]: Prepared spawn area in 2 ms
+> 
+  
+[22:44:35 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+> 
+  
+[22:44:35 INFO]: Preparing spawn area: 100%
+> 
+  
+[22:44:35 INFO]: Prepared spawn area in 4 ms
+> 
+  
+[22:44:35 INFO]: Done preparing level "world" (7.718s)
+> 
+  
+[22:44:35 INFO]: [BlockLords] Enabling BlockLords v0.3.4-alpha.3
+> 
+  
+[22:44:40 INFO]: [BlockLords] Schematic-Blaupause aktiviert: RATHAUS · 99 Blöcke
+> 
+  
+[22:44:40 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS · 102 Blöcke
+> 
+  
+[22:44:41 INFO]: [BlockLords] BlockLords 0.3.4-alpha.3 aktiviert: Phase 2, 2 Dörfer, Java 21.0.13.1.
+> 
+  
+[22:44:41 INFO]: [BlockLordsV24Verifier] Enabling BlockLordsV24Verifier v1.0
+> 
+  
+[22:44:43 INFO]: [spark] Starting background profiler...
+> 
+  
+[22:44:43 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[22:44:44 INFO]: Running delayed init tasks
+> 
+  
+[22:44:44 INFO]: Done (222.771s)! For help, type "help"
+> > > 
+  
+[22:44:45 INFO]: Unmarked all force loaded chunks in minecraft:overworld
+> 
+  
+[22:44:45 INFO]: Marked chunk [2, 2] in minecraft:overworld to be force loaded
+> > 
+  
+[22:44:46 INFO]: [BlockLordsV24Verifier] V24_RECIPE_SHAPE | [abc, def, ghi]
+> 
+  
+[22:44:46 INFO]: [BlockLordsV24Verifier] V24_RECIPE | OK | blocklords:universal_construction_hammer | 2 Holzbretter + 1 Bruchstein + 2 Stöcke | PDC/Glanz
+> 
+  
+[22:44:46 INFO]: [BlockLordsV24Verifier] V24_CRAFT_GUARD | OK | nur markierte Hämmer blockiert
+> 
+  
+[22:44:46 INFO]: [BlockLordsV24Verifier] V24_MANUAL_BLOCKDATA | OK | Werker-Orientation und beide Türhälften; Originalwelt wiederhergestellt
+> 
+  
+[22:44:46 INFO]: [BlockLordsV24Verifier] V24_COMPLETE | OK
+> > 
+  
+[22:44:46 INFO]: V24_COMPLETE | OK
+> 
+  
+[33;1m[22:44:46 WARN]: *************************************************************************************
+[m> 
+  
+[22:44:47 INFO]: Successfully filled 97 block(s)
+> 
+  
+[33;1m[22:44:47 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[m> 
+  
+[33;1m[22:44:47 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[m> 
+  
+[33;1m[22:44:47 WARN]: It is recommended that you update as soon as possible
+[m> 
+  
+[33;1m[22:44:47 WARN]: https://papermc.io/downloads/paper
+[m> 
+  
+[33;1m[22:44:47 WARN]: *************************************************************************************
+[m> > 
+  
+[22:44:47 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BAUHUETTE @ world 32/240/32 Rotation 0
+> 
+  
+[22:44:47 INFO]: [33mBlockLords · [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[22:44:47 INFO]: [BlockLords] [BlockLords][PASTE-782aaf50] START | BAUHUETTE @ BuildLocation[world=34cb1873-c57e-4886-8c35-c69baf951e44, x=32, y=240, z=32, rotation=0]
+> 
+  
+[22:44:47 INFO]: [BlockLords] [BlockLords][PASTE-782aaf50] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[22:44:47 INFO]: [BlockLords] [BlockLords][PASTE-782aaf50] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[22:44:48 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v1_21_11.PaperweightStarlightRelighterFactory as relighter factory.
+> 
+  
+[22:44:48 INFO]: [BlockLords] [BlockLords][PASTE-782aaf50] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[22:44:51 INFO]: [BlockLords] [BlockLords][PASTE-782aaf50] QUEUED | 99 Blöcke
+> 
+  
+[22:44:51 INFO]: [BlockLords] [BlockLords][PASTE-782aaf50] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[22:44:51 INFO]: [BlockLords] [BlockLords][PASTE-782aaf50] SUCCESS | 99 Blöcke, 4421 ms
+> 
+  
+[22:44:51 INFO]: [33mBlockLords · [92mFAWE-Diagnose erfolgreich: 99 Blöcke für BAUHUETTE.[0m
+> > 
+  
+[22:44:52 INFO]: Test passed
+> > 
+  
+[22:44:52 INFO]: Test passed
+> > 
+  
+[22:44:52 INFO]: Test passed
+> > 
+  
+[22:44:52 INFO]: Test passed
+> > 
+  
+[22:44:52 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:53 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> execute if block 34 241 32 minecraft:oak_door[facing=north,half=lower,hinge=left,open=false,powered=false]> 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> execute if block 34 241 34 minecraft:crafter[orientation=north_up,crafting=false,triggered=false]> 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:54 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> > 
+  
+[22:44:55 INFO]: Test passed
+> execute if block 34 242 32 minecraft:oak_door[facing=north,half=upper,hinge=left,open=false,powered=false]> 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:56 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:57 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:58 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:44:59 INFO]: Test passed
+> > 
+  
+[22:45:00 INFO]: Test passed
+> > 
+  
+[22:45:00 INFO]: Test passed
+> > 
+  
+[22:45:00 INFO]: Test passed
+> > 
+  
+[22:45:00 INFO]: Test passed
+> > 
+  
+[22:45:00 INFO]: Test passed
+> > 
+  
+[22:45:32 INFO]: [33mTPS from last 1m, 5m, 15m: [0m[92m19,0[0m, [92m19,0[0m, [92m19,0[0m
+> > 
+  
+[22:45:32 INFO]: Stopping the server
+> 
+  
+[22:45:32 INFO]: Stopping server
+> 
+  
+[22:45:32 INFO]: [BlockLordsV24Verifier] Disabling BlockLordsV24Verifier v1.0
+> 
+  
+[22:45:32 INFO]: [BlockLords] Disabling BlockLords v0.3.4-alpha.3
+> 
+  
+[22:45:32 INFO]: [BlockLords] BlockLords deaktiviert.
+> 
+  
+[22:45:32 INFO]: [FastAsyncWorldEdit] Disabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[22:45:32 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[22:45:32 INFO]: Saving players
+> 
+  
+[22:45:33 INFO]: Saving worlds
+> 
+  
+[22:45:33 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[22:45:33 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+> 
+  
+[22:45:33 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+> 
+  
+[22:45:33 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Saved 25 block chunks, 25 entity chunks, 0 poi chunks in world 'world' in 1,03s
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+> 
+  
+[22:45:34 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0,00s
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+> 
+  
+[22:45:34 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0,00s
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+> 
+  
+[22:45:34 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+> 
+  
+[22:45:34 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> 
+  
+[22:45:34 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> 
+  
+[22:45:34 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> 
+  
+[22:45:34 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> 
+  
+[22:45:34 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[22:45:34 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[22:45:34 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[22:45:34 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== DATENBANK ===
+V13, Integrität ok, Foreign Keys frei, keine neue Migration; Fachtabellen ohne erlaubte Produktionslaufzeit unverändert.

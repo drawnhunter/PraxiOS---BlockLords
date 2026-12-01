@@ -10,6 +10,7 @@ import eu.praxios.blocklords.util.Msg;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
@@ -343,15 +344,9 @@ public final class ActiveConstructionService {
         if (binding == null) return;
         SiteState state;
         if (hammerRecipe.isUniversal(item)) {
-            if (clickedBlock == null) {
-                Msg.error(player, "Klicke mit dem universellen Hammer einen Block der gewünschten Baustelle an.");
-                return;
-            }
-            BlockLink clicked = new BlockLink(clickedBlock.getWorld().getUID(), clickedBlock.getX(),
-                    clickedBlock.getY(), clickedBlock.getZ());
-            state = findState(clicked);
+            state = focusState(player, clickedBlock);
             if (state == null) {
-                Msg.error(player, "Dieser Block gehört zu keiner aktiven Baustelle. Klicke direkt auf deren Bauplan oder Gebäude.");
+                Msg.error(player, "Keine eindeutige aktive Baustelle in Klickreichweite. Klicke ihren Bauplan an oder gehe näher heran (max. 8 Blöcke).");
                 return;
             }
             construction.selectSite(player, state.site);
@@ -419,7 +414,8 @@ public final class ActiveConstructionService {
         guides.remove(state.site.id(), target.link());
         nextHammerUse.put(player.getUniqueId(), now + config.get().hammerCooldownTicks());
         audit.log(player, "CONSTRUCTION_HAMMER", "Baustelle #" + state.site.id() + " · " + describe(target));
-        player.sendActionBar(Component.text("Verbaut: " + state.builtCount() + "/" + state.blocks.size(), NamedTextColor.GOLD));
+        player.sendActionBar(Component.text("Baustelle #" + state.site.id() + " · Verbaut: "
+                + state.builtCount() + "/" + state.blocks.size(), NamedTextColor.GOLD));
         if (state.builtCount() == state.blocks.size()) complete(player, village, state);
         else if (state.paused) showPendingGuide(state);
         else resumeNext(player, village, state);
@@ -768,6 +764,52 @@ public final class ActiveConstructionService {
 
     private SiteState findState(BlockLink link) {
         return states.values().stream().filter(state -> findBlock(state, link) != null).findFirst().orElse(null);
+    }
+
+    private SiteState focusState(Player player, Block clickedBlock) {
+        if (clickedBlock != null) {
+            BlockLink clicked = new BlockLink(clickedBlock.getWorld().getUID(), clickedBlock.getX(),
+                    clickedBlock.getY(), clickedBlock.getZ());
+            SiteState direct = findState(clicked);
+            if (direct != null) return direct;
+        }
+        Location location = player.getLocation();
+        SiteState nearest = null;
+        double nearestDistance = Double.MAX_VALUE;
+        boolean ambiguous = false;
+        for (SiteState candidate : states.values()) {
+            if (candidate.completing || candidate.blocks.isEmpty()
+                    || !candidate.site.location().world().equals(location.getWorld().getUID())) continue;
+            double distance = distanceToSite(location, candidate);
+            if (distance > 64.0) continue;
+            if (nearest == null || distance < nearestDistance - 0.000001) {
+                nearest = candidate;
+                nearestDistance = distance;
+                ambiguous = false;
+            } else if (Math.abs(distance - nearestDistance) <= 0.000001) {
+                ambiguous = true;
+            }
+        }
+        return ambiguous ? null : nearest;
+    }
+
+    private double distanceToSite(Location location, SiteState state) {
+        int minX = state.blocks.stream().mapToInt(block -> block.link().x()).min().orElseThrow();
+        int maxX = state.blocks.stream().mapToInt(block -> block.link().x()).max().orElseThrow();
+        int minY = state.blocks.stream().mapToInt(block -> block.link().y()).min().orElseThrow();
+        int maxY = state.blocks.stream().mapToInt(block -> block.link().y()).max().orElseThrow();
+        int minZ = state.blocks.stream().mapToInt(block -> block.link().z()).min().orElseThrow();
+        int maxZ = state.blocks.stream().mapToInt(block -> block.link().z()).max().orElseThrow();
+        double x = axisDistance(location.getX(), minX, maxX);
+        double y = axisDistance(location.getY(), minY, maxY);
+        double z = axisDistance(location.getZ(), minZ, maxZ);
+        return x * x + y * y + z * z;
+    }
+
+    private double axisDistance(double value, int minimum, int maximum) {
+        if (value < minimum) return minimum - value;
+        if (value > maximum + 1) return value - maximum - 1;
+        return 0;
     }
 
     private Block block(ConstructionBlock block) {

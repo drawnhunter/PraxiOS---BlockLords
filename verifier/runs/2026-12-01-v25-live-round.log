@@ -1,0 +1,20 @@
+2026-12-01 — 0.3.4-alpha.2, zweite Live-Runde in #252
+
+Ergebnis: Keine Schlussabnahme. Rezept und Überlappungssperre bestehen, der Hammer-Direktfokus ist im echten Client jedoch nicht ausreichend. #252 bleibt für alpha.3 offen.
+
+Bestätigt
+- Alexander: „rezept ist nun korrekt“. Das korrigierte Muster mit Holzbrettern/Bruchstein/Stöcken funktioniert und die Steinspitzhacke bleibt erhalten.
+- Überlappung mit Baustelle #30 wurde bei 187/96/-29 verständlich abgelehnt. Alexander bestätigt: „jo, hologramme werden erkannt“.
+- Die danach angelegte Baustelle #31 ist mit Bounds x=187..191, y=96..100, z=-34..-30 nur angrenzend an #30 (x=187..191, y=96..100, z=-29..-25), nicht überlappend. Die Sperre verhindert also echte Überschneidungen und lässt angrenzende Baustellen zu.
+- Abschlusskontrolle: 0.3.4-alpha.2 aktiv, TPS 20,0/20,0/19,9. Keine neue BlockLords-Exception.
+
+Nicht bestanden
+- Der Hammer erzeugte bei Baustelle #31 keine `CONSTRUCTION_HAMMER`-Blöcke. Stattdessen wiederholen sich Meldungen über fehlendes oder nicht zum Bauplan gehörendes Klickziel.
+- Alexander stellt ausdrücklich fest, dass er durch Hologramme „durchschlägt“. Das BlockDisplay liefert im echten Klickablauf somit nicht zuverlässig das benötigte Interaktionsziel.
+- Die Live-Position stand unmittelbar vor Baustelle #31, aber außerhalb ihrer gespeicherten Planpositionen. Eine reine Direktpositionsprüfung reicht deshalb nicht.
+
+Konsequenz für alpha.3
+- Direkte Plan-Treffer und der vorhandene PDC-Hologrammpfad bleiben vorrangig.
+- Bei Zielverfehlung oder fremdem Untergrund wird die eindeutig nächstgelegene aktive Baustelle in derselben Welt bis 8 Blöcke zur vollständigen 3D-Planfläche verwendet.
+- Gleich nahe oder nicht erreichbare Baustellen erzeugen keine Welt-/Auswahl-/Materialänderung. Die Actionbar zeigt die tatsächlich verwendete Baustellen-ID.
+- Keine Rückkehr zur globalen Fernwahl, keine neue Migration oder Änderung an Queue/Kosten/NPC/FAWE/Rezept.

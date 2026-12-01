@@ -319,14 +319,41 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
-    void universalHammerRejectsUnrelatedClickedBlock() throws Exception {
+    void universalHammerRejectsUnrelatedClickedBlockOutsideRange() throws Exception {
         BuildSite site = createPausedSite();
         ItemStack hammer = active.hammerRecipe().create();
+        player.teleport(new Location(world, 50, 65, 0));
 
         active.useHammer(player, hammer, world.getBlockAt(50, 65, 0));
 
         assertEquals(0, active.progress(site.id()).built());
         assertEquals(Material.AIR, world.getBlockAt(6, 65, 0).getType());
+    }
+
+    @Test
+    void universalHammerUsesUniqueNearbySiteAfterTargetMiss() throws Exception {
+        BuildSite site = createPausedSite();
+        ItemStack hammer = active.hammerRecipe().create();
+        player.teleport(new Location(world, 0, 65, 0));
+
+        active.useHammer(player, hammer);
+
+        assertEquals(1, active.progress(site.id()).built());
+        assertEquals(site.id(), construction.selectedSiteId(player).orElseThrow());
+    }
+
+    @Test
+    void universalHammerRejectsEquallyNearSites() throws Exception {
+        BuildSite first = createPausedSite();
+        BuildSite second = createPausedSite(BlueprintType.RATHAUS,
+                new BuildLocation(world.getUID(), 16, 65, 0, 0));
+        ItemStack hammer = active.hammerRecipe().create();
+        player.teleport(new Location(world, 13.5, 65, 0));
+
+        active.useHammer(player, hammer);
+
+        assertEquals(0, active.progress(first.id()).built());
+        assertEquals(0, active.progress(second.id()).built());
     }
 
     @Test

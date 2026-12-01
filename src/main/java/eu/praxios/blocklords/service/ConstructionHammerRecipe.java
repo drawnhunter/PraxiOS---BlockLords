@@ -29,7 +29,7 @@ public final class ConstructionHammerRecipe {
         ItemMeta meta = hammer.getItemMeta();
         meta.displayName(Component.text("Universeller Bauhammer", NamedTextColor.GOLD));
         meta.lore(List.of(
-                Component.text("Rechtsklick auf Baustelle: auswählen und nächsten Block setzen", NamedTextColor.GRAY),
+                Component.text("Rechtsklick: Baustelle direkt oder eindeutig bis 8 Blöcke fokussieren", NamedTextColor.GRAY),
                 Component.text("Sneak+Rechtsklick: pausieren oder fortsetzen", NamedTextColor.GRAY),
                 Component.text("Material kommt aus der Baustellenkiste", NamedTextColor.GRAY),
                 Component.text("Rezept: 2 Holzbretter + 1 Bruchstein + 2 Stöcke", NamedTextColor.GRAY)));
