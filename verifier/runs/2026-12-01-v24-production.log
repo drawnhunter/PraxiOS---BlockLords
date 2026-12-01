@@ -1,0 +1,32 @@
+2026-12-01 — BlockLords 0.3.4-alpha.1 Produktivnachweis (ohne Zugangsdaten)
+
+Code, CI und Release
+- Code-Commit: 5f19cae480cb6e3bcde8be53b74ee1e267afbac0.
+- GitHub-CI 46713097588 erfolgreich auf exakt diesem Commit; test-and-build in 1m 59s bestanden.
+- Prerelease v0.3.4-alpha.1 zeigt auf denselben Commit.
+- SHA256 von Build, dist, öffentlichem Download, gestuftem Remote-Upload und Produktiv-JAR: 3dc8d01e06ae1097d8f14375b308cc7c592433d10994b18de665565c3b8149cc.
+
+Vor Deployment
+- Kein Spieler online; Silberbrück Level 5 ACTIVE und Nebelbrück Level 2 ACTIVE, Chunks 40/41.
+- Konsistenter Online-Snapshot über node:sqlite backup nach plugins/BlockLords/backups/pre-v034-20261201.db und lokal heruntergeladen.
+- Snapshot: Integrität ok, Foreign-Key-Prüfung leer, Schema V13, keine BUILDING-Baustelle, keine Queue-Zeilen und keine Builder-Aufträge.
+- Der vorhandene Auto-Schalter der Bauhütte #18 bleibt aktiviert (auto_enabled=1) und muss erhalten bleiben.
+- alpha.1-JAR lokal und remote mit SHA256 a6482f3081a44bb63c1f20a643a4670f230b3c22d47063a3122f982cf967aabc bestätigt.
+- Original-Config SHA256 611a07fc9af9b00b734ae02a8f73921f95a1c170498532266b94c44a5e82b6e1; sie wurde nicht verändert.
+
+Deployment
+- Upload als BlockLords-0.3.4-alpha.1.jar; erneuter Remote-Download bestätigte exakt den Zielhash.
+- Vor dem Dateiwechsel wurden alte und neue Remote-JAR per sha256sum geprüft. Kein Überschreiben einer vorhandenen Rollbackdatei.
+- alpha.1 als BlockLords-0.3.3-alpha.1.jar.bak-20261201-v0341 deaktiviert erhalten. Die neue Datei wurde zunächst als BlockLords.jar.uploading geführt und danach atomar zu BlockLords.jar umbenannt; keine gestufte Restdatei.
+- Neustart nach 60 Sekunden Ingame-Ankündigung bei null Spielern und save-all.
+
+Nach Deployment
+- Paper 26.3/Java 25 lädt BlockLords 0.3.4-alpha.1. Echte RCON-Antworten bestätigen Version, beide Dörfer ACTIVE und TPS 20,1/20,1/20,1.
+- Keine neue SQL-Migration, kein Unsupported key, kein Legacy-Fallback und keine BlockLords-Exception. Die bekannten OSHI-/JNA- und Essentials-Startmeldungen sind keine BlockLords-Regressionen.
+- Produktiv-JAR erneut heruntergeladen und mit Build/Dist/Download hashgeglichen. Config nach dem Start erneut heruntergeladen und bytegleich bestätigt.
+- Konsistenter Post-Snapshot plugins/BlockLords/backups/post-v034-20261201.db: Integrität ok, Foreign Keys frei, V13, keine aktive Queue oder Builder-Aufträge.
+- Alle nicht zur Produktionslaufzeit gehörenden Tabellen zeilenidentisch. Landherren, Dörfer, Mitglieder, Einladungen, Chat-Auswahl, Chunks, Parzellen, Arbeiter, Gebäude, Baustellen, Forschung und Builder-Tabellen bleiben erhalten. Der Auto-Schalter #18 ist weiterhin aktiviert.
+- Drei reguläre Transaktionen ohne Spieleraktion: -2 Nahrung WORKER_UPKEEP, +6 Nahrung PRODUCTION, +3 Stein PRODUCTION. Produktionssummen, Lager und Transaktionen stimmen je Ressource exakt überein: netto +4 Nahrung und +3 Stein.
+- Aktueller Bericht Silberbrück: 0.5 Offline-Zyklen, 3 Bauern/1 Minenarbeiter, 2 Nahrung verbraucht. Berichtsressourcen Nahrung geplant/akzeptiert 6/6 und Stein 3/3; Weizen 9/0 wegen vollem Lager, Kohle/Smaragd 0/0. Akzeptierte Erträge entsprechen exakt den neuen Produktionsbuchungen.
+
+Keine Testbaustelle, kein Crafting, keine Mitglieder-/Claim-/Chat- oder Parzellenaktion durch den Agenten auf Produktivdaten. Der externe Paper-Verifier wurde nicht auf dem Produktivserver installiert. Die sichtbare Java-Rezept-, Hammer-, Werker- und Türabnahme erfolgt durch Alexander in #252 und direkt im Chat. #251/#246 und ältere Themen bleiben geschlossen.

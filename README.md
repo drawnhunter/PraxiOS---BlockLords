@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.3-alpha.1 (Phase 2)
+## Aktueller Stand: 0.3.4-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -33,14 +33,14 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
-### Neuerungen in 0.3.4-alpha.1 (in Prüfung)
+### Neuerungen in 0.3.4-alpha.1 (produktiv, Live-Abnahme in #252)
 
 - **Universeller Bauhammer:** Billiger, glänzender Stock mit PDC statt Lohenrute; Rezept aus 3 Bruchstein und 2 Stöcken. Derselbe Hammer folgt der aktuell im Baustellenmenü ausgewählten aktiven Baustelle. Alte baustellenbezogene Hämmer bleiben kompatibel.
 - **Rezept statt Gratisitem:** `/bl build hammer`, der Baustellenmenüpunkt und der neue allgemeine Baumenüeintrag öffnen eine Rezept-Erklärung. Java zeigt das 3×3-Layout; Bedrock eine kompakte Textform. Das Rezept wird im Recipe Book freigeschaltet.
 - **Nur das Spezialitem geschützt:** Markierte Hämmer werden nicht als fremde Crafting-Zutat oder Ofenbrennstoff verbraucht; normale Stöcke und Lohenruten bleiben unverändert.
 - **Manuelle Werker und Türen:** Werker erhalten unabhängig von der Platzierungsrichtung die Bauplan-Orientation. Eine reale Tür normalisiert Ausrichtung/Türseite und bucht beide Hälften gemeinsam, ohne Materialschuld oder zusätzliche Kistenbelastung.
 - **Unverändert:** Queue, Kiste, Materialformel, NPC-/FAWE-Bau, Schutz und Schema V13. Keine neue Migration, Abhängigkeit oder Schematic-Datei. Automatische Builder-Vergabe und Villager-Wanderbegrenzung bleiben separate Schritte.
-- **Prüfstand:** 18 gezielte Tests und finaler Clean Build mit **196 Tests ohne Failure/Error/Skip** bestanden. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen Rezept-Registry, Crafting-/Brennstoffschutz, Werker-/Tür-Normalisierung sowie die komplette Bauhütte mit 99 Blöcken/125 Positionen. JAR-SHA256 `3dc8d01e06ae1097d8f14375b308cc7c592433d10994b18de665565c3b8149cc`, Build/Dist hashgleich. Release, Produktivdeployment und Live-Abnahme werden separat nachgewiesen. Details in `verifier/v24/acceptance.md`; Bus-Thema **#252**.
+- **Prüfstand und Produktiv:** Finaler Clean Build mit **196 Tests ohne Failure/Error/Skip**, beide Paper-Generationen mit Rezept-/Event-/Blockdatenprüfung und kompletter Bauhütte. CI `46713097588` und Prerelease auf Commit `5f19cae480cb6e3bcde8be53b74ee1e267afbac0` erfolgreich. Build/Dist/Download/Produktiv hashgleich (`3dc8d01e…49cc`). V13 ohne neue Migration, Fachdaten/Auto-Schalter und Config erhalten; Produktions-/Upkeep-Buchungen exakt abgeglichen. Die sichtbare Java-Abnahme in **#252** steht noch aus. Details in `verifier/v24/acceptance.md` und `verifier/runs/2026-12-01-v24-production.log`.
 
 ### Neuerungen in 0.3.3-alpha.1 (Bauhütte und Builder-NPC)
 
