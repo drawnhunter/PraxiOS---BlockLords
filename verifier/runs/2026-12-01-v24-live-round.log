@@ -1,0 +1,20 @@
+2026-12-01 — 0.3.4-alpha.1, erste Live-Runde in #252
+
+Ergebnis: Keine Schlussabnahme von alpha.1. Alexander meldet nach der Runde zwei konkrete Fehler und präzisiert die gewünschte Direktfokus-Bedienung. #252 bleibt für 0.3.4-alpha.2 offen.
+
+Tatsächlich bestätigt
+- Bestehende alte Lohenrute meldet korrekt ihre nicht mehr aktive Baustelle #22 und verweist auf den universellen Hammer.
+- Werker wurde manuell als `CONSTRUCTION_MANUAL` an Baustelle #27 akzeptiert.
+- Eine manuelle Tür erzeugte bei Baustelle #27 unmittelbar zwei `CONSTRUCTION_MANUAL`-Einträge für untere und obere Hälfte (177/97/-7 und 177/98/-7). Keine zusätzliche Materialschuld wurde gemeldet.
+- Hammer, manuelle Hilfe und Builder arbeiteten gemeinsam an Baustelle #27; genau ein `BUILDING_COMPLETED | BAUHUETTE #25`.
+- Weitere erfolgreiche Abschlüsse: WOHNHAUS #21 aus Baustelle #24, FARM #23 aus #25, BAUHUETTE #24 aus #26. NPC- und Materialabläufe blieben aktiv; kein neuer BlockLords-Exception-Pfad wurde gemeldet.
+- Abschlusskontrolle: BlockLords 0.3.4-alpha.1 aktiv, beide Dörfer ACTIVE; Silberbrück erreichte im Spielverlauf Level 6, Nebelbrück Level 2; TPS 20,0/20,0/20,0.
+
+Nicht bestanden beziehungsweise neu präzisiert
+- Das Rezept `3 Bruchstein + 2 Stöcke` entspricht der Steinspitzhacke und verdrängte deren Ergebnis. Alexander schlägt `Holzbretter – Bruchstein – Holzbretter` sowie mittig zwei Stöcke vor. Dieses Muster wird in alpha.2 übernommen.
+- Der Hammer folgte dem zuletzt geöffneten/ausgewählten Baustellenmenü und erlaubte Bauen ohne direkten Zielbezug. Alexander wünscht Direktklick auf die Baustelle zur eindeutigen Auswahl und Sneak+Rechtsklick für Pause/Fortsetzen.
+- Baustellen #28/#29 konnten überlappen. Beide wurden von Alexander anschließend regulär abgebrochen; kein aktiver Restauftrag wird aus ihnen abgeleitet. alpha.2 muss vorhandene Planpositionen bereits bei Vorschau und erneut bei Bestätigung sperren.
+- Estrids gleichzeitige sichtbare Farmer-Berufung ist als späterer Optik-/Berufsrollenpunkt notiert und nicht Teil des Hotfixes.
+
+Konsequenz
+- alpha.2 enthält nur Rezeptkorrektur, Direktfokus/Sneak-Steuerung und Überlappungssperre. Keine neue Migration oder Änderung an Queue/Kostenformel. Die bereits bestätigten Werker-/Tür- und Builder-Abläufe werden als Kurzregression erneut geprüft, nicht neu erfunden.

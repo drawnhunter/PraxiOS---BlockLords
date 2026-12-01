@@ -35,7 +35,15 @@ public final class ConstructionListener implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         if (!construction.isHammer(event.getItem())) return;
         event.setCancelled(true);
-        construction.useHammer(event.getPlayer(), event.getItem());
+        construction.useHammer(event.getPlayer(), event.getItem(), event.getClickedBlock());
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onInteractEntity(org.bukkit.event.player.PlayerInteractEntityEvent event) {
+        org.bukkit.inventory.ItemStack item = event.getPlayer().getInventory().getItem(event.getHand());
+        if (!construction.isHammer(item)) return;
+        event.setCancelled(true);
+        construction.useHammer(event.getPlayer(), item, event.getRightClicked());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

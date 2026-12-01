@@ -29,10 +29,10 @@ public final class ConstructionHammerRecipe {
         ItemMeta meta = hammer.getItemMeta();
         meta.displayName(Component.text("Universeller Bauhammer", NamedTextColor.GOLD));
         meta.lore(List.of(
-                Component.text("Rechtsklick: nächster Block der ausgewählten Baustelle", NamedTextColor.GRAY),
-                Component.text("Baustelle über Bauen → Meine Baustellen auswählen", NamedTextColor.GRAY),
+                Component.text("Rechtsklick auf Baustelle: auswählen und nächsten Block setzen", NamedTextColor.GRAY),
+                Component.text("Sneak+Rechtsklick: pausieren oder fortsetzen", NamedTextColor.GRAY),
                 Component.text("Material kommt aus der Baustellenkiste", NamedTextColor.GRAY),
-                Component.text("Rezept: 3 Bruchstein + 2 Stöcke", NamedTextColor.GRAY)));
+                Component.text("Rezept: 2 Holzbretter + 1 Bruchstein + 2 Stöcke", NamedTextColor.GRAY)));
         meta.setEnchantmentGlintOverride(true);
         meta.getPersistentDataContainer().set(hammerKey, PersistentDataType.STRING, UNIVERSAL);
         hammer.setItemMeta(meta);
@@ -62,7 +62,8 @@ public final class ConstructionHammerRecipe {
     public void register() {
         if (Bukkit.getRecipe(recipeKey) != null) return;
         ShapedRecipe recipe = new ShapedRecipe(recipeKey, create());
-        recipe.shape("CCC", " S ", " S ");
+        recipe.shape("WCW", " S ", " S ");
+        recipe.setIngredient('W', Material.OAK_PLANKS);
         recipe.setIngredient('C', Material.COBBLESTONE);
         recipe.setIngredient('S', Material.STICK);
         if (!Bukkit.addRecipe(recipe)) throw new IllegalStateException("Bauhammer-Rezept konnte nicht registriert werden.");

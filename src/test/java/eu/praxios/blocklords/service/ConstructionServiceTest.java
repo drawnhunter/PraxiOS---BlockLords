@@ -223,6 +223,27 @@ class ConstructionServiceTest {
         assertEquals(2, player.batches.size());
     }
 
+    @Test
+    void existingSiteReservesItsWholePlanAgainstOverlappingPreview() throws Exception {
+        BuildSite first = createSite(new BuildLocation(world.getUID(), 6, 65, 0, 0));
+
+        assertFalse(construction.previewAt(player, village, BlueprintType.RATHAUS,
+                new BuildLocation(world.getUID(), 6, 65, 0, 0)));
+        assertFalse(construction.hasPreview(player));
+        assertEquals(1, repository.findSites(village.id()).size());
+
+        assertFalse(construction.previewAt(player, village, BlueprintType.RATHAUS,
+                new BuildLocation(world.getUID(), 7, 65, 0, 0)));
+        assertFalse(construction.hasPreview(player));
+        assertEquals(1, repository.findSites(village.id()).size());
+
+        assertTrue(construction.previewAt(player, village, BlueprintType.RATHAUS,
+                new BuildLocation(world.getUID(), 20, 65, 0, 0)));
+        assertTrue(construction.confirmPreview(player));
+        await(() -> construction.sites(village.id()).size() == 2);
+        assertTrue(repository.findSites(village.id()).stream().anyMatch(site -> site.id() == first.id()));
+    }
+
     private BuildSite createSite(BuildLocation origin) throws Exception {
         assertTrue(construction.previewAt(player, village, BlueprintType.RATHAUS, origin));
         assertTrue(construction.confirmPreview(player));

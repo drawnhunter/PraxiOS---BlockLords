@@ -392,7 +392,7 @@ public final class UiService {
         }
         actions.add(UiAction.of(Material.CRAFTING_TABLE, "Meine Baustellen", () -> openSites(player, village)));
         actions.add(UiAction.glowing(Material.STICK, "Bauhammer-Rezept", () -> openHammerRecipe(player, village),
-                "3 Bruchstein + 2 Stöcke", "Universell für die ausgewählte Baustelle."));
+                "2 Holzbretter + 1 Bruchstein + 2 Stöcke", "Direktklick auf die Baustelle wählt und baut."));
         actions.add(UiAction.of(Material.BARRIER, "Verlassen", player::closeInventory));
         openActions(player, "Bauen · " + village.name() + " · " + (safePage + 1) + "/"
                 + Math.max(1, (types.size() + pageSize - 1) / pageSize),
@@ -422,27 +422,28 @@ public final class UiService {
         if (construction.hammerRecipe() != null) construction.hammerRecipe().discover(player);
         if (bedrockAvailable(player)) {
             java.util.List<UiAction> compact = new java.util.ArrayList<>();
-            compact.add(UiAction.of(Material.COBBLESTONE, "Obere Reihe: 3× Bruchstein", () -> { }));
+            compact.add(UiAction.of(Material.OAK_PLANKS, "Oben: Holzbretter – Bruchstein – Holzbretter", () -> { }));
             compact.add(UiAction.of(Material.STICK, "Mitte und unten mittig: je 1 Stock", () -> { }));
             compact.add(UiAction.glowing(Material.STICK, "Universeller Bauhammer", () -> { },
-                    "Vorher eine aktive Baustelle auswählen.", "Rechtsklick baut aus deren Kiste."));
+                    "Rechtsklick auf eine Baustelle: auswählen und bauen.", "Sneak+Rechtsklick: pausieren/fortsetzen."));
             compact.add(UiAction.of(Material.ARROW, "Zurück", back));
-            openActions(player, "Bauhammer · Rezept", "3 Bruchstein + 2 Stöcke. Das Rezept wurde freigeschaltet.", compact);
+            openActions(player, "Bauhammer · Rezept",
+                    "2 Holzbretter + 1 Bruchstein + 2 Stöcke. Das Rezept wurde freigeschaltet.", compact);
             return;
         }
         UiAction empty = UiAction.of(Material.LIGHT_GRAY_STAINED_GLASS_PANE, " ", () -> { });
         java.util.List<UiAction> grid = new java.util.ArrayList<>(java.util.Collections.nCopies(45, empty));
-        for (int slot : new int[]{10, 11, 12}) {
-            grid.set(slot, UiAction.of(Material.COBBLESTONE, "Bruchstein", () -> { }, "Obere Reihe"));
-        }
+        grid.set(10, UiAction.of(Material.OAK_PLANKS, "Holzbretter", () -> { }, "Obere Reihe · Links"));
+        grid.set(11, UiAction.of(Material.COBBLESTONE, "Bruchstein", () -> { }, "Obere Reihe · Mitte"));
+        grid.set(12, UiAction.of(Material.OAK_PLANKS, "Holzbretter", () -> { }, "Obere Reihe · Rechts"));
         grid.set(20, UiAction.of(Material.STICK, "Stock", () -> { }, "Mittlere Reihe · Mitte"));
         grid.set(29, UiAction.of(Material.STICK, "Stock", () -> { }, "Untere Reihe · Mitte"));
         grid.set(24, UiAction.glowing(Material.STICK, "Universeller Bauhammer", () -> { },
-                "Vorher unter Meine Baustellen eine aktive Baustelle auswählen.",
-                "Rechtsklick setzt den nächsten Block aus deren Kiste.",
-                "Derselbe Hammer funktioniert an jeder Baustelle."));
+                "Rechtsklick auf eine Baustelle: auswählen und nächsten Block setzen.",
+                "Sneak+Rechtsklick: Bauprozess pausieren oder fortsetzen.",
+                "Builder respektieren weiterhin den Bauhütten-Auto-Schalter."));
         grid.set(40, UiAction.of(Material.ARROW, "Zurück", back));
-        openActions(player, "Bauhammer · Rezept", "3 Bruchstein + 2 Stöcke", grid);
+        openActions(player, "Bauhammer · Rezept", "2 Holzbretter + 1 Bruchstein + 2 Stöcke", grid);
     }
 
     public void openPlacementControls(Player player) {
@@ -474,7 +475,7 @@ public final class UiService {
                 actions.add(UiAction.of(Material.PAPER, "Pause", () -> construction.pause(player, village)));
             }
             actions.add(UiAction.glowing(Material.STICK, "Bauhammer-Rezept", () -> openHammerRecipe(player, village, site),
-                    "3 Bruchstein + 2 Stöcke", "Universell für die ausgewählte Baustelle."));
+                    "2 Holzbretter + 1 Bruchstein + 2 Stöcke", "Direktklick auf die Baustelle wählt und baut."));
             if (builders != null) {
                 if (assignedBuilder == null) {
                     actions.add(UiAction.of(Material.VILLAGER_SPAWN_EGG, "Builder zuweisen",

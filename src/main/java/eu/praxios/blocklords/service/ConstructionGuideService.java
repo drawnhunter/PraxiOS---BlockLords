@@ -79,6 +79,17 @@ public final class ConstructionGuideService {
         return guides.getOrDefault(siteId, Map.of()).size();
     }
 
+    public Long siteId(org.bukkit.entity.Entity entity) {
+        if (entity == null) return null;
+        String value = entity.getPersistentDataContainer().get(siteKey, PersistentDataType.STRING);
+        if (value == null) return null;
+        try {
+            return Long.parseLong(value);
+        } catch (NumberFormatException exception) {
+            return null;
+        }
+    }
+
     private boolean sameChunk(BlockLink link, Chunk chunk) {
         return link.world().equals(chunk.getWorld().getUID())
                 && (link.x() >> 4) == chunk.getX() && (link.z() >> 4) == chunk.getZ();

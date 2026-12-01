@@ -13,8 +13,6 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.plugin.PluginMock;
 
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class ConstructionHammerRecipeTest {
@@ -42,7 +40,8 @@ class ConstructionHammerRecipeTest {
 
         ShapedRecipe registered = (ShapedRecipe) Bukkit.getRecipe(recipe.recipeKey());
         assertNotNull(registered);
-        assertArrayEquals(new String[]{"CCC", " S ", " S "}, registered.getShape());
+        assertArrayEquals(new String[]{"WCW", " S ", " S "}, registered.getShape());
+        assertTrue(registered.getChoiceMap().get('W').test(new ItemStack(Material.OAK_PLANKS)));
         assertTrue(registered.getChoiceMap().get('C').test(new ItemStack(Material.COBBLESTONE)));
         assertTrue(registered.getChoiceMap().get('S').test(new ItemStack(Material.STICK)));
         ItemStack result = registered.getResult();
@@ -51,7 +50,6 @@ class ConstructionHammerRecipeTest {
         assertTrue(recipe.isHammer(result));
         assertTrue(recipe.isUniversal(result));
         assertEquals("*", recipe.binding(result));
-        assertEquals(List.of("CCC", " S ", " S "), List.of(registered.getShape()));
     }
 
     @Test

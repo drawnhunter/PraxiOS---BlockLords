@@ -33,6 +33,14 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
+### Neuerungen in 0.3.4-alpha.2 (Hotfix in Prüfung)
+
+- **Rezeptkonflikt behoben:** Neues Muster `Holzbretter – Bruchstein – Holzbretter` oben und mittig darunter zwei Stöcke. Die Steinspitzhacke bleibt erhalten; Recipe-Book-Key und vorhandene universelle Hämmer bleiben gültig.
+- **Direktfokus:** Ein Klick auf einen Block der aktiven Baustelle wählt diese und setzt denselben nächsten Block. Ein Klick auf ein vorhandenes Hologramm wird über dessen `construction_guide`-PDC ebenfalls eindeutig aufgelöst. Fremde Blöcke/Entities verändern nichts. Sneak+Rechtsklick pausiert oder setzt fort und respektiert den Bauhütten-Auto-Schalter.
+- **Keine Baustellenüberlappung:** Vorschau, Verschieben, Rotieren und Bestätigung prüfen alle rotierten Planpositionen vorhandener Baustellen. Auch offene Hologrammpositionen reservieren ihre Fläche; die Ablehnung nennt ID und Koordinate.
+- **Unverändert:** Queue, Kiste, Materialformel, Schutz, NPC-/FAWE-Bau, V13 und die bereits bestätigte Werker-/Tür-Normalisierung. Keine neue Migration, Abhängigkeit oder Schematic-Datei.
+- **Prüfstand:** 31 gezielte Hotfix-Tests und finaler Clean Build mit **200 Tests ohne Failure/Error/Skip** bestanden. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen das neue Rezept, Crafting-/Brennstoffschutz, Werker-/Tür-Blockdaten und die komplette Bauhütte mit 99 Blöcken/125 Positionen. JAR-SHA256 `e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22`, Build/Dist hashgleich. CI, Release, Produktivnachweis und Live-Abnahme werden separat ergänzt. Details in `verifier/v25/acceptance.md`; #252 bleibt offen.
+
 ### Neuerungen in 0.3.4-alpha.1 (produktiv, Live-Abnahme in #252)
 
 - **Universeller Bauhammer:** Billiger, glänzender Stock mit PDC statt Lohenrute; Rezept aus 3 Bruchstein und 2 Stöcken. Derselbe Hammer folgt der aktuell im Baustellenmenü ausgewählten aktiven Baustelle. Alte baustellenbezogene Hämmer bleiben kompatibel.

@@ -540,6 +540,7 @@ public final class ConstructionService {
     private Map<Block, BlockData> validateAndCapture(Player player, Village village, BlueprintType type,
                                                      BuildLocation location, PreviewSession ownPreview) {
         Map<Block, BlockData> original = new LinkedHashMap<>();
+        Map<BlockLink, BuildSite> existingBlocks = existingSiteBlocks();
         for (eu.praxios.blocklords.model.OffsetBlock offset : blueprints.blocks(type)) {
             int[] rotated = rotate(offset.x(), offset.z(), location.rotation());
             Block block = Objects.requireNonNull(player.getWorld()).getBlockAt(location.x() + rotated[0],
@@ -553,6 +554,13 @@ public final class ConstructionService {
                 Msg.error(player, "Der Bauplan würde eine persönliche Parzelle eines anderen Spielers schneiden.");
                 return null;
             }
+            BlockLink target = new BlockLink(location.world(), block.getX(), block.getY(), block.getZ());
+            BuildSite overlap = existingBlocks.get(target);
+            if (overlap != null) {
+                Msg.error(player, "Überlappung mit Baustelle #" + overlap.id() + " bei " + block.getX() + "/"
+                        + block.getY() + "/" + block.getZ() + ". Bitte Abstand halten oder die andere Baustelle abbrechen.");
+                return null;
+            }
             if (!block.getType().isAir() && !isReplaceableGrass(block.getType())
                     && !isOwnPreviewGhost(block, offset, location, ownPreview)) {
                 Msg.error(player, "Kollision bei " + block.getX() + "/" + block.getY() + "/" + block.getZ()
@@ -562,6 +570,19 @@ public final class ConstructionService {
             original.put(block, block.getBlockData());
         }
         return original;
+    }
+
+    private Map<BlockLink, BuildSite> existingSiteBlocks() {
+        Map<BlockLink, BuildSite> occupied = new HashMap<>();
+        for (BuildSite site : sites.values().stream().flatMap(List::stream).toList()) {
+            for (var offset : blueprints.blocks(site.type())) {
+                int[] rotated = rotate(offset.x(), offset.z(), site.location().rotation());
+                BlockLink link = new BlockLink(site.location().world(), site.location().x() + rotated[0],
+                        site.location().y() + offset.y(), site.location().z() + rotated[1]);
+                occupied.putIfAbsent(link, site);
+            }
+        }
+        return occupied;
     }
 
     private boolean isReplaceableGrass(Material material) {

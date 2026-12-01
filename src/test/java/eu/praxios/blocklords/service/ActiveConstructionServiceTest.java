@@ -269,13 +269,13 @@ class ActiveConstructionServiceTest {
         BuildSite site = createPausedSite();
         ItemStack hammer = active.hammerRecipe().create();
 
-        active.useHammer(player, hammer);
+        active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
         assertEquals(1, active.progress(site.id()).built());
-        active.useHammer(player, hammer);
+        active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
         assertEquals(1, active.progress(site.id()).built());
         for (int index = 0; index < 3; index++) {
             world.setGameTime(world.getGameTime() + 10);
-            active.useHammer(player, hammer);
+            active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
         }
         assertEquals(4, active.progress(site.id()).built());
         assertEquals(4, active.progress(site.id()).autoBuilt());
@@ -294,26 +294,72 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
-    void universalHammerFollowsSelectedSite() throws Exception {
+    void universalHammerUsesClickedSiteInsteadOfMenuSelection() throws Exception {
         BuildSite first = createPausedSite();
         BuildSite second = createPausedSite(BlueprintType.RATHAUS,
                 new BuildLocation(world.getUID(), 20, 65, 0, 0));
         ItemStack hammer = active.hammerRecipe().create();
+        construction.selectSite(player, first);
 
-        active.useHammer(player, hammer);
+        active.useHammer(player, hammer, world.getBlockAt(20, 65, 0));
         assertEquals(0, active.progress(first.id()).built());
         assertEquals(1, active.progress(second.id()).built());
+        assertEquals(second.id(), construction.selectedSiteId(player).orElseThrow());
 
-        construction.selectSite(player, first);
         world.setGameTime(world.getGameTime() + 10);
-        active.useHammer(player, hammer);
+        active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
 
         assertEquals(1, active.progress(first.id()).built());
         assertEquals(1, active.progress(second.id()).built());
+        assertEquals(first.id(), construction.selectedSiteId(player).orElseThrow());
         assertEquals(Material.COBBLESTONE, world.getBlockAt(6, 65, 0).getType());
         assertEquals(Material.COBBLESTONE, world.getBlockAt(20, 65, 0).getType());
         assertEquals(32, count(first, ResourceType.HOLZ));
         assertEquals(32, count(second, ResourceType.HOLZ));
+    }
+
+    @Test
+    void universalHammerRejectsUnrelatedClickedBlock() throws Exception {
+        BuildSite site = createPausedSite();
+        ItemStack hammer = active.hammerRecipe().create();
+
+        active.useHammer(player, hammer, world.getBlockAt(50, 65, 0));
+
+        assertEquals(0, active.progress(site.id()).built());
+        assertEquals(Material.AIR, world.getBlockAt(6, 65, 0).getType());
+    }
+
+    @Test
+    void universalHammerSneakTogglesSelectedConstruction() throws Exception {
+        BuildSite site = createPausedSite();
+        ItemStack hammer = active.hammerRecipe().create();
+        batches.defer = true;
+        player.setSneaking(true);
+
+        active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
+
+        assertTrue(active.isInFlight(site.id()));
+        assertFalse(active.isPaused(site.id()));
+        assertEquals(0, active.progress(site.id()).built());
+
+        active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
+
+        assertTrue(active.isPaused(site.id()));
+        assertTrue(active.isInFlight(site.id()));
+        assertEquals(0, active.progress(site.id()).built());
+    }
+
+    @Test
+    void universalHammerAcceptsItsGuideEntity() throws Exception {
+        BuildSite site = createPausedSite();
+        ItemStack hammer = active.hammerRecipe().create();
+        org.bukkit.entity.BlockDisplay guide = world.getEntitiesByClass(org.bukkit.entity.BlockDisplay.class)
+                .stream().findFirst().orElseThrow();
+
+        active.useHammer(player, hammer, guide);
+
+        assertEquals(1, active.progress(site.id()).built());
+        assertEquals(site.id(), construction.selectedSiteId(player).orElseThrow());
     }
 
     @Test
@@ -401,8 +447,9 @@ class ActiveConstructionServiceTest {
 
         var holder = (eu.praxios.blocklords.ui.ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
         assertEquals(45, holder.actions().size());
-        assertEquals(Material.COBBLESTONE, holder.actions().get(10).icon());
-        assertEquals(Material.COBBLESTONE, holder.actions().get(12).icon());
+        assertEquals(Material.OAK_PLANKS, holder.actions().get(10).icon());
+        assertEquals(Material.COBBLESTONE, holder.actions().get(11).icon());
+        assertEquals(Material.OAK_PLANKS, holder.actions().get(12).icon());
         assertEquals(Material.STICK, holder.actions().get(20).icon());
         assertEquals(Material.STICK, holder.actions().get(29).icon());
         assertEquals("Universeller Bauhammer", holder.actions().get(24).name());
@@ -418,7 +465,7 @@ class ActiveConstructionServiceTest {
     void reloadRestoresProgressWithoutDuplicatingGuides() throws Exception {
         BuildSite site = createPausedSite();
         ItemStack hammer = active.hammerRecipe().create();
-        active.useHammer(player, hammer);
+        active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
         await(() -> builtRows(site.id()) == 1);
         assertEquals(24, guides.count(site.id()));
 
@@ -436,7 +483,7 @@ class ActiveConstructionServiceTest {
     void cancelReturnsOnlyRemainingMaterialsAndKeepsBuiltBlocks() throws Exception {
         BuildSite site = createPausedSite();
         ItemStack hammer = active.hammerRecipe().create();
-        active.useHammer(player, hammer);
+        active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
 
         active.requestCancel(player, village, site);
         await(() -> construction.sites(village.id()).isEmpty());

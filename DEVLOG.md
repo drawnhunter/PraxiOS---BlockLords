@@ -923,3 +923,27 @@
 - Paper 26.3/Java 25 lädt 0.3.4-alpha.1, beide Dörfer ACTIVE, TPS 20,1/20,1/20,1. Keine neue Migration, kein `Unsupported key`, kein Legacy-Fallback und keine BlockLords-Exception. Original-Config bytegleich; Produktiv-JAR erneut hashgeprüft.
 - Post-Snapshot mit Integrität `ok`, Foreign Keys frei, V13 und unveränderten Fachdaten einschließlich Auto-Schalter. Drei reguläre Buchungen (+6 Nahrung, −2 Upkeep, +3 Stein) wurden exakt mit Bericht, Produktionssummen und Lager abgeglichen; netto +4 Nahrung/+3 Stein. Keine Fach- oder Testaktion auf Produktivdaten durch den Agenten.
 - Produktivnachweis in `verifier/runs/2026-12-01-v24-production.log`. Die sichtbare Java-Abnahme erfolgt in **#252** und steht noch aus; #251/#246 bleiben geschlossen.
+
+
+## 2026-12-01 — 0.3.4-alpha.2, Rezept-, Fokus- und Überlappungs-Hotfix (in Prüfung)
+
+### Live-Befund aus alpha.1
+
+- Alexander bestätigte Werker, beide manuellen Türhälften, Alt-Hammer-Meldung und gemischte Builder-Abschlüsse. Gleichzeitig verdrängte das ursprüngliche Rezept die Steinspitzhacke, der Hammer folgte nur der letzten Menüauswahl statt eines eindeutigen Direktfokus und Baustellen #28/#29 konnten überlappen; beide wurden regulär abgebrochen.
+- Die erste Runde wird daher nicht als Schlussabnahme gewertet. Details in `verifier/runs/2026-12-01-v24-live-round.log`. **#252 bleibt offen.**
+
+### Implementiert
+
+- Neues Rezept `WCW /  S  /  S ` mit zwei Holzbrettern, einem Bruchstein und zwei Stöcken; Recipe-Book-Key und bestehende universelle Items bleiben erhalten.
+- Direktklick auf eine Position einer aktiven Baustelle wählt diese und setzt im selben Aufruf den nächsten Block. Fremde/fehlende Klickziele verändern nichts. Ein Hologramm-`BlockDisplay` wird über sein gültiges `construction_guide`-PDC erkannt und auf dieselbe Baustelle aufgelöst.
+- Sneak+Rechtsklick verwendet vorhandene Pause-/Autobau-Pfade einschließlich FAWE-Batchgrenzen und Bauhütten-Auto-Schalter. Alte numerisch gebundene Lohenruten bleiben unverändert.
+- Eine cachebasierte Karte aller vorhandenen rotierten Baustellenpositionen sperrt Überlappungen bei Vorschau, Verschieben, Rotation und Bestätigung mit ID/Koordinate. `putIfAbsent` toleriert historische Altüberlappungen; nicht überlappende Baustellen bleiben zulässig und die Bestätigung validiert erneut.
+- Keine neue Migration, Abhängigkeit oder Änderung an Queue, Kosten, NPC-/FAWE-Bau oder bestehenden Schematics.
+
+### Verifikation bisher
+
+- **31 gezielte Tests** bestehen für Rezept, Direktfokus statt Menüauswahl, fremde Klickziele, Sneak-Pause/Fortsetzen, Hologramm-PDC, Alt-Hammer und Überlappungssperre mit zulässiger nicht überlappender Baustelle.
+- Verworfene neue Testaufbauten waren eine checked Repository-Exception in einer Lambda sowie eine doppelt vorhandene alte Shape-Assertion. Kein Produktionsfehler in diesen Versuchen.
+- Erster Clean Build vor der Hologramm-Erweiterung mit **199 Tests** in 7m 9s bestanden. Finaler Build mit **200 Tests ohne Failure/Error/Skip** in 6m 36s bestanden. JAR-SHA256 `e9579fb985fe08c87db87e9d3f1b0485ae09bffcfbe5b2cfbbffb6ea26302a22`; Build/Dist hashgleich. Details in `verifier/runs/2026-12-01-v25-build.log`.
+- Paper 1.21.11/Java 21 bestanden: `PASTE-642fd6ba` mit 99 Blöcken in 4030 ms, 125 Positionen, TPS 19,2/19,2/19,2 und sauberer Shutdown. Paper 26.3/Java 25: `PASTE-8988a8e2` mit 99 Blöcken in 2688 ms, 125 Positionen, TPS 19,6/19,6/19,6 und sauberer Shutdown. Beide bestehen das neue Rezept, Event-/Brennstoffschutz und Werker-/Tür-Blockdaten; V13 bleibt integral und Foreign-Key-frei. Nachweise in `verifier/runs/2026-12-01-v25-paper121-server.log` und `2026-12-01-v25-paper263-server.log`.
+- CI, Prerelease, Produktivdeployment und sichtbare Abnahme werden separat ergänzt. Kriterien in `verifier/v25/acceptance.md`; #252 bleibt offen.

@@ -188,3 +188,12 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Paper-Nachweise: `verifier/runs/2026-12-01-v24-paper121-server.log` und `2026-12-01-v24-paper263-server.log`. Beide bestehen Rezept-Registry/Choice-Positionen, PDC/Glanz/Serialisierung, Crafting-/Brennstoffschutz, Werker-/Tür-Normalisierung und komplette Bauhütte mit 99 Blöcken/125 Positionen. `PASTE-b103b32d` 1743 ms beziehungsweise `PASTE-2fb55fbf` 795 ms, jeweils TPS 20,0/20,0/20,0 und sauberer Shutdown. Kein Anspruch einer Client-Crafting- oder Sichtabnahme durch den externen Verifier.
 - CI/Release/Produktiv: CI `46713097588` und Prerelease auf Commit `5f19cae…bac0` erfolgreich; Build-/Dist-/Download-/Produktiv-Hash `3dc8d01e…49cc`. Paper 26.3/Java 25, beide Dörfer ACTIVE, TPS 20,1/20,1/20,1, V13 ohne neue Migration. Pre-/Post-Snapshot integer/Foreign-Key-frei, Fachdaten und Auto-Schalter #18 erhalten, Config bytegleich; +6 Nahrung/−2 Upkeep/+3 Stein exakt abgeglichen. Details in `verifier/runs/2026-12-01-v24-production.log`.
 - Live-Abnahme in **#252** steht noch aus und wird nicht aus dem externen Verifier abgeleitet; #251/#246 bleiben geschlossen.
+- Erste Live-Runde: `verifier/runs/2026-12-01-v24-live-round.log`. Werker/Türen/Alt-Hammer/Builder-Abschlüsse bestanden, aber Rezeptkonflikt mit Steinspitzhacke, unzureichender Direktfokus und Überlappung #28/#29 führten zu alpha.2. Keine Schlussabnahme von alpha.1.
+
+## v25 — 2026-12-01
+
+- Datei: `verifier/v25/acceptance.md`
+- Zweck: Hotfix für Steinspitzhacken-Rezeptkonflikt, Hammer-Direktfokus einschließlich Hologramm-PDC, Sneak-Pause/Fortsetzen und Baustellenüberlappungssperre. Keine neue Migration oder Abhängigkeit.
+- Prüfungen: 31 gezielte Tests; finaler Clean Build mit **200 Tests ohne Failure/Error/Skip** in 6m 36s, JAR-SHA256 `e9579fb9…02a22`, Build/Dist hashgleich, V13 und fehlende V14.
+- Paper: `verifier/runs/2026-12-01-v25-paper121-server.log` und `2026-12-01-v25-paper263-server.log`. `PASTE-642fd6ba` 4030 ms/TPS 19,2 beziehungsweise `PASTE-8988a8e2` 2688 ms/TPS 19,6; beide 99 Blöcke/125 Positionen, Rezept-/Event-/Blockdatenprüfung und sauberer Shutdown. Keine Client- oder Sichtabnahme durch den Verifier.
+- CI, Release und Produktivnachweis werden ergänzt; Live-Abnahme in **#252** steht noch aus.

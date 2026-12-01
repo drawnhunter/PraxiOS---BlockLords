@@ -325,33 +325,60 @@ public final class ActiveConstructionService {
     }
 
     public void useHammer(Player player, ItemStack item) {
+        useHammer(player, item, (Block) null);
+    }
+
+    public void useHammer(Player player, ItemStack item, org.bukkit.entity.Entity clickedEntity) {
+        if (!isHammer(item)) return;
+        Long siteId = guides.siteId(clickedEntity);
+        if (siteId == null) {
+            Msg.error(player, "Dieses Objekt gehört zu keiner BlockLords-Baustelle.");
+            return;
+        }
+        useHammer(player, item, clickedEntity.getLocation().getBlock());
+    }
+
+    public void useHammer(Player player, ItemStack item, Block clickedBlock) {
         String binding = hammerRecipe.binding(item);
         if (binding == null) return;
-        Long siteId;
+        SiteState state;
         if (hammerRecipe.isUniversal(item)) {
-            siteId = construction.selectedSiteId(player).orElse(null);
-            if (siteId == null) {
-                Msg.error(player, "Wähle zuerst über /bl build → Meine Baustellen eine aktive Baustelle aus.");
+            if (clickedBlock == null) {
+                Msg.error(player, "Klicke mit dem universellen Hammer einen Block der gewünschten Baustelle an.");
                 return;
             }
+            BlockLink clicked = new BlockLink(clickedBlock.getWorld().getUID(), clickedBlock.getX(),
+                    clickedBlock.getY(), clickedBlock.getZ());
+            state = findState(clicked);
+            if (state == null) {
+                Msg.error(player, "Dieser Block gehört zu keiner aktiven Baustelle. Klicke direkt auf deren Bauplan oder Gebäude.");
+                return;
+            }
+            construction.selectSite(player, state.site);
         } else {
+            long siteId;
             try {
                 siteId = Long.parseLong(binding);
             } catch (NumberFormatException exception) {
                 Msg.error(player, "Dieser alte Bauhammer ist ungültig. Stelle einen universellen Hammer her.");
                 return;
             }
+            state = states.get(siteId);
         }
-        SiteState state = states.get(siteId);
         if (state == null || state.completing) {
             Msg.error(player, hammerRecipe.isUniversal(item)
-                    ? "Die ausgewählte Baustelle ist nicht mehr aktiv. Wähle unter /bl build → Meine Baustellen eine andere aus."
-                    : "Dieser Hammer gehört zur nicht mehr aktiven Baustelle #" + siteId
+                    ? "Diese Baustelle ist nicht mehr aktiv. Klicke eine andere aktive Baustelle direkt an."
+                    : "Dieser Hammer gehört zur nicht mehr aktiven Baustelle #" + binding
                             + ". Stelle einen universellen Hammer her; das Rezept steht unter /bl build.");
             return;
         }
         Village village = villages.byId(state.site.villageId()).orElse(null);
         if (village == null) return;
+        if (hammerRecipe.isUniversal(item) && player.isSneaking()) {
+            if (isPaused(state.site.id())) construction.startAutomatic(player, village);
+            else construction.pause(player, village);
+            return;
+        }
         long now = player.getWorld().getGameTime();
         if (now < nextHammerUse.getOrDefault(player.getUniqueId(), 0L)) return;
         ConstructionBlock target = nextPending(state);
