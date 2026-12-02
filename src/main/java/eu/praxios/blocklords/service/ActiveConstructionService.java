@@ -493,6 +493,7 @@ public final class ActiveConstructionService {
                     + " · nicht: " + event.getBlock().getBlockData().getAsString());
             return true;
         }
+        for (ConstructionBlock current : placed) normalizeConnectedNeighbors(state, current);
         for (ConstructionBlock current : placed) {
             replace(state, current.withState(ConstructionBlock.State.BUILT, ConstructionBlock.Source.MANUAL,
                     event.getPlayer().getUniqueId()));
@@ -526,10 +527,35 @@ public final class ActiveConstructionService {
         BlockData actual = block.getBlockData();
         if (actual.equals(target)) return true;
         if (actual.getMaterial() != target.getMaterial()) return false;
-        if (target.getMaterial() != Material.CRAFTER
-                && !(target instanceof org.bukkit.block.data.type.Door)) return false;
+        boolean supported = target.getMaterial() == Material.CRAFTER
+                || target instanceof org.bukkit.block.data.type.Door
+                || target instanceof org.bukkit.block.data.type.Bed
+                || target instanceof org.bukkit.block.data.Orientable
+                || target instanceof org.bukkit.block.data.MultipleFacing
+                || target instanceof org.bukkit.block.data.type.Wall
+                || target instanceof org.bukkit.block.data.type.Stairs;
+        if (!supported) return false;
         block.setBlockData(target.clone(), false);
         return block.getBlockData().equals(target);
+    }
+
+    private void normalizeConnectedNeighbors(SiteState state, ConstructionBlock placed) {
+        for (org.bukkit.block.BlockFace face : List.of(org.bukkit.block.BlockFace.NORTH, org.bukkit.block.BlockFace.EAST,
+                org.bukkit.block.BlockFace.SOUTH, org.bukkit.block.BlockFace.WEST,
+                org.bukkit.block.BlockFace.UP, org.bukkit.block.BlockFace.DOWN)) {
+            BlockLink link = new BlockLink(placed.link().world(), placed.link().x() + face.getModX(),
+                    placed.link().y() + face.getModY(), placed.link().z() + face.getModZ());
+            ConstructionBlock neighbor = findBlock(state, link);
+            if (neighbor == null || neighbor.state() != ConstructionBlock.State.BUILT) continue;
+            boolean connected = neighbor.data() instanceof org.bukkit.block.data.MultipleFacing
+                    || neighbor.data() instanceof org.bukkit.block.data.type.Wall
+                    || neighbor.data() instanceof org.bukkit.block.data.type.Stairs;
+            if (!connected) continue;
+            Block block = block(neighbor);
+            if (block.getType() == neighbor.data().getMaterial() && !block.getBlockData().equals(neighbor.data())) {
+                block.setBlockData(neighbor.data().clone(), false);
+            }
+        }
     }
 
     public void handleBreak(BlockBreakEvent event) {
@@ -745,9 +771,9 @@ public final class ActiveConstructionService {
 
     private List<ConstructionBlock> createQueue(BuildSite site) {
         List<ConstructionBlock> blocks = new ArrayList<>();
-        var chest = blueprints.builderChest(site.type());
+        var chest = blueprints.builderChest(site.type(), site.blueprintVersion());
         int ordinal = 0;
-        for (var offset : blueprints.blocks(site.type())) {
+        for (var offset : blueprints.blocks(site.type(), site.blueprintVersion())) {
             if (offset.x() == chest.x() && offset.y() == chest.y() && offset.z() == chest.z()) continue;
             int[] rotated = ChunkGeometry.rotate(offset.x(), offset.z(), site.location().rotation());
             BlockLink link = new BlockLink(site.location().world(), site.location().x() + rotated[0],

@@ -1,7 +1,10 @@
-author: PraxiOS
-source-url: internal://blocklords/wohnhaus
+author: Alexander / PraxiOS
+source-url: internal://fawe/Wohnhaus-1-v1.schem
 license: Projektintern
-original-sha256: 6e72dd9677ac8f2a32b46e1d66097ea8da6973adb9c51c3c687475defdbda9f9
-content-sha256: 100b2c2d764707ba112ad318c570aced1b7c1a02a052cd5d8c203259b60582eb
-changes: FAWE-Export des Programmplans; leere Standard-Blockentitydaten entfernt, Blockzustände unverändert
-import-date: '2026-11-30'
+original-file: Wohnhaus-1-v1.schem
+original-sha256: 07fc7ac89c15fd86ccb832e3aed80a2af3049a1a1e873369c74e4f22f69ebe70
+content-sha256: 0dd73011b675a79f2e0b07ae9a6028ea7fa9acfe556db4e6fdaac679d82a35e9
+blueprint-version: alexander-2026-12-02-v1
+changes: Leere Entity-/Blockentitydaten entfernt; Palette, Positionen und Blockzustaende unveraendert
+import-date: '2026-12-02'
+original-offset: [-2, 0, 1]

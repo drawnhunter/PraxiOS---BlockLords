@@ -73,10 +73,16 @@ class MigrationUpgradeTest {
             assertTrue(columnExists(database, "residents", "dead"));
             assertTrue(columnExists(database, "build_sites", "chest_world"));
             assertTrue(columnExists(database, "buildings", "chest_world"));
+            assertTrue(columnExists(database, "buildings", "blueprint_version"));
+            assertTrue(columnExists(database, "build_sites", "blueprint_version"));
             assertFalse(new ResidentRepository(database).find(village.id()).getFirst().dead());
             ConstructionRepository construction = new ConstructionRepository(database);
             assertNull(construction.findSites(village.id()).getFirst().chest());
             assertNull(construction.findBuildings(village.id()).getFirst().chest());
+            assertEquals(eu.praxios.blocklords.model.BlueprintMetadata.LEGACY_VERSION,
+                    construction.findSites(village.id()).getFirst().blueprintVersion());
+            assertEquals(eu.praxios.blocklords.model.BlueprintMetadata.LEGACY_VERSION,
+                    construction.findBuildings(village.id()).getFirst().blueprintVersion());
         }
     }
 
@@ -230,7 +236,7 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(13, schemaVersion);
+            assertEquals(14, schemaVersion);
         }
     }
 
@@ -262,7 +268,7 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(13, schemaVersion);
+            assertEquals(14, schemaVersion);
         }
     }
 
@@ -313,7 +319,7 @@ class MigrationUpgradeTest {
                     return result.getInt(1);
                 }
             });
-            assertEquals(13, schemaVersion);
+            assertEquals(14, schemaVersion);
         }
     }
 

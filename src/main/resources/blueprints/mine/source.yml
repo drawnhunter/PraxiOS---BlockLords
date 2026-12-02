@@ -1,0 +1,10 @@
+author: Alexander / PraxiOS
+source-url: internal://fawe/Minerhaus-1-v1.schem
+license: Projektintern
+original-file: Minerhaus-1-v1.schem
+original-sha256: 222ffd3a7b549cd35d4273b2fb9875ce6aeb3d857412f42074c8a1b6499e6131
+content-sha256: e805adc2c66603962cf6c27aeeb058257eb2c7e9e978a34727f9cdbe5d7921a2
+blueprint-version: alexander-2026-12-02-v1
+changes: Leere Entity-/Blockentitydaten entfernt; Palette, Positionen und Blockzustaende unveraendert
+import-date: '2026-12-02'
+original-offset: [-3, 0, 1]

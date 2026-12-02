@@ -80,7 +80,8 @@ class VillageInfoUiTest {
         workers = new WorkerService(workerRepository, storageRepository, this.construction,
                 villages, residents, tasks, audit, () -> settings);
         workers.loadInitial(villages.all());
-        ProductionService production = new ProductionService(plugin, () -> settings, workerRepository, storageRepository,
+        ProductionService production = new ProductionService(plugin, () -> settings, workerRepository,
+                new eu.praxios.blocklords.repository.ConstructionRepository(database), storageRepository,
                 villages, storage, tasks, new ProductionReportRepository(database));
         borders = new ChunkBorderService(plugin, villages, () -> settings);
         ui = new UiService(() -> settings, villages, null, scanner, tasks, this.construction, storage, workers, null,

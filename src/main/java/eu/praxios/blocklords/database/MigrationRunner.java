@@ -28,7 +28,8 @@ public final class MigrationRunner {
             "V10__chat_preferences.sql",
             "V11__chunk_claims.sql",
             "V12__active_construction.sql",
-            "V13__builder_npc.sql");
+            "V13__builder_npc.sql",
+            "V14__versioned_blueprints.sql");
     private final Database database;
     private final Logger logger;
 

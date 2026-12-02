@@ -1,0 +1,1238 @@
+=== V30 REAL BUILDERSTEP: BAUHÜTTE, 257 BLÖCKE, EXAKTE KOSTEN ===
+Starting org.bukkit.craftbukkit.Main
+[22:01:47 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Windows 11 10.0 (amd64)
+[22:01:47 INFO]: [bootstrap] Loading Paper 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) for Minecraft 1.21.11
+[22:01:50 INFO]: [PluginInitializerManager] Initializing plugins...
+[22:01:54 INFO]: [PluginInitializerManager] Initialized 3 plugins
+[22:01:54 INFO]: [PluginInitializerManager] Bukkit plugins (3):
+ - BlockLords (0.3.8-alpha.1), BlockLordsV30Verifier (0.1.0), FastAsyncWorldEdit (2.16.3+44adc13)
+[22:02:21 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[22:02:36 INFO]: Loaded 1470 recipes
+[22:02:36 INFO]: Loaded 1584 advancements
+[22:02:37 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[22:02:40 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 3.818,0ms
+[22:02:41 INFO]: Starting minecraft server version 1.21.11
+[22:02:41 INFO]: Loading properties
+[22:02:41 INFO]: This server is running Paper version 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[22:02:42 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[22:02:42 INFO]: Server Ping Player Sample Count: 12
+[22:02:42 INFO]: Using 4 threads for Netty based IO
+[22:02:45 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[22:02:46 INFO]: Default game type: SURVIVAL
+[22:02:46 INFO]: Generating keypair
+[22:02:47 INFO]: Starting Minecraft server on 127.0.0.1:25566
+> 
+  
+[22:02:47 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[22:02:47 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[22:02:48 INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[22:02:54 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@5ce8cc29]
+> 
+  
+[22:02:54 INFO]: [BlockLords] Loading server plugin BlockLords v0.3.8-alpha.1
+> 
+  
+[22:02:54 INFO]: [BlockLordsV30Verifier] Loading server plugin BlockLordsV30Verifier v0.1.0
+> 
+  
+[22:02:54 INFO]: Server permissions file permissions.yml is empty, ignoring it
+> 
+  
+[22:02:54 INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[22:02:54 INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+> 
+  
+[22:02:55 INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+> 
+  
+[22:02:55 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[22:02:55 INFO]: WEPIF: Using the Bukkit Permissions API.
+> 
+  
+[22:02:57 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v1_21_11.PaperweightFaweAdapter as the Bukkit adapter
+> 
+  
+[33;1m[22:03:03 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[22:03:03 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[22:03:03 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[22:03:03 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[22:03:03 INFO]: Preparing level "world"
+> 
+  
+[22:03:06 INFO]: Loading 280 persistent chunks for world 'minecraft:overworld'...
+> 
+  
+[22:03:06 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:07 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:07 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:08 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:08 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:09 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:09 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:10 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:10 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:11 INFO]: Preparing spawn area: 3%
+> 
+  
+[22:03:15 INFO]: Prepared spawn area in 8727 ms
+> 
+  
+[22:03:15 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+> 
+  
+[22:03:15 INFO]: Prepared spawn area in 2 ms
+> 
+  
+[22:03:15 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+> 
+  
+[22:03:15 INFO]: Prepared spawn area in 7 ms
+> 
+  
+[22:03:15 INFO]: Done preparing level "world" (12.208s)
+> 
+  
+[22:03:15 INFO]: [BlockLords] Enabling BlockLords v0.3.8-alpha.1
+> 
+  
+[33;1m[22:03:16 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: RATHAUS · 485 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS · 244 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: BAUHUETTE · 258 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: FARM · 288 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: FARM_II · 498 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: MINE · 220 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: MINE_II · 280 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: LAGERHAUS · 295 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: BIBLIOTHEK · 455 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[33;1m[22:03:17 WARN]: Schematic was made in a newer Minecraft version (5023 > 4671). Data may be incompatible.
+[m> 
+  
+[22:03:17 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS_II · 392 Blöcke · alexander-2026-12-02-v1
+> 
+  
+[22:03:17 INFO]: [BlockLords] Legacy-Bauplan ausdrücklich erhalten: SCHMIEDE (Schematic-Export steht noch aus)
+> 
+  
+[22:03:18 INFO]: [BlockLords] BlockLords 0.3.8-alpha.1 aktiviert: Phase 2, 2 Dörfer, Java 21.0.13.1.
+> 
+  
+[22:03:18 INFO]: [BlockLordsV30Verifier] Enabling BlockLordsV30Verifier v0.1.0
+> 
+  
+[22:03:18 INFO]: [BlockLordsV30Verifier] V30_VERIFIER | READY
+> 
+  
+[22:03:20 INFO]: [spark] Starting background profiler...
+> 
+  
+[22:03:20 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[22:03:20 INFO]: Running delayed init tasks
+> 
+  
+[22:03:20 INFO]: Done (97.347s)! For help, type "help"
+> > 
+  
+[33;1m[22:03:21 WARN]: *************************************************************************************
+[m> 
+  
+[33;1m[22:03:21 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[m> 
+  
+[33;1m[22:03:21 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[m> 
+  
+[33;1m[22:03:21 WARN]: It is recommended that you update as soon as possible
+[m> 
+  
+[33;1m[22:03:21 WARN]: https://papermc.io/downloads/paper
+[m> 
+  
+[33;1m[22:03:21 WARN]: *************************************************************************************
+[m> 
+  
+[22:03:22 INFO]: [BlockLordsV30Verifier] V30_CHEST | live size=27
+> 
+  
+[22:03:22 INFO]: [BlockLordsV30Verifier] V30_BASELINE | {HOLZ=32, STEIN=16, SMARAGD=4}
+> 
+  
+[22:03:47 INFO]: Marked 13 chunks in minecraft:overworld from [4, 4] to [7, 7] to be force loaded
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-68a5cdb0] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/240/97 OAK_LOG
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-7f0abc50] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/240/98 OAK_FENCE
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-b112ca78] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/240/99 OAK_FENCE
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-8daa3f63] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/240/100 OAK_FENCE
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-c620217d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/240/101 OAK_FENCE
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-f7f85080] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/240/102 OAK_LOG
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-0b746c4a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/240/97 OAK_FENCE
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-28c3237b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/240/102 OAK_FENCE
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-7af2aab6] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-d9278a3a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/240/97 OAK_FENCE
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-8fd475ed] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/240/99 CRAFTER
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-097852ce] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/240/100 CRAFTING_TABLE
+> 
+  
+[22:03:47 INFO]: [BlockLords] [BlockLords][AUDIT-f0c2391d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/240/102 OAK_FENCE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-fd821923] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/240/96 COBBLESTONE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-7b540b4f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/240/97 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-3e842f3b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/240/98 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-6a08ddae] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/240/99 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-98ba06dc] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-ca0ea473] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/240/100 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-874bad44] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/240/101 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-7f499507] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/240/102 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-e4f73698] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/240/96 COBBLESTONE_STAIRS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-283cfea1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/240/97 COBBLESTONE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-d16c0fb6] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/240/98 COBBLESTONE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-380b2c40] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/240/99 COBBLESTONE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-aeae886e] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/240/100 COBBLESTONE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-d7bc2743] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-3ee35234] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/240/101 COBBLESTONE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-ccd4d7f2] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/240/102 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-a4bbf967] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/240/96 COBBLESTONE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-156514c6] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/240/97 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-4ff3b8ab] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/240/98 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-320e946c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/240/99 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-e52c9543] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/240/100 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-8bda5a62] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/240/101 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-e3aa5f5a] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-4b470a56] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/240/102 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-a257bff7] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/241/97 OAK_FENCE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-46eef57c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/241/102 OAK_FENCE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-9701cdad] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/241/97 WALL_TORCH
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-df6a9395] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/241/102 WALL_TORCH
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-5f1d7264] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/241/97 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-3d661992] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/241/98 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-89465ea1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/241/99 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-6f194dc3] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-eacaee26] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/241/100 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-abec927f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/241/101 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-3ffe7764] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/241/102 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-bc28b16c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/241/97 OAK_DOOR
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-c273b13b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/241/99 COBBLESTONE_STAIRS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-92bba13e] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/241/102 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-d2c667df] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/241/97 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-6e7853b5] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/241/98 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-d0fbeb0f] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-4811729f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/241/99 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-a10ffdb1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/241/100 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-cdb3eacd] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/241/101 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-37da9cef] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/241/102 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-3d520a00] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/242/97 OAK_FENCE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-f0500d80] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/242/102 OAK_FENCE
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-7a8c6f66] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/242/97 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-61ace0b3] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/242/98 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-5778423c] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-35c65e3f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/242/99 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-3fdb9b47] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/242/100 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-e8dec0c1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/242/101 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-c70001e1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/242/102 OAK_LOG
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-c7fb516a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/242/97 OAK_DOOR
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-e356702a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/242/100 COBBLESTONE_STAIRS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-22f8d88b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/242/102 OAK_PLANKS
+> 
+  
+[22:03:48 INFO]: [BlockLords] [BlockLords][AUDIT-12e74051] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/242/97 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-b009e6cf] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-93908efc] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/242/98 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-14141794] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/242/99 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-e8893083] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/242/100 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-cb293151] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/242/101 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-1cc2c9a1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/242/102 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-a0c3fdca] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/243/97 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-3d3ff8a1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/243/98 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-caf52eba] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/243/99 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-a82743c6] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-f5127a66] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/243/100 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-01027b9d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/243/101 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-6e47cf44] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/243/102 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-eb290bf9] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/243/97 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-f5342dbc] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/243/98 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-d6d5452b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/243/99 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-33fcd1d4] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/243/100 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-e814e40d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/243/101 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-71e72840] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-d95c5172] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/243/102 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-3930c1ef] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/243/97 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-eef35078] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/243/98 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-0709f175] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/243/99 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-1e2d86c1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/243/100 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-5d0d274b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/243/101 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-b0725c2a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/243/102 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-68103e02] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/243/97 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-406a908d] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-a08e04cc] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/243/98 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-ec332c1b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/243/99 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-552d4239] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/243/100 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-5ad93f7f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/243/101 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-7ad179fb] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/243/102 COBBLESTONE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-8410e2cc] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/243/97 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-078fdcb6] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/243/98 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-68c8648e] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/243/99 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-45f7e564] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-b0e3b43d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/243/100 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-6f0e83b6] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/243/101 COBBLESTONE_STAIRS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-0081beba] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/243/102 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-cbc531f7] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/243/97 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-8e4f4ea1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/243/101 COBBLESTONE_SLAB
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-08d2deef] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/243/102 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-c64b1348] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/243/97 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-c5df816d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/243/98 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-68c437e4] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-bf8d7a21] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/243/99 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-0599ea2b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/243/100 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-865f4fbc] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/243/101 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-ca38ae65] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/243/102 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-02ff296d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/244/97 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-6566bbc4] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/244/98 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-09067ca0] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/244/99 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-e47c9cef] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/244/100 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-ac4c88d4] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-930b2846] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/244/101 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-08bb6218] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/244/102 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-38c21ede] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/244/97 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-1e31c459] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/244/98 RED_BED
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-b83c952c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/244/99 RED_BED
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-de54ea12] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/244/101 CRAFTING_TABLE
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-8b15e655] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/244/102 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-998a99ea] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/244/97 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-0d4d7408] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-9cfbf11c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/244/102 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-6b543ddf] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/244/97 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-b3538eff] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/244/98 RED_BED
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-c287b643] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/244/99 RED_BED
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-a11a6f35] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/244/102 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-be6c8089] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/244/97 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-24151c66] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/244/98 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-018d3526] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/244/99 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-774c043f] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zurückgegeben={}
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-7d7e3760] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/244/100 OAK_PLANKS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-7949db6a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/244/102 OAK_LOG
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-4a2febbb] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/244/97 OAK_STAIRS
+> 
+  
+[22:03:49 INFO]: [BlockLords] [BlockLords][AUDIT-d8a1dd32] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/244/98 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-e4346528] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/244/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-f133630b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/244/97 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-e9d39a3b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/244/98 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-3587c06c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/244/99 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-9ab4815e] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-53066608] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/244/100 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-f7bbce2b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/244/101 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-5c199948] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/244/102 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-d282bcc8] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/245/97 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-2966b19b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/245/98 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-3621c94b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/245/99 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-2792cc4f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/245/100 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-bfbc1937] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/245/101 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-9ff48078] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-f8b7aa54] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/245/102 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-8e412b2f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/245/97 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-71fe7a79] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/245/101 FURNACE
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-be6ff0ad] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/245/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-18981067] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/245/97 OAK_FENCE
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-ced456b7] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/245/102 OAK_FENCE
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-d01b94c1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/245/97 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-2127749d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/245/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-29d24deb] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-24131bd4] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/245/97 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-ffaca6d1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/245/98 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-454fbc15] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/245/99 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-ba3e7655] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/245/100 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-6ac06e86] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/245/102 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-897d12e7] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/245/98 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-4d82cf17] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/245/99 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-17500694] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/245/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-042b46d1] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-019b8cd4] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/245/98 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-2768b109] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/245/99 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-7e45c8ef] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/245/100 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-19ade70e] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/245/101 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-6166e16a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/245/102 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-c8b3e936] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/246/97 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-5fb02527] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/246/98 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-55e9ecc2] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/246/99 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-e0230e5e] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-96595aee] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/246/100 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-5242b3ab] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/246/101 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-afc10644] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/246/102 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-32f09010] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/246/97 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-5b1fba4c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/246/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-d680bd57] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/246/97 OAK_FENCE
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-ad56fa08] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/246/102 OAK_FENCE
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-7a351df9] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/246/97 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-fbbed1b4] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-c441edc5] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/246/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-672c2a61] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/246/97 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-99f89099] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/246/98 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-aec297b1] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/246/99 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-58f72b4a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/246/100 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-d247f87f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/246/101 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-3586d81a] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/246/102 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-cb55a86d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/246/99 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-9fd9ca43] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-7274fe53] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/246/100 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-7c805853] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/246/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-a6f79825] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/246/99 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-b59c6be8] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/246/100 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-44a24db9] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/246/101 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-d4fb3a68] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/246/102 OAK_LOG
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-8b871071] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/247/96 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-bfd2184e] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/247/97 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-12ba6537] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-dccc8fae] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/247/98 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-61ac07b4] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/247/99 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-f79dfefd] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/247/100 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-2ea844b7] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/247/101 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-960ccdba] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/247/102 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-006cdb22] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 96/247/103 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-47bad823] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/247/97 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-b88c0a59] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/247/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-ad73ad7f] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-bdf320bd] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/247/97 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-deae8ef7] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/247/98 WALL_TORCH
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-e51b0721] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/247/101 WALL_TORCH
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-004d3fdb] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/247/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-bf6ed57c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/247/97 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-91f6e788] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/247/102 OAK_PLANKS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-fdd103f5] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/247/96 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-b4e8621d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/247/97 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-e168da9d] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-0ef87893] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/247/98 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-62e669f8] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/247/99 OAK_STAIRS
+> 
+  
+[22:03:50 INFO]: [BlockLords] [BlockLords][AUDIT-e27e4fa8] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/247/100 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-cad72022] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/247/101 OAK_PLANKS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-76524581] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/247/102 OAK_LOG
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-04468410] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/247/100 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-97c3e0d4] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/247/101 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-b8fe3eeb] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/247/102 OAK_PLANKS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-fa35fcba] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-a4818cd6] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/247/100 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-cf1d9685] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/247/101 OAK_PLANKS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-c1c22575] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/247/102 OAK_LOG
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-776e401d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/248/96 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-bdf31aac] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/248/97 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-94407f7e] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/248/98 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-4d1c44d4] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/248/99 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-7e7dee68] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/248/100 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-46a53b68] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-0cff889c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/248/101 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-8247e6be] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/248/102 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-bba1817e] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 97/248/103 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-c975dc74] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/248/97 OAK_PLANKS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-d29f5dc5] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/248/102 OAK_PLANKS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-eb324e90] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/248/96 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-bafbef0c] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/248/97 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-4f2ca999] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/248/98 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-623b2a28] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-098a2ba4] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/248/99 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-1bdba145] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/248/100 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-3e04de88] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/248/101 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-f9779a94] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/248/102 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-2916d474] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 99/248/103 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-8ff6aace] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/248/101 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-3d2ebf6d] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/248/102 OAK_LOG
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-ecaf3e1f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/248/101 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-9cfa0a71] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1} zurückgegeben={}
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-7dfb4fa9] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/248/102 OAK_PLANKS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-b156d054] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/248/101 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-511f570b] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/248/102 OAK_LOG
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-4a800cd3] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/249/96 OAK_SLAB
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-ced8b24e] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/249/97 OAK_SLAB
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-bd5b81e3] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/249/98 OAK_SLAB
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-53690c5f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/249/99 OAK_SLAB
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-d1b4c970] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/249/100 OAK_SLAB
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-31155f2f] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1} zurückgegeben={}
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-e90e4ecb] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/249/101 OAK_SLAB
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-05b149f9] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/249/102 OAK_SLAB
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-8920b698] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 98/249/103 OAK_SLAB
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-2f7ee661] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/249/102 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-f41c1b3f] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 100/249/103 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-fdb5edfb] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/249/102 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-5122fad3] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 101/249/103 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-e4960aca] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/249/102 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-26598c47] CONSTRUCTION_MATERIAL_RECONCILE | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zurückgegeben={}
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-6f318317] CONSTRUCTION_BUILDER | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | Baustelle #13 · 102/249/103 OAK_STAIRS
+> 
+  
+[22:03:51 INFO]: [BlockLords] [BlockLords][AUDIT-53bc9a81] BUILDING_COMPLETED | Builder 20bcafea-18fd-4e23-8371-1da1ba2a632f | BAUHUETTE #12
+> 
+  
+[22:03:54 INFO]: [BlockLordsV30Verifier] V30_BUILDER | OK | 257 blocks | exact costs | alexander-2026-12-02-v1
+> 
+  
+[22:03:54 INFO]: [BlockLordsV30Verifier] V30_CHECK | BAUHUETTE | 0 | OK | 258 blocks | 560 positions
+> > 
+  
+[22:03:54 INFO]: [33mTPS from last 1m, 5m, 15m: [0m[91m1,3[0m, [91m1,3[0m, [91m1,3[0m
+> > 
+  
+[22:03:55 INFO]: Stopping the server
+> 
+  
+[22:03:55 INFO]: Stopping server
+> 
+  
+[22:03:55 INFO]: [BlockLordsV30Verifier] Disabling BlockLordsV30Verifier v0.1.0
+> 
+  
+[22:03:55 INFO]: [BlockLords] Disabling BlockLords v0.3.8-alpha.1
+> 
+  
+[22:03:55 INFO]: [BlockLords] BlockLords deaktiviert.
+> 
+  
+[22:03:55 INFO]: [FastAsyncWorldEdit] Disabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[22:03:55 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[22:03:55 INFO]: Saving players
+> 
+  
+[22:03:55 INFO]: Saving worlds
+> 
+  
+[22:03:55 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[22:03:55 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+> 
+  
+[22:03:55 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+> 
+  
+[22:03:55 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Saved 723 block chunks, 309 entity chunks, 42 poi chunks in world 'world' in 4,61s
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+> 
+  
+[22:04:00 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0,00s
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+> 
+  
+[22:04:00 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0,00s
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+> 
+  
+[22:04:00 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+> 
+  
+[22:04:00 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> 
+  
+[22:04:00 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> 
+  
+[22:04:00 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> 
+  
+[22:04:00 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> 
+  
+[22:04:00 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[22:04:00 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[22:04:00 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[22:04:00 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== DATENBANK ===
+V14 integral, Foreign Keys frei, Gebäude #12 Version alexander-2026-12-02-v1, 257 BUILDER-Audits, genau ein Abschluss.

@@ -50,9 +50,8 @@ class BuilderMigrationTest {
             Worker farmer = workerRepository.assign(village.id(), UUID.randomUUID(), buildingId, Worker.Job.FARMER);
 
             ConstructionRepository construction = new ConstructionRepository(database);
-            BuildSite site = construction.createSite(village.id(), BlueprintType.RATHAUS,
-                    new BuildLocation(world, 0, 64, 0, 0), owner, null);
-            construction.reconcileFromChest(site.id(), site.required());
+            BuildSite site = LegacyConstructionFixtures.createReadySite(database, village.id(), BlueprintType.RATHAUS,
+                    new BuildLocation(world, 0, 64, 0, 0), owner);
             ConstructionQueueRepository queues = new ConstructionQueueRepository(database, null);
             queues.initialize(site.id(), List.of(
                     new ConstructionBlock(0, new BlockLink(world, 0, 64, 0),
@@ -69,7 +68,9 @@ class BuilderMigrationTest {
 
             new MigrationRunner(database, Logger.getLogger("test")).migrate();
 
-            assertEquals(13, schemaVersion(database));
+            assertEquals(14, schemaVersion(database));
+            assertEquals(BlueprintMetadata.LEGACY_VERSION,
+                    construction.findSite(site.id()).orElseThrow().blueprintVersion());
             assertEquals("ok", database.<String>read(connection -> {
                 try (Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("PRAGMA integrity_check")) {
                     result.next();

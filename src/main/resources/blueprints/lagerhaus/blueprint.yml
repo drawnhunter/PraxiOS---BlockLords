@@ -1,0 +1,15 @@
+version: alexander-2026-12-02-v1
+name: Lagerhaus
+size: [9, 7, 10]
+anchor: [0, 0, 0]
+rotation-center: [4, 0, 4]
+entrance-type: opening
+entrance: [4, 1, 1]
+builder-chest: [2, 1, 3]
+beds: []
+build_order: layered
+expected-blocks: 295
+costs:
+  HOLZ: 48
+  STEIN: 16
+  SMARAGD: 4

@@ -1,0 +1,613 @@
+[
+  {
+    "type": "RATHAUS",
+    "size": [
+      14,
+      11,
+      11
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      6,
+      0,
+      5
+    ],
+    "entrance": [
+      7,
+      1,
+      1
+    ],
+    "chest": [
+      11,
+      1,
+      6
+    ],
+    "chest_in_model": true,
+    "job": null,
+    "beds": [],
+    "expected_blocks": 485,
+    "original_sha256": "abf9c37d339f21fd9ecffe567acf457d39c7d8a3a74d8c68118199483c8f4434",
+    "content_sha256": "6b8fef9e36a8429556303298214b888bb6abbc3bc5af2b5717960d3111912d93"
+  },
+  {
+    "type": "WOHNHAUS",
+    "size": [
+      8,
+      9,
+      8
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      3,
+      0,
+      3
+    ],
+    "entrance": [
+      2,
+      1,
+      2
+    ],
+    "chest": [
+      5,
+      1,
+      5
+    ],
+    "chest_in_model": true,
+    "job": null,
+    "beds": [
+      [
+        [
+          2,
+          4,
+          3
+        ],
+        [
+          3,
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          4
+        ]
+      ]
+    ],
+    "expected_blocks": 244,
+    "original_sha256": "07fc7ac89c15fd86ccb832e3aed80a2af3049a1a1e873369c74e4f22f69ebe70",
+    "content_sha256": "0dd73011b675a79f2e0b07ae9a6028ea7fa9acfe556db4e6fdaac679d82a35e9"
+  },
+  {
+    "type": "BAUHUETTE",
+    "size": [
+      7,
+      10,
+      8
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      3,
+      0,
+      3
+    ],
+    "entrance": [
+      5,
+      1,
+      1
+    ],
+    "chest": [
+      2,
+      4,
+      5
+    ],
+    "chest_in_model": true,
+    "job": [
+      3,
+      0,
+      3
+    ],
+    "beds": [
+      [
+        [
+          1,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          3
+        ]
+      ]
+    ],
+    "expected_blocks": 258,
+    "original_sha256": "149b73ca32c500db0215061cbf82e8a1f2c48517d65b1b20f8c82b4438fafdef",
+    "content_sha256": "4c0fcced3ba1c758fcb7df6c208a32d3802eac84f558482cca0b06fffb87f5dd"
+  },
+  {
+    "type": "FARM",
+    "size": [
+      11,
+      9,
+      8
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      5,
+      0,
+      3
+    ],
+    "entrance": [
+      2,
+      1,
+      2
+    ],
+    "chest": [
+      5,
+      1,
+      5
+    ],
+    "chest_in_model": true,
+    "job": [
+      8,
+      1,
+      3
+    ],
+    "beds": [
+      [
+        [
+          2,
+          4,
+          3
+        ],
+        [
+          3,
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          4
+        ]
+      ]
+    ],
+    "expected_blocks": 288,
+    "original_sha256": "53a85cf34b3483a0538c7454e1041cfa6332fa35d48cb30ed54f0f39db983e1c",
+    "content_sha256": "725c2f60c614584a7e72f87d3fa2206a1ea8132de9ad717152425c1f1cfe9276"
+  },
+  {
+    "type": "MINE",
+    "size": [
+      8,
+      5,
+      7
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      3,
+      0,
+      3
+    ],
+    "entrance": [
+      3,
+      1,
+      2
+    ],
+    "chest": [
+      6,
+      1,
+      3
+    ],
+    "chest_in_model": false,
+    "job": [
+      4,
+      1,
+      5
+    ],
+    "beds": [
+      [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          5
+        ],
+        [
+          2,
+          1,
+          5
+        ]
+      ]
+    ],
+    "expected_blocks": 220,
+    "original_sha256": "222ffd3a7b549cd35d4273b2fb9875ce6aeb3d857412f42074c8a1b6499e6131",
+    "content_sha256": "e805adc2c66603962cf6c27aeeb058257eb2c7e9e978a34727f9cdbe5d7921a2"
+  },
+  {
+    "type": "LAGERHAUS",
+    "size": [
+      9,
+      7,
+      10
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      4,
+      0,
+      4
+    ],
+    "entrance": [
+      4,
+      1,
+      1
+    ],
+    "chest": [
+      2,
+      1,
+      3
+    ],
+    "chest_in_model": true,
+    "job": null,
+    "beds": [],
+    "expected_blocks": 295,
+    "original_sha256": "db38f737dc347b45cf5d33b7bc9bf403dcb076144d8a109a68cd309c197584a1",
+    "content_sha256": "da0a1f99f4a47fc9096761368683f0be6e18fc92adb7caf1edf6122309395d6c"
+  },
+  {
+    "type": "BIBLIOTHEK",
+    "size": [
+      11,
+      12,
+      11
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      5,
+      0,
+      5
+    ],
+    "entrance": [
+      5,
+      1,
+      1
+    ],
+    "chest": [
+      5,
+      1,
+      8
+    ],
+    "chest_in_model": false,
+    "job": [
+      5,
+      1,
+      9
+    ],
+    "beds": [],
+    "expected_blocks": 455,
+    "original_sha256": "ec1c4661285790cedacfc90abd42251bffa663c3a6ae3733491182dbd59d2db1",
+    "content_sha256": "779ec7fcb54105d7c49cbc89030325c624218618914002bb051bba1c5cccd186"
+  },
+  {
+    "type": "WOHNHAUS_II",
+    "size": [
+      8,
+      13,
+      9
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      3,
+      0,
+      4
+    ],
+    "entrance": [
+      2,
+      1,
+      3
+    ],
+    "chest": [
+      5,
+      1,
+      6
+    ],
+    "chest_in_model": true,
+    "job": null,
+    "beds": [
+      [
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          2,
+          7,
+          5
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          2
+        ],
+        [
+          4,
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          7,
+          6
+        ],
+        [
+          4,
+          7,
+          5
+        ]
+      ]
+    ],
+    "expected_blocks": 392,
+    "original_sha256": "26607e5a1dc16ab5351dbe6a869321b7dbf8113b41523dc38a93011048774385",
+    "content_sha256": "8d762945b386685f0298504f51759e17da1a64b10a9de8599d2bf4c26fdd2497"
+  },
+  {
+    "type": "FARM_II",
+    "size": [
+      11,
+      13,
+      9
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      5,
+      0,
+      4
+    ],
+    "entrance": [
+      2,
+      1,
+      3
+    ],
+    "chest": [
+      5,
+      1,
+      6
+    ],
+    "chest_in_model": true,
+    "job": [
+      8,
+      1,
+      4
+    ],
+    "beds": [
+      [
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          2,
+          7,
+          5
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          2
+        ],
+        [
+          4,
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          7,
+          6
+        ],
+        [
+          4,
+          7,
+          5
+        ]
+      ]
+    ],
+    "expected_blocks": 498,
+    "original_sha256": "d4bbcdde7ba5231849215865d061475f9319850863c859c293bd217349b71789",
+    "content_sha256": "295c73a54aaf8fa9c5a88a49fe32ab095057a0d841d9385d64effa6eda17a963"
+  },
+  {
+    "type": "MINE_II",
+    "size": [
+      8,
+      7,
+      7
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "rotation_center": [
+      3,
+      0,
+      3
+    ],
+    "entrance": [
+      3,
+      1,
+      2
+    ],
+    "chest": [
+      6,
+      1,
+      3
+    ],
+    "chest_in_model": true,
+    "job": [
+      4,
+      1,
+      5
+    ],
+    "beds": [
+      [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          5
+        ],
+        [
+          2,
+          1,
+          5
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          3
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          4,
+          5
+        ]
+      ]
+    ],
+    "expected_blocks": 280,
+    "original_sha256": "342cd3e4eb7531529d1caa7c430cd5a1820c41d48fc31f006ff71547022635c4",
+    "content_sha256": "af130456a199be15e0297c8c2bd64ef269009069a5588a8b2ec1facadc67c5c9"
+  }
+]

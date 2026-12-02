@@ -126,9 +126,9 @@ public final class BlockLords extends JavaPlugin {
             builderService.loadInitial();
             construction.setBuilderService(builderService);
             research = new ResearchService(this, this::settings, researchRepository, villageRepository,
-                    storage, villages, construction, tasks, audit);
+                    storageRepository, villages, construction, tasks, audit);
             research.loadInitial(villages.all());
-            production = new ProductionService(this, this::settings, workerRepository, storageRepository,
+            production = new ProductionService(this, this::settings, workerRepository, constructionRepository, storageRepository,
                     villages, storage, tasks, productionReports);
             immigration = new ImmigrationService(this, this::settings, immigrationRepository, villages, residents,
                     workers, storage, scanner, tasks, audit);

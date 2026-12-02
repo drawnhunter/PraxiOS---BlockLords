@@ -1,0 +1,24 @@
+version: alexander-2026-12-02-v1
+name: Mine II
+size: [8, 7, 7]
+anchor: [0, 0, 0]
+rotation-center: [3, 0, 3]
+entrance-type: door
+entrance: [3, 1, 2]
+builder-chest: [6, 1, 3]
+job-site: [4, 1, 5]
+beds:
+  - head: [1, 1, 3]
+    foot: [2, 1, 3]
+  - head: [1, 1, 5]
+    foot: [2, 1, 5]
+  - head: [1, 4, 3]
+    foot: [2, 4, 3]
+  - head: [1, 4, 5]
+    foot: [2, 4, 5]
+build_order: layered
+expected-blocks: 280
+costs:
+  HOLZ: 32
+  STEIN: 48
+  SMARAGD: 8

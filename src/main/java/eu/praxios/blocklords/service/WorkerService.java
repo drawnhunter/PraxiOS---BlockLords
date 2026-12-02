@@ -89,8 +89,8 @@ public final class WorkerService {
             return;
         }
         Worker.Job job = switch (building.type()) {
-            case FARM -> Worker.Job.FARMER;
-            case MINE -> Worker.Job.MINER;
+            case FARM, FARM_II -> Worker.Job.FARMER;
+            case MINE, MINE_II -> Worker.Job.MINER;
             case BAUHUETTE -> Worker.Job.BUILDER;
             default -> null;
         };
@@ -158,8 +158,8 @@ public final class WorkerService {
             return;
         }
         Worker.Job job = switch (building.type()) {
-            case FARM -> Worker.Job.FARMER;
-            case MINE -> Worker.Job.MINER;
+            case FARM, FARM_II -> Worker.Job.FARMER;
+            case MINE, MINE_II -> Worker.Job.MINER;
             case BAUHUETTE -> Worker.Job.BUILDER;
             default -> null;
         };

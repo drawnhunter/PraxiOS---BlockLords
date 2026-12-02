@@ -1,16 +1,18 @@
+version: alexander-2026-12-02-v1
 name: Wohnhaus
-size: [5, 5, 5]
+size: [8, 9, 8]
 anchor: [0, 0, 0]
-rotation-center: [0, 0, 0]
-entrance: [2, 1, 0]
-builder-chest: [2, 1, 3]
+rotation-center: [3, 0, 3]
+entrance-type: door
+entrance: [2, 1, 2]
+builder-chest: [5, 1, 5]
 beds:
-  - head: [1, 1, 1]
-    foot: [1, 1, 2]
-  - head: [2, 1, 1]
-    foot: [2, 1, 2]
+  - head: [2, 4, 3]
+    foot: [3, 4, 3]
+  - head: [2, 4, 4]
+    foot: [3, 4, 4]
 build_order: layered
-expected-blocks: 102
+expected-blocks: 244
 costs:
   HOLZ: 32
   STEIN: 16

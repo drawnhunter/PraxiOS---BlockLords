@@ -31,34 +31,49 @@ public final class SchematicBlueprintLoader {
     private final JavaPlugin plugin;
     private final Path root;
     private final Logger logger;
+    private final java.util.function.Function<String, org.bukkit.block.data.BlockData> blockData;
 
     public SchematicBlueprintLoader(JavaPlugin plugin) {
-        this(plugin, plugin.getDataFolder().toPath().resolve("blueprints"), plugin.getLogger());
+        this(plugin, plugin.getDataFolder().toPath().resolve("blueprints"), plugin.getLogger(),
+                org.bukkit.Bukkit::createBlockData);
     }
 
     public SchematicBlueprintLoader(Path root, Logger logger) {
-        this(null, root, logger);
+        this(null, root, logger, org.bukkit.Bukkit::createBlockData);
     }
 
-    private SchematicBlueprintLoader(JavaPlugin plugin, Path root, Logger logger) {
+    SchematicBlueprintLoader(Path root, Logger logger,
+                             java.util.function.Function<String, org.bukkit.block.data.BlockData> blockData) {
+        this(null, root, logger, blockData);
+    }
+
+    private SchematicBlueprintLoader(JavaPlugin plugin, Path root, Logger logger,
+                                     java.util.function.Function<String, org.bukkit.block.data.BlockData> blockData) {
         this.plugin = plugin;
         this.root = root;
         this.logger = logger;
+        this.blockData = blockData;
     }
 
     public BlueprintCatalog load() {
         Map<BlueprintType, BlueprintDefinition> definitions = new EnumMap<>(BlueprintType.class);
-        for (BlueprintType type : List.of(BlueprintType.RATHAUS, BlueprintType.WOHNHAUS)) {
+        List<BlueprintType> schematicTypes = List.of(BlueprintType.RATHAUS, BlueprintType.WOHNHAUS,
+                BlueprintType.BAUHUETTE, BlueprintType.FARM, BlueprintType.FARM_II, BlueprintType.MINE,
+                BlueprintType.MINE_II, BlueprintType.LAGERHAUS, BlueprintType.BIBLIOTHEK, BlueprintType.WOHNHAUS_II);
+        for (BlueprintType type : schematicTypes) {
             try {
                 saveDefaults(type);
                 upgradeBundledDefault(type);
                 BlueprintDefinition definition = loadDefinition(type);
                 definitions.put(type, definition);
-                logger.info("Schematic-Blaupause aktiviert: " + type + " · " + definition.blocks().size() + " Blöcke");
+                logger.info("Schematic-Blaupause aktiviert: " + type + " · " + definition.blocks().size()
+                        + " Blöcke · " + definition.metadata().version());
             } catch (Exception exception) {
-                logger.warning("Blaupause " + type + " verwendet Legacy-Fallback: " + exception.getMessage());
+                throw new IllegalStateException("Verbindliche Blaupause " + type + " konnte nicht geladen werden: "
+                        + exception.getMessage(), exception);
             }
         }
+        logger.info("Legacy-Bauplan ausdrücklich erhalten: SCHMIEDE (Schematic-Export steht noch aus)");
         return new BlueprintCatalog(definitions);
     }
 
@@ -77,6 +92,14 @@ public final class SchematicBlueprintLoader {
         }
         if (!"layered".equals(yaml.getString("build_order"))) {
             throw new IllegalArgumentException("build_order muss 'layered' sein");
+        }
+        String version = yaml.getString("version");
+        if (version == null || !version.matches("[a-z0-9][a-z0-9._-]*")) {
+            throw new IllegalArgumentException("version muss eine eindeutige Bauplanversion sein");
+        }
+        String entranceType = yaml.getString("entrance-type");
+        if (!"door".equals(entranceType) && !"opening".equals(entranceType)) {
+            throw new IllegalArgumentException("entrance-type muss door oder opening sein");
         }
         Map<ResourceType, Integer> costs = new HashMap<>();
         var costSection = yaml.getConfigurationSection("costs");
@@ -104,7 +127,7 @@ public final class SchematicBlueprintLoader {
             BlockVector3 minimum = clipboard.getRegion().getMinimumPoint();
             for (BlockVector3 position : clipboard.getRegion()) {
                 String blockState = clipboard.getBlock(position).getAsString();
-                var data = org.bukkit.Bukkit.createBlockData(blockState);
+                var data = blockData.apply(blockState);
                 if (data.getMaterial().isAir()) {
                     skipped.add(position.subtract(minimum) + "=" + blockState);
                     continue;
@@ -117,17 +140,40 @@ public final class SchematicBlueprintLoader {
         int expectedBlocks = yaml.getInt("expected-blocks", -1);
         if (expectedBlocks != blocks.size()) {
             throw new IllegalArgumentException("Blockzahl " + blocks.size() + " statt erwarteter " + expectedBlocks
-                    + "; " + describeLegacyDifferences(type, blocks) + "; übersprungen=" + skipped);
+                    + "; übersprungen=" + skipped);
         }
 
-        OffsetBlock entrance = blockAt(point(yaml, "entrance"), blocks);
-        validateDoor(entrance, blocks);
+        Point entrancePoint = point(yaml, "entrance");
+        inside(entrancePoint, size, "entrance");
+        OffsetBlock entrance;
+        if ("door".equals(entranceType)) {
+            entrance = blockAt(entrancePoint, blocks);
+            validateDoor(entrance, blocks);
+        } else {
+            boolean blocked = blocks.stream().anyMatch(block -> same(block, entrancePoint)
+                    || block.x() == entrancePoint.x() && block.y() == entrancePoint.y() + 1
+                    && block.z() == entrancePoint.z());
+            if (blocked) throw new IllegalArgumentException("Offener Eingang ist durch Schematic-Blöcke belegt");
+            entrance = new OffsetBlock(entrancePoint.x(), entrancePoint.y(), entrancePoint.z(), null);
+        }
         Point chestPoint = point(yaml, "builder-chest");
         inside(chestPoint, size, "builder-chest");
-        if (blocks.stream().anyMatch(block -> same(block, chestPoint))) {
-            throw new IllegalArgumentException("builder-chest ist durch einen Schematic-Block belegt");
+        OffsetBlock builderChest = blocks.stream().filter(block -> same(block, chestPoint)).findFirst()
+                .orElse(new OffsetBlock(chestPoint.x(), chestPoint.y(), chestPoint.z(), null));
+        if (builderChest.data() != null) {
+            if (!(builderChest.data() instanceof org.bukkit.block.data.type.Chest chest)) {
+                throw new IllegalArgumentException("builder-chest muss frei oder eine echte Kiste sein");
+            }
+            if (chest.getType() != org.bukkit.block.data.type.Chest.Type.SINGLE) {
+                var opposite = chest.getType() == org.bukkit.block.data.type.Chest.Type.LEFT
+                        ? org.bukkit.block.data.type.Chest.Type.RIGHT : org.bukkit.block.data.type.Chest.Type.LEFT;
+                long partners = blocks.stream().filter(candidate -> candidate.data() instanceof org.bukkit.block.data.type.Chest other
+                        && other.getFacing() == chest.getFacing() && other.getType() == opposite
+                        && Math.abs(candidate.x() - chestPoint.x()) + Math.abs(candidate.z() - chestPoint.z()) == 1
+                        && candidate.y() == chestPoint.y()).count();
+                if (partners != 1) throw new IllegalArgumentException("Doppelkiste hat keine eindeutige Gegenhälfte");
+            }
         }
-        OffsetBlock builderChest = new OffsetBlock(chestPoint.x(), chestPoint.y(), chestPoint.z(), null);
         OffsetBlock jobSite = yaml.contains("job-site") ? blockAt(point(yaml, "job-site"), blocks) : null;
         List<BlueprintMetadata.BedPair> beds = new ArrayList<>();
         for (Map<?, ?> entry : yaml.getMapList("beds")) {
@@ -161,7 +207,7 @@ public final class SchematicBlueprintLoader {
             throw new IllegalArgumentException("content-sha256 stimmt nicht mit main.schem überein");
         }
         BlueprintMetadata metadata = new BlueprintMetadata(size, anchor, rotationCenter, entrance, builderChest, jobSite,
-                beds, costs, "layered");
+                beds, costs, "layered", entranceType, version);
         return new BlueprintDefinition(type, metadata, blocks, actualHash);
     }
 
@@ -207,41 +253,67 @@ public final class SchematicBlueprintLoader {
     }
 
     private void upgradeBundledDefault(BlueprintType type) throws Exception {
-        if (type != BlueprintType.WOHNHAUS) return;
-        String previousHash = "6e72dd9677ac8f2a32b46e1d66097ea8da6973adb9c51c3c687475defdbda9f9";
-        Path directory = root.resolve("wohnhaus");
+        if (type != BlueprintType.RATHAUS && type != BlueprintType.WOHNHAUS) return;
+        java.util.Set<String> previousHashes = type == BlueprintType.RATHAUS
+                ? java.util.Set.of("ce06d81ad4c262f919c612576bc41b8860be19bd9c4cfbd628358c956af4a673")
+                : java.util.Set.of("100b2c2d764707ba112ad318c570aced1b7c1a02a052cd5d8c203259b60582eb",
+                        "6e72dd9677ac8f2a32b46e1d66097ea8da6973adb9c51c3c687475defdbda9f9");
+        String directoryName = type.name().toLowerCase(Locale.ROOT);
+        Path directory = root.resolve(directoryName);
         Path schematic = directory.resolve("main.schem");
-        Path sourcePath = directory.resolve("source.yml");
-        if (!previousHash.equals(sha256(schematic))) return;
-        YamlConfiguration source = YamlConfiguration.loadConfiguration(sourcePath.toFile());
-        if (!previousHash.equals(source.getString("original-sha256"))
-                || !previousHash.equals(source.getString("content-sha256"))) return;
-        if (!sameYaml(directory.resolve("blueprint.yml"), "blueprints/wohnhaus/blueprint.yml")) return;
+        if (!previousHashes.contains(sha256(schematic))) return;
+        YamlConfiguration source = YamlConfiguration.loadConfiguration(directory.resolve("source.yml").toFile());
+        if (!previousHashes.contains(source.getString("content-sha256"))) return;
+        Map<String, Object> expectedYaml = leafValues(legacyPilotYaml(type));
+        Map<String, Object> actualYaml = leafValues(YamlConfiguration.loadConfiguration(
+                directory.resolve("blueprint.yml").toFile()));
+        if (!expectedYaml.equals(actualYaml)) return;
 
-        Path schematicBackup = directory.resolve("main.schem.v031-alpha1.bak");
-        Path sourceBackup = directory.resolve("source.yml.v031-alpha1.bak");
-        Path newSchematic = Files.createTempFile(directory, "main-", ".schem.upgrading");
-        Path newSource = Files.createTempFile(directory, "source-", ".yml.upgrading");
+        List<String> filenames = List.of("main.schem", "blueprint.yml", "source.yml");
+        List<Path> staged = new ArrayList<>();
         try {
-            copyResource("blueprints/wohnhaus/main.schem", newSchematic);
-            copyResource("blueprints/wohnhaus/source.yml", newSource);
-            backup(schematic, schematicBackup);
-            backup(sourcePath, sourceBackup);
-            Files.move(newSchematic, schematic, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            Files.move(newSource, sourcePath, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            logger.info("Wohnhaus-Schematic aus 0.3.1-alpha.1 aktualisiert: Standard-Blockentitydaten entfernt; Backup erhalten.");
-        } catch (Exception exception) {
-            if (Files.exists(schematicBackup)) {
-                Files.copy(schematicBackup, schematic, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            for (String filename : filenames) {
+                Path temporary = Files.createTempFile(directory, filename + "-", ".upgrading");
+                staged.add(temporary);
+                copyResource("blueprints/" + directoryName + "/" + filename, temporary);
             }
-            if (Files.exists(sourceBackup)) {
-                Files.copy(sourceBackup, sourcePath, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            for (String filename : filenames) {
+                backup(directory.resolve(filename), directory.resolve(filename + ".v037-alpha1.bak"));
+            }
+            for (int index = 0; index < filenames.size(); index++) {
+                Files.move(staged.get(index), directory.resolve(filenames.get(index)),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+            logger.info("Standard-Schematic " + type + " auf Alexanders Modell aktualisiert; 0.3.7-Dateien gesichert.");
+        } catch (Exception exception) {
+            for (String filename : filenames) {
+                Path backup = directory.resolve(filename + ".v037-alpha1.bak");
+                if (Files.exists(backup)) Files.copy(backup, directory.resolve(filename),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             }
             throw exception;
         } finally {
-            Files.deleteIfExists(newSchematic);
-            Files.deleteIfExists(newSource);
+            for (Path temporary : staged) Files.deleteIfExists(temporary);
         }
+    }
+
+    private static YamlConfiguration legacyPilotYaml(BlueprintType type) {
+        YamlConfiguration expected = new YamlConfiguration();
+        expected.set("name", type.displayName());
+        expected.set("size", List.of(5, 5, 5));
+        expected.set("anchor", List.of(0, 0, 0));
+        expected.set("rotation-center", List.of(0, 0, 0));
+        expected.set("entrance", List.of(2, 1, 0));
+        expected.set("builder-chest", List.of(2, 1, 3));
+        if (type == BlueprintType.RATHAUS) expected.set("job-site", List.of(2, 1, 2));
+        expected.set("beds", type == BlueprintType.WOHNHAUS ? List.of(
+                Map.of("head", List.of(1, 1, 1), "foot", List.of(1, 1, 2)),
+                Map.of("head", List.of(2, 1, 1), "foot", List.of(2, 1, 2))) : List.of());
+        expected.set("build_order", "layered");
+        expected.set("expected-blocks", type == BlueprintType.RATHAUS ? 99 : 102);
+        expected.set("costs.HOLZ", 32);
+        expected.set("costs.STEIN", 16);
+        return expected;
     }
 
     private boolean sameYaml(Path actual, String resource) throws Exception {

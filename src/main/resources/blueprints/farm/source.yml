@@ -1,0 +1,10 @@
+author: Alexander / PraxiOS
+source-url: internal://fawe/Farmhaus-1-v1.schem
+license: Projektintern
+original-file: Farmhaus-1-v1.schem
+original-sha256: 53a85cf34b3483a0538c7454e1041cfa6332fa35d48cb30ed54f0f39db983e1c
+content-sha256: 725c2f60c614584a7e72f87d3fa2206a1ea8132de9ad717152425c1f1cfe9276
+blueprint-version: alexander-2026-12-02-v1
+changes: Leere Entity-/Blockentitydaten entfernt; Palette, Positionen und Blockzustaende unveraendert
+import-date: '2026-12-02'
+original-offset: [-2, 0, 1]

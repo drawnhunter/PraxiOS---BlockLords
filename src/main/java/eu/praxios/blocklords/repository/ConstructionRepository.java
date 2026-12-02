@@ -24,13 +24,18 @@ public final class ConstructionRepository {
 
     public BuildSite createSite(long villageId, BlueprintType type, BuildLocation location, UUID creator,
                                 BlockLink chest) throws Exception {
+        return createSite(villageId, type, location, creator, chest, BlueprintMetadata.LEGACY_VERSION);
+    }
+
+    public BuildSite createSite(long villageId, BlueprintType type, BuildLocation location, UUID creator,
+                                BlockLink chest, String blueprintVersion) throws Exception {
         long now = System.currentTimeMillis();
         return database.inTransaction(connection -> {
             long id;
             try (PreparedStatement statement = connection.prepareStatement(
                     "INSERT INTO build_sites(village_id, type, world_uuid, x, y, z, rotation, status, created_by, created_at, "
-                            + "chest_world, chest_x, chest_y, chest_z) "
-                            + "VALUES (?, ?, ?, ?, ?, ?, ?, 'COLLECTING', ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+                            + "chest_world, chest_x, chest_y, chest_z, blueprint_version) "
+                            + "VALUES (?, ?, ?, ?, ?, ?, ?, 'COLLECTING', ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
                 statement.setLong(1, villageId);
                 statement.setString(2, type.name());
                 statement.setString(3, location.world().toString());
@@ -41,6 +46,7 @@ public final class ConstructionRepository {
                 statement.setString(8, creator.toString());
                 statement.setLong(9, now);
                 setLink(statement, 10, chest);
+                statement.setString(14, blueprintVersion);
                 statement.executeUpdate();
                 try (ResultSet keys = statement.getGeneratedKeys()) {
                     keys.next();
@@ -58,7 +64,7 @@ public final class ConstructionRepository {
                 statement.executeBatch();
             }
             return new BuildSite(id, villageId, type, location, BuildSite.Status.COLLECTING, creator, now,
-                    type.cost(), Map.of(), chest);
+                    type.cost(), Map.of(), chest, blueprintVersion);
         });
     }
 
@@ -206,8 +212,8 @@ public final class ConstructionRepository {
             long id;
             try (PreparedStatement statement = connection.prepareStatement(
                     "INSERT INTO buildings(village_id, type, level, world_uuid, x, y, z, rotation, created_at, "
-                            + "chest_world, chest_x, chest_y, chest_z) "
-                            + "VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+                            + "chest_world, chest_x, chest_y, chest_z, blueprint_version) "
+                            + "VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
                 statement.setLong(1, site.villageId());
                 statement.setString(2, site.type().name());
                 statement.setString(3, site.location().world().toString());
@@ -217,6 +223,7 @@ public final class ConstructionRepository {
                 statement.setInt(7, site.location().rotation());
                 statement.setLong(8, now);
                 setLink(statement, 9, site.chest());
+                statement.setString(13, site.blueprintVersion());
                 statement.executeUpdate();
                 try (ResultSet keys = statement.getGeneratedKeys()) {
                     keys.next();
@@ -227,7 +234,8 @@ public final class ConstructionRepository {
                 statement.setLong(1, siteId);
                 statement.executeUpdate();
             }
-            return new Building(id, site.villageId(), site.type(), 1, site.location(), now, site.chest());
+            return new Building(id, site.villageId(), site.type(), 1, site.location(), now, site.chest(),
+                    site.blueprintVersion());
         });
     }
 
@@ -327,12 +335,15 @@ public final class ConstructionRepository {
     private BuildSite mapSite(Connection connection, ResultSet result) throws Exception {
         long id = result.getLong("id");
         BlueprintType type = BlueprintType.valueOf(result.getString("type"));
+        Map<ResourceType, Integer> required = new EnumMap<>(ResourceType.class);
         Map<ResourceType, Integer> contributed = new EnumMap<>(ResourceType.class);
-        try (PreparedStatement statement = connection.prepareStatement("SELECT resource, contributed FROM build_site_resources WHERE site_id = ?")) {
+        try (PreparedStatement statement = connection.prepareStatement("SELECT resource, required, contributed FROM build_site_resources WHERE site_id = ?")) {
             statement.setLong(1, id);
             try (ResultSet resources = statement.executeQuery()) {
                 while (resources.next()) {
-                    contributed.put(ResourceType.valueOf(resources.getString(1)), resources.getInt(2));
+                    ResourceType resource = ResourceType.valueOf(resources.getString(1));
+                    required.put(resource, resources.getInt(2));
+                    contributed.put(resource, resources.getInt(3));
                 }
             }
         }
@@ -340,14 +351,16 @@ public final class ConstructionRepository {
                 new BuildLocation(UUID.fromString(result.getString("world_uuid")), result.getInt("x"), result.getInt("y"),
                         result.getInt("z"), result.getInt("rotation")),
                 BuildSite.Status.valueOf(result.getString("status")), UUID.fromString(result.getString("created_by")),
-                result.getLong("created_at"), type.cost(), Map.copyOf(contributed), link(result, "chest"));
+                result.getLong("created_at"), Map.copyOf(required), Map.copyOf(contributed), link(result, "chest"),
+                result.getString("blueprint_version"));
     }
 
     private static Building mapBuilding(ResultSet result) throws Exception {
         return new Building(result.getLong("id"), result.getLong("village_id"),
                 BlueprintType.valueOf(result.getString("type")), result.getInt("level"),
                 new BuildLocation(UUID.fromString(result.getString("world_uuid")), result.getInt("x"), result.getInt("y"),
-                        result.getInt("z"), result.getInt("rotation")), result.getLong("created_at"), link(result, "chest"));
+                        result.getInt("z"), result.getInt("rotation")), result.getLong("created_at"), link(result, "chest"),
+                result.getString("blueprint_version"));
     }
 
     private static BlockLink link(ResultSet result, String prefix) throws Exception {

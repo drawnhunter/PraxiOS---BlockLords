@@ -46,13 +46,12 @@ class ConstructionMigrationTest {
             var village = new VillageRepository(database).createVillage("Bestand", owner,
                     new ClaimRegion(world, 0, 64, 0, 48), 4, 20, false, 21);
             ConstructionRepository construction = new ConstructionRepository(database);
-            BuildSite site = construction.createSite(village.id(), BlueprintType.RATHAUS,
-                    new BuildLocation(world, 0, 64, 0, 0), owner, null);
-            construction.reconcileFromChest(site.id(), site.required());
+            BuildSite site = LegacyConstructionFixtures.createReadySite(database, village.id(), BlueprintType.RATHAUS,
+                    new BuildLocation(world, 0, 64, 0, 0), owner);
 
             new MigrationRunner(database, Logger.getLogger("test")).migrate();
 
-            assertEquals(13, database.<Integer>read(connection -> {
+            assertEquals(14, database.<Integer>read(connection -> {
                 try (Statement statement = connection.createStatement();
                      var result = statement.executeQuery("SELECT MAX(version) FROM schema_migrations")) {
                     result.next();
@@ -60,6 +59,8 @@ class ConstructionMigrationTest {
                 }
             }));
             assertEquals(BuildSite.Status.READY, construction.findSite(site.id()).orElseThrow().status());
+            assertEquals(BlueprintMetadata.LEGACY_VERSION,
+                    construction.findSite(site.id()).orElseThrow().blueprintVersion());
             ConstructionQueueRepository queues = new ConstructionQueueRepository(database, null);
             queues.initialize(site.id(), List.of(new ConstructionBlock(0, new BlockLink(world, 0, 64, 0),
                     Bukkit.createBlockData(Material.COBBLESTONE), ConstructionBlock.State.OPEN, null, null, false)),

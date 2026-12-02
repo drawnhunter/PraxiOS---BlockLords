@@ -83,6 +83,29 @@ class ConstructionRepositoryTest {
         assertEquals(BuildSite.Status.COLLECTING, construction.findSite(site.id()).orElseThrow().status());
     }
 
+    @Test
+    void blueprintVersionAndStoredRequiredCostsSurviveCompletion() throws Exception {
+        String version = "alexander-2026-12-02-v1";
+        BuildSite site = construction.createSite(village.id(), BlueprintType.RATHAUS, location(), player, chest(), version);
+        database.inTransaction(connection -> {
+            try (var statement = connection.prepareStatement(
+                    "UPDATE build_site_resources SET required=31 WHERE site_id=? AND resource='HOLZ'")) {
+                statement.setLong(1, site.id());
+                statement.executeUpdate();
+            }
+            return null;
+        });
+        BuildSite stored = construction.findSite(site.id()).orElseThrow();
+        assertEquals(version, stored.blueprintVersion());
+        assertEquals(31, stored.required().get(ResourceType.HOLZ));
+        assertEquals(31, construction.contribute(site.id(), player, ResourceType.HOLZ, 40));
+        assertEquals(16, construction.contribute(site.id(), player, ResourceType.STEIN, 20));
+        construction.markBuilding(site.id());
+        Building building = construction.completeSite(site.id());
+        assertEquals(version, building.blueprintVersion());
+        assertEquals(version, construction.findBuilding(building.id()).orElseThrow().blueprintVersion());
+    }
+
     private BuildLocation location() {
         return new BuildLocation(village.region().world(), 10, 65, 10, 0);
     }

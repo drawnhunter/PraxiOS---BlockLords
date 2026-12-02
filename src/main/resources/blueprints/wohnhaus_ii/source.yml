@@ -1,0 +1,10 @@
+author: Alexander / PraxiOS
+source-url: internal://fawe/Wohnhaus-2-v1.schem
+license: Projektintern
+original-file: Wohnhaus-2-v1.schem
+original-sha256: 26607e5a1dc16ab5351dbe6a869321b7dbf8113b41523dc38a93011048774385
+content-sha256: 8d762945b386685f0298504f51759e17da1a64b10a9de8599d2bf4c26fdd2497
+blueprint-version: alexander-2026-12-02-v1
+changes: Leere Entity-/Blockentitydaten entfernt; Palette, Positionen und Blockzustaende unveraendert
+import-date: '2026-12-02'
+original-offset: [-2, 0, 0]

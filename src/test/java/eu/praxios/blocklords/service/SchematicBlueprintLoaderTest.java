@@ -3,8 +3,10 @@ package eu.praxios.blocklords.service;
 import com.sk89q.worldedit.WorldEdit;
 import com.sk89q.worldedit.extension.platform.AbstractPlatform;
 import com.sk89q.worldedit.world.registry.BundledRegistries;
+import eu.praxios.blocklords.model.BlueprintMetadata;
 import eu.praxios.blocklords.model.BlueprintType;
 import eu.praxios.blocklords.model.OffsetBlock;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -49,7 +51,7 @@ class SchematicBlueprintLoaderTest {
             @Override public void close() { }
         };
         logger.addHandler(logHandler);
-        catalog = new SchematicBlueprintLoader(Path.of("src/main/resources/blueprints"), logger).load();
+        catalog = new SchematicBlueprintLoader(Path.of("src/main/resources/blueprints"), logger, SchematicTestRegistries::createBlockData).load();
     }
 
     @AfterEach
@@ -60,95 +62,115 @@ class SchematicBlueprintLoaderTest {
     }
 
     @Test
-    void realPilotSchematicsMatchLegacyBlockDataAndMetadata() {
-        assertTrue(catalog.metadata(BlueprintType.RATHAUS).isPresent(), warnings::toString);
-        assertTrue(catalog.metadata(BlueprintType.WOHNHAUS).isPresent(), warnings::toString);
-        assertSameBlueprint(BlueprintType.RATHAUS, 99);
-        assertSameBlueprint(BlueprintType.WOHNHAUS, 102);
+    void realSchematicsMatchOriginalBlockCountsAndMetadata() {
+        Map<BlueprintType, Integer> expected = Map.of(
+                BlueprintType.RATHAUS, 485, BlueprintType.WOHNHAUS, 244, BlueprintType.BAUHUETTE, 258,
+                BlueprintType.FARM, 288, BlueprintType.FARM_II, 498, BlueprintType.MINE, 220,
+                BlueprintType.MINE_II, 280, BlueprintType.LAGERHAUS, 295, BlueprintType.BIBLIOTHEK, 455,
+                BlueprintType.WOHNHAUS_II, 392);
+        expected.forEach((type, blocks) -> {
+            assertTrue(catalog.metadata(type).isPresent(), () -> type + ": " + warnings);
+            assertEquals(blocks, catalog.blocks(type).size(), type::name);
+            assertEquals("alexander-2026-12-02-v1", catalog.version(type));
+            assertEquals(type.cost(), catalog.metadata(type).orElseThrow().costs());
+        });
         assertEquals(2, catalog.metadata(BlueprintType.WOHNHAUS).orElseThrow().beds().size());
-        assertEquals("layered", catalog.metadata(BlueprintType.RATHAUS).orElseThrow().buildOrder());
+        assertEquals(4, catalog.metadata(BlueprintType.WOHNHAUS_II).orElseThrow().beds().size());
+        assertEquals(2, catalog.metadata(BlueprintType.BAUHUETTE).orElseThrow().beds().size());
+        assertEquals(2, catalog.metadata(BlueprintType.FARM).orElseThrow().beds().size());
+        assertEquals(4, catalog.metadata(BlueprintType.FARM_II).orElseThrow().beds().size());
+        assertEquals(2, catalog.metadata(BlueprintType.MINE).orElseThrow().beds().size());
+        assertEquals(4, catalog.metadata(BlueprintType.MINE_II).orElseThrow().beds().size());
     }
 
     @Test
-    void invalidContentHashFallsBackOnlyForThatBlueprint() throws Exception {
+    void legacyAndCurrentVersionsRemainDistinct() {
+        assertEquals(99, catalog.blocks(BlueprintType.RATHAUS, BlueprintMetadata.LEGACY_VERSION).size());
+        assertEquals(102, catalog.blocks(BlueprintType.WOHNHAUS, BlueprintMetadata.LEGACY_VERSION).size());
+        assertEquals(485, catalog.blocks(BlueprintType.RATHAUS, catalog.version(BlueprintType.RATHAUS)).size());
+        assertThrows(IllegalArgumentException.class,
+                () -> catalog.blocks(BlueprintType.RATHAUS, "unbekannt"));
+        assertEquals(1, BlueprintBlocks.blocks(BlueprintType.FARM).stream()
+                .filter(block -> block.data() instanceof org.bukkit.block.data.type.Bed bed
+                        && bed.getPart() == org.bukkit.block.data.type.Bed.Part.FOOT).count());
+        assertEquals(2, catalog.blocks(BlueprintType.FARM).stream()
+                .filter(block -> block.data() instanceof org.bukkit.block.data.type.Bed bed
+                        && bed.getPart() == org.bukkit.block.data.type.Bed.Part.FOOT).count());
+    }
+
+    @Test
+    void openEntrancesAndReservedChestsUseRealMetadata() {
+        assertEquals("opening", catalog.metadata(BlueprintType.RATHAUS).orElseThrow().entranceType());
+        assertEquals("opening", catalog.metadata(BlueprintType.LAGERHAUS).orElseThrow().entranceType());
+        assertNull(catalog.entrance(BlueprintType.RATHAUS).data());
+        assertInstanceOf(org.bukkit.block.data.type.Chest.class,
+                catalog.builderChest(BlueprintType.RATHAUS).data());
+        assertInstanceOf(org.bukkit.block.data.type.Chest.class,
+                catalog.builderChest(BlueprintType.LAGERHAUS).data());
+        assertNull(catalog.builderChest(BlueprintType.MINE).data());
+        assertEquals(new eu.praxios.blocklords.model.OffsetBlock(3, 0, 3,
+                        catalog.jobSite(BlueprintType.BAUHUETTE, Material.CRAFTER).data()),
+                catalog.jobSite(BlueprintType.BAUHUETTE, Material.CRAFTER));
+    }
+
+    @Test
+    void invalidContentHashIsRejected() throws Exception {
         Path root = copyDefaults();
         YamlConfiguration source = YamlConfiguration.loadConfiguration(root.resolve("rathaus/source.yml").toFile());
         source.set("content-sha256", "0".repeat(64));
         source.save(root.resolve("rathaus/source.yml").toFile());
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.RATHAUS).isEmpty());
-        assertSameBlueprint(BlueprintType.RATHAUS, 99, loaded);
-        assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isPresent());
+        assertLoadRejects(root);
     }
 
     @Test
-    void invalidCostsFallBackToLegacy() throws Exception {
+    void invalidCostsAreRejected() throws Exception {
         Path root = copyDefaults();
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(root.resolve("rathaus/blueprint.yml").toFile());
         yaml.set("costs.STEIN", 15);
         yaml.save(root.resolve("rathaus/blueprint.yml").toFile());
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.RATHAUS).isEmpty());
-        assertSameBlueprint(BlueprintType.RATHAUS, 99, loaded);
+        assertLoadRejects(root);
     }
 
     @Test
-    void invalidDimensionFallsBackToLegacy() throws Exception {
+    void invalidDimensionIsRejected() throws Exception {
         Path root = copyDefaults();
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(root.resolve("rathaus/blueprint.yml").toFile());
         yaml.set("size", java.util.List.of(4, 5, 5));
         yaml.save(root.resolve("rathaus/blueprint.yml").toFile());
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.RATHAUS).isEmpty());
-        assertSameBlueprint(BlueprintType.RATHAUS, 99, loaded);
+        assertLoadRejects(root);
     }
 
     @Test
-    void invalidDoorFallsBackToLegacy() throws Exception {
+    void invalidDoorIsRejected() throws Exception {
         Path root = copyDefaults();
-        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(root.resolve("rathaus/blueprint.yml").toFile());
+        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(root.resolve("wohnhaus/blueprint.yml").toFile());
         yaml.set("entrance", java.util.List.of(0, 0, 0));
-        yaml.save(root.resolve("rathaus/blueprint.yml").toFile());
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.RATHAUS).isEmpty());
-        assertSameBlueprint(BlueprintType.RATHAUS, 99, loaded);
+        yaml.save(root.resolve("wohnhaus/blueprint.yml").toFile());
+        assertLoadRejects(root);
     }
 
     @Test
-    void invalidBedFallsBackToLegacy() throws Exception {
+    void invalidBedIsRejected() throws Exception {
         Path root = copyDefaults();
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(root.resolve("wohnhaus/blueprint.yml").toFile());
         yaml.set("beds", java.util.List.of(java.util.Map.of(
                 "head", java.util.List.of(0, 0, 0), "foot", java.util.List.of(1, 1, 2))));
         yaml.save(root.resolve("wohnhaus/blueprint.yml").toFile());
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isEmpty());
-        assertSameBlueprint(BlueprintType.WOHNHAUS, 102, loaded);
+        assertLoadRejects(root);
     }
 
     @Test
     void bundledWohnhausUpgradePreservesOriginalAsBackup() throws Exception {
         Path root = copyDefaults();
         installAlpha1Wohnhaus(root);
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isPresent(), warnings::toString);
-        assertSameBlueprint(BlueprintType.WOHNHAUS, 102, loaded);
+        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger, SchematicTestRegistries::createBlockData).load();
+        assertEquals(244, loaded.blocks(BlueprintType.WOHNHAUS).size());
         assertArrayEquals(Files.readAllBytes(Path.of("src/main/resources/blueprints/wohnhaus/main.schem")),
                 Files.readAllBytes(root.resolve("wohnhaus/main.schem")));
         assertArrayEquals(Files.readAllBytes(Path.of("src/test/resources/fixtures/wohnhaus-alpha1.schem")),
-                Files.readAllBytes(root.resolve("wohnhaus/main.schem.v031-alpha1.bak")));
+                Files.readAllBytes(root.resolve("wohnhaus/main.schem.v037-alpha1.bak")));
+        assertTrue(Files.exists(root.resolve("wohnhaus/source.yml.v037-alpha1.bak")));
+        assertTrue(Files.exists(root.resolve("wohnhaus/blueprint.yml.v037-alpha1.bak")));
     }
 
     @Test
@@ -158,145 +180,82 @@ class SchematicBlueprintLoaderTest {
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(root.resolve("wohnhaus/blueprint.yml").toFile());
         yaml.set("costs.STEIN", 17);
         yaml.save(root.resolve("wohnhaus/blueprint.yml").toFile());
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isEmpty());
-        assertSameBlueprint(BlueprintType.WOHNHAUS, 102, loaded);
+        assertLoadRejects(root);
         assertArrayEquals(Files.readAllBytes(Path.of("src/test/resources/fixtures/wohnhaus-alpha1.schem")),
                 Files.readAllBytes(root.resolve("wohnhaus/main.schem")));
-        assertFalse(Files.exists(root.resolve("wohnhaus/main.schem.v031-alpha1.bak")));
+        assertFalse(Files.exists(root.resolve("wohnhaus/main.schem.v037-alpha1.bak")));
     }
 
     @Test
     void missingDefaultFileIsRestored() throws Exception {
         Path root = copyDefaults();
         Files.delete(root.resolve("rathaus/main.schem"));
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
+        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger, SchematicTestRegistries::createBlockData).load();
         assertTrue(Files.exists(root.resolve("rathaus/main.schem")));
-        assertSameBlueprint(BlueprintType.RATHAUS, 99, loaded);
+        assertEquals(485, loaded.blocks(BlueprintType.RATHAUS).size());
     }
 
     @Test
-    void tileEntityDataFallsBackWithClearReason() throws Exception {
+    void tileEntityDataIsRejected() throws Exception {
         Path root = copyDefaults();
         rewriteSchematic(root.resolve("rathaus/main.schem"), clipboard -> {
-            com.sk89q.worldedit.math.BlockVector3 position = com.sk89q.worldedit.math.BlockVector3.at(2, 1, 2);
-            com.sk89q.jnbt.CompoundTag book = new com.sk89q.jnbt.CompoundTag(Map.of(
-                    "id", new com.sk89q.jnbt.StringTag("minecraft:written_book")));
+            var position = clipboard.getRegion().getMinimumPoint().add(11, 1, 6);
             com.sk89q.jnbt.CompoundTag nbt = new com.sk89q.jnbt.CompoundTag(Map.of(
-                    "id", new com.sk89q.jnbt.StringTag("minecraft:lectern"), "Book", book));
+                    "id", new com.sk89q.jnbt.StringTag("minecraft:chest")));
             clipboard.setBlock(position, new com.sk89q.worldedit.world.block.BaseBlock(clipboard.getBlock(position), nbt));
         });
-        warnings.clear();
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.RATHAUS).isEmpty());
-        assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isPresent());
-        assertSameBlueprint(BlueprintType.RATHAUS, 99, loaded);
-        assertTrue(warnings.stream().anyMatch(message -> message.contains("RATHAUS")
-                && message.contains("Tile-Entity-/Inventardaten")), warnings::toString);
+        assertLoadRejects(root);
     }
 
     @Test
-    void entityFallsBackWithClearReason() throws Exception {
+    void entityDataIsRejected() throws Exception {
         Path root = copyDefaults();
         rewriteSchematic(root.resolve("rathaus/main.schem"), clipboard -> {
             com.sk89q.jnbt.CompoundTag nbt = new com.sk89q.jnbt.CompoundTag(Map.of(
                     "id", new com.sk89q.jnbt.StringTag("minecraft:zombie")));
-            com.sk89q.worldedit.world.entity.EntityType type =
-                    new com.sk89q.worldedit.world.entity.EntityType("minecraft:zombie");
+            var type = new com.sk89q.worldedit.world.entity.EntityType("minecraft:zombie");
             com.sk89q.worldedit.world.entity.EntityType.REGISTRY.register(type.id(), type);
-            com.sk89q.worldedit.entity.BaseEntity entity = new com.sk89q.worldedit.entity.BaseEntity(type, nbt);
+            var entity = new com.sk89q.worldedit.entity.BaseEntity(type, nbt);
             clipboard.createEntity(new com.sk89q.worldedit.util.Location(clipboard, 1.5, 1.0, 1.5), entity);
-            assertFalse(clipboard.getEntities().isEmpty(), "Entity-Fixture fehlt im Clipboard");
+            assertFalse(clipboard.getEntities().isEmpty());
         });
-        Path schematic = root.resolve("rathaus/main.schem");
-        com.sk89q.worldedit.extent.clipboard.io.ClipboardFormat format =
-                com.sk89q.worldedit.extent.clipboard.io.ClipboardFormats.findByFile(schematic.toFile());
-        try (java.io.InputStream input = Files.newInputStream(schematic);
-                var reader = format.getReader(input);
-                com.sk89q.worldedit.extent.clipboard.Clipboard clipboard = reader.read()) {
-            assertFalse(clipboard.getEntities().isEmpty(), "Entity fehlt nach dem Lesen der Fixture-Datei");
-        }
-        warnings.clear();
-
-        BlueprintCatalog loaded = new SchematicBlueprintLoader(root, logger).load();
-
-        assertTrue(loaded.metadata(BlueprintType.RATHAUS).isEmpty());
-        assertTrue(loaded.metadata(BlueprintType.WOHNHAUS).isPresent());
-        assertSameBlueprint(BlueprintType.RATHAUS, 99, loaded);
-        assertTrue(warnings.stream().anyMatch(message -> message.contains("RATHAUS")
-                && message.contains("Entities sind nicht erlaubt")), warnings::toString);
+        assertLoadRejects(root);
     }
 
     @Test
     void rotationsAndNegativeChunkFootprintsUseTheLoadedBlueprints() {
         java.util.UUID world = java.util.UUID.fromString("630b6416-1821-449b-b491-3c2338f02886");
-        int[][] entrancePositions = {{2, 0}, {0, 2}, {-2, 0}, {0, -2}};
-        for (BlueprintType type : java.util.List.of(BlueprintType.RATHAUS, BlueprintType.WOHNHAUS)) {
+        for (BlueprintType type : BlueprintType.values()) {
+            if (type == BlueprintType.SCHMIEDE) continue;
             for (int step = 0; step < 4; step++) {
                 int rotation = step * 90;
-                eu.praxios.blocklords.model.BuildLocation location =
-                        new eu.praxios.blocklords.model.BuildLocation(world, -17, 96, -17, rotation);
-                java.util.Set<eu.praxios.blocklords.model.ChunkKey> expected = new java.util.HashSet<>();
+                var location = new eu.praxios.blocklords.model.BuildLocation(world, -17, 96, -17, rotation);
+                Set<eu.praxios.blocklords.model.ChunkKey> expected = new java.util.HashSet<>();
                 for (OffsetBlock block : catalog.blocks(type)) {
                     int[] rotated = ChunkGeometry.rotate(block.x(), block.z(), rotation);
                     expected.add(eu.praxios.blocklords.model.ChunkKey.of(
                             world, location.x() + rotated[0], location.z() + rotated[1]));
                 }
-                java.util.Set<eu.praxios.blocklords.model.ChunkKey> actual = new java.util.HashSet<>();
-                for (int x = -3; x <= 0; x++) {
-                    for (int z = -3; z <= 0; z++) {
-                        eu.praxios.blocklords.model.ChunkKey chunk =
-                                new eu.praxios.blocklords.model.ChunkKey(world, x, z);
+                Set<eu.praxios.blocklords.model.ChunkKey> actual = new java.util.HashSet<>();
+                for (int x = -4; x <= 1; x++) {
+                    for (int z = -4; z <= 1; z++) {
+                        var chunk = new eu.praxios.blocklords.model.ChunkKey(world, x, z);
                         if (ChunkGeometry.intersects(chunk, type, location, catalog)) actual.add(chunk);
                     }
                 }
                 assertEquals(expected, actual, type + " @ " + rotation);
-                assertEquals(new int[]{4, 2, 1, 2}[step], expected.size(), type + " Chunks @ " + rotation);
-                assertTrue(expected.stream().allMatch(chunk -> chunk.chunkX() < 0 && chunk.chunkZ() < 0));
-                OffsetBlock entrance = catalog.entrance(type);
-                int[] rotated = ChunkGeometry.rotate(entrance.x(), entrance.z(), rotation);
-                assertArrayEquals(entrancePositions[step], rotated, type + " Eingang @ " + rotation);
+                var pivot = catalog.metadata(type).orElseThrow().rotationCenter();
+                var rotatedLocation = ChunkGeometry.rotateAroundCenter(type, location, rotation + 90, catalog);
+                int[] before = ChunkGeometry.rotate(pivot.get(0), pivot.get(2), rotation);
+                int[] after = ChunkGeometry.rotate(pivot.get(0), pivot.get(2), rotation + 90);
+                assertEquals(location.x() + before[0], rotatedLocation.x() + after[0]);
+                assertEquals(location.z() + before[1], rotatedLocation.z() + after[1]);
             }
         }
     }
 
-    private void assertSameBlueprint(BlueprintType type, int expectedSize) {
-        assertSameBlueprint(type, expectedSize, catalog);
-    }
-
-    private void assertSameBlueprint(BlueprintType type, int expectedSize, BlueprintCatalog loaded) {
-        assertEquals(expectedSize, loaded.blocks(type).size());
-        Map<String, String> expected = byPosition(BlueprintBlocks.blocks(type));
-        Map<String, String> actual = byPosition(loaded.blocks(type));
-        assertEquals(expected, actual, () -> {
-            Map<String, String> missing = new HashMap<>(expected);
-            missing.keySet().removeAll(actual.keySet());
-            Map<String, String> unexpected = new HashMap<>(actual);
-            unexpected.keySet().removeAll(expected.keySet());
-            Map<String, String> different = new HashMap<>();
-            expected.forEach((position, data) -> {
-                if (actual.containsKey(position) && !data.equals(actual.get(position))) {
-                    different.put(position, data + " != " + actual.get(position));
-                }
-            });
-            return type + ": fehlend=" + missing + ", unerwartet=" + unexpected + ", abweichend=" + different
-                    + ", erwartet=" + expected.size() + ", tatsächlich=" + actual.size();
-        });
-        loaded.metadata(type).ifPresent(metadata -> assertEquals(type.cost(), metadata.costs()));
-    }
-
-    private Map<String, String> byPosition(java.util.List<OffsetBlock> blocks) {
-        Map<String, String> result = new HashMap<>();
-        for (OffsetBlock block : blocks) {
-            result.put(block.x() + "/" + block.y() + "/" + block.z(), block.data().getAsString());
-        }
-        return result;
+    private void assertLoadRejects(Path root) {
+        assertThrows(IllegalStateException.class, () -> new SchematicBlueprintLoader(root, logger, SchematicTestRegistries::createBlockData).load());
     }
 
     private static final class TestPlatform extends AbstractPlatform {
@@ -304,45 +263,11 @@ class SchematicBlueprintLoaderTest {
             return new com.sk89q.worldedit.world.registry.Registries() {
                 private final BundledRegistries bundled = BundledRegistries.getInstance();
                 private final Map<String, java.util.List<com.sk89q.worldedit.registry.state.Property<?>>> properties =
-                        Map.of(
-                                "minecraft:oak_door", java.util.List.of(
-                                        new com.sk89q.worldedit.registry.state.EnumProperty("facing",
-                                                java.util.Arrays.asList("north", "east", "south", "west")),
-                                        new com.sk89q.worldedit.registry.state.EnumProperty("half",
-                                                java.util.Arrays.asList("upper", "lower")),
-                                        new com.sk89q.worldedit.registry.state.EnumProperty("hinge",
-                                                java.util.Arrays.asList("left", "right")),
-                                        new com.sk89q.worldedit.registry.state.BooleanProperty("open",
-                                                java.util.Arrays.asList(true, false)),
-                                        new com.sk89q.worldedit.registry.state.BooleanProperty("powered",
-                                                java.util.Arrays.asList(true, false))),
-                                "minecraft:red_bed", java.util.List.of(
-                                        new com.sk89q.worldedit.registry.state.EnumProperty("facing",
-                                                java.util.Arrays.asList("north", "east", "south", "west")),
-                                        new com.sk89q.worldedit.registry.state.BooleanProperty("occupied",
-                                                java.util.Arrays.asList(true, false)),
-                                        new com.sk89q.worldedit.registry.state.EnumProperty("part",
-                                                java.util.Arrays.asList("head", "foot"))),
-                                "minecraft:lectern", java.util.List.of(
-                                        new com.sk89q.worldedit.registry.state.EnumProperty("facing",
-                                                java.util.Arrays.asList("north", "east", "south", "west")),
-                                        new com.sk89q.worldedit.registry.state.BooleanProperty("has_book",
-                                                java.util.Arrays.asList(true, false)),
-                                        new com.sk89q.worldedit.registry.state.BooleanProperty("powered",
-                                                java.util.Arrays.asList(true, false))));
+                        SchematicTestRegistries.properties();
                 private final com.sk89q.worldedit.world.registry.BundledBlockRegistry blocks =
                         new com.sk89q.worldedit.world.registry.BundledBlockRegistry() {
                     @Override public java.util.Collection<String> values() {
-                        return java.util.List.of(
-                                "minecraft:unused",
-                                "minecraft:air",
-                                "minecraft:cave_air",
-                                "minecraft:void_air",
-                                "minecraft:cobblestone",
-                                "minecraft:oak_planks",
-                                "minecraft:oak_door[facing=north,half=lower,hinge=left,open=false,powered=false]",
-                                "minecraft:red_bed[facing=north,occupied=false,part=foot]",
-                                "minecraft:lectern[facing=north,has_book=false,powered=false]");
+                        return SchematicTestRegistries.types();
                     }
                     @Override public Map<String, com.sk89q.worldedit.registry.state.Property<?>> getProperties(
                             com.sk89q.worldedit.world.block.BlockType type) {
@@ -400,8 +325,6 @@ class SchematicBlueprintLoaderTest {
                     com.sk89q.worldedit.extension.platform.Capability.PERMISSIONS,
                     com.sk89q.worldedit.extension.platform.Preference.NORMAL,
                     com.sk89q.worldedit.extension.platform.Capability.GAME_HOOKS,
-                    com.sk89q.worldedit.extension.platform.Preference.NORMAL,
-                    com.sk89q.worldedit.extension.platform.Capability.WORLDEDIT_CUI,
                     com.sk89q.worldedit.extension.platform.Preference.NORMAL);
         }
         @Override public java.util.Set<com.sk89q.worldedit.util.SideEffect> getSupportedSideEffects() { return Set.of(); }
@@ -421,14 +344,29 @@ class SchematicBlueprintLoaderTest {
         Files.copy(Path.of("src/test/resources/fixtures/wohnhaus-alpha1.schem"), main,
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         YamlConfiguration source = YamlConfiguration.loadConfiguration(root.resolve("wohnhaus/source.yml").toFile());
+        source.set("original-sha256", "6e72dd9677ac8f2a32b46e1d66097ea8da6973adb9c51c3c687475defdbda9f9");
         source.set("content-sha256", "6e72dd9677ac8f2a32b46e1d66097ea8da6973adb9c51c3c687475defdbda9f9");
         source.save(root.resolve("wohnhaus/source.yml").toFile());
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.set("name", "Wohnhaus");
+        yaml.set("size", java.util.List.of(5, 5, 5));
+        yaml.set("anchor", java.util.List.of(0, 0, 0));
+        yaml.set("rotation-center", java.util.List.of(0, 0, 0));
+        yaml.set("entrance", java.util.List.of(2, 1, 0));
+        yaml.set("builder-chest", java.util.List.of(2, 1, 3));
+        yaml.set("beds", java.util.List.of(
+                Map.of("head", java.util.List.of(1, 1, 1), "foot", java.util.List.of(1, 1, 2)),
+                Map.of("head", java.util.List.of(2, 1, 1), "foot", java.util.List.of(2, 1, 2))));
+        yaml.set("build_order", "layered");
+        yaml.set("expected-blocks", 102);
+        yaml.set("costs.HOLZ", 32);
+        yaml.set("costs.STEIN", 16);
+        yaml.save(root.resolve("wohnhaus/blueprint.yml").toFile());
     }
 
     private void rewriteSchematic(Path path,
             java.util.function.Consumer<com.sk89q.worldedit.extent.clipboard.Clipboard> changes) throws Exception {
-        com.sk89q.worldedit.extent.clipboard.io.ClipboardFormat format =
-                com.sk89q.worldedit.extent.clipboard.io.ClipboardFormats.findByFile(path.toFile());
+        var format = com.sk89q.worldedit.extent.clipboard.io.ClipboardFormats.findByFile(path.toFile());
         assertNotNull(format);
         try (java.io.InputStream input = Files.newInputStream(path);
                 var reader = format.getReader(input);
@@ -436,9 +374,7 @@ class SchematicBlueprintLoaderTest {
                 com.sk89q.worldedit.extent.clipboard.Clipboard modified =
                         new com.sk89q.worldedit.extent.clipboard.BlockArrayClipboard(source.getRegion())) {
             modified.setOrigin(source.getOrigin());
-            for (com.sk89q.worldedit.math.BlockVector3 position : source.getRegion()) {
-                modified.setBlock(position, source.getBlock(position));
-            }
+            for (var position : source.getRegion()) modified.setBlock(position, source.getBlock(position));
             changes.accept(modified);
             try (java.io.OutputStream output = Files.newOutputStream(path);
                     var writer = format.getWriter(output)) {

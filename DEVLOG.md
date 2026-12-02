@@ -1064,6 +1064,34 @@
 - **#254 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v28-acceptance.log`. #253/#252/#251/#246 bleiben geschlossen.
 
 
+## 2026-12-02 — 0.3.8-alpha.1, echte Schematics und Stufe-II-Gebäude (technisch verifiziert, CI/Release/Produktiv offen)
+
+### Bestätigter Umfang
+
+- Bus-Thema **#257**. Alexander liefert elf Sponge-v3-Exporte und gibt reale Bettzahlen, Farm II/Mine II als eigenständige Ausbaustufen sowie die vorgeschlagene Startbalance ausdrücklich frei.
+- 0.3.8 integriert zehn Modelle: Rathaus, Wohnhaus I/II, Bauhütte, Farm I/II, Mine I/II, Lagerhaus und Bibliothek. `Schreinerhaus` ist nur der Dateiname des elften Modells und folgt als Holzfällerhaus separat in 0.3.9. Die Schmiede bleibt bis zum späteren Export ausdrücklich Legacy.
+
+### Implementiert
+
+- Reproduzierbarer Import mit Original-/Content-SHA256, exakten Maßen/Blockdaten und Metadaten für Eingang, reservierte Kiste, Job-Site und reale Bettpaare. Entities sind nicht vorhanden; alle Original-Inventarlisten sind leer und Blockentitydaten werden im ausgelieferten Import entfernt.
+- **V14:** `blueprint_version` auf Gebäuden und Baustellen. Bestand bleibt `legacy-v1`; neue Sites und fertige Gebäude behalten ihre aktuelle Version durch Queue, Builder, Hammer, manuelle Hilfe, FAWE, Abschluss, Parzellen, Kisten, Job-Sites und Betten. Gespeicherte Sollkosten laufender Sites bleiben maßgeblich.
+- Verbindliche Standard-Schematics ohne stillen Legacy-Fallback. Bekannte 0.3.7-Piloten werden nur mit passendem Datei-/Metadatenhash und Backups aktualisiert; unbekannte lokale Anpassungen werden nicht überschrieben.
+- Offene Eingänge für Rathaus/Lagerhaus, echte Einzel-/Doppelkisten, eindeutige Queue-Auslassung der Baustellenkiste. Vier Rotationen inklusive Directional, Crafter, Holzachsen, Zäune/Glasscheiben, Mauern, Türen/Betten und geometrischem Drehpunkt.
+- Manuelle Hilfe normalisiert technisch notwendige Verbindungs-/Mehrblockzustände nur innerhalb der Baustelle; falsche Materialien und Fremdblöcke bleiben unverändert.
+- Allgemeiner Forschungskatalog für Wohnhaus II, Farm II und Mine II. Kosten und Start sind transaktional; Abschluss setzt das Feature des tatsächlichen Projekts. Farm/Mine II benötigen Bibliothek, Level 4 und passende Stufe I.
+- Farm II: 32 Holz/16 Stein/4 Smaragde, 80 XP, 12 Weizen + 8 Nahrung je Arbeiter/Zyklus. Mine II: 32 Holz/48 Stein/8 Smaragde, 100 XP, 12 Stein + 1 Kohle + 50 % Smaragdchance. Zwei Arbeiterplätze und reale vier Betten je neuem Stufe-II-Modell.
+- Die DB-Jobwerte bleiben unverändert kompatibel; die Ertragsstufe wird aus `worker.buildingId → Building.type` abgeleitet. Bestehende Stufe-I-Werte, Nahrung, Offline-/Lagerregeln und Berichte bleiben erhalten.
+
+### Verifikation bisher
+
+- Finaler Java-21-Clean-Build bestanden: **230 Tests, 0 Failures, 0 Errors, 0 Skips**; `git diff --check` grün. JAR-SHA256 `6b65f08947998887a8c41d83b0a9513d5786708b050b5b38e647c472e6a73fbf`, Build/Dist hashgleich.
+- Frischer Import mit allen ausgelieferten Ressourcen und der Testpalette bytegleich. V13→V14, atomare Forschung, Versionserhalt, reale Blockzustände, Rotationen und beide Produktionsstufen automatisiert geprüft.
+- **Paper 26.3/Java 25 bestanden:** 10 Modelle × 4 Rotationen, 40/40 Vollblockvergleiche inklusive Luftvolumen; V13→V14, Bestand `legacy-v1`, keine ERROR-/BlockLords-/Verifierfehler. Details: `verifier/runs/2026-12-02-v30-paper263-server.log`.
+- **26.3-Builder bestanden:** Bauhütte mit 257 echten `builderStep`-Blöcken, exakt 32 Holz/16 Stein/4 Smaragde ohne Rest, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1`; alle 258 Zielpositionen einschließlich reservierter Kiste korrekt. Details: `verifier/runs/2026-12-02-v30-paper263-builder.log`.
+- **Paper 1.21.11/Java 21 bestanden:** 10 Modelle × 4 Rotationen, 40/40 Vollblockvergleiche inklusive Luftvolumen; V13→V14, Bestand `legacy-v1`, keine ERROR-/BlockLords-/Verifierfehler, nach Relight-Abwicklung TPS 20,0/12,3/12,3. Details: `verifier/runs/2026-12-02-v30-paper121-server.log`.
+- **1.21.11-Builder bestanden:** Bauhütte mit 257 echten `builderStep`-Blöcken, exakt 32 Holz/16 Stein/4 Smaragde ohne Rest, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1`; alle 258 Zielpositionen einschließlich reservierter Kiste korrekt. Details: `verifier/runs/2026-12-02-v30-paper121-builder.log`.
+- Damit sind Build, beide Paper-Matrizen und beide Builder technisch bestanden. CI, Prerelease, Produktivdeployment und Live-Abnahme stehen noch aus.
+
 ## 2026-12-02 — 0.3.7-alpha.1, Bewohner-, Gebäude- und Menü-UX (produktiv, scoped abgenommen, #256 geschlossen)
 
 ### Bestätigter Umfang

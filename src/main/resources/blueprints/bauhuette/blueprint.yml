@@ -1,0 +1,20 @@
+version: alexander-2026-12-02-v1
+name: Bauhütte
+size: [7, 10, 8]
+anchor: [0, 0, 0]
+rotation-center: [3, 0, 3]
+entrance-type: door
+entrance: [5, 1, 1]
+builder-chest: [2, 4, 5]
+job-site: [3, 0, 3]
+beds:
+  - head: [1, 4, 2]
+    foot: [1, 4, 3]
+  - head: [3, 4, 2]
+    foot: [3, 4, 3]
+build_order: layered
+expected-blocks: 258
+costs:
+  HOLZ: 32
+  STEIN: 16
+  SMARAGD: 4

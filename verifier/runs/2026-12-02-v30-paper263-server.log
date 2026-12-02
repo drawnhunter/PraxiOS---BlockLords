@@ -1,0 +1,1758 @@
+=== V30 REAL SCHEMATICS: 10 TYPES x 4 ROTATIONS ===
+Downloading mojang_26.3.jar
+Starting org.bukkit.craftbukkit.Main
+[21:07:08 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Windows 11 10.0 (amd64)
+[21:07:08 INFO]: [bootstrap] Loading Paper 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) for Minecraft 26.3
+[21:07:08 INFO]: [PluginInitializerManager] Initializing plugins...
+[21:07:09 INFO]: [PluginInitializerManager] Initialized 3 plugins
+[21:07:09 INFO]: [PluginInitializerManager] Bukkit plugins (3):
+ - BlockLords (0.3.8-alpha.1), BlockLordsV30Verifier (0.1.0), FastAsyncWorldEdit (2.16.3+44adc13)
+[21:07:35 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[21:07:36 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[21:07:41 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 6.154,3ms
+[21:08:03 INFO]: Loaded 1866 advancements
+[21:08:04 INFO]: Starting minecraft server version 26.3
+[21:08:04 INFO]: Loading properties
+[21:08:04 INFO]: This server is running Paper version 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) (Implementing API version 26.3.build.258-stable)
+[21:08:04 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[21:08:05 INFO]: Server Ping Player Sample Count: 12
+[21:08:05 INFO]: Using 4 threads for Netty based IO
+[21:08:07 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[21:08:08 INFO]: Default game type: SURVIVAL
+[21:08:08 INFO]: Generating keypair
+[21:08:08 INFO]: Starting Minecraft server on *:25567
+> 
+  
+[21:08:08 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[21:08:08 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[21:08:10 INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[21:08:19 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@5cd29688]
+> 
+  
+[21:08:19 INFO]: [BlockLords] Loading server plugin BlockLords v0.3.8-alpha.1
+> 
+  
+[21:08:19 INFO]: [BlockLordsV30Verifier] Loading server plugin BlockLordsV30Verifier v0.1.0
+> 
+  
+[21:08:19 INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[21:08:19 INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+> 
+  
+[21:08:19 INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+> 
+  
+[21:08:19 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[21:08:20 INFO]: WEPIF: Using the Bukkit Permissions API.
+> 
+  
+[21:08:21 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_3.PaperweightFaweAdapter as the Bukkit adapter
+> 
+  
+[33;1m[21:08:27 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[21:08:27 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[21:08:27 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[21:08:27 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[21:08:27 INFO]: Preparing level "world"
+> 
+  
+[21:08:36 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: false as determined by performance comparison test
+> 
+  
+[21:08:39 INFO]: Loading 25 persistent chunks for level 'minecraft:overworld'...
+> 
+  
+[21:08:39 INFO]: Preparing spawn area: 28%
+> 
+  
+[21:08:39 INFO]: Preparing spawn area: 28%
+> 
+  
+[21:08:40 INFO]: Preparing spawn area: 28%
+> 
+  
+[21:08:40 INFO]: Preparing spawn area: 28%
+> 
+  
+[21:08:43 INFO]: Prepared spawn area in 4167 ms
+> 
+  
+[21:08:43 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+> 
+  
+[21:08:43 INFO]: Prepared spawn area in 1 ms
+> 
+  
+[21:08:43 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+> 
+  
+[21:08:43 INFO]: Preparing spawn area: 100%
+> 
+  
+[21:08:43 INFO]: Prepared spawn area in 11 ms
+> 
+  
+[21:08:43 INFO]: Done preparing level "world" (15.949s)
+> 
+  
+[21:08:43 INFO]: [BlockLords] Enabling BlockLords v0.3.8-alpha.1
+> 
+  
+[21:08:43 INFO]: [BlockLords] BlockLords-Datenbankmigration V14__versioned_blueprints.sql angewendet.
+> 
+  
+[21:08:44 INFO]: [BlockLords] Standard-Schematic RATHAUS auf Alexanders Modell aktualisiert; 0.3.7-Dateien gesichert.
+> WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by com.fastasyncworldedit.core.extent.clipboard.DiskOptimizedClipboard (file:/C:/Kimi%20Code/.tools/blocklords-v038-paper263/plugins/FastAsyncWorldEdit-Paper-2.16.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.fastasyncworldedit.core.extent.clipboard.DiskOptimizedClipboard
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: RATHAUS � 485 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Standard-Schematic WOHNHAUS auf Alexanders Modell aktualisiert; 0.3.7-Dateien gesichert.
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS � 244 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: BAUHUETTE � 258 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: FARM � 288 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: FARM_II � 498 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: MINE � 220 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: MINE_II � 280 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: LAGERHAUS � 295 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: BIBLIOTHEK � 455 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS_II � 392 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[21:08:44 INFO]: [BlockLords] Legacy-Bauplan ausdr�cklich erhalten: SCHMIEDE (Schematic-Export steht noch aus)
+> 
+  
+[21:08:46 INFO]: [BlockLords] BlockLords 0.3.8-alpha.1 aktiviert: Phase 2, 0 D�rfer, Java 25.0.5.1.
+> 
+  
+[21:08:46 INFO]: [BlockLordsV30Verifier] Enabling BlockLordsV30Verifier v0.1.0
+> 
+  
+[21:08:46 INFO]: [BlockLordsV30Verifier] V30_VERIFIER | READY
+> 
+  
+[21:08:47 INFO]: [spark] Starting background profiler...
+> 
+  
+[21:08:47 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[21:08:48 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[21:08:48 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> 
+  
+[21:08:48 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> 
+  
+[21:08:48 INFO]: Running delayed init tasks
+> 
+  
+[21:08:49 INFO]: Done (105.559s)! For help, type "help"
+> > > 
+  
+[21:08:49 INFO]: System chat: Unmarked all force loaded chunks in minecraft:overworld
+> > 
+  
+[21:08:50 INFO]: *** Currently you are 15 builds behind ***
+> 
+  
+[21:08:50 INFO]: *** It is highly recommended to download the latest build from https://papermc.io/downloads/paper ***
+> 
+  
+[33;1m[21:08:52 WARN]: [spark] Timed out waiting for world statistics
+[m> 
+  
+[33;1m[21:09:02 WARN]: [spark] Timed out waiting for world statistics
+[m> 
+  
+[21:09:08 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [7, 5] to [8, 6] to be force loaded
+> 
+  
+[21:09:08 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world 128/240/96 Rotation 0
+> 
+  
+[21:09:08 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:08 INFO]: [BlockLords] [BlockLords][PASTE-808223ee] START | RATHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=128, y=240, z=96, rotation=0]
+> 
+  
+[21:09:08 INFO]: [BlockLords] [BlockLords][PASTE-808223ee] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:08 INFO]: [BlockLords] [BlockLords][PASTE-808223ee] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:08 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_3.PaperweightStarlightRelighterFactory as relighter factory.
+> 
+  
+[21:09:08 INFO]: [BlockLords] [BlockLords][PASTE-808223ee] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:09 INFO]: [BlockLords] [BlockLords][PASTE-808223ee] QUEUED | 485 Bl�cke
+> 
+  
+[21:09:10 INFO]: [BlockLords] [BlockLords][PASTE-808223ee] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:10 INFO]: [BlockLords] [BlockLords][PASTE-808223ee] SUCCESS | 485 Bl�cke, 2278 ms
+> 
+  
+[21:09:10 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 485 Bl�cke f�r RATHAUS.[0m
+> > 
+  
+[21:09:10 INFO]: [BlockLordsV30Verifier] V30_CHECK | RATHAUS | 0 | OK | 485 blocks | 1694 positions
+> > > 
+  
+[21:09:12 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [9, 5] to [10, 6] to be force loaded
+> 
+  
+[21:09:12 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world 160/240/96 Rotation 90
+> 
+  
+[21:09:12 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:12 INFO]: [BlockLords] [BlockLords][PASTE-9aba0972] START | RATHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=160, y=240, z=96, rotation=90]
+> 
+  
+[21:09:12 INFO]: [BlockLords] [BlockLords][PASTE-9aba0972] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:12 INFO]: [BlockLords] [BlockLords][PASTE-9aba0972] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:12 INFO]: [BlockLords] [BlockLords][PASTE-9aba0972] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:12 INFO]: [BlockLords] [BlockLords][PASTE-9aba0972] QUEUED | 485 Bl�cke
+> 
+  
+[21:09:14 INFO]: [BlockLords] [BlockLords][PASTE-9aba0972] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:14 INFO]: [BlockLords] [BlockLords][PASTE-9aba0972] SUCCESS | 485 Bl�cke, 2562 ms
+> 
+  
+[21:09:14 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 485 Bl�cke f�r RATHAUS.[0m
+> ve> 
+  
+[21:09:15 INFO]: [BlockLordsV30Verifier] V30_CHECK | RATHAUS | 90 | OK | 485 blocks | 1694 positions
+> > > 
+  
+[21:09:16 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [11, 5] to [12, 6] to be force loaded
+> 
+  
+[21:09:16 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world 192/240/96 Rotation 180
+> 
+  
+[21:09:16 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:16 INFO]: [BlockLords] [BlockLords][PASTE-380051e0] START | RATHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=192, y=240, z=96, rotation=180]
+> 
+  
+[21:09:16 INFO]: [BlockLords] [BlockLords][PASTE-380051e0] CHUNK_CHECK | 3/3 geladen
+> 
+  
+[21:09:16 INFO]: [BlockLords] [BlockLords][PASTE-380051e0] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:16 INFO]: [BlockLords] [BlockLords][PASTE-380051e0] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:16 INFO]: [BlockLords] [BlockLords][PASTE-380051e0] QUEUED | 485 Bl�cke
+> 
+  
+[21:09:17 INFO]: [BlockLords] [BlockLords][PASTE-380051e0] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:17 INFO]: [BlockLords] [BlockLords][PASTE-380051e0] SUCCESS | 485 Bl�cke, 1435 ms
+> > 
+  
+[21:09:17 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 485 Bl�cke f�r RATHAUS.[0m
+> 
+  
+[21:09:17 INFO]: [BlockLordsV30Verifier] V30_CHECK | RATHAUS | 180 | OK | 485 blocks | 1694 positions
+> > > 
+  
+[21:09:18 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [13, 5] to [14, 6] to be force loaded
+> 
+  
+[21:09:18 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: RATHAUS @ world 224/240/96 Rotation 270
+> 
+  
+[21:09:18 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:18 INFO]: [BlockLords] [BlockLords][PASTE-951931f6] START | RATHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=224, y=240, z=96, rotation=270]
+> 
+  
+[21:09:18 INFO]: [BlockLords] [BlockLords][PASTE-951931f6] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:19 INFO]: [BlockLords] [BlockLords][PASTE-951931f6] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:19 INFO]: [BlockLords] [BlockLords][PASTE-951931f6] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:19 INFO]: [BlockLords] [BlockLords][PASTE-951931f6] QUEUED | 485 Bl�cke
+> 
+  
+[21:09:19 INFO]: [BlockLords] [BlockLords][PASTE-951931f6] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:19 INFO]: [BlockLords] [BlockLords][PASTE-951931f6] SUCCESS | 485 Bl�cke, 323 ms
+> > 
+  
+[21:09:19 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 485 Bl�cke f�r RATHAUS.[0m
+> 
+  
+[21:09:19 INFO]: [BlockLordsV30Verifier] V30_CHECK | RATHAUS | 270 | OK | 485 blocks | 1694 positions
+> > > 
+  
+[21:09:20 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [15, 5] to [16, 6] to be force loaded
+> 
+  
+[21:09:20 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 256/240/96 Rotation 0
+> 
+  
+[21:09:20 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:20 INFO]: [BlockLords] [BlockLords][PASTE-2f54016c] START | WOHNHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=256, y=240, z=96, rotation=0]
+> 
+  
+[21:09:20 INFO]: [BlockLords] [BlockLords][PASTE-2f54016c] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:20 INFO]: [BlockLords] [BlockLords][PASTE-2f54016c] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:20 INFO]: [BlockLords] [BlockLords][PASTE-2f54016c] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:20 INFO]: [BlockLords] [BlockLords][PASTE-2f54016c] QUEUED | 244 Bl�cke
+> 
+  
+[21:09:20 INFO]: [BlockLords] [BlockLords][PASTE-2f54016c] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:20 INFO]: [BlockLords] [BlockLords][PASTE-2f54016c] SUCCESS | 244 Bl�cke, 533 ms
+> > 
+  
+[21:09:20 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 244 Bl�cke f�r WOHNHAUS.[0m
+> 
+  
+[21:09:20 INFO]: [BlockLordsV30Verifier] V30_CHECK | WOHNHAUS | 0 | OK | 244 blocks | 576 positions
+> > 
+  
+[21:09:20 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [7, 7] to [8, 8] to be force loaded
+> > 
+  
+[21:09:21 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 128/240/128 Rotation 90
+> 
+  
+[21:09:21 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:21 INFO]: [BlockLords] [BlockLords][PASTE-8a02d3ec] START | WOHNHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=128, y=240, z=128, rotation=90]
+> 
+  
+[21:09:21 INFO]: [BlockLords] [BlockLords][PASTE-8a02d3ec] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:21 INFO]: [BlockLords] [BlockLords][PASTE-8a02d3ec] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:21 INFO]: [BlockLords] [BlockLords][PASTE-8a02d3ec] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:21 INFO]: [BlockLords] [BlockLords][PASTE-8a02d3ec] QUEUED | 244 Bl�cke
+> 
+  
+[21:09:21 INFO]: [BlockLords] [BlockLords][PASTE-8a02d3ec] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:21 INFO]: [BlockLords] [BlockLords][PASTE-8a02d3ec] SUCCESS | 244 Bl�cke, 441 ms
+> > 
+  
+[21:09:21 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 244 Bl�cke f�r WOHNHAUS.[0m
+> 
+  
+[21:09:21 INFO]: [BlockLordsV30Verifier] V30_CHECK | WOHNHAUS | 90 | OK | 244 blocks | 576 positions
+> > 
+  
+[21:09:21 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [9, 7] to [10, 8] to be force loaded
+> > 
+  
+[21:09:22 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 160/240/128 Rotation 180
+> 
+  
+[21:09:22 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:22 INFO]: [BlockLords] [BlockLords][PASTE-e0762f80] START | WOHNHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=160, y=240, z=128, rotation=180]
+> 
+  
+[21:09:22 INFO]: [BlockLords] [BlockLords][PASTE-e0762f80] CHUNK_CHECK | 3/3 geladen
+> 
+  
+[21:09:22 INFO]: [BlockLords] [BlockLords][PASTE-e0762f80] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:22 INFO]: [BlockLords] [BlockLords][PASTE-e0762f80] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:22 INFO]: [BlockLords] [BlockLords][PASTE-e0762f80] QUEUED | 244 Bl�cke
+> 
+  
+[21:09:22 INFO]: [BlockLords] [BlockLords][PASTE-e0762f80] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords][PASTE-e0762f80] SUCCESS | 244 Bl�cke, 457 ms
+> > 
+  
+[21:09:23 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 244 Bl�cke f�r WOHNHAUS.[0m
+> 
+  
+[21:09:23 INFO]: [BlockLordsV30Verifier] V30_CHECK | WOHNHAUS | 180 | OK | 244 blocks | 576 positions
+> > 
+  
+[21:09:23 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [11, 7] to [12, 8] to be force loaded
+> > 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS @ world 192/240/128 Rotation 270
+> 
+  
+[21:09:23 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords][PASTE-1cc5c620] START | WOHNHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=192, y=240, z=128, rotation=270]
+> 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords][PASTE-1cc5c620] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords][PASTE-1cc5c620] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords][PASTE-1cc5c620] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords][PASTE-1cc5c620] QUEUED | 244 Bl�cke
+> 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords][PASTE-1cc5c620] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:23 INFO]: [BlockLords] [BlockLords][PASTE-1cc5c620] SUCCESS | 244 Bl�cke, 197 ms
+> > 
+  
+[21:09:23 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 244 Bl�cke f�r WOHNHAUS.[0m
+> 
+  
+[21:09:23 INFO]: [BlockLordsV30Verifier] V30_CHECK | WOHNHAUS | 270 | OK | 244 blocks | 576 positions
+> > 
+  
+[21:09:24 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [13, 7] to [14, 8] to be force loaded
+> > 
+  
+[21:09:24 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BAUHUETTE @ world 224/240/128 Rotation 0
+> 
+  
+[21:09:24 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:24 INFO]: [BlockLords] [BlockLords][PASTE-e5d3bd6e] START | BAUHUETTE @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=224, y=240, z=128, rotation=0]
+> 
+  
+[21:09:24 INFO]: [BlockLords] [BlockLords][PASTE-e5d3bd6e] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:24 INFO]: [BlockLords] [BlockLords][PASTE-e5d3bd6e] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:24 INFO]: [BlockLords] [BlockLords][PASTE-e5d3bd6e] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:24 INFO]: [BlockLords] [BlockLords][PASTE-e5d3bd6e] QUEUED | 258 Bl�cke
+> 
+  
+[21:09:24 INFO]: [BlockLords] [BlockLords][PASTE-e5d3bd6e] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:24 INFO]: [BlockLords] [BlockLords][PASTE-e5d3bd6e] SUCCESS | 258 Bl�cke, 81 ms
+> > 
+  
+[21:09:24 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 258 Bl�cke f�r BAUHUETTE.[0m
+> 
+  
+[21:09:24 INFO]: [BlockLordsV30Verifier] V30_CHECK | BAUHUETTE | 0 | OK | 258 blocks | 560 positions
+> > 
+  
+[21:09:24 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [15, 7] to [16, 8] to be force loaded
+> > 
+  
+[21:09:25 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BAUHUETTE @ world 256/240/128 Rotation 90
+> 
+  
+[21:09:25 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:25 INFO]: [BlockLords] [BlockLords][PASTE-eaf08715] START | BAUHUETTE @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=256, y=240, z=128, rotation=90]
+> 
+  
+[21:09:25 INFO]: [BlockLords] [BlockLords][PASTE-eaf08715] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:25 INFO]: [BlockLords] [BlockLords][PASTE-eaf08715] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:25 INFO]: [BlockLords] [BlockLords][PASTE-eaf08715] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:25 INFO]: [BlockLords] [BlockLords][PASTE-eaf08715] QUEUED | 258 Bl�cke
+> 
+  
+[21:09:25 INFO]: [BlockLords] [BlockLords][PASTE-eaf08715] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:25 INFO]: [BlockLords] [BlockLords][PASTE-eaf08715] SUCCESS | 258 Bl�cke, 197 ms
+> 
+  
+[21:09:25 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 258 Bl�cke f�r BAUHUETTE.[0m
+> > 
+  
+[21:09:25 INFO]: [BlockLordsV30Verifier] V30_CHECK | BAUHUETTE | 90 | OK | 258 blocks | 560 positions
+> > 
+  
+[21:09:25 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [7, 9] to [8, 10] to be force loaded
+> > 
+  
+[21:09:26 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BAUHUETTE @ world 128/240/160 Rotation 180
+> 
+  
+[21:09:26 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:26 INFO]: [BlockLords] [BlockLords][PASTE-7a5e9493] START | BAUHUETTE @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=128, y=240, z=160, rotation=180]
+> 
+  
+[21:09:26 INFO]: [BlockLords] [BlockLords][PASTE-7a5e9493] CHUNK_CHECK | 4/4 geladen
+> 
+  
+[21:09:26 INFO]: [BlockLords] [BlockLords][PASTE-7a5e9493] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:26 INFO]: [BlockLords] [BlockLords][PASTE-7a5e9493] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:26 INFO]: [BlockLords] [BlockLords][PASTE-7a5e9493] QUEUED | 258 Bl�cke
+> 
+  
+[21:09:26 INFO]: [BlockLords] [BlockLords][PASTE-7a5e9493] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:26 INFO]: [BlockLords] [BlockLords][PASTE-7a5e9493] SUCCESS | 258 Bl�cke, 251 ms
+> 
+  
+[21:09:26 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 258 Bl�cke f�r BAUHUETTE.[0m
+> verifyv30 > 
+  
+[21:09:26 INFO]: [BlockLordsV30Verifier] V30_CHECK | BAUHUETTE | 180 | OK | 258 blocks | 560 positions
+> > 
+  
+[21:09:26 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [9, 9] to [10, 10] to be force loaded
+> > 
+  
+[21:09:27 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BAUHUETTE @ world 160/240/160 Rotation 270
+> 
+  
+[21:09:27 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:27 INFO]: [BlockLords] [BlockLords][PASTE-8951a424] START | BAUHUETTE @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=160, y=240, z=160, rotation=270]
+> 
+  
+[21:09:27 INFO]: [BlockLords] [BlockLords][PASTE-8951a424] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:27 INFO]: [BlockLords] [BlockLords][PASTE-8951a424] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:27 INFO]: [BlockLords] [BlockLords][PASTE-8951a424] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:27 INFO]: [BlockLords] [BlockLords][PASTE-8951a424] QUEUED | 258 Bl�cke
+> 
+  
+[21:09:27 INFO]: [BlockLords] [BlockLords][PASTE-8951a424] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:27 INFO]: [BlockLords] [BlockLords][PASTE-8951a424] SUCCESS | 258 Bl�cke, 201 ms
+> 
+  
+[21:09:27 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 258 Bl�cke f�r BAUHUETTE.[0m
+> verifyv30 B> 
+  
+[21:09:27 INFO]: [BlockLordsV30Verifier] V30_CHECK | BAUHUETTE | 270 | OK | 258 blocks | 560 positions
+> > 
+  
+[21:09:27 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [11, 9] to [12, 10] to be force loaded
+> > 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: FARM @ world 192/240/160 Rotation 0
+> 
+  
+[21:09:28 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-f0ad8985] START | FARM @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=192, y=240, z=160, rotation=0]
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-f0ad8985] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-f0ad8985] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-f0ad8985] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-f0ad8985] QUEUED | 288 Bl�cke
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-f0ad8985] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-f0ad8985] SUCCESS | 288 Bl�cke, 156 ms
+> 
+  
+[21:09:28 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 288 Bl�cke f�r FARM.[0m
+> > 
+  
+[21:09:28 INFO]: [BlockLordsV30Verifier] V30_CHECK | FARM | 0 | OK | 288 blocks | 792 positions
+> > 
+  
+[21:09:28 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [13, 9] to [14, 10] to be force loaded
+> > 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: FARM @ world 224/240/160 Rotation 90
+> 
+  
+[21:09:28 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-ebac2506] START | FARM @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=224, y=240, z=160, rotation=90]
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-ebac2506] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-ebac2506] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-ebac2506] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:28 INFO]: [BlockLords] [BlockLords][PASTE-ebac2506] QUEUED | 288 Bl�cke
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-ebac2506] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-ebac2506] SUCCESS | 288 Bl�cke, 85 ms
+> 
+  
+[21:09:29 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 288 Bl�cke f�r FARM.[0m
+> > 
+  
+[21:09:29 INFO]: [BlockLordsV30Verifier] V30_CHECK | FARM | 90 | OK | 288 blocks | 792 positions
+> > 
+  
+[21:09:29 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [15, 9] to [16, 10] to be force loaded
+> > 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: FARM @ world 256/240/160 Rotation 180
+> 
+  
+[21:09:29 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-e4da3027] START | FARM @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=256, y=240, z=160, rotation=180]
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-e4da3027] CHUNK_CHECK | 3/3 geladen
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-e4da3027] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-e4da3027] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-e4da3027] QUEUED | 288 Bl�cke
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-e4da3027] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:29 INFO]: [BlockLords] [BlockLords][PASTE-e4da3027] SUCCESS | 288 Bl�cke, 149 ms
+> 
+  
+[21:09:29 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 288 Bl�cke f�r FARM.[0m
+> > 
+  
+[21:09:29 INFO]: [BlockLordsV30Verifier] V30_CHECK | FARM | 180 | OK | 288 blocks | 792 positions
+> > 
+  
+[21:09:30 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [7, 11] to [8, 12] to be force loaded
+> > 
+  
+[21:09:30 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: FARM @ world 128/240/192 Rotation 270
+> 
+  
+[21:09:30 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:30 INFO]: [BlockLords] [BlockLords][PASTE-977ba3c6] START | FARM @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=128, y=240, z=192, rotation=270]
+> 
+  
+[21:09:30 INFO]: [BlockLords] [BlockLords][PASTE-977ba3c6] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:30 INFO]: [BlockLords] [BlockLords][PASTE-977ba3c6] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:30 INFO]: [BlockLords] [BlockLords][PASTE-977ba3c6] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:30 INFO]: [BlockLords] [BlockLords][PASTE-977ba3c6] QUEUED | 288 Bl�cke
+> 
+  
+[21:09:30 INFO]: [BlockLords] [BlockLords][PASTE-977ba3c6] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:30 INFO]: [BlockLords] [BlockLords][PASTE-977ba3c6] SUCCESS | 288 Bl�cke, 141 ms
+> > 
+  
+[21:09:30 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 288 Bl�cke f�r FARM.[0m
+> 
+  
+[21:09:30 INFO]: [BlockLordsV30Verifier] V30_CHECK | FARM | 270 | OK | 288 blocks | 792 positions
+> > 
+  
+[21:09:30 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [9, 11] to [10, 12] to be force loaded
+> > 
+  
+[21:09:31 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: FARM_II @ world 160/240/192 Rotation 0
+> 
+  
+[21:09:31 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:31 INFO]: [BlockLords] [BlockLords][PASTE-c908aba3] START | FARM_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=160, y=240, z=192, rotation=0]
+> 
+  
+[21:09:31 INFO]: [BlockLords] [BlockLords][PASTE-c908aba3] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:31 INFO]: [BlockLords] [BlockLords][PASTE-c908aba3] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:31 INFO]: [BlockLords] [BlockLords][PASTE-c908aba3] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:31 INFO]: [BlockLords] [BlockLords][PASTE-c908aba3] QUEUED | 498 Bl�cke
+> 
+  
+[21:09:31 INFO]: [BlockLords] [BlockLords][PASTE-c908aba3] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:31 INFO]: [BlockLords] [BlockLords][PASTE-c908aba3] SUCCESS | 498 Bl�cke, 98 ms
+> 
+  
+[21:09:31 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 498 Bl�cke f�r FARM_II.[0m
+> > 
+  
+[21:09:31 INFO]: [BlockLordsV30Verifier] V30_CHECK | FARM_II | 0 | OK | 498 blocks | 1287 positions
+> > 
+  
+[21:09:31 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [11, 11] to [12, 12] to be force loaded
+> > 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: FARM_II @ world 192/240/192 Rotation 90
+> 
+  
+[21:09:32 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-8d3d813b] START | FARM_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=192, y=240, z=192, rotation=90]
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-8d3d813b] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-8d3d813b] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-8d3d813b] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-8d3d813b] QUEUED | 498 Bl�cke
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-8d3d813b] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-8d3d813b] SUCCESS | 498 Bl�cke, 148 ms
+> 
+  
+[21:09:32 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 498 Bl�cke f�r FARM_II.[0m
+> ve> 
+  
+[21:09:32 INFO]: [BlockLordsV30Verifier] V30_CHECK | FARM_II | 90 | OK | 498 blocks | 1287 positions
+> > 
+  
+[21:09:32 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [13, 11] to [14, 12] to be force loaded
+> > 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: FARM_II @ world 224/240/192 Rotation 180
+> 
+  
+[21:09:32 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-50c06571] START | FARM_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=224, y=240, z=192, rotation=180]
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-50c06571] CHUNK_CHECK | 4/4 geladen
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-50c06571] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-50c06571] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-50c06571] QUEUED | 498 Bl�cke
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-50c06571] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:32 INFO]: [BlockLords] [BlockLords][PASTE-50c06571] SUCCESS | 498 Bl�cke, 87 ms
+> 
+  
+[21:09:32 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 498 Bl�cke f�r FARM_II.[0m
+> > 
+  
+[21:09:33 INFO]: [BlockLordsV30Verifier] V30_CHECK | FARM_II | 180 | OK | 498 blocks | 1287 positions
+> > 
+  
+[21:09:33 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [15, 11] to [16, 12] to be force loaded
+> > 
+  
+[21:09:33 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: FARM_II @ world 256/240/192 Rotation 270
+> 
+  
+[21:09:33 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:33 INFO]: [BlockLords] [BlockLords][PASTE-a69ea5aa] START | FARM_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=256, y=240, z=192, rotation=270]
+> 
+  
+[21:09:33 INFO]: [BlockLords] [BlockLords][PASTE-a69ea5aa] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:33 INFO]: [BlockLords] [BlockLords][PASTE-a69ea5aa] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:33 INFO]: [BlockLords] [BlockLords][PASTE-a69ea5aa] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:33 INFO]: [BlockLords] [BlockLords][PASTE-a69ea5aa] QUEUED | 498 Bl�cke
+> 
+  
+[21:09:33 INFO]: [BlockLords] [BlockLords][PASTE-a69ea5aa] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:33 INFO]: [BlockLords] [BlockLords][PASTE-a69ea5aa] SUCCESS | 498 Bl�cke, 92 ms
+> 
+  
+[21:09:33 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 498 Bl�cke f�r FARM_II.[0m
+> verifyv30 FARM_II 270 256 2> 
+  
+[21:09:33 INFO]: [BlockLordsV30Verifier] V30_CHECK | FARM_II | 270 | OK | 498 blocks | 1287 positions
+> > 
+  
+[21:09:33 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [7, 13] to [8, 14] to be force loaded
+> > 
+  
+[21:09:34 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: MINE @ world 128/240/224 Rotation 0
+> 
+  
+[21:09:34 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:34 INFO]: [BlockLords] [BlockLords][PASTE-c8feadd7] START | MINE @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=128, y=240, z=224, rotation=0]
+> 
+  
+[21:09:34 INFO]: [BlockLords] [BlockLords][PASTE-c8feadd7] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:34 INFO]: [BlockLords] [BlockLords][PASTE-c8feadd7] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:34 INFO]: [BlockLords] [BlockLords][PASTE-c8feadd7] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:34 INFO]: [BlockLords] [BlockLords][PASTE-c8feadd7] QUEUED | 220 Bl�cke
+> 
+  
+[21:09:34 INFO]: [BlockLords] [BlockLords][PASTE-c8feadd7] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:34 INFO]: [BlockLords] [BlockLords][PASTE-c8feadd7] SUCCESS | 220 Bl�cke, 134 ms
+> 
+  
+[21:09:34 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 220 Bl�cke f�r MINE.[0m
+> > 
+  
+[21:09:34 INFO]: [BlockLordsV30Verifier] V30_CHECK | MINE | 0 | OK | 220 blocks | 280 positions
+> > 
+  
+[21:09:34 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [9, 13] to [10, 14] to be force loaded
+> > 
+  
+[21:09:35 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: MINE @ world 160/240/224 Rotation 90
+> 
+  
+[21:09:35 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:35 INFO]: [BlockLords] [BlockLords][PASTE-13b44a70] START | MINE @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=160, y=240, z=224, rotation=90]
+> 
+  
+[21:09:35 INFO]: [BlockLords] [BlockLords][PASTE-13b44a70] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:35 INFO]: [BlockLords] [BlockLords][PASTE-13b44a70] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:35 INFO]: [BlockLords] [BlockLords][PASTE-13b44a70] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:35 INFO]: [BlockLords] [BlockLords][PASTE-13b44a70] QUEUED | 220 Bl�cke
+> 
+  
+[21:09:35 INFO]: [BlockLords] [BlockLords][PASTE-13b44a70] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:35 INFO]: [BlockLords] [BlockLords][PASTE-13b44a70] SUCCESS | 220 Bl�cke, 196 ms
+> 
+  
+[21:09:35 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 220 Bl�cke f�r MINE.[0m
+> > 
+  
+[21:09:35 INFO]: [BlockLordsV30Verifier] V30_CHECK | MINE | 90 | OK | 220 blocks | 280 positions
+> > 
+  
+[21:09:35 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [11, 13] to [12, 14] to be force loaded
+> > 
+  
+[21:09:37 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: MINE @ world 192/240/224 Rotation 180
+> 
+  
+[21:09:37 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:37 INFO]: [BlockLords] [BlockLords][PASTE-e569a9f2] START | MINE @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=192, y=240, z=224, rotation=180]
+> 
+  
+[21:09:37 INFO]: [BlockLords] [BlockLords][PASTE-e569a9f2] CHUNK_CHECK | 4/4 geladen
+> 
+  
+[21:09:37 INFO]: [BlockLords] [BlockLords][PASTE-e569a9f2] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:37 INFO]: [BlockLords] [BlockLords][PASTE-e569a9f2] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:37 INFO]: [BlockLords] [BlockLords][PASTE-e569a9f2] QUEUED | 220 Bl�cke
+> 
+  
+[21:09:37 INFO]: [BlockLords] [BlockLords][PASTE-e569a9f2] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:37 INFO]: [BlockLords] [BlockLords][PASTE-e569a9f2] SUCCESS | 220 Bl�cke, 161 ms
+> 
+  
+[21:09:37 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 220 Bl�cke f�r MINE.[0m
+> > 
+  
+[21:09:37 INFO]: [BlockLordsV30Verifier] V30_CHECK | MINE | 180 | OK | 220 blocks | 280 positions
+> > 
+  
+[21:09:37 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [13, 13] to [14, 14] to be force loaded
+> > 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: MINE @ world 224/240/224 Rotation 270
+> 
+  
+[21:09:38 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-e4c88ee7] START | MINE @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=224, y=240, z=224, rotation=270]
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-e4c88ee7] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-e4c88ee7] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-e4c88ee7] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-e4c88ee7] QUEUED | 220 Bl�cke
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-e4c88ee7] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-e4c88ee7] SUCCESS | 220 Bl�cke, 98 ms
+> 
+  
+[21:09:38 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 220 Bl�cke f�r MINE.[0m
+> > 
+  
+[21:09:38 INFO]: [BlockLordsV30Verifier] V30_CHECK | MINE | 270 | OK | 220 blocks | 280 positions
+> > 
+  
+[21:09:38 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [15, 13] to [16, 14] to be force loaded
+> > 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: MINE_II @ world 256/240/224 Rotation 0
+> 
+  
+[21:09:38 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-8e61a120] START | MINE_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=256, y=240, z=224, rotation=0]
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-8e61a120] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-8e61a120] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-8e61a120] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-8e61a120] QUEUED | 280 Bl�cke
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-8e61a120] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:38 INFO]: [BlockLords] [BlockLords][PASTE-8e61a120] SUCCESS | 280 Bl�cke, 103 ms
+> > 
+  
+[21:09:38 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 280 Bl�cke f�r MINE_II.[0m
+> 
+  
+[21:09:38 INFO]: [BlockLordsV30Verifier] V30_CHECK | MINE_II | 0 | OK | 280 blocks | 392 positions
+> > 
+  
+[21:09:39 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [7, 15] to [8, 16] to be force loaded
+> > 
+  
+[21:09:39 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: MINE_II @ world 128/240/256 Rotation 90
+> 
+  
+[21:09:39 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:39 INFO]: [BlockLords] [BlockLords][PASTE-ae64d300] START | MINE_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=128, y=240, z=256, rotation=90]
+> 
+  
+[21:09:39 INFO]: [BlockLords] [BlockLords][PASTE-ae64d300] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:39 INFO]: [BlockLords] [BlockLords][PASTE-ae64d300] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:39 INFO]: [BlockLords] [BlockLords][PASTE-ae64d300] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:39 INFO]: [BlockLords] [BlockLords][PASTE-ae64d300] QUEUED | 280 Bl�cke
+> 
+  
+[21:09:39 INFO]: [BlockLords] [BlockLords][PASTE-ae64d300] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:39 INFO]: [BlockLords] [BlockLords][PASTE-ae64d300] SUCCESS | 280 Bl�cke, 206 ms
+> 
+  
+[21:09:39 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 280 Bl�cke f�r MINE_II.[0m
+> > 
+  
+[21:09:39 INFO]: [BlockLordsV30Verifier] V30_CHECK | MINE_II | 90 | OK | 280 blocks | 392 positions
+> > 
+  
+[21:09:39 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [9, 15] to [10, 16] to be force loaded
+> > 
+  
+[21:09:40 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: MINE_II @ world 160/240/256 Rotation 180
+> 
+  
+[21:09:40 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:40 INFO]: [BlockLords] [BlockLords][PASTE-b94cc12c] START | MINE_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=160, y=240, z=256, rotation=180]
+> 
+  
+[21:09:40 INFO]: [BlockLords] [BlockLords][PASTE-b94cc12c] CHUNK_CHECK | 4/4 geladen
+> 
+  
+[21:09:40 INFO]: [BlockLords] [BlockLords][PASTE-b94cc12c] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:40 INFO]: [BlockLords] [BlockLords][PASTE-b94cc12c] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:40 INFO]: [BlockLords] [BlockLords][PASTE-b94cc12c] QUEUED | 280 Bl�cke
+> 
+  
+[21:09:40 INFO]: [BlockLords] [BlockLords][PASTE-b94cc12c] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:40 INFO]: [BlockLords] [BlockLords][PASTE-b94cc12c] SUCCESS | 280 Bl�cke, 141 ms
+> 
+  
+[21:09:40 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 280 Bl�cke f�r MINE_II.[0m
+> > 
+  
+[21:09:40 INFO]: [BlockLordsV30Verifier] V30_CHECK | MINE_II | 180 | OK | 280 blocks | 392 positions
+> > 
+  
+[21:09:40 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [11, 15] to [12, 16] to be force loaded
+> > 
+  
+[21:09:41 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: MINE_II @ world 192/240/256 Rotation 270
+> 
+  
+[21:09:41 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:41 INFO]: [BlockLords] [BlockLords][PASTE-ecf37344] START | MINE_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=192, y=240, z=256, rotation=270]
+> 
+  
+[21:09:41 INFO]: [BlockLords] [BlockLords][PASTE-ecf37344] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:41 INFO]: [BlockLords] [BlockLords][PASTE-ecf37344] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:41 INFO]: [BlockLords] [BlockLords][PASTE-ecf37344] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:41 INFO]: [BlockLords] [BlockLords][PASTE-ecf37344] QUEUED | 280 Bl�cke
+> 
+  
+[21:09:41 INFO]: [BlockLords] [BlockLords][PASTE-ecf37344] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:41 INFO]: [BlockLords] [BlockLords][PASTE-ecf37344] SUCCESS | 280 Bl�cke, 150 ms
+> > 
+  
+[21:09:41 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 280 Bl�cke f�r MINE_II.[0m
+> 
+  
+[21:09:41 INFO]: [BlockLordsV30Verifier] V30_CHECK | MINE_II | 270 | OK | 280 blocks | 392 positions
+> > 
+  
+[21:09:41 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [13, 15] to [14, 16] to be force loaded
+> > 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: LAGERHAUS @ world 224/240/256 Rotation 0
+> 
+  
+[21:09:42 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-d29a5776] START | LAGERHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=224, y=240, z=256, rotation=0]
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-d29a5776] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-d29a5776] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-d29a5776] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-d29a5776] QUEUED | 295 Bl�cke
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-d29a5776] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-d29a5776] SUCCESS | 295 Bl�cke, 94 ms
+> 
+  
+[21:09:42 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 295 Bl�cke f�r LAGERHAUS.[0m
+> ve> 
+  
+[21:09:42 INFO]: [BlockLordsV30Verifier] V30_CHECK | LAGERHAUS | 0 | OK | 295 blocks | 630 positions
+> > 
+  
+[21:09:42 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [15, 15] to [16, 16] to be force loaded
+> > 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: LAGERHAUS @ world 256/240/256 Rotation 90
+> 
+  
+[21:09:42 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-3a6b2b80] START | LAGERHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=256, y=240, z=256, rotation=90]
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-3a6b2b80] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-3a6b2b80] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-3a6b2b80] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-3a6b2b80] QUEUED | 295 Bl�cke
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-3a6b2b80] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:42 INFO]: [BlockLords] [BlockLords][PASTE-3a6b2b80] SUCCESS | 295 Bl�cke, 96 ms
+> 
+  
+[21:09:42 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 295 Bl�cke f�r LAGERHAUS.[0m
+> > 
+  
+[21:09:42 INFO]: [BlockLordsV30Verifier] V30_CHECK | LAGERHAUS | 90 | OK | 295 blocks | 630 positions
+> > 
+  
+[21:09:43 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [7, 17] to [8, 18] to be force loaded
+> > 
+  
+[21:09:43 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: LAGERHAUS @ world 128/240/288 Rotation 180
+> 
+  
+[21:09:43 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:43 INFO]: [BlockLords] [BlockLords][PASTE-0b8bda4d] START | LAGERHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=128, y=240, z=288, rotation=180]
+> 
+  
+[21:09:43 INFO]: [BlockLords] [BlockLords][PASTE-0b8bda4d] CHUNK_CHECK | 3/3 geladen
+> 
+  
+[21:09:43 INFO]: [BlockLords] [BlockLords][PASTE-0b8bda4d] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:43 INFO]: [BlockLords] [BlockLords][PASTE-0b8bda4d] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:43 INFO]: [BlockLords] [BlockLords][PASTE-0b8bda4d] QUEUED | 295 Bl�cke
+> 
+  
+[21:09:43 INFO]: [BlockLords] [BlockLords][PASTE-0b8bda4d] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:43 INFO]: [BlockLords] [BlockLords][PASTE-0b8bda4d] SUCCESS | 295 Bl�cke, 147 ms
+> 
+  
+[21:09:43 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 295 Bl�cke f�r LAGERHAUS.[0m
+> ver> 
+  
+[21:09:43 INFO]: [BlockLordsV30Verifier] V30_CHECK | LAGERHAUS | 180 | OK | 295 blocks | 630 positions
+> > 
+  
+[21:09:43 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [9, 17] to [10, 18] to be force loaded
+> > 
+  
+[21:09:44 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: LAGERHAUS @ world 160/240/288 Rotation 270
+> 
+  
+[21:09:44 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:44 INFO]: [BlockLords] [BlockLords][PASTE-3737ca9b] START | LAGERHAUS @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=160, y=240, z=288, rotation=270]
+> 
+  
+[21:09:44 INFO]: [BlockLords] [BlockLords][PASTE-3737ca9b] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:44 INFO]: [BlockLords] [BlockLords][PASTE-3737ca9b] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:44 INFO]: [BlockLords] [BlockLords][PASTE-3737ca9b] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:44 INFO]: [BlockLords] [BlockLords][PASTE-3737ca9b] QUEUED | 295 Bl�cke
+> 
+  
+[21:09:44 INFO]: [BlockLords] [BlockLords][PASTE-3737ca9b] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:44 INFO]: [BlockLords] [BlockLords][PASTE-3737ca9b] SUCCESS | 295 Bl�cke, 100 ms
+> 
+  
+[21:09:44 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 295 Bl�cke f�r LAGERHAUS.[0m
+> > 
+  
+[21:09:44 INFO]: [BlockLordsV30Verifier] V30_CHECK | LAGERHAUS | 270 | OK | 295 blocks | 630 positions
+> > 
+  
+[21:09:44 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [11, 17] to [12, 18] to be force loaded
+> > 
+  
+[21:09:45 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BIBLIOTHEK @ world 192/240/288 Rotation 0
+> 
+  
+[21:09:45 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:45 INFO]: [BlockLords] [BlockLords][PASTE-c781ebdf] START | BIBLIOTHEK @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=192, y=240, z=288, rotation=0]
+> 
+  
+[21:09:45 INFO]: [BlockLords] [BlockLords][PASTE-c781ebdf] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:45 INFO]: [BlockLords] [BlockLords][PASTE-c781ebdf] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:45 INFO]: [BlockLords] [BlockLords][PASTE-c781ebdf] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:45 INFO]: [BlockLords] [BlockLords][PASTE-c781ebdf] QUEUED | 455 Bl�cke
+> 
+  
+[21:09:45 INFO]: [BlockLords] [BlockLords][PASTE-c781ebdf] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:45 INFO]: [BlockLords] [BlockLords][PASTE-c781ebdf] SUCCESS | 455 Bl�cke, 153 ms
+> 
+  
+[21:09:45 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 455 Bl�cke f�r BIBLIOTHEK.[0m
+> verifyv> 
+  
+[21:09:45 INFO]: [BlockLordsV30Verifier] V30_CHECK | BIBLIOTHEK | 0 | OK | 455 blocks | 1452 positions
+> > 
+  
+[21:09:45 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [13, 17] to [14, 18] to be force loaded
+> > 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BIBLIOTHEK @ world 224/240/288 Rotation 90
+> 
+  
+[21:09:46 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-80b86123] START | BIBLIOTHEK @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=224, y=240, z=288, rotation=90]
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-80b86123] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-80b86123] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-80b86123] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-80b86123] QUEUED | 455 Bl�cke
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-80b86123] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-80b86123] SUCCESS | 455 Bl�cke, 160 ms
+> > 
+  
+[21:09:46 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 455 Bl�cke f�r BIBLIOTHEK.[0m
+> 
+  
+[21:09:46 INFO]: [BlockLordsV30Verifier] V30_CHECK | BIBLIOTHEK | 90 | OK | 455 blocks | 1452 positions
+> > 
+  
+[21:09:46 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [15, 17] to [16, 18] to be force loaded
+> > 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BIBLIOTHEK @ world 256/240/288 Rotation 180
+> 
+  
+[21:09:46 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-eab7b852] START | BIBLIOTHEK @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=256, y=240, z=288, rotation=180]
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-eab7b852] CHUNK_CHECK | 3/3 geladen
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-eab7b852] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-eab7b852] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:46 INFO]: [BlockLords] [BlockLords][PASTE-eab7b852] QUEUED | 455 Bl�cke
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-eab7b852] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-eab7b852] SUCCESS | 455 Bl�cke, 287 ms
+> 
+  
+[21:09:47 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 455 Bl�cke f�r BIBLIOTHEK.[0m
+> > 
+  
+[21:09:47 INFO]: [BlockLordsV30Verifier] V30_CHECK | BIBLIOTHEK | 180 | OK | 455 blocks | 1452 positions
+> > 
+  
+[21:09:47 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [7, 19] to [8, 20] to be force loaded
+> > 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: BIBLIOTHEK @ world 128/240/320 Rotation 270
+> 
+  
+[21:09:47 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-5d0c59a2] START | BIBLIOTHEK @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=128, y=240, z=320, rotation=270]
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-5d0c59a2] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-5d0c59a2] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-5d0c59a2] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-5d0c59a2] QUEUED | 455 Bl�cke
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-5d0c59a2] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:47 INFO]: [BlockLords] [BlockLords][PASTE-5d0c59a2] SUCCESS | 455 Bl�cke, 147 ms
+> 
+  
+[21:09:47 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 455 Bl�cke f�r BIBLIOTHEK.[0m
+> > 
+  
+[21:09:48 INFO]: [BlockLordsV30Verifier] V30_CHECK | BIBLIOTHEK | 270 | OK | 455 blocks | 1452 positions
+> > 
+  
+[21:09:48 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [9, 19] to [10, 20] to be force loaded
+> > 
+  
+[21:09:48 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS_II @ world 160/240/320 Rotation 0
+> 
+  
+[21:09:48 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:48 INFO]: [BlockLords] [BlockLords][PASTE-b5c9c60e] START | WOHNHAUS_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=160, y=240, z=320, rotation=0]
+> 
+  
+[21:09:48 INFO]: [BlockLords] [BlockLords][PASTE-b5c9c60e] CHUNK_CHECK | 1/1 geladen
+> 
+  
+[21:09:48 INFO]: [BlockLords] [BlockLords][PASTE-b5c9c60e] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:48 INFO]: [BlockLords] [BlockLords][PASTE-b5c9c60e] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:48 INFO]: [BlockLords] [BlockLords][PASTE-b5c9c60e] QUEUED | 392 Bl�cke
+> 
+  
+[21:09:48 INFO]: [BlockLords] [BlockLords][PASTE-b5c9c60e] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:48 INFO]: [BlockLords] [BlockLords][PASTE-b5c9c60e] SUCCESS | 392 Bl�cke, 148 ms
+> > 
+  
+[21:09:48 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 392 Bl�cke f�r WOHNHAUS_II.[0m
+> 
+  
+[21:09:48 INFO]: [BlockLordsV30Verifier] V30_CHECK | WOHNHAUS_II | 0 | OK | 392 blocks | 936 positions
+> > 
+  
+[21:09:49 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [11, 19] to [12, 20] to be force loaded
+> > 
+  
+[21:09:49 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS_II @ world 192/240/320 Rotation 90
+> 
+  
+[21:09:49 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:49 INFO]: [BlockLords] [BlockLords][PASTE-06b0ee93] START | WOHNHAUS_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=192, y=240, z=320, rotation=90]
+> 
+  
+[21:09:49 INFO]: [BlockLords] [BlockLords][PASTE-06b0ee93] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:49 INFO]: [BlockLords] [BlockLords][PASTE-06b0ee93] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:49 INFO]: [BlockLords] [BlockLords][PASTE-06b0ee93] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:49 INFO]: [BlockLords] [BlockLords][PASTE-06b0ee93] QUEUED | 392 Bl�cke
+> 
+  
+[21:09:49 INFO]: [BlockLords] [BlockLords][PASTE-06b0ee93] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:49 INFO]: [BlockLords] [BlockLords][PASTE-06b0ee93] SUCCESS | 392 Bl�cke, 147 ms
+> 
+  
+[21:09:49 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 392 Bl�cke f�r WOHNHAUS_II.[0m
+> > 
+  
+[21:09:49 INFO]: [BlockLordsV30Verifier] V30_CHECK | WOHNHAUS_II | 90 | OK | 392 blocks | 936 positions
+> > 
+  
+[21:09:49 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [13, 19] to [14, 20] to be force loaded
+> > 
+  
+[21:09:50 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS_II @ world 224/240/320 Rotation 180
+> 
+  
+[21:09:50 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:50 INFO]: [BlockLords] [BlockLords][PASTE-2935e38c] START | WOHNHAUS_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=224, y=240, z=320, rotation=180]
+> 
+  
+[21:09:50 INFO]: [BlockLords] [BlockLords][PASTE-2935e38c] CHUNK_CHECK | 4/4 geladen
+> 
+  
+[21:09:50 INFO]: [BlockLords] [BlockLords][PASTE-2935e38c] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:50 INFO]: [BlockLords] [BlockLords][PASTE-2935e38c] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:50 INFO]: [BlockLords] [BlockLords][PASTE-2935e38c] QUEUED | 392 Bl�cke
+> 
+  
+[21:09:50 INFO]: [BlockLords] [BlockLords][PASTE-2935e38c] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:50 INFO]: [BlockLords] [BlockLords][PASTE-2935e38c] SUCCESS | 392 Bl�cke, 149 ms
+> 
+  
+[21:09:50 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 392 Bl�cke f�r WOHNHAUS_II.[0m
+> > 
+  
+[21:09:50 INFO]: [BlockLordsV30Verifier] V30_CHECK | WOHNHAUS_II | 180 | OK | 392 blocks | 936 positions
+> > 
+  
+[21:09:50 INFO]: System chat: Marked 4 chunks in minecraft:overworld from [15, 19] to [16, 20] to be force loaded
+> > 
+  
+[21:09:51 INFO]: [BlockLords] [BlockLords] Selftest akzeptiert: WOHNHAUS_II @ world 256/240/320 Rotation 270
+> 
+  
+[21:09:51 INFO]: [33mBlockLords � [93mFAWE-Diagnose gestartet. Ergebnis oder Timeout folgt mit Aktions-ID im Log.[0m
+> 
+  
+[21:09:51 INFO]: [BlockLords] [BlockLords][PASTE-c3af2a80] START | WOHNHAUS_II @ BuildLocation[world=3ca78364-f5a2-4650-99ee-e10432539292, x=256, y=240, z=320, rotation=270]
+> 
+  
+[21:09:51 INFO]: [BlockLords] [BlockLords][PASTE-c3af2a80] CHUNK_CHECK | 2/2 geladen
+> 
+  
+[21:09:51 INFO]: [BlockLords] [BlockLords][PASTE-c3af2a80] EXECUTOR_START | BlockLords-Scan
+> 
+  
+[21:09:51 INFO]: [BlockLords] [BlockLords][PASTE-c3af2a80] EDIT_SESSION_OPEN | Welt world
+> 
+  
+[21:09:51 INFO]: [BlockLords] [BlockLords][PASTE-c3af2a80] QUEUED | 392 Bl�cke
+> 
+  
+[21:09:51 INFO]: [BlockLords] [BlockLords][PASTE-c3af2a80] FLUSH_DONE | EditSession wird geschlossen
+> 
+  
+[21:09:51 INFO]: [BlockLords] [BlockLords][PASTE-c3af2a80] SUCCESS | 392 Bl�cke, 145 ms
+> > 
+  
+[21:09:51 INFO]: [33mBlockLords � [92mFAWE-Diagnose erfolgreich: 392 Bl�cke f�r WOHNHAUS_II.[0m
+> 
+  
+[21:09:51 INFO]: [BlockLordsV30Verifier] V30_CHECK | WOHNHAUS_II | 270 | OK | 392 blocks | 936 positions
+> > 
+  
+[21:09:51 INFO]: [33mTPS from last 1m, 5m, 15m: [0m[91m10,0[0m, [91m10,0[0m, [91m10,0[0m
+> > 
+  
+[21:09:51 INFO]: System chat: Stopping the server
+> 
+  
+[21:09:51 INFO]: Stopping server
+> 
+  
+[21:09:51 INFO]: [BlockLordsV30Verifier] Disabling BlockLordsV30Verifier v0.1.0
+> 
+  
+[21:09:51 INFO]: [BlockLords] Disabling BlockLords v0.3.8-alpha.1
+> 
+  
+[21:09:51 INFO]: [BlockLords] BlockLords deaktiviert.
+> 
+  
+[21:09:51 INFO]: [FastAsyncWorldEdit] Disabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[21:09:51 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[21:09:51 INFO]: Saving players
+> 
+  
+[21:09:51 INFO]: Saving worlds
+> 
+  
+[21:09:51 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[21:09:51 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+> 
+  
+[21:09:51 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+> 
+  
+[21:09:51 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Saved 1395 block chunks, 283 entity chunks, 1 poi chunks in world 'minecraft:overworld' in 4,64s
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+> 
+  
+[21:09:56 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0,00s
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+> 
+  
+[21:09:56 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0,00s
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+> 
+  
+[21:09:56 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+> 
+  
+[21:09:56 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[21:09:56 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[21:09:56 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[21:09:56 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== DATENBANK ===
+V13→V14, Integrität ok, Foreign Keys frei; Bestandsgebäude/Baustellen legacy-v1, übrige Fachtabellen außer erlaubter Produktionslaufzeit unverändert.

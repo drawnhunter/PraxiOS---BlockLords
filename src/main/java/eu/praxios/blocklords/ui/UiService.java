@@ -810,10 +810,20 @@ public final class UiService {
 
     public void openResearch(Player player, Village village) {
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
-        actions.add(UiAction.of(Material.ENCHANTED_BOOK, "Wohnhaus II erforschen", () -> research.startResearch(player, village),
-                "Kosten: 32 Holz, 16 Stein, 8 Smaragde", "Benötigt eine Bibliothek."));
-        research.projects(village.id()).forEach(project -> actions.add(UiAction.of(Material.BOOK,
-                project.key() + " · " + project.status(), () -> { }, "Ende: " + java.time.Instant.ofEpochMilli(project.finishesAt()))));
+        for (ResearchService.ResearchDefinition definition : research.definitions()) {
+            eu.praxios.blocklords.model.ResearchProject project = research.projects(village.id()).stream()
+                    .filter(candidate -> candidate.key().equals(definition.key())).findFirst().orElse(null);
+            Runnable action = project == null ? () -> research.startResearch(player, village, definition.key()) : () -> { };
+            String requirement = definition.requiredBuilding() == null
+                    ? "Benötigt Bibliothek und Level " + definition.requiredLevel()
+                    : "Benötigt Bibliothek, Level " + definition.requiredLevel() + " und "
+                    + definition.requiredBuilding().displayName();
+            String status = project == null ? "Noch nicht gestartet" : "Status: " + project.status()
+                    + " · Ende: " + java.time.Instant.ofEpochMilli(project.finishesAt());
+            actions.add(UiAction.of(project == null ? Material.ENCHANTED_BOOK : Material.BOOK,
+                    definition.displayName() + " erforschen", action,
+                    "Kosten: " + ResearchService.costText(definition), requirement, status));
+        }
         actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openVillage(player, village)));
         openActions(player, "Forschung · " + village.name(), "Bibliotheks-Upgrades erscheinen nach Abschluss als Bauplan.", actions);
     }

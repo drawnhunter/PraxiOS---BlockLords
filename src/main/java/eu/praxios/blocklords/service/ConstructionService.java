@@ -111,7 +111,8 @@ public final class ConstructionService {
     public List<BlueprintType> available(Village village, Map<String, Boolean> features) {
         return Arrays.stream(BlueprintType.values())
                 .filter(type -> type.requiredLevel() <= village.level())
-                .filter(type -> type != BlueprintType.WOHNHAUS_II || features.getOrDefault("RESEARCH_WOHNHAUS_II", false))
+                .filter(type -> type.requiredResearch() == null
+                        || features.getOrDefault(type.requiredResearch(), false))
                 .toList();
     }
 
@@ -137,9 +138,9 @@ public final class ConstructionService {
             Msg.error(player, type.displayName() + " benötigt Dorf-Level " + type.requiredLevel() + ".");
             return false;
         }
-        if (type == BlueprintType.WOHNHAUS_II
-                && !features.getOrDefault(village.id(), Map.of()).getOrDefault("RESEARCH_WOHNHAUS_II", false)) {
-            Msg.error(player, "Wohnhaus II benötigt die abgeschlossene Bibliotheksforschung.");
+        if (type.requiredResearch() != null
+                && !features.getOrDefault(village.id(), Map.of()).getOrDefault(type.requiredResearch(), false)) {
+            Msg.error(player, type.displayName() + " benötigt die abgeschlossene Bibliotheksforschung.");
             return false;
         }
         Map<Block, BlockData> original = validateAndCapture(player, village, type, location);
@@ -246,7 +247,8 @@ public final class ConstructionService {
         if (validateAndCapture(player, village, preview.type(), preview.location(), preview) == null) return false;
         BlockLink chest = builderChest(player, village, preview);
         if (chest == null) return false;
-        tasks.database(() -> repository.createSite(village.id(), preview.type(), preview.location(), player.getUniqueId(), chest), site -> {
+        tasks.database(() -> repository.createSite(village.id(), preview.type(), preview.location(), player.getUniqueId(), chest,
+                blueprints.version(preview.type())), site -> {
             restore(preview);
             if (!placeChest(site)) {
                 tasks.databaseVoid(() -> {
@@ -282,7 +284,7 @@ public final class ConstructionService {
         }
         boolean insideBuilding = blueprints.blocks(preview.type()).stream()
                 .anyMatch(offset -> matches(block, preview.location(), offset));
-        if (insideBuilding) {
+        if (insideBuilding && chest.data() == null) {
             Msg.error(player, "Die Kistenposition liegt innerhalb des Gebäudes. Bitte den Eingangsbereich freiräumen.");
             return null;
         }
@@ -529,13 +531,13 @@ public final class ConstructionService {
 
     public org.bukkit.Location jobSiteLocation(Building building) {
         Material jobMaterial = switch (building.type()) {
-            case FARM -> Material.COMPOSTER;
-            case MINE -> Material.SMITHING_TABLE;
+            case FARM, FARM_II -> Material.COMPOSTER;
+            case MINE, MINE_II -> Material.SMITHING_TABLE;
             case BAUHUETTE -> Material.CRAFTER;
             default -> null;
         };
         if (jobMaterial == null) return null;
-        var job = blueprints.jobSite(building.type(), jobMaterial);
+        var job = blueprints.jobSite(building.type(), building.blueprintVersion(), jobMaterial);
         org.bukkit.World world = Bukkit.getWorld(building.location().world());
         if (world == null) return null;
         int[] rotated = rotate(job.x(), job.z(), building.location().rotation());
@@ -545,7 +547,7 @@ public final class ConstructionService {
 
     public List<BuildingBed> beds(Building building) {
         List<BuildingBed> result = new ArrayList<>();
-        for (OffsetBlock offset : blueprints.blocks(building.type())) {
+        for (OffsetBlock offset : blueprints.blocks(building.type(), building.blueprintVersion())) {
             if (!(offset.data() instanceof org.bukkit.block.data.type.Bed bed)
                     || bed.getPart() != org.bukkit.block.data.type.Bed.Part.FOOT) continue;
             int[] position = rotate(offset.x(), offset.z(), building.location().rotation());
@@ -583,11 +585,11 @@ public final class ConstructionService {
         switch (building.type()) {
             case RATHAUS -> villageRepository.setFeature(building.villageId(), "TOWN_HALL", true);
             case WOHNHAUS, WOHNHAUS_II -> villageRepository.setFeature(building.villageId(), "HOUSING", true);
-            case FARM -> {
+            case FARM, FARM_II -> {
                 villageRepository.setFeature(building.villageId(), "FOOD_STABLE", true);
                 villageRepository.setFeature(building.villageId(), "PRODUCTION", true);
             }
-            case MINE -> villageRepository.setFeature(building.villageId(), "PRODUCTION", true);
+            case MINE, MINE_II -> villageRepository.setFeature(building.villageId(), "PRODUCTION", true);
             case BIBLIOTHEK -> villageRepository.setFeature(building.villageId(), "LIBRARY", true);
             default -> { }
         }
@@ -635,7 +637,7 @@ public final class ConstructionService {
     private Map<BlockLink, BuildSite> existingSiteBlocks() {
         Map<BlockLink, BuildSite> occupied = new HashMap<>();
         for (BuildSite site : sites.values().stream().flatMap(List::stream).toList()) {
-            for (var offset : blueprints.blocks(site.type())) {
+            for (var offset : blueprints.blocks(site.type(), site.blueprintVersion())) {
                 int[] rotated = rotate(offset.x(), offset.z(), site.location().rotation());
                 BlockLink link = new BlockLink(site.location().world(), site.location().x() + rotated[0],
                         site.location().y() + offset.y(), site.location().z() + rotated[1]);
@@ -659,10 +661,12 @@ public final class ConstructionService {
     private boolean placeChest(BuildSite site) {
         Block block = chestBlock(site);
         if (block == null || !block.getType().isAir() && !isReplaceableGrass(block.getType())) return false;
-        block.setType(Material.CHEST);
+        var modelChest = blueprints.builderChest(site.type(), site.blueprintVersion());
+        if (modelChest.data() == null) block.setType(Material.CHEST);
+        else block.setBlockData(rotateData(modelChest, site.location().rotation()), false);
         if (!(block.getState() instanceof Chest chest)) return false;
         chest.customName(net.kyori.adventure.text.Component.text("Baustelle · " + site.type().displayName()));
-        chest.update(true);
+        chest.update(true, false);
         return true;
     }
 
@@ -848,19 +852,46 @@ public final class ConstructionService {
             crafter.setOrientation(orientation);
         }
         if (data instanceof Directional directional) {
-            BlockFace face = directional.getFacing();
-            for (int step = 0; step < steps; step++) {
-                face = switch (face) {
-                    case NORTH -> BlockFace.EAST;
-                    case EAST -> BlockFace.SOUTH;
-                    case SOUTH -> BlockFace.WEST;
-                    case WEST -> BlockFace.NORTH;
-                    default -> face;
-                };
+            directional.setFacing(rotate(directional.getFacing(), steps));
+        }
+        if (data instanceof org.bukkit.block.data.Orientable orientable && steps % 2 == 1) {
+            orientable.setAxis(switch (orientable.getAxis()) {
+                case X -> org.bukkit.Axis.Z;
+                case Z -> org.bukkit.Axis.X;
+                case Y -> org.bukkit.Axis.Y;
+            });
+        }
+        if (data instanceof org.bukkit.block.data.type.Wall wall) {
+            Map<BlockFace, org.bukkit.block.data.type.Wall.Height> heights = new EnumMap<>(BlockFace.class);
+            for (BlockFace face : List.of(BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST)) {
+                heights.put(face, wall.getHeight(face));
             }
-            directional.setFacing(face);
+            heights.forEach((face, height) -> wall.setHeight(rotate(face, steps), height));
+        } else if (data instanceof org.bukkit.block.data.MultipleFacing multiple) {
+            Set<BlockFace> faces = Set.copyOf(multiple.getFaces());
+            for (BlockFace face : List.of(BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST)) {
+                if (multiple.getAllowedFaces().contains(face)) multiple.setFace(face, false);
+            }
+            for (BlockFace face : faces) {
+                BlockFace rotated = rotate(face, steps);
+                if (multiple.getAllowedFaces().contains(rotated)) multiple.setFace(rotated, true);
+            }
         }
         return data;
+    }
+
+    private static BlockFace rotate(BlockFace face, int steps) {
+        BlockFace rotated = face;
+        for (int step = 0; step < steps; step++) {
+            rotated = switch (rotated) {
+                case NORTH -> BlockFace.EAST;
+                case EAST -> BlockFace.SOUTH;
+                case SOUTH -> BlockFace.WEST;
+                case WEST -> BlockFace.NORTH;
+                default -> rotated;
+            };
+        }
+        return rotated;
     }
 
     private static org.bukkit.block.Orientation rotate(org.bukkit.block.Orientation orientation) {

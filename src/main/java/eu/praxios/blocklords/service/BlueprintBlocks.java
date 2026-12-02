@@ -40,7 +40,7 @@ public final class BlueprintBlocks {
             case BAUHUETTE -> blocks.add(new OffsetBlock(2, 1, 2,
                     data("minecraft:crafter[orientation=north_up,crafting=false,triggered=false]")));
             case WOHNHAUS_II -> addBeds(blocks, 3);
-            case FARM -> {
+            case FARM, FARM_II -> {
                 addBeds(blocks, 1);
                 blocks.add(new OffsetBlock(3, 1, 2, data(Material.COMPOSTER)));
                 // Feld liegt außerhalb der 5x5-Hütte: x=6..8, z=1..3.
@@ -51,7 +51,7 @@ public final class BlueprintBlocks {
                     }
                 }
             }
-            case MINE -> {
+            case MINE, MINE_II -> {
                 blocks.add(new OffsetBlock(2, 1, 1, data(Material.SMITHING_TABLE)));
                 blocks.add(new OffsetBlock(2, 1, 2, data(Material.LADDER)));
                 blocks.add(new OffsetBlock(2, 2, 2, data(Material.LADDER)));

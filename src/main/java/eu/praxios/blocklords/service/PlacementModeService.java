@@ -257,7 +257,8 @@ public final class PlacementModeService {
     private void installBuild(Player player, int requestedPage) {
         SessionState current = active.get(player.getUniqueId());
         if (current == null) return;
-        List<BlueprintType> types = List.of(BlueprintType.values());
+        Village village = construction.villageById(current.snapshot().villageId());
+        List<BlueprintType> types = village == null ? List.of() : construction.available(village);
         int pageCount = Math.max(1, (types.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         int page = Math.max(0, Math.min(requestedPage, pageCount - 1));
         clearToolbar(player);

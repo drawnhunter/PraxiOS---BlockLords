@@ -1,0 +1,10 @@
+author: Alexander / PraxiOS
+source-url: internal://fawe/Bauhaus-1-v1.schem
+license: Projektintern
+original-file: Bauhaus-1-v1.schem
+original-sha256: 149b73ca32c500db0215061cbf82e8a1f2c48517d65b1b20f8c82b4438fafdef
+content-sha256: 4c0fcced3ba1c758fcb7df6c208a32d3802eac84f558482cca0b06fffb87f5dd
+blueprint-version: alexander-2026-12-02-v1
+changes: Leere Entity-/Blockentitydaten entfernt; Palette, Positionen und Blockzustaende unveraendert
+import-date: '2026-12-02'
+original-offset: [-5, 0, 1]

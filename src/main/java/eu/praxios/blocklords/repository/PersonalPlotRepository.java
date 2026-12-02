@@ -228,14 +228,14 @@ public final class PersonalPlotRepository {
     private void validateBuildings(Connection connection, long villageId, ChunkKey chunk) throws Exception {
         for (String table : List.of("buildings", "build_sites")) {
             try (PreparedStatement statement = connection.prepareStatement(
-                    "SELECT type, x, z, rotation FROM " + table + " WHERE village_id=?")) {
+                    "SELECT type, x, z, rotation, blueprint_version FROM " + table + " WHERE village_id=?")) {
                 statement.setLong(1, villageId);
                 try (ResultSet result = statement.executeQuery()) {
                     while (result.next()) {
                         var type = eu.praxios.blocklords.model.BlueprintType.valueOf(result.getString("type"));
                         var location = new eu.praxios.blocklords.model.BuildLocation(chunk.world(), result.getInt("x"),
                                 0, result.getInt("z"), result.getInt("rotation"));
-                        if (ChunkGeometry.intersects(chunk, type, location, blueprints)) {
+                        if (ChunkGeometry.intersects(chunk, type, result.getString("blueprint_version"), location, blueprints)) {
                             throw new IllegalStateException("Die Parzelle schneidet ein registriertes Gebäude oder eine Baustelle.");
                         }
                     }

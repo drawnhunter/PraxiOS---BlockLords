@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.7-alpha.1 (Phase 2)
+## Aktueller Stand: 0.3.8-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -22,16 +22,26 @@ Enthalten:
 - Java-Chest-GUI, native Floodgate-Formulare und Befehle als Fallback,
 - gestaffelte Dorfvermessung für Bewohner und Betten in geladenen Chunks,
 - clientseitige Blaupausen-Vorschau, Materialbeiträge mehrerer Spieler und berechtigter FAWE-Test-/Notfallbau,
-- Rathaus, Wohnhaus, Farm, Mine, Lagerhaus, Bibliothek, Schmiede und Wohnhaus II,
+- Rathaus, Wohnhaus I/II, Bauhütte, Farm I/II, Mine I/II, Lagerhaus, Bibliothek und vorerst die Legacy-Schmiede,
 - virtueller Vorrat mit physischer Ein-/Auszahlung, Kapazitätsgrenzen ohne Ressourcenverfall,
-- Arbeiterzuweisung für Farm und Mine mit zeitbasierter Online-/Offline-Produktion,
-- Dorf-XP, Level 1–10, Bibliotheksforschung und Wohnhaus-II-Freischaltung,
+- Arbeiterzuweisung für Farm und Mine in beiden Stufen mit zeitbasierter Online-/Offline-Produktion,
+- Dorf-XP, Level 1–10 sowie Bibliotheksforschung für Wohnhaus II, Farm II und Mine II,
 - persönliche und gemeinsame Missionen mit echtem Fortschritt und einmaliger Dorf-XP,
 - Einwanderung mit sichtbarem Wartezyklus, bewusster Aufnahme, Bett-POI und eindeutigen Bewohneridentitäten,
 - Produktionsbilanz mit geplanten und tatsächlich akzeptierten Erträgen, Nahrungsverbrauch und Pausengründen,
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.3.8-alpha.1 (technisch verifiziert, CI/Release/Produktiv offen)
+
+- **Zehn echte Modelle:** Rathaus, Wohnhaus I/II, Bauhütte, Farm I/II, Mine I/II, Lagerhaus und Bibliothek werden aus Alexanders Sponge-v3-Schematics mit Original-/Content-Hashes geladen. Das elfte Modell folgt als Holzfäller in 0.3.9; die Schmiede bleibt bis zu ihrem Export ausdrücklich Legacy.
+- **Bestandsschutz mit V14:** Gebäude und Baustellen speichern `blueprint_version`. Alte 5×5-Bauten bleiben `legacy-v1`; neue Sites behalten ihre Version durch Queue, Builder, Hammer, manuelle Hilfe, FAWE, Abschluss, Parzellen, Kisten, Job-Sites und Betten. Bereits gespeicherte Sollkosten ändern sich nicht nachträglich.
+- **Reale Bauplandaten:** Vier Rotationen inklusive Holzachsen, Zäunen/Mauern, Türen/Betten und Crafter, offene Eingänge für Rathaus/Lagerhaus sowie genau eine reservierte Einzel-/Doppelkiste. Verbindliche Standarddateien ersetzen unbekannte lokale Anpassungen nicht und fallen nicht still auf Legacy zurück.
+- **Reale Schlafplätze:** Neue Modelle verwenden ihre tatsächlichen Bettpaare: Wohnhaus II vier statt drei, Farm I zwei statt einem; Bauhütte und Mine haben ebenfalls reale Betten. Bestandsbauten behalten ihre alte Geometrie.
+- **Farm II/Mine II:** Eigenständige Baupläne nach Bibliotheksforschung, Level 4 und passender Stufe I. Farm II kostet 32 Holz/16 Stein/4 Smaragde und produziert 12 Weizen + 8 Nahrung je Arbeiter/Zyklus; Mine II kostet 32 Holz/48 Stein/8 Smaragde und produziert 12 Stein + 1 Kohle + 50 % Smaragdchance. Zwei Arbeiterplätze und vier reale Betten je neuem Modell.
+- **Allgemeine Forschung:** Wohnhaus II, Farm II und Mine II verwenden denselben Katalog. Kosten und Start sind transaktional, Doppelstarts ohne Doppelabbuchung; Abschluss und Menüs beziehen sich auf das tatsächliche Projekt.
+- **Technischer Prüfstand:** Java-21-Clean-Build mit **230 Tests ohne Failure/Error/Skip**, JAR-SHA256 `6b65f08947998887a8c41d83b0a9513d5786708b050b5b38e647c472e6a73fbf`, Build/Dist hashgleich und frischer Import bytegleich. Beide Paper-Generationen bestehen jeweils 40/40 Vollblockvergleiche; beide echte Bauhütten-Builder bestehen mit 257 Blöcken, exakt 32 Holz/16 Stein/4 Smaragde, genau einem Abschluss und 258/258 Zielpositionen. CI, Release, Produktivdeployment und Live-Abnahme werden erst nach tatsächlichem Abschluss ergänzt. Details in `verifier/v30/acceptance.md`.
 
 ### Neuerungen in 0.3.7-alpha.1 (produktiv, scoped abgenommen, #256 geschlossen)
 

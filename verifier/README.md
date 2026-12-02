@@ -238,3 +238,14 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Paper 26.3 bestanden: `PASTE-255d26fc`, 99 Blöcke/125 Positionen, 1601 ms/TPS 18,3 und sauberer Shutdown. Prerelease und Tag auf Code-Commit `5888b574…80d7`.
 - Öffentlicher Download und Produktiv hashgleich `c6281442…5132`. Produktiv Paper 26.3/Java25, beide Dörfer ACTIVE, TPS 20,2, V13 ohne neue Migration, Config bytegleich, alte Fach-/Auditdaten erhalten, Auto=true #18 unverändert. Keine neuen Produktions-/Audit-/Bewohneränderungen. Details: `verifier/runs/2026-12-02-v29-production.log`.
 - **Live-Abnahme #256 scoped bestätigt und geschlossen:** Punkte 1/2/3/4/6 bestätigt, Punkt 5 nur eingeschränkt manuell geprüft. #36 automatisch #12 zugewiesen, WOHNHAUS #32 mit 102 BUILDER-Blöcken, exakt 32 Holz/16 Stein, ohne FAWE. V13-Snapshot integer, keine offenen Aufträge, Auto=true #18 erhalten. Abnahmeakte: `verifier/runs/2026-12-02-v29-acceptance.log`; #254/#253/#252/#251/#246 bleiben geschlossen. Nächster Schritt: kontrollierte Integration aller Schematics und getrennter Holzfäller-/V14-Fachschritt vor Militär.
+
+## v30 — 2026-12-02
+
+- Datei: `verifier/v30/acceptance.md`
+- Zweck: zehn echte Sponge-v3-Modelle, V14-Bauplanversionen für Bestandsschutz, reale Betten/Blockdaten/Rotationen, Farm II/Mine II, allgemeine Forschung und Stufe-II-Produktion. Schmiede bleibt bis zum Export Legacy; Holzfäller folgt als 0.3.9/V15.
+- Finaler Java-21-Clean-Build mit **230 Tests ohne Failure/Error/Skip**, JAR-SHA256 `6b65f089…fbf`, Build/Dist hashgleich. Frischer Import ist mit allen Ressourcen und Testpalette bytegleich. Nachweise: `verifier/runs/2026-12-02-v30-build.log` und `2026-12-02-v30-import.json`.
+- Paper 26.3/Java 25 bestanden: **40/40** reale Vollblockvergleiche (10 Modelle × 4 Rotationen) inklusive Luftvolumen, V13→V14 mit `legacy-v1`-Bestand und sauberem Shutdown. Nachweis: `verifier/runs/2026-12-02-v30-paper263-server.log`.
+- 26.3-Builder bestanden: 257 echte `builderStep`-Blöcke, exakt 32 Holz/16 Stein/4 Smaragde, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1` und 258/258 Zielpositionen. Nachweis: `verifier/runs/2026-12-02-v30-paper263-builder.log`.
+- Paper 1.21.11/Java 21 bestanden: **40/40** reale Vollblockvergleiche (10 Modelle × 4 Rotationen) inklusive Luftvolumen, V13→V14 mit `legacy-v1`-Bestand und sauberem Shutdown; TPS 20,0/12,3/12,3. Nachweis: `verifier/runs/2026-12-02-v30-paper121-server.log`.
+- 1.21.11-Builder bestanden: 257 echte `builderStep`-Blöcke, exakt 32 Holz/16 Stein/4 Smaragde, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1` und 258/258 Zielpositionen. Nachweis: `verifier/runs/2026-12-02-v30-paper121-builder.log`.
+- Build, beide Paper-Matrizen und beide Builder sind technisch bestanden. CI/Release, Produktivdeployment und Live-Abnahme werden erst nach ihrem tatsächlichen Abschluss ergänzt.

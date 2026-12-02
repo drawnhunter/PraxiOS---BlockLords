@@ -1,0 +1,24 @@
+version: alexander-2026-12-02-v1
+name: Farm II
+size: [11, 13, 9]
+anchor: [0, 0, 0]
+rotation-center: [5, 0, 4]
+entrance-type: door
+entrance: [2, 1, 3]
+builder-chest: [5, 1, 6]
+job-site: [8, 1, 4]
+beds:
+  - head: [2, 4, 2]
+    foot: [2, 4, 3]
+  - head: [2, 7, 6]
+    foot: [2, 7, 5]
+  - head: [4, 4, 2]
+    foot: [4, 4, 3]
+  - head: [4, 7, 6]
+    foot: [4, 7, 5]
+build_order: layered
+expected-blocks: 498
+costs:
+  HOLZ: 32
+  STEIN: 16
+  SMARAGD: 4

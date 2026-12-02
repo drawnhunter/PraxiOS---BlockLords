@@ -1,0 +1,10 @@
+author: Alexander / PraxiOS
+source-url: internal://fawe/bibliothek-1-v1.schem
+license: Projektintern
+original-file: bibliothek-1-v1.schem
+original-sha256: ec1c4661285790cedacfc90abd42251bffa663c3a6ae3733491182dbd59d2db1
+content-sha256: 779ec7fcb54105d7c49cbc89030325c624218618914002bb051bba1c5cccd186
+blueprint-version: alexander-2026-12-02-v1
+changes: Leere Entity-/Blockentitydaten entfernt; Palette, Positionen und Blockzustaende unveraendert
+import-date: '2026-12-02'
+original-offset: [-5, 0, 1]

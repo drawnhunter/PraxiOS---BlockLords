@@ -24,8 +24,10 @@ public final class ChunkGeometry {
         int maxX = blocks.stream().mapToInt(block -> block.x()).max().orElseThrow();
         int minZ = blocks.stream().mapToInt(block -> block.z()).min().orElseThrow();
         int maxZ = blocks.stream().mapToInt(block -> block.z()).max().orElseThrow();
-        int pivotX = Math.floorDiv(minX + maxX, 2);
-        int pivotZ = Math.floorDiv(minZ + maxZ, 2);
+        int pivotX = blueprints.metadata(type).map(metadata -> metadata.rotationCenter().get(0))
+                .orElseGet(() -> Math.floorDiv(minX + maxX, 2));
+        int pivotZ = blueprints.metadata(type).map(metadata -> metadata.rotationCenter().get(2))
+                .orElseGet(() -> Math.floorDiv(minZ + maxZ, 2));
         int[] previous = rotate(pivotX, pivotZ, location.rotation());
         int[] next = rotate(pivotX, pivotZ, rotation);
         return new BuildLocation(location.world(), location.x() + previous[0] - next[0], location.y(),
@@ -38,8 +40,13 @@ public final class ChunkGeometry {
 
     public static boolean intersects(ChunkKey chunk, BlueprintType type, BuildLocation location,
                                      BlueprintCatalog blueprints) {
+        return intersects(chunk, type, blueprints.version(type), location, blueprints);
+    }
+
+    public static boolean intersects(ChunkKey chunk, BlueprintType type, String blueprintVersion,
+                                     BuildLocation location, BlueprintCatalog blueprints) {
         if (!chunk.world().equals(location.world())) return false;
-        return blueprints.blocks(type).stream().anyMatch(offset -> {
+        return blueprints.blocks(type, blueprintVersion).stream().anyMatch(offset -> {
             int[] rotated = rotate(offset.x(), offset.z(), location.rotation());
             ChunkKey occupied = ChunkKey.of(location.world(), location.x() + rotated[0], location.z() + rotated[1]);
             return occupied.equals(chunk);

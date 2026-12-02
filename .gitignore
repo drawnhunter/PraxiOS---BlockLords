@@ -1,6 +1,9 @@
 # BlockLords
 .gradle/
 build/
+clipboard/
+__pycache__/
+*.pyc
 out/
 *.iml
 .idea/

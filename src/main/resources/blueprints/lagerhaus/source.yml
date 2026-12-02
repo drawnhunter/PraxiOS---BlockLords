@@ -1,0 +1,10 @@
+author: Alexander / PraxiOS
+source-url: internal://fawe/Lagerhaus-1-v1.schem
+license: Projektintern
+original-file: Lagerhaus-1-v1.schem
+original-sha256: db38f737dc347b45cf5d33b7bc9bf403dcb076144d8a109a68cd309c197584a1
+content-sha256: da0a1f99f4a47fc9096761368683f0be6e18fc92adb7caf1edf6122309395d6c
+blueprint-version: alexander-2026-12-02-v1
+changes: Leere Entity-/Blockentitydaten entfernt; Palette, Positionen und Blockzustaende unveraendert
+import-date: '2026-12-02'
+original-offset: [-4, 0, 1]

@@ -79,8 +79,8 @@ class ProductionServiceTest {
         storageService = new StorageService(() -> settings, storageRepository, new ConstructionRepository(database),
                 tasks, audit, villages);
         storageService.loadInitial(villages.all());
-        production = new ProductionService(plugin, () -> settings, workerRepository, storageRepository,
-                villages, storageService, tasks, reportRepository, clock::get);
+        production = new ProductionService(plugin, () -> settings, workerRepository, new ConstructionRepository(database),
+                storageRepository, villages, storageService, tasks, reportRepository, clock::get);
         server.addSimpleWorld("world");
         player = server.addPlayer();
         ui = new UiService(() -> settings, villages, null, null, tasks, null, storageService,
@@ -258,6 +258,24 @@ class ProductionServiceTest {
         } finally {
             plugin.getLogger().removeHandler(handler);
         }
+    }
+
+    @Test
+    void farmIIUsesApprovedRatesAndSharedFoodUpkeep() throws Exception {
+        Building farm = createBuilding(BlueprintType.FARM_II);
+        workerRepository.assign(village.id(), UUID.randomUUID(), farm.id(), Worker.Job.FARMER);
+        storageRepository.deposit(village.id(), village.owner(), ResourceType.NAHRUNG, 100, 1_728);
+        storageService.loadInitial(java.util.List.of(village));
+        production.runVillage(withActivity(start, VillageStatus.ACTIVE));
+        clock.addAndGet(300_000L);
+        production.runVillage(withActivity(clock.get(), VillageStatus.ACTIVE));
+        await(() -> storageService.balances(village.id()).getOrDefault(ResourceType.WEIZEN, 0) == 12);
+        ProductionReport report = reportRepository.find(village.id()).orElseThrow();
+        assertEquals(1, report.farmers());
+        assertEquals(1, report.foodConsumed());
+        assertEquals(12, accepted(report, ResourceType.WEIZEN));
+        assertEquals(8, accepted(report, ResourceType.NAHRUNG));
+        assertEquals(107, storageService.balances(village.id()).get(ResourceType.NAHRUNG));
     }
 
     private void saveExampleReport() throws Exception {

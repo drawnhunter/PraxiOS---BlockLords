@@ -1,0 +1,16 @@
+version: alexander-2026-12-02-v1
+name: Bibliothek
+size: [11, 12, 11]
+anchor: [0, 0, 0]
+rotation-center: [5, 0, 5]
+entrance-type: door
+entrance: [5, 1, 1]
+builder-chest: [5, 1, 8]
+job-site: [5, 1, 9]
+beds: []
+build_order: layered
+expected-blocks: 455
+costs:
+  HOLZ: 32
+  STEIN: 16
+  SMARAGD: 8

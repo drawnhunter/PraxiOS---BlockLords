@@ -21,6 +21,7 @@ public final class ProductionService {
     private final JavaPlugin plugin;
     private final Supplier<BlockLordsConfig> config;
     private final WorkerRepository workers;
+    private final eu.praxios.blocklords.repository.ConstructionRepository construction;
     private final StorageRepository storage;
     private final VillageService villages;
     private final StorageService storageService;
@@ -31,17 +32,20 @@ public final class ProductionService {
     private BukkitTask task;
 
     public ProductionService(JavaPlugin plugin, Supplier<BlockLordsConfig> config, WorkerRepository workers,
+                             eu.praxios.blocklords.repository.ConstructionRepository construction,
                              StorageRepository storage, VillageService villages, StorageService storageService,
                              TaskRunner tasks, ProductionReportRepository reports) {
-        this(plugin, config, workers, storage, villages, storageService, tasks, reports, System::currentTimeMillis);
+        this(plugin, config, workers, construction, storage, villages, storageService, tasks, reports, System::currentTimeMillis);
     }
 
     public ProductionService(JavaPlugin plugin, Supplier<BlockLordsConfig> config, WorkerRepository workers,
+                             eu.praxios.blocklords.repository.ConstructionRepository construction,
                              StorageRepository storage, VillageService villages, StorageService storageService,
                              TaskRunner tasks, ProductionReportRepository reports, LongSupplier clock) {
         this.plugin = plugin;
         this.config = config;
         this.workers = workers;
+        this.construction = construction;
         this.storage = storage;
         this.villages = villages;
         this.storageService = storageService;
@@ -76,8 +80,18 @@ public final class ProductionService {
                 storage.initializeProduction(village.id(), now);
                 return null;
             }
-            int farmers = (int) assigned.stream().filter(worker -> worker.job() == Worker.Job.FARMER).count();
-            int miners = (int) assigned.stream().filter(worker -> worker.job() == Worker.Job.MINER).count();
+            Map<Long, BlueprintType> buildingTypes = construction.findBuildings(village.id()).stream()
+                    .collect(java.util.stream.Collectors.toMap(Building::id, Building::type));
+            int farmersI = (int) assigned.stream().filter(worker -> worker.job() == Worker.Job.FARMER
+                    && buildingTypes.get(worker.buildingId()) != BlueprintType.FARM_II).count();
+            int farmersII = (int) assigned.stream().filter(worker -> worker.job() == Worker.Job.FARMER
+                    && buildingTypes.get(worker.buildingId()) == BlueprintType.FARM_II).count();
+            int minersI = (int) assigned.stream().filter(worker -> worker.job() == Worker.Job.MINER
+                    && buildingTypes.get(worker.buildingId()) != BlueprintType.MINE_II).count();
+            int minersII = (int) assigned.stream().filter(worker -> worker.job() == Worker.Job.MINER
+                    && buildingTypes.get(worker.buildingId()) == BlueprintType.MINE_II).count();
+            int farmers = farmersI + farmersII;
+            int miners = minersI + minersII;
             if (village.status() != VillageStatus.ACTIVE) {
                 pause(village, now, false, farmers, miners, "Dorf ruht");
                 return null;
@@ -95,7 +109,7 @@ public final class ProductionService {
             if (cycles <= 0) return null;
             double rate = active ? 1.0 : config.get().offlineRate();
             Map<ResourceType, Integer> balances = storage.balances(village.id());
-            ProductionCalculator.Plan plan = ProductionCalculator.calculate(cycles, rate, farmers, miners,
+            ProductionCalculator.Plan plan = ProductionCalculator.calculate(cycles, rate, farmersI, farmersII, minersI, minersII,
                     balances.getOrDefault(ResourceType.NAHRUNG, 0), random);
             StorageRepository.ProductionResult result = storage.applyProduction(village.id(), plan.produced(),
                     plan.foodConsumed(), storageService.capacity(village.id()), now, describe(plan, active));
