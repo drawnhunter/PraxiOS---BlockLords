@@ -248,4 +248,5 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - 26.3-Builder bestanden: 257 echte `builderStep`-Blöcke, exakt 32 Holz/16 Stein/4 Smaragde, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1` und 258/258 Zielpositionen. Nachweis: `verifier/runs/2026-12-02-v30-paper263-builder.log`.
 - Paper 1.21.11/Java 21 bestanden: **40/40** reale Vollblockvergleiche (10 Modelle × 4 Rotationen) inklusive Luftvolumen, V13→V14 mit `legacy-v1`-Bestand und sauberem Shutdown; TPS 20,0/12,3/12,3. Nachweis: `verifier/runs/2026-12-02-v30-paper121-server.log`.
 - 1.21.11-Builder bestanden: 257 echte `builderStep`-Blöcke, exakt 32 Holz/16 Stein/4 Smaragde, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1` und 258/258 Zielpositionen. Nachweis: `verifier/runs/2026-12-02-v30-paper121-builder.log`.
-- Build, beide Paper-Matrizen und beide Builder sind technisch bestanden. CI/Release, Produktivdeployment und Live-Abnahme werden erst nach ihrem tatsächlichen Abschluss ergänzt.
+- CI/Release bestanden: CI `46971136696` auf Code-Commit `7e5dcafaf1d141d50cde371e35dd565ecfe70349`; Prerelease/Tag `v0.3.8-alpha.1` auf demselben Commit, Build/Dist/Download SHA256 `6b65f089…fbf`.
+- Produktivdeployment und Live-Abnahme stehen noch aus; #257 bleibt bis zur scoped Live-Abnahme offen.

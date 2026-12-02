@@ -1064,7 +1064,7 @@
 - **#254 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v28-acceptance.log`. #253/#252/#251/#246 bleiben geschlossen.
 
 
-## 2026-12-02 — 0.3.8-alpha.1, echte Schematics und Stufe-II-Gebäude (technisch verifiziert, CI/Release/Produktiv offen)
+## 2026-12-02 — 0.3.8-alpha.1, echte Schematics und Stufe-II-Gebäude (Release bereit, Deployment/Live-Abnahme offen)
 
 ### Bestätigter Umfang
 
@@ -1090,7 +1090,16 @@
 - **26.3-Builder bestanden:** Bauhütte mit 257 echten `builderStep`-Blöcken, exakt 32 Holz/16 Stein/4 Smaragde ohne Rest, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1`; alle 258 Zielpositionen einschließlich reservierter Kiste korrekt. Details: `verifier/runs/2026-12-02-v30-paper263-builder.log`.
 - **Paper 1.21.11/Java 21 bestanden:** 10 Modelle × 4 Rotationen, 40/40 Vollblockvergleiche inklusive Luftvolumen; V13→V14, Bestand `legacy-v1`, keine ERROR-/BlockLords-/Verifierfehler, nach Relight-Abwicklung TPS 20,0/12,3/12,3. Details: `verifier/runs/2026-12-02-v30-paper121-server.log`.
 - **1.21.11-Builder bestanden:** Bauhütte mit 257 echten `builderStep`-Blöcken, exakt 32 Holz/16 Stein/4 Smaragde ohne Rest, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1`; alle 258 Zielpositionen einschließlich reservierter Kiste korrekt. Details: `verifier/runs/2026-12-02-v30-paper121-builder.log`.
-- Damit sind Build, beide Paper-Matrizen und beide Builder technisch bestanden. CI, Prerelease, Produktivdeployment und Live-Abnahme stehen noch aus.
+- Damit sind Build, beide Paper-Matrizen und beide Builder technisch bestanden.
+
+### Release
+
+- Code-Commit `7e5dcafaf1d141d50cde371e35dd565ecfe70349`; GitHub-CI `46971136696` auf exakt diesem Commit erfolgreich.
+- Prerelease `v0.3.8-alpha.1` und Tag zeigen auf denselben Code-Commit. Öffentlicher Source-Tarball enthält das Dist-JAR; Build/Dist/Download SHA256 `6b65f08947998887a8c41d83b0a9513d5786708b050b5b38e647c472e6a73fbf`.
+
+### Produktivdeployment und Live-Abnahme
+
+- Stehen noch aus. Bus **#257** bleibt offen; Deployment nur nach Alexanders ausdrücklicher Freigabe, mit JAR-/DB-/Config-/Blueprint-Backup, Ankündigung, `save-all`, gestuftem Upload sowie Hash-/V14-/Bestandsprüfung.
 
 ## 2026-12-02 — 0.3.7-alpha.1, Bewohner-, Gebäude- und Menü-UX (produktiv, scoped abgenommen, #256 geschlossen)
 
