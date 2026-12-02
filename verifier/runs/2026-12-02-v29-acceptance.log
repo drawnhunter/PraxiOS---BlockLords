@@ -1,0 +1,29 @@
+2026-12-02 — BlockLords 0.3.7-alpha.1, scoped Live-Abschluss #256
+
+Bestätigte Punkte 1/2/3
+- Alexander: „bewohner aufgeräumt ist ja mal angenehme und wesentlich realistischer … bis hierhin alles sauber (1,2,3)“.
+- Menüaufteilung, Bewohner-/Gebäude-Hover und Bewohner→Arbeitsplatz sind damit sichtbar bestätigt. Eine Versammlung brachte 9 Bewohner ohne Platzfehler zur Glocke.
+
+Bestätigter Punkt 4 — Schlafstatus
+- Baustelle #36 wurde automatisch Arbeiter #12 aus Bauhütte #18 zugewiesen.
+- Alexander bestätigt die Schlafdarstellung im Menü statt eines Chat-Textes: „steht dort, statt der enderperle, auch gut“ sowie „4 ist so auf jeden fall nice“.
+- Zwischen `/night` und den ersten Folgeblöcken erschien kein Schlaf-Wegfehler. Wegfehler vor dem Schlaf beziehungsweise nach `/day` sind reale Navigationsfälle außerhalb der Schlafprüfung; der Auftrag wurde jeweils fortgesetzt und nicht als Schlafregression gewertet.
+
+Punkt 5 — ausdrücklich nur eingeschränkt live geprüft
+- Alexander: „5 kann ich nur bedingt testen wird aber auch passen“ und verweist auf die verbesserte Bewohnerübersicht.
+- Es gibt kein `RESIDENT_WANDER_RETURN` im Live-Log und keine vollständige manuelle Soft-/Hard-Grenzabnahme. Automatisierte Tests für reale Chunk-Distanz, sichere auditierte Rückholung, Cooldown, Schlaf und unregistrierte Entities bleiben der Nachweis; keine vollständige Live-Abnahme wird behauptet.
+
+Punkt 6 — Regression und Bauabschluss
+- #36 WOHNHAUS: genau 102 CONSTRUCTION_BUILDER-Blöcke, kein Hammer/MANUAL/FAWE.
+- Materialabgleich exakt 32 Holz/16 Stein, keine Rückgaben.
+- Genau ein BUILDING_COMPLETED für WOHNHAUS #32; automatische Zuweisung an #12 funktionierte ohne FAWE.
+- Alexander: „hab mal nen bau durch laufen lassen und ansonsten lief der rest stabil zuverlässig“.
+
+Endzustand und Ergebnis
+- 0.3.7-alpha.1 aktiv, TPS 20,0/20,0/20,0; keine neue BlockLords-Exception. Bekannte OSHI-/JNA-/Essentials-/Geyser-Meldungen unverändert.
+- Konsistenter Abschluss-Snapshot: V13, Integrität ok, Foreign Keys frei, keine BUILDING-Sites/Queue-/Builderaufträge offen. Auto=true #18 bleibt erhalten; Silberbrück Level 7, Nebelbrück Level 2, Chunks 40/41.
+- #256 wird mit bestätigten Punkten 1/2/3/4/6 und ausdrücklich begrenztem Punkt 5 scoped geschlossen. #254/#253/#252/#251/#246 bleiben geschlossen.
+
+Folgearbeit
+- Alexander baut nun die finalen Schematics für Bauhütte und Holzfällerhaus und kann anschließend alle Schematics bereitstellen.
+- Separate Integrationsrunde: bestehende Gebäude kontrolliert auf Schematics umstellen, Bauhütte mit Werker/Kiste/Tür validieren und Holzfällerhaus anschließend mit neuem Beruf/Produktion/V14 als eigener fachlicher Schritt. Keine Vermischung mit der 0.3.7-Abnahme.

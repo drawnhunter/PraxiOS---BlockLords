@@ -33,7 +33,7 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
-### Neuerungen in 0.3.7-alpha.1 (produktiv, Live-Abnahme #256 ausstehend)
+### Neuerungen in 0.3.7-alpha.1 (produktiv, scoped abgenommen, #256 geschlossen)
 
 - **Aufgeräumte Menüs:** Produktion wandert aus dem Hauptmenü in den Dorfvorrat; `/bl production` bleibt. Neuer Hauptbereich **Gebäude** mit seitenweiser Übersicht und echter Rücknavigation. Bewohnermenü ohne Gebäude oder doppelte Arbeiter, ebenfalls seitenweise.
 - **Echte Hover-Daten:** Bewohner zeigen Bett, arbeitslos oder Beruf/Gebäude sowie Builder-Auftrag/Status. Gebäude zeigen Arbeitsplatzkapazität und zugewiesene Namen sowie reale Schlafplätze aus Bauplan und physischen Betten. Keine Behauptung aktueller physischer Anwesenheit.
@@ -42,7 +42,7 @@ Enthalten:
 - **Schlafstatus-Hotfix:** `isSleeping` oder Pose SLEEPING verhindert Weg-Timeouts und Materialverbrauch. Auftrag/Auto-Schalter bleiben erhalten, nach dem Aufwachen setzt derselbe Builder fort; Auto=false bleibt pausiert.
 - **Wanderbegrenzung:** Nur registrierte lebende Villager, Distanz zu realen Claim-Chunks, konfigurierbare Soft-/Hard-Grenze, sichere Rückziele und auditierte Notfallrückholung mit Cooldown. Kein Chunk-Laden, keine Bewegung schlafender/unregistrierter Entities.
 - **Unverändert:** V13 ohne V14, keine neue Abhängigkeit, Schematic-, Kosten- oder Produktionsformeländerung. Kein Builderwechsel nach manuellem Stopp. Holzfäller/Forstwirtschaft folgt separat nach 0.3.7 und vor Militär.
-- **Prüfstand und Produktiv:** Finaler Java-21-Clean-Build mit **217 Tests ohne Failure/Error/Skip**; JAR-SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`, Build/Dist/Download/Produktiv hashgleich. Beide Paper-Generationen und CI `46888628384` auf Commit `5888b574d79491063a88f8528fe68c1ac35980d7` bestanden. Produktiv 0.3.7-alpha.1, beide Dörfer ACTIVE, TPS 20,2/20,2/20,2, V13 ohne neue Migration, Config/alte Fach-/Auditdaten erhalten, Auto=true #18 unverändert. Keine neuen Produktions-/Audit-/Bewohneränderungen. Live-Abnahme #256 ausstehend. Details in `verifier/v29/acceptance.md` und `verifier/runs/2026-12-02-v29-production.log`.
+- **Prüfstand und Produktiv:** Finaler Java-21-Clean-Build mit **217 Tests ohne Failure/Error/Skip**; JAR-SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`, Build/Dist/Download/Produktiv hashgleich. Beide Paper-Generationen und CI `46888628384` auf Commit `5888b574d79491063a88f8528fe68c1ac35980d7` bestanden. Produktiv 0.3.7-alpha.1, beide Dörfer ACTIVE, TPS 20,2/20,2/20,2, V13 ohne neue Migration, Config/alte Fach-/Auditdaten erhalten, Auto=true #18 unverändert. Keine neuen Produktions-/Audit-/Bewohneränderungen. Live bestätigt: Menüs/Hover, Bewohner→Arbeitsplatz, Schlafpause, Versammlung und automatischer Bau #36→WOHNHAUS #32 mit 102 BUILDER-Blöcken und exakt 32 Holz/16 Stein. Die Wanderbegrenzung wurde nur eingeschränkt manuell geprüft; kein `RESIDENT_WANDER_RETURN` und keine vollständige Soft-/Hard-Grenzabnahme. **#256 scoped geschlossen.** Details in `verifier/v29/acceptance.md`, `verifier/runs/2026-12-02-v29-production.log` und `verifier/runs/2026-12-02-v29-acceptance.log`.
 
 ### Neuerungen in 0.3.6-alpha.1 (produktiv, scoped abgenommen, #254 geschlossen)
 

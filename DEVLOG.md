@@ -1064,7 +1064,7 @@
 - **#254 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v28-acceptance.log`. #253/#252/#251/#246 bleiben geschlossen.
 
 
-## 2026-12-02 — 0.3.7-alpha.1, Bewohner-, Gebäude- und Menü-UX (in Umsetzung)
+## 2026-12-02 — 0.3.7-alpha.1, Bewohner-, Gebäude- und Menü-UX (produktiv, scoped abgenommen, #256 geschlossen)
 
 ### Bestätigter Umfang
 
@@ -1106,4 +1106,11 @@
 - 0.3.6-alpha.1 als `BlockLords-0.3.6-alpha.1.jar.bak-20261202-v0371` erhalten; gestufter Wechsel ohne Restdatei. Build/Dist/Download/Remote-Upload/Produktiv SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`.
 - Paper 26.3/Java 25 lädt 0.3.7-alpha.1, beide Dörfer ACTIVE, TPS 20,2/20,2/20,2 per echtem RCON. Beide Piloten aktiv; keine neue Migration, kein `Unsupported key`, kein Legacy-Fallback und keine BlockLords-Exception.
 - Post-Snapshot V13 integral/Foreign-Key-frei, Config bytegleich, alte Fach-/Auditdaten zeilenidentisch. Keine neuen Produktions-/Upkeep-Buchungen, keine neuen Audits und keine Bewohneränderungen. Auto=true #18 unverändert.
-- Die Java-Abnahme in **#256** steht aus; #254/#253/#252/#251/#246 bleiben geschlossen. Details: `verifier/runs/2026-12-02-v29-production.log`.
+### Live-Abnahme
+
+- Alexander bestätigt **1/2/3** („bis hierhin alles sauber“), **4** („4 ist so auf jeden fall nice“) und den stabilen Regressionsbau **6**. Versammlung mit 9 Bewohnern ohne Platzfehler.
+- **5 nur eingeschränkt live geprüft:** kein RESIDENT_WANDER_RETURN und keine vollständige manuelle Soft-/Hard-Grenzabnahme. Automatisierte Tests bleiben der Nachweis; keine vollständige Live-Bestätigung behauptet.
+- #36 wurde automatisch an Arbeiter #12 vergeben und als WOHNHAUS #32 abgeschlossen: **102 BUILDER-Blöcke**, exakt **32 Holz/16 Stein**, keine Rückgaben, kein FAWE und genau ein Abschluss.
+- Abschluss-Snapshot V13 integral/Foreign-Key-frei, keine offenen BUILDING-/Queue-/Builderaufträge; Auto=true #18 erhalten, Silberbrück Level 7, Nebelbrück Level 2, Chunks 40/41. 0.3.7 aktiv, TPS 20,0, keine neue BlockLords-Exception.
+- **#256 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v29-acceptance.log`; #254/#253/#252/#251/#246 bleiben geschlossen.
+- Nächste separate Runde: alle gelieferten Schematics kontrolliert integrieren; Bauhütte mit Werker/Kiste/Tür validieren, Holzfällerhaus anschließend mit neuem Beruf/Produktion/V14 vor Militär.
