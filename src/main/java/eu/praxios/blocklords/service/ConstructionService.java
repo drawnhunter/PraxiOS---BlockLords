@@ -543,6 +543,23 @@ public final class ConstructionService {
                 building.location().y() + job.y(), building.location().z() + rotated[1] + 0.5);
     }
 
+    public List<BuildingBed> beds(Building building) {
+        List<BuildingBed> result = new ArrayList<>();
+        for (OffsetBlock offset : blueprints.blocks(building.type())) {
+            if (!(offset.data() instanceof org.bukkit.block.data.type.Bed bed)
+                    || bed.getPart() != org.bukkit.block.data.type.Bed.Part.FOOT) continue;
+            int[] position = rotate(offset.x(), offset.z(), building.location().rotation());
+            org.bukkit.block.data.type.Bed rotated = (org.bukkit.block.data.type.Bed)
+                    rotateData(offset, building.location().rotation());
+            BlockLink foot = new BlockLink(building.location().world(), building.location().x() + position[0],
+                    building.location().y() + offset.y(), building.location().z() + position[1]);
+            BlockLink head = new BlockLink(foot.world(), foot.x() + rotated.getFacing().getModX(),
+                    foot.y() + rotated.getFacing().getModY(), foot.z() + rotated.getFacing().getModZ());
+            result.add(new BuildingBed(foot, head));
+        }
+        return List.copyOf(result);
+    }
+
     public Optional<Building> building(long id) {
         return buildings.values().stream().flatMap(List::stream).filter(building -> building.id() == id).findFirst();
     }

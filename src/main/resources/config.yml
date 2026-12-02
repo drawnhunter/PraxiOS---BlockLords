@@ -35,6 +35,12 @@ ui:
 
 residents:
   scan-interval-ticks: 200
+  wander-limit:
+    enabled: true
+    soft-distance-blocks: 32
+    hard-distance-blocks: 96
+    hard-return-enabled: true
+    action-cooldown-ticks: 100
 
 workers:
   per-building: 2

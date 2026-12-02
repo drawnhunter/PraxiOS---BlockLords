@@ -750,6 +750,48 @@ class ActiveConstructionServiceTest {
         }
     }
 
+    @Test
+    void sleepingBuilderSkipsPathWorkAndResumesAfterWake() throws Exception {
+        Building hut = createBuilderHut();
+        BuildSite site = createPausedSite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 50, 65, 0, 0));
+        BuilderFixture fixture = installBuilders(hut, true, 1);
+        int batchCalls = batches.calls;
+        try {
+            fixture.service().dispatchAutomatic(null, UUID.randomUUID(), village, false);
+            await(() -> fixture.service().assignmentForSite(site.id()).isPresent() && active.isBuilderActive(site.id()));
+            Worker worker = fixture.workers().getFirst();
+            fixture.sleeping().set(true);
+
+            for (int index = 0; index < 120; index++) fixture.service().tick();
+
+            assertEquals(BuilderService.Status.SCHLAEFT, fixture.service().status(worker.id()));
+            assertTrue(fixture.service().statusLabel(worker.id()).contains("Schläft"));
+            assertTrue(active.isBuilderActive(site.id()));
+            assertTrue(fixture.service().assignmentForSite(site.id()).isPresent());
+            assertEquals(0, active.progress(site.id()).built());
+            assertEquals(32, count(site, ResourceType.HOLZ));
+            assertEquals(16, count(site, ResourceType.STEIN));
+            assertEquals(batchCalls, batches.calls);
+
+            fixture.sleeping().set(false);
+            assertEquals(ActiveConstructionService.BuilderStep.BUILT, active.builderStep(site.id(), worker.villager()));
+            assertEquals(1, active.progress(site.id()).built());
+            assertTrue(active.isBuilderActive(site.id()));
+            assertTrue(fixture.service().assignmentForSite(site.id()).isPresent());
+
+            fixture.service().setAuto(player, village, hut.id(), false, () -> { });
+            await(() -> !fixture.service().autoEnabled(hut.id()));
+            fixture.sleeping().set(true);
+            fixture.service().tick();
+            assertEquals(BuilderService.Status.PAUSIERT, fixture.service().status(worker.id()));
+            assertFalse(active.isBuilderActive(site.id()));
+        } catch (org.opentest4j.TestAbortedException exception) {
+            throw new AssertionError("Schlaftest wurde durch MockBukkit abgebrochen", exception);
+        } finally {
+            fixture.service().close();
+        }
+    }
+
     private Building createBuilderHut() throws Exception {
         village = villageRepository.addXp(village.id(), VillageRepository.xpForNextLevel(village.level()));
         villages.updateVillage(village);
@@ -787,14 +829,17 @@ class ActiveConstructionServiceTest {
         workerService.loadInitial(villages.all());
         BuilderWorkplaceRepository workplaceRepository = new BuilderWorkplaceRepository(database);
         workplaceRepository.setAuto(hut.id(), auto, player.getUniqueId());
+        java.util.concurrent.atomic.AtomicBoolean sleeping = new java.util.concurrent.atomic.AtomicBoolean();
         BuilderService builderService = new BuilderService(plugin, () -> testSettings, new BuilderAssignmentRepository(database),
-                workplaceRepository, workerService, residents, construction, active, villages, testAudit, tasks);
+                workplaceRepository, workerService, residents, construction, active, villages, testAudit, tasks,
+                villager -> sleeping.get());
         builderService.loadInitial();
         construction.setBuilderService(builderService);
-        return new BuilderFixture(builderService, List.copyOf(assignedWorkers));
+        return new BuilderFixture(builderService, List.copyOf(assignedWorkers), sleeping);
     }
 
-    private record BuilderFixture(BuilderService service, List<Worker> workers) {
+    private record BuilderFixture(BuilderService service, List<Worker> workers,
+                                  java.util.concurrent.atomic.AtomicBoolean sleeping) {
     }
 
     private BuildSite createReadySite() throws Exception {

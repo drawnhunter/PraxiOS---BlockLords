@@ -136,6 +136,28 @@ class BlockLordsConfigTest {
     }
 
     @Test
+    void missingWanderLimitUsesSafeDefaults() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        yaml.set("residents.wander-limit", null);
+        BlockLordsConfig config = new BlockLordsConfig(yaml);
+        assertTrue(config.residentWanderEnabled());
+        assertEquals(32, config.residentWanderSoftBlocks());
+        assertEquals(96, config.residentWanderHardBlocks());
+        assertTrue(config.residentWanderHardReturn());
+        assertEquals(100L, config.residentWanderCooldownTicks());
+    }
+
+    @Test
+    void invalidWanderLimitOrderIsRejected() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        yaml.set("residents.wander-limit.soft-distance-blocks", 100);
+        yaml.set("residents.wander-limit.hard-distance-blocks", 50);
+        assertThrows(IllegalArgumentException.class, () -> new BlockLordsConfig(yaml));
+    }
+
+    @Test
     void invalidBorderValuesAreRejected() throws Exception {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.load(new File("src/main/resources/config.yml"));

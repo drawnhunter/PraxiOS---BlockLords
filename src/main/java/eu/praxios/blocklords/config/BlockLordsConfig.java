@@ -39,6 +39,11 @@ public final class BlockLordsConfig {
     private final double offlineRate;
     private final long researchDurationMillis;
     private final long residentScanTicks;
+    private final boolean residentWanderEnabled;
+    private final int residentWanderSoftBlocks;
+    private final int residentWanderHardBlocks;
+    private final boolean residentWanderHardReturn;
+    private final long residentWanderCooldownTicks;
     private final int workersPerBuilding;
     private final int missionPersonalOffers;
     private final int missionVillageOffers;
@@ -120,6 +125,14 @@ public final class BlockLordsConfig {
         offlineRate = offlinePercent / 100.0;
         researchDurationMillis = positive(config, "economy.research-duration-seconds", 1, 86_400) * 1000L;
         residentScanTicks = positive(config, "residents.scan-interval-ticks", 20, 72_000);
+        residentWanderEnabled = config.getBoolean("residents.wander-limit.enabled", true);
+        residentWanderSoftBlocks = positiveOrDefault(config, "residents.wander-limit.soft-distance-blocks", 1, 1024, 32);
+        residentWanderHardBlocks = positiveOrDefault(config, "residents.wander-limit.hard-distance-blocks", 2, 2048, 96);
+        if (residentWanderHardBlocks <= residentWanderSoftBlocks) {
+            throw new IllegalArgumentException("residents.wander-limit.hard-distance-blocks muss größer als soft-distance-blocks sein.");
+        }
+        residentWanderHardReturn = config.getBoolean("residents.wander-limit.hard-return-enabled", true);
+        residentWanderCooldownTicks = positiveOrDefault(config, "residents.wander-limit.action-cooldown-ticks", 20, 7200, 100);
         workersPerBuilding = config.isInt("workers.per-building") ? positive(config, "workers.per-building", 1, 1000) : 2;
         missionPersonalOffers = positiveOrDefault(config, "missions.personal-offers", 1, 3, 2);
         missionVillageOffers = positiveOrDefault(config, "missions.village-offers", 1, 3, 1);
@@ -251,6 +264,11 @@ public final class BlockLordsConfig {
     public double offlineRate() { return offlineRate; }
     public long researchDurationMillis() { return researchDurationMillis; }
     public long residentScanTicks() { return residentScanTicks; }
+    public boolean residentWanderEnabled() { return residentWanderEnabled; }
+    public int residentWanderSoftBlocks() { return residentWanderSoftBlocks; }
+    public int residentWanderHardBlocks() { return residentWanderHardBlocks; }
+    public boolean residentWanderHardReturn() { return residentWanderHardReturn; }
+    public long residentWanderCooldownTicks() { return residentWanderCooldownTicks; }
     public int workersPerBuilding() { return workersPerBuilding; }
     public int missionPersonalOffers() { return missionPersonalOffers; }
     public int missionVillageOffers() { return missionVillageOffers; }

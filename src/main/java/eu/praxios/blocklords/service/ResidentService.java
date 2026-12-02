@@ -17,6 +17,7 @@ import org.bukkit.util.BoundingBox;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 /** Vanilla-POI-Daten plus explizites Glockenritual; keine erfundene Vanilla-Dorfmitgliedschaft. */
@@ -30,6 +31,8 @@ public final class ResidentService {
     private final VillageScanner scanner;
     private final Map<Long, List<Resident>> cache = new ConcurrentHashMap<>();
     private final Map<Long, ResidentIdentityAllocator> identities = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> wanderActions = new HashMap<>();
+    private Function<UUID, Location> workplaceLocator = ignored -> null;
     private BukkitTask task;
 
     public ResidentService(JavaPlugin plugin, Supplier<BlockLordsConfig> config, ResidentRepository repository,
@@ -46,6 +49,10 @@ public final class ResidentService {
         this.tasks = tasks;
         this.audit = audit;
         this.scanner = scanner;
+    }
+
+    public void setWorkplaceLocator(Function<UUID, Location> workplaceLocator) {
+        this.workplaceLocator = workplaceLocator == null ? ignored -> null : workplaceLocator;
     }
 
     public void loadInitial(List<Village> villageList) throws Exception {
@@ -98,7 +105,82 @@ public final class ResidentService {
     }
 
     public void scanAll() {
-        villages.all().forEach(this::scan);
+        villages.all().forEach(village -> {
+            scan(village);
+            limitWandering(village);
+        });
+    }
+
+    private void limitWandering(Village village) {
+        BlockLordsConfig settings = config.get();
+        if (!settings.residentWanderEnabled()) return;
+        List<ChunkKey> claimed = villages.claimedChunks(village.id());
+        if (claimed.isEmpty()) return;
+        for (Resident resident : living(village.id())) {
+            if (!(Bukkit.getEntity(resident.villager()) instanceof Villager villager)
+                    || villager.isDead() || villager.isSleeping() || villager.getPose() == org.bukkit.entity.Pose.SLEEPING
+                    || villager.isInsideVehicle()) continue;
+            World world = villager.getWorld();
+            if (!world.getUID().equals(village.region().world())) continue;
+            if (villages.contains(village.id(), world.getUID(), villager.getLocation().getX(), villager.getLocation().getZ())) {
+                wanderActions.remove(resident.villager());
+                continue;
+            }
+            double distance = outsideClaimDistance(claimed, world.getUID(),
+                    villager.getLocation().getX(), villager.getLocation().getZ());
+            if (distance <= settings.residentWanderSoftBlocks()) {
+                wanderActions.remove(resident.villager());
+                continue;
+            }
+            long now = world.getGameTime();
+            Long last = wanderActions.get(resident.villager());
+            if (last != null && now >= last && now - last < settings.residentWanderCooldownTicks()) continue;
+            Location target = returnLocation(village, resident);
+            if (target == null) continue;
+            Location destination = safeBellLocation(world, target, new HashSet<>());
+            if (destination == null) continue;
+            wanderActions.put(resident.villager(), now);
+            if (distance >= settings.residentWanderHardBlocks() && settings.residentWanderHardReturn()) {
+                if (villager.teleport(destination)) {
+                    audit.log(resident.villager(), resident.displayLabel(), "RESIDENT_WANDER_RETURN",
+                            "Dorf #" + village.id() + " · " + Math.round(distance) + " Blöcke außerhalb des Claims");
+                }
+            } else {
+                villager.getPathfinder().moveTo(destination);
+            }
+        }
+    }
+
+    static double outsideClaimDistance(List<ChunkKey> claimed, UUID world, double x, double z) {
+        double best = Double.MAX_VALUE;
+        for (ChunkKey chunk : claimed) {
+            if (!chunk.world().equals(world)) continue;
+            double minX = chunk.minBlockX();
+            double minZ = chunk.minBlockZ();
+            double maxX = minX + 16;
+            double maxZ = minZ + 16;
+            double dx = x < minX ? minX - x : x > maxX ? x - maxX : 0;
+            double dz = z < minZ ? minZ - z : z > maxZ ? z - maxZ : 0;
+            best = Math.min(best, dx * dx + dz * dz);
+        }
+        return best == Double.MAX_VALUE ? Double.POSITIVE_INFINITY : Math.sqrt(best);
+    }
+
+    private Location returnLocation(Village village, Resident resident) {
+        List<Location> candidates = new ArrayList<>();
+        Location workplace = workplaceLocator.apply(resident.villager());
+        if (workplace != null) candidates.add(workplace);
+        if (resident.bed() != null) candidates.add(locationFromLink(resident.bed()));
+        if (resident.meetingPoint() != null) candidates.add(locationFromLink(resident.meetingPoint()));
+        candidates.add(bellLocation(village));
+        for (Location candidate : candidates) {
+            if (candidate.getWorld() == null || !candidate.getWorld().getUID().equals(village.region().world())) continue;
+            if (!candidate.getWorld().isChunkLoaded(candidate.getBlockX() >> 4, candidate.getBlockZ() >> 4)) continue;
+            if (villages.contains(village.id(), candidate.getWorld().getUID(), candidate.getX(), candidate.getZ())) {
+                return candidate;
+            }
+        }
+        return null;
     }
 
     public void scan(Village village) {
@@ -360,7 +442,7 @@ public final class ResidentService {
                 int y = bell.getBlockY() + dy;
                 int z = bell.getBlockZ() + offset[1];
                 String key = world.getUID() + ":" + x + ":" + y + ":" + z;
-                if (occupied.contains(key)) continue;
+                if (occupied.contains(key) || !world.isChunkLoaded(x >> 4, z >> 4)) continue;
                 Block feet = world.getBlockAt(x, y, z);
                 Block head = feet.getRelative(0, 1, 0);
                 Block ground = feet.getRelative(0, -1, 0);

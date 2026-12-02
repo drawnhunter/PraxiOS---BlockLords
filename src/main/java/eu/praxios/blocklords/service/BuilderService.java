@@ -20,10 +20,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public final class BuilderService {
-    public enum Status { ZUGEWIESEN, UNTERWEGS, BAUT, WEG_BLOCKIERT, PAUSIERT, BEWOHNER_FEHLT, MATERIAL_FEHLT, FERTIG }
+    public enum Status { ZUGEWIESEN, UNTERWEGS, BAUT, WEG_BLOCKIERT, PAUSIERT, BEWOHNER_FEHLT, MATERIAL_FEHLT, FERTIG, SCHLAEFT }
 
     private final JavaPlugin plugin;
     private final Supplier<BlockLordsConfig> config;
@@ -36,6 +37,7 @@ public final class BuilderService {
     private final VillageService villages;
     private final AuditService audit;
     private final TaskRunner tasks;
+    private final Predicate<Villager> sleepDetector;
     private final Map<Long, BuilderAssignment> bySite = new HashMap<>();
     private final Map<Long, BuilderAssignment> byWorker = new HashMap<>();
     private final Map<Long, BuilderWorkplace> workplaces = new HashMap<>();
@@ -57,6 +59,16 @@ public final class BuilderService {
                           BuilderWorkplaceRepository workplaceRepository, WorkerService workers, ResidentService residents,
                           ConstructionService construction, ActiveConstructionService active, VillageService villages,
                           AuditService audit, TaskRunner tasks) {
+        this(plugin, config, assignmentRepository, workplaceRepository, workers, residents, construction, active,
+                villages, audit, tasks, villager -> villager.isSleeping()
+                        || villager.getPose() == org.bukkit.entity.Pose.SLEEPING);
+    }
+
+    BuilderService(JavaPlugin plugin, Supplier<BlockLordsConfig> config,
+                   BuilderAssignmentRepository assignmentRepository,
+                   BuilderWorkplaceRepository workplaceRepository, WorkerService workers, ResidentService residents,
+                   ConstructionService construction, ActiveConstructionService active, VillageService villages,
+                   AuditService audit, TaskRunner tasks, Predicate<Villager> sleepDetector) {
         this.plugin = plugin;
         this.config = config;
         this.assignmentRepository = assignmentRepository;
@@ -68,6 +80,7 @@ public final class BuilderService {
         this.villages = villages;
         this.audit = audit;
         this.tasks = tasks;
+        this.sleepDetector = sleepDetector;
     }
 
     public void loadInitial() throws Exception {
@@ -105,6 +118,11 @@ public final class BuilderService {
 
     public Status status(long workerId) {
         return statuses.getOrDefault(workerId, Status.ZUGEWIESEN);
+    }
+
+    public String statusLabel(long workerId) {
+        Status status = status(workerId);
+        return status == Status.SCHLAEFT ? "Schläft – arbeitet nach dem Aufwachen weiter" : status.name();
     }
 
     public int intervalTicks() {
@@ -330,7 +348,7 @@ public final class BuilderService {
         return true;
     }
 
-    private void tick() {
+    void tick() {
         if (closing) return;
         for (BuilderAssignment assignment : List.copyOf(bySite.values())) {
             long siteId = assignment.siteId();
@@ -360,6 +378,15 @@ public final class BuilderService {
             if (!autoEnabled(worker.buildingId())) {
                 active.pauseBuilder(siteId);
                 statuses.put(worker.id(), Status.PAUSIERT);
+                continue;
+            }
+            if (sleepDetector.test(villager)) {
+                RuntimeState state = runtime.computeIfAbsent(siteId, ignored -> new RuntimeState());
+                state.pathStarted = 0;
+                state.nextBlock = 0;
+                state.lastPath = 0;
+                state.notified = false;
+                statuses.put(worker.id(), Status.SCHLAEFT);
                 continue;
             }
             BlockLink target = active.builderTarget(siteId);

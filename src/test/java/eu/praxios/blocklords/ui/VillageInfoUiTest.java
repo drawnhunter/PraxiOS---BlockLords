@@ -80,9 +80,11 @@ class VillageInfoUiTest {
         workers = new WorkerService(workerRepository, storageRepository, this.construction,
                 villages, residents, tasks, audit, () -> settings);
         workers.loadInitial(villages.all());
+        ProductionService production = new ProductionService(plugin, () -> settings, workerRepository, storageRepository,
+                villages, storage, tasks, new ProductionReportRepository(database));
         borders = new ChunkBorderService(plugin, villages, () -> settings);
         ui = new UiService(() -> settings, villages, null, scanner, tasks, this.construction, storage, workers, null,
-                residents, null, null, null, null, null, null, null, borders);
+                residents, null, null, null, production, null, null, null, borders);
         builderService = new BuilderService(plugin, () -> settings, new BuilderAssignmentRepository(database),
                 new BuilderWorkplaceRepository(database), workers, residents, this.construction, null,
                 villages, audit, tasks);
@@ -166,6 +168,80 @@ class VillageInfoUiTest {
         action("Build auto: ON").action().run();
         await(() -> !builderService.autoEnabled(buildingId));
         assertNotNull(action("Build auto: OFF"));
+    }
+
+    @Test
+    void rootMovesProductionUnderStorageAndOpensBuildings() throws Exception {
+        ui.openVillage(player, village);
+        assertNull(action("Produktion"));
+        assertNotNull(action("Gebäude"));
+        action("Dorfvorrat").action().run();
+        assertNotNull(action("Produktion"));
+
+        action("Produktion").action().run();
+        await(() -> net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                .serialize(player.getOpenInventory().title()).startsWith("Produktion · "));
+        action("Zurück").action().run();
+        assertTrue(net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                .serialize(player.getOpenInventory().title()).startsWith("Vorrat · "));
+    }
+
+    @Test
+    void residentAndBuildingHoversShowRealJobsBedsAndNavigation() throws Exception {
+        long farmId = insertBuilding(eu.praxios.blocklords.model.BlueprintType.FARM);
+        long houseId = insertBuilding(eu.praxios.blocklords.model.BlueprintType.WOHNHAUS);
+        construction.refresh(village.id());
+        await(() -> construction.buildings(village.id()).size() == 2);
+        var house = construction.buildings(village.id()).stream().filter(building -> building.id() == houseId).findFirst().orElseThrow();
+        var beds = construction.beds(house);
+        assertEquals(2, beds.size());
+        for (var bed : beds) {
+            player.getWorld().loadChunk(bed.foot().x() >> 4, bed.foot().z() >> 4);
+            player.getWorld().loadChunk(bed.head().x() >> 4, bed.head().z() >> 4);
+            player.getWorld().getBlockAt(bed.foot().x(), bed.foot().y(), bed.foot().z()).setBlockData(
+                    org.bukkit.Bukkit.createBlockData("minecraft:red_bed[part=foot,facing=north,occupied=false]"), false);
+            player.getWorld().getBlockAt(bed.head().x(), bed.head().y(), bed.head().z()).setBlockData(
+                    org.bukkit.Bukkit.createBlockData("minecraft:red_bed[part=head,facing=north,occupied=false]"), false);
+        }
+        java.util.UUID residentId = java.util.UUID.randomUUID();
+        var resident = new eu.praxios.blocklords.model.Resident(village.id(), residentId,
+                eu.praxios.blocklords.model.Resident.Status.CONFIRMED, true, beds.getFirst().foot(),
+                null, 1, 1, "Ingrid", 7, false);
+        residentRepository.touchAll(village.id(), java.util.List.of(resident));
+        residents.loadInitial(villages.all());
+        workerRepository.assign(village.id(), residentId, farmId, eu.praxios.blocklords.model.Worker.Job.FARMER);
+        workers.refresh(village.id());
+        await(() -> workers.workers(village.id()).size() == 1);
+
+        ui.openWorkers(player, village);
+        var holder = (ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
+        assertEquals(1, holder.actions().stream().filter(action -> action.name().equals("Ingrid #7")).count());
+        assertNull(action("#" + farmId));
+        UiAction residentAction = action("Ingrid #7");
+        assertTrue(residentAction.lore().contains("Bett: vorhanden"));
+        assertTrue(residentAction.lore().contains("Beruf: Bauer · Gebäude #" + farmId));
+
+        residentAction.action().run();
+        UiAction workplace = action("Arbeitsplatz öffnen:");
+        assertNotNull(workplace);
+        workplace.action().run();
+        assertNotNull(action("Arbeiter #1"));
+        action("Zurück").action().run();
+        assertNotNull(action("Arbeitsplatz öffnen:"));
+
+        ui.openBuildings(player, village);
+        UiAction farm = action("#" + farmId);
+        assertTrue(farm.lore().contains("Arbeitsplätze: 1/2 belegt · 1 frei"));
+        assertTrue(farm.lore().contains("Arbeiter: Ingrid #7"));
+        UiAction home = action("#" + houseId);
+        assertTrue(home.lore().contains("Schlafplätze: 1/2 frei"));
+        assertTrue(home.lore().contains("Bett: Ingrid #7"));
+
+        var damaged = beds.get(1);
+        player.getWorld().getBlockAt(damaged.head().x(), damaged.head().y(), damaged.head().z())
+                .setType(org.bukkit.Material.AIR, false);
+        ui.openBuildings(player, village);
+        assertTrue(action("#" + houseId).lore().contains("Schlafplätze: 0/2 frei · 1 beschädigt"));
     }
 
     private long insertBuilding(eu.praxios.blocklords.model.BlueprintType type) throws Exception {

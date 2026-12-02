@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.6-alpha.1 (Phase 2)
+## Aktueller Stand: 0.3.7-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -32,6 +32,17 @@ Enthalten:
 - gemeinsame Aktionsmenüs für Lager, Baupläne, Baustellen, Arbeiter, Forschung, Missionen, Einwanderung, Produktion sowie Mitglieder und Einladungen.
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
+
+### Neuerungen in 0.3.7-alpha.1 (in Umsetzung, #256)
+
+- **Aufgeräumte Menüs:** Produktion wandert aus dem Hauptmenü in den Dorfvorrat; `/bl production` bleibt. Neuer Hauptbereich **Gebäude** mit seitenweiser Übersicht und echter Rücknavigation. Bewohnermenü ohne Gebäude oder doppelte Arbeiter, ebenfalls seitenweise.
+- **Echte Hover-Daten:** Bewohner zeigen Bett, arbeitslos oder Beruf/Gebäude sowie Builder-Auftrag/Status. Gebäude zeigen Arbeitsplatzkapazität und zugewiesene Namen sowie reale Schlafplätze aus Bauplan und physischen Betten. Keine Behauptung aktueller physischer Anwesenheit.
+- **Sichere Bettanzeige:** Nur korrekte FOOT-/HEAD-Hälften gelten als vorhanden; beschädigte oder ungeladene Betten werden nicht als frei ausgewiesen. Hoverdaten laden keine Chunks.
+- **Bewohner→Arbeitsplatz:** Direkter Gebäude-Button mit Rückkehr zum selben Bewohner; bestehende Rechte und Gebäudemenüs bleiben maßgeblich.
+- **Schlafstatus-Hotfix:** `isSleeping` oder Pose SLEEPING verhindert Weg-Timeouts und Materialverbrauch. Auftrag/Auto-Schalter bleiben erhalten, nach dem Aufwachen setzt derselbe Builder fort; Auto=false bleibt pausiert.
+- **Wanderbegrenzung:** Nur registrierte lebende Villager, Distanz zu realen Claim-Chunks, konfigurierbare Soft-/Hard-Grenze, sichere Rückziele und auditierte Notfallrückholung mit Cooldown. Kein Chunk-Laden, keine Bewegung schlafender/unregistrierter Entities.
+- **Unverändert:** V13 ohne V14, keine neue Abhängigkeit, Schematic-, Kosten- oder Produktionsformeländerung. Kein Builderwechsel nach manuellem Stopp. Holzfäller/Forstwirtschaft folgt separat nach 0.3.7 und vor Militär.
+- **Prüfstand:** Finaler Java-21-Clean-Build mit **217 Tests ohne Failure/Error/Skip** in 7m 13s bestanden; JAR-SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`. Ein früherer Gesamtlauf mit einem Skip wurde verworfen. V13 ohne V14, Fat-JAR und Schematics geprüft. Paper, Release und Produktivstand folgen nach tatsächlichem Ergebnis. Details in `verifier/v29/acceptance.md`.
 
 ### Neuerungen in 0.3.6-alpha.1 (produktiv, scoped abgenommen, #254 geschlossen)
 

@@ -69,6 +69,7 @@ class ResidentServiceTest {
         residents = new ResidentService(plugin, () -> settings, repository, villages, tasks, audit);
         residents.loadInitial(villages.all());
 
+        world.loadChunk(0, 0);
         for (int x = -2; x <= 2; x++) {
             for (int z = -2; z <= 2; z++) {
                 world.getBlockAt(x, 63, z).setType(Material.STONE);
@@ -115,6 +116,49 @@ class ResidentServiceTest {
         assertNull(villager.getMemory(MemoryKey.HOME));
         assertNull(villager.getMemory(MemoryKey.MEETING_POINT));
         assertEquals(2, repository.find(village.id()).size());
+    }
+
+    @Test
+    void hardWanderLimitReturnsOnlyRegisteredResidentsAndRespectsCooldown() throws Exception {
+        assembleWithDiagnostics();
+        await(() -> residents.residents(village.id()).size() == 3);
+        Villager villager = world.getEntitiesByClass(Villager.class).iterator().next();
+        Villager unregistered = (Villager) world.spawnEntity(new Location(world, 220, 65, 0), EntityType.VILLAGER);
+        assertTrue(villager.teleport(new Location(world, 200, 65, 0)));
+        villager.setPose(org.bukkit.entity.Pose.SLEEPING);
+        residents.scanAll();
+        assertEquals(200, villager.getLocation().getBlockX());
+        villager.setPose(org.bukkit.entity.Pose.STANDING);
+
+        residents.scanAll();
+
+        assertTrue(Math.abs(villager.getLocation().getX()) <= 3);
+        assertEquals(220, unregistered.getLocation().getBlockX());
+        await(() -> auditRecorded("RESIDENT_WANDER_RETURN"));
+        assertTrue(villager.teleport(new Location(world, 200, 65, 0)));
+        residents.scanAll();
+        assertEquals(200, villager.getLocation().getBlockX());
+    }
+
+    @Test
+    void claimDistanceUsesNearestActualChunk() {
+        java.util.UUID worldId = java.util.UUID.randomUUID();
+        List<eu.praxios.blocklords.model.ChunkKey> claimed = List.of(
+                new eu.praxios.blocklords.model.ChunkKey(worldId, 0, 0),
+                new eu.praxios.blocklords.model.ChunkKey(worldId, 2, 0));
+        assertEquals(0, ResidentService.outsideClaimDistance(claimed, worldId, 8, 8));
+        assertEquals(10, ResidentService.outsideClaimDistance(claimed, worldId, 58, 8), 0.0001);
+        assertEquals(5, ResidentService.outsideClaimDistance(claimed, worldId, -5, 8), 0.0001);
+        assertTrue(Double.isInfinite(ResidentService.outsideClaimDistance(claimed, java.util.UUID.randomUUID(), 8, 8)));
+    }
+
+    private boolean auditRecorded(String action) {
+        try {
+            return new eu.praxios.blocklords.repository.AuditRepository(database).recent(50).stream()
+                    .anyMatch(entry -> entry.action().equals(action));
+        } catch (Exception exception) {
+            throw new RuntimeException(exception);
+        }
     }
 
     private void assembleWithDiagnostics() {

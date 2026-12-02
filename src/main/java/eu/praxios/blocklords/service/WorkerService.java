@@ -47,6 +47,13 @@ public final class WorkerService {
 
     public List<Worker> workers(long villageId) { return workers.getOrDefault(villageId, List.of()); }
 
+    public org.bukkit.Location workplaceLocation(UUID villager) {
+        Worker assigned = workers.values().stream().flatMap(List::stream)
+                .filter(worker -> worker.villager().equals(villager)).findFirst().orElse(null);
+        if (assigned == null) return null;
+        return construction.building(assigned.buildingId()).map(construction::jobSiteLocation).orElse(null);
+    }
+
     public int capacity() {
         return config.get().workersPerBuilding();
     }

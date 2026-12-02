@@ -23,6 +23,10 @@ public final class ProductionUiService {
     }
 
     public void open(Player player, Village village) {
+        open(player, village, () -> ui.openVillage(player, village));
+    }
+
+    public void open(Player player, Village village, Runnable back) {
         production.report(village.id(), view -> {
             if (!player.isOnline()) return;
             List<UiAction> actions = new ArrayList<>();
@@ -51,7 +55,7 @@ public final class ProductionUiService {
                     else lore.add("Teilweise eingelagert – Lager voll.");
                     actions.add(UiAction.of(entry.resource().canonicalItem(), entry.resource().displayName()
                             + " · " + signed(net) + " netto (" + signed(entry.accepted()) + "/-" + consumed + ")",
-                            () -> openResource(player, village, report, entry), lore.toArray(new String[0])));
+                            () -> openResource(player, village, report, entry, back), lore.toArray(new String[0])));
                 }
                 List<String> pauses = production.pauseLines(report);
                 if (!pauses.isEmpty()) {
@@ -67,12 +71,13 @@ public final class ProductionUiService {
             actions.add(UiAction.of(Material.BOOK, "Arbeitszyklen verstehen", () -> { }, production.cycleInfo(),
                     production.offlineLimitInfo(), "Klick auf eine Ressource öffnet ihre Detailwerte."));
             actions.add(UiAction.of(Material.CHEST, "Zum Dorfvorrat", () -> ui.openStorage(player, village)));
-            actions.add(UiAction.of(Material.ARROW, "Zurück", () -> ui.openVillage(player, village)));
+            actions.add(UiAction.of(Material.ARROW, "Zurück", back::run));
             ui.openActions(player, "Produktion · " + village.name(), content, actions);
         });
     }
 
-    private void openResource(Player player, Village village, ProductionReport report, ProductionReport.Entry entry) {
+    private void openResource(Player player, Village village, ProductionReport report, ProductionReport.Entry entry,
+                              Runnable back) {
         int rejected = Math.max(0, entry.planned() - entry.accepted());
         int consumed = entry.resource() == eu.praxios.blocklords.model.ResourceType.NAHRUNG ? report.foodConsumed() : 0;
         int balance = storage.balances(village.id()).getOrDefault(entry.resource(), 0);
@@ -93,7 +98,7 @@ public final class ProductionUiService {
                 () -> { }, "Aktueller Vorrat und Kapazität, keine Produktionsmenge."));
         actions.add(UiAction.of(Material.BOOK, "So entsteht der Ertrag", () -> { },
                 productionExplanation(entry.resource()).toArray(new String[0])));
-        actions.add(UiAction.of(Material.ARROW, "Zurück zur Produktion", () -> open(player, village)));
+        actions.add(UiAction.of(Material.ARROW, "Zurück zur Produktion", () -> open(player, village, back)));
         ui.openActions(player, "Produktion · " + entry.resource().displayName(), "Detailwerte für diesen Bericht.", actions);
     }
 

@@ -1062,3 +1062,33 @@
 - Der optionale OP-FAWE-Test wurde nicht erneut live durchgeführt und wird nicht als erneute Sichtabnahme behauptet; #253 und automatisierte Tests bleiben der Nachweis.
 - Schlaf-Erkennung statt Wegfehler und optionaler Builderwechsel nach manuellem Stopp sind nur dokumentierte spätere Ideen. Alexander wünscht dafür jetzt ausdrücklich keine Extrarunde; beides ist nicht implementiert.
 - **#254 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v28-acceptance.log`. #253/#252/#251/#246 bleiben geschlossen.
+
+
+## 2026-12-02 — 0.3.7-alpha.1, Bewohner-, Gebäude- und Menü-UX (in Umsetzung)
+
+### Bestätigter Umfang
+
+- Alexander gibt die Runde mit **„Top, Coding Frei!“** frei. Bus-Thema **#256**.
+- Produktion aus dem Hauptmenü in den Vorrat, neuer Hauptbereich Gebäude; Gebäude aus Bewohner entfernen, doppelte Arbeiteranzeige bereinigen und echte Bett-/Job-/Kapazitäts-Hover anzeigen.
+- Bewohner→Arbeitsplatzgebäude, sichere Wanderbegrenzung und der zuvor notierte Schlafstatus als Hotfix innerhalb dieser regulären Runde.
+- Kein Builderwechsel nach manuellem Stopp. Keine neue Migration, Abhängigkeit oder Schematic-Integration. Der Holzfäller wird als eigene Forst-/Wirtschaftsrunde nach 0.3.7 und **vor Militär** geführt, sobald die gelieferten Schematics geprüft sind; konkrete Ertragswerte und die erforderliche Worker-Migration werden dort geplant.
+
+### Implementiert
+
+- Hauptmenü ersetzt Produktion durch Gebäude. Vorrat enthält Produktion mit echtem Rücksprungziel; direkter `/bl production`-Fallback bleibt. Produktions-Ressourcendetails behalten denselben Rückweg.
+- Seitenweise Gebäudeübersicht und Bewohnerliste. Gebäude werden aus Bewohner entfernt und jeder Bewohner nur einmal angezeigt. Bewohner-Hover enthalten Bett, arbeitslos oder Beruf/Gebäude sowie Builder-Auftrag/Status.
+- Gebäude-Hover enthalten reale Arbeitsplatzbelegung/Namen und Schlafplätze. `ConstructionService.beds` leitet Fuß/Kopf aus den tatsächlichen `BlueprintCatalog`-Blockdaten und Rotationen ab. Nur korrekte physische FOOT-/HEAD-Hälften zählen als frei; beschädigte/ungeladene Betten werden ehrlich markiert, ohne Chunks zu laden.
+- Bewohnerdetail öffnet den tatsächlich zugewiesenen Arbeitsplatz. Neue Rücksprungziele erhalten Bewohner→Gebäude→Bewohner und Gebäudeliste→Gebäude→Liste einschließlich Auto-Schalter-/Worker-Navigation.
+- Builder erkennen `isSleeping` oder Pose SLEEPING vor Weg-/Materialprüfung. Status `SCHLAEFT` beziehungsweise „Schläft – arbeitet nach dem Aufwachen weiter“; Path-/Blocktimer werden zurückgesetzt, Zuweisung/Auto/Queue/Material bleiben erhalten. Aufwachen setzt automatisch fort, Auto=false bleibt PAUSIERT.
+- ResidentService nutzt seinen bestehenden Scan für die Wanderbegrenzung. Nur registrierte lebende Villager; Distanz zum nächsten tatsächlichen Claim-Chunk, Soft-Rückweg und sichere auditierte Hard-Rückholung mit Cooldown. Rückziel Arbeitsplatz/Bett/Meeting-Point/Glocke, keine ungeladenen/anderen Welten, Fahrzeuge oder Schlafenden. Unregistrierte Entities bleiben unverändert.
+- WorkerService liefert den vorhandenen Arbeitsplatz als Rückziel; Safe-Location-Suche überspringt ungeladene Chunks. Keine neue Scheduler-/Datenbanklast pro Tick.
+- Config-Defaults für alte Dateien: enabled=true, Soft=32, Hard=96, Hard-Return=true, Cooldown=100 Ticks. Hard<=Soft wird verweigert. Produktiv-Config muss nicht umgeschrieben werden.
+
+### Verifikation bisher
+
+- Erster gezielter Lauf mit 54 relevanten Tests: 51 bestanden, drei neue Assertions schlugen fehl. MockBukkit setzt Pose SLEEPING nicht als `isSleeping`; die Produktionsprüfung berücksichtigt nun beide eindeutigen Schlafsignale. Die Bett-/Rückkehrtests laden ihre Mock-Chunks nun ausdrücklich. Ein fehlender vollqualifizierter Pose-Name wurde korrigiert.
+- Erster vollständiger Build: 217 Tests, 0 Failures/Errors, aber **1 Skip** beim Schlaftest; deshalb kein bestandener Gesamtnachweis. Der verworfene Lauf bleibt außerhalb des finalen Buildprotokolls erhalten.
+- Der Mock-Abbruch wurde zur Diagnose in einen AssertionError umgewandelt und zeigte `BlockMock.isPassable()` im Wake-Navigationstest. Die Schlafbedingung ist nun intern testbar; nach Aufwachen prüft der Test einen realen Folgeblock über denselben `builderStep` wie der NPC-Tick, ohne nicht implementierte Mock-Navigation.
+- Der gezielte Schlaftest bestand anschließend mit **1 Test, 0 Failures, 0 Errors, 0 Skips**. Weitere Tests decken Config-Defaults/Validierung, reale Chunk-Distanz, FOOT-/HEAD-Betten, schlafende Villager in der Wanderlogik, Menü-/Bett-/Job-Hover und Navigation ab.
+- Finaler Java-21-Clean-Build in 7m 13s mit **217 Tests, 0 Failures, 0 Errors, 0 Skips** bestanden; `git diff --check` grün. JAR-SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`. Fat-JAR/Version/Permission, V13 ohne V14, `BuildingBed` und unveränderte Schematic-Ressourcen geprüft. Details: `verifier/runs/2026-12-02-v29-build.log` und `verifier/v29/check.sh`.
+- Beide Paper-Läufe, CI, Prerelease, Produktivdeployment und Java-Abnahme werden erst nach tatsächlichem Ergebnis ergänzt.

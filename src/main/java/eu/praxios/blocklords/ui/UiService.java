@@ -5,6 +5,7 @@ import eu.praxios.blocklords.model.BlueprintType;
 import eu.praxios.blocklords.model.BuilderAssignment;
 import eu.praxios.blocklords.model.BuildSite;
 import eu.praxios.blocklords.model.Building;
+import eu.praxios.blocklords.model.BuildingBed;
 import eu.praxios.blocklords.model.ClaimRegion;
 import eu.praxios.blocklords.model.QuestState;
 import eu.praxios.blocklords.model.Resident;
@@ -38,6 +39,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 public final class UiService {
@@ -245,8 +247,8 @@ public final class UiService {
         actions.add(UiAction.of(Material.VILLAGER_SPAWN_EGG, "Bewohner", () -> openWorkers(player, village)));
         actions.add(UiAction.of(Material.POPPY, "Einwanderung", () -> openImmigration(player, village),
                 "Wanderer, Voraussetzungen und Aufnahme ab Level 2."));
-        actions.add(UiAction.of(Material.ANVIL, "Produktion", () -> openProduction(player, village),
-                "Ertrag, Verbrauch und Pausen pro Ressource."));
+        actions.add(UiAction.of(Material.OAK_DOOR, "Gebäude", () -> openBuildings(player, village),
+                "Arbeitsplätze, Schlafplätze und zugewiesene Bewohner."));
         actions.add(UiAction.of(Material.ENCHANTED_BOOK, "Bibliothek & Forschung", () -> openResearch(player, village)));
         actions.add(UiAction.of(Material.BOOK, "Dorf Infos", () -> openVillageInfo(player, village), levelLore(village)));
         actions.add(UiAction.of(Material.PLAYER_HEAD, "Mitglieder", () -> openMembers(player, village),
@@ -271,6 +273,10 @@ public final class UiService {
 
     public void openProduction(Player player, Village village) {
         productionUi.open(player, village);
+    }
+
+    public void openProduction(Player player, Village village, Runnable back) {
+        productionUi.open(player, village, back);
     }
 
     public void openMembers(Player player, Village village) {
@@ -351,8 +357,107 @@ public final class UiService {
                     "Eigene Items normal bearbeiten",
                     "Shift+Links: Stack · Shift+Rechts: 1 einlagern"));
         }
+        actions.add(UiAction.of(Material.ANVIL, "Produktion",
+                () -> openProduction(player, village, () -> openStorage(player, village)),
+                "Ertrag, Verbrauch und Pausen pro Ressource."));
         actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openVillage(player, village)));
         openActions(player, "Vorrat · " + village.name(), storage.summary(village.id()), actions, "STORAGE");
+    }
+
+    public void openBuildings(Player player, Village village) {
+        openBuildingsPage(player, village, 0);
+    }
+
+    private void openBuildingsPage(Player player, Village village, int page) {
+        List<Building> buildings = construction.buildings(village.id()).stream()
+                .sorted(java.util.Comparator.comparingLong(Building::id)).toList();
+        int pageSize = 36;
+        int safePage = Math.max(0, Math.min(page, Math.max(0, (buildings.size() - 1) / pageSize)));
+        int start = safePage * pageSize;
+        int end = Math.min(buildings.size(), start + pageSize);
+        java.util.List<UiAction> actions = new java.util.ArrayList<>();
+        for (Building building : buildings.subList(start, end)) {
+            List<String> lore = buildingLore(village, building);
+            Material icon = building.type().workplace() ? Material.ANVIL
+                    : construction.beds(building).isEmpty() ? Material.OAK_PLANKS : Material.RED_BED;
+            actions.add(UiAction.of(icon, "#" + building.id() + " " + building.type().displayName(),
+                    () -> openBuildingInfo(player, village, building, () -> openBuildingsPage(player, village, safePage)),
+                    lore.toArray(new String[0])));
+        }
+        if (buildings.isEmpty()) {
+            actions.add(UiAction.of(Material.BOOK, "Noch keine fertigen Gebäude", () -> { }));
+        }
+        if (safePage > 0) {
+            actions.add(UiAction.of(Material.ARROW, "Vorherige Seite",
+                    () -> openBuildingsPage(player, village, safePage - 1)));
+        }
+        if (end < buildings.size()) {
+            actions.add(UiAction.of(Material.ARROW, "Nächste Seite",
+                    () -> openBuildingsPage(player, village, safePage + 1)));
+        }
+        actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openVillage(player, village)));
+        int pages = Math.max(1, (buildings.size() + pageSize - 1) / pageSize);
+        openActions(player, "Gebäude · " + village.name() + " · " + (safePage + 1) + "/" + pages,
+                "Belegung zeigt Zuweisungen und reale Betten, nicht die aktuelle Position der Villager.", actions);
+    }
+
+    private List<String> buildingLore(Village village, Building building) {
+        List<String> lore = new java.util.ArrayList<>();
+        if (building.type().workplace()) {
+            List<Worker> assigned = workers.workers(village.id()).stream()
+                    .filter(worker -> worker.buildingId() == building.id())
+                    .sorted(java.util.Comparator.comparingLong(Worker::id)).toList();
+            int free = Math.max(0, workers.capacity() - assigned.size());
+            lore.add("Arbeitsplätze: " + assigned.size() + "/" + workers.capacity() + " belegt · " + free + " frei");
+            if (assigned.isEmpty()) lore.add("Kein Arbeiter zugewiesen.");
+            for (Worker worker : assigned) {
+                Resident resident = residents.living(village.id()).stream()
+                        .filter(candidate -> candidate.villager().equals(worker.villager())).findFirst().orElse(null);
+                lore.add(resident == null ? "Arbeiter #" + worker.id() + " · nicht mehr registriert"
+                        : "Arbeiter: " + resident.displayLabel());
+            }
+        }
+        List<BuildingBed> beds = construction.beds(building);
+        if (!beds.isEmpty()) {
+            int free = 0;
+            int damaged = 0;
+            boolean fullyLoaded = true;
+            List<String> occupants = new java.util.ArrayList<>();
+            for (BuildingBed bed : beds) {
+                Resident occupant = bedOccupant(village, bed);
+                org.bukkit.World world = Bukkit.getWorld(bed.foot().world());
+                if (world == null || !world.isChunkLoaded(bed.foot().x() >> 4, bed.foot().z() >> 4)
+                        || !world.isChunkLoaded(bed.head().x() >> 4, bed.head().z() >> 4)) {
+                    fullyLoaded = false;
+                    continue;
+                }
+                var footData = world.getBlockAt(bed.foot().x(), bed.foot().y(), bed.foot().z()).getBlockData();
+                var headData = world.getBlockAt(bed.head().x(), bed.head().y(), bed.head().z()).getBlockData();
+                boolean present = footData instanceof org.bukkit.block.data.type.Bed foot
+                        && foot.getPart() == org.bukkit.block.data.type.Bed.Part.FOOT
+                        && headData instanceof org.bukkit.block.data.type.Bed head
+                        && head.getPart() == org.bukkit.block.data.type.Bed.Part.HEAD;
+                if (!present) {
+                    damaged++;
+                    if (occupant != null) occupants.add(occupant.displayLabel() + " · Bett beschädigt");
+                } else if (occupant == null) {
+                    free++;
+                } else {
+                    occupants.add(occupant.displayLabel());
+                }
+            }
+            if (!fullyLoaded) lore.add("Schlafplätze: Prüfung benötigt geladene Chunks.");
+            else lore.add("Schlafplätze: " + free + "/" + beds.size() + " frei"
+                    + (damaged == 0 ? "" : " · " + damaged + " beschädigt"));
+            occupants.forEach(name -> lore.add("Bett: " + name));
+        }
+        if (lore.isEmpty()) lore.add("Kein Arbeits- oder Schlafplatz.");
+        return lore;
+    }
+
+    private Resident bedOccupant(Village village, BuildingBed bed) {
+        return residents.living(village.id()).stream().filter(resident -> resident.bed() != null
+                && (resident.bed().equals(bed.foot()) || resident.bed().equals(bed.head()))).findFirst().orElse(null);
     }
 
     public void openBuild(Player player, Village village) {
@@ -484,7 +589,7 @@ public final class UiService {
                             .filter(candidate -> candidate.villager().equals(worker.villager())).findFirst().orElse(null);
                     String name = resident == null ? "Arbeiter #" + assignedBuilder.workerId() : resident.displayLabel();
                     actions.add(UiAction.of(Material.NAME_TAG, "Builder: " + name, () -> { },
-                            "Status: " + builders.status(assignedBuilder.workerId()),
+                            "Status: " + builders.statusLabel(assignedBuilder.workerId()),
                             worker == null ? "Bauhütte nicht gefunden" : "Bauhütte #" + worker.buildingId()));
                     if (builders.status(assignedBuilder.workerId()) == BuilderService.Status.WEG_BLOCKIERT) {
                         actions.add(UiAction.of(Material.ENDER_PEARL, "Builder rufen",
@@ -538,45 +643,72 @@ public final class UiService {
     }
 
     public void openWorkers(Player player, Village village) {
+        openWorkersPage(player, village, 0);
+    }
+
+    private void openWorkersPage(Player player, Village village, int page) {
+        List<Resident> living = residents.living(village.id()).stream()
+                .sorted(java.util.Comparator.comparingInt(Resident::number)).toList();
+        java.util.Map<UUID, Worker> assigned = new java.util.HashMap<>();
+        workers.workers(village.id()).forEach(worker -> assigned.put(worker.villager(), worker));
+        int pageSize = 36;
+        int safePage = Math.max(0, Math.min(page, Math.max(0, (living.size() - 1) / pageSize)));
+        int start = safePage * pageSize;
+        int end = Math.min(living.size(), start + pageSize);
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
         actions.add(UiAction.of(Material.BOOK, "Wie wird ein Bewohner Arbeiter?", () -> { },
                 "Registrierten freien Bewohner im Detail selbst zuweisen.",
                 "Voraussetzung: fertige Farm, Mine oder Bauhütte. Farm = Bauernhaus + Feld.",
                 "Nahrung ermöglicht Produktion; ein Bett versorgt den Wohnraum."));
-        for (Building building : construction.buildings(village.id())) {
-            if (building.type().workplace()) {
-                long assigned = workers.workers(village.id()).stream().filter(worker -> worker.buildingId() == building.id()).count();
-                long free = Math.max(0, workers.capacity() - assigned);
-                actions.add(UiAction.of(Material.VILLAGER_SPAWN_EGG,
-                        "#" + building.id() + " " + building.type().displayName() + " · " + assigned + "/" + workers.capacity() + " Arbeiter",
-                        () -> workers.assign(player, village, building.id()), free + "/" + workers.capacity() + " Arbeitsplätze frei."));
+        for (Resident resident : living.subList(start, end)) {
+            List<String> lore = new java.util.ArrayList<>();
+            lore.add(resident.hasBed() ? "Bett: vorhanden" : "Bett: fehlt");
+            Worker worker = assigned.get(resident.villager());
+            if (worker == null) {
+                lore.add("Arbeitslos");
+            } else {
+                lore.add("Beruf: " + jobLabel(worker.job()) + " · Gebäude #" + worker.buildingId());
+                if (worker.job() == Worker.Job.BUILDER && builders != null) {
+                    builders.assignmentForWorker(worker.id()).ifPresentOrElse(
+                            assignment -> lore.add("Auftrag: Baustelle #" + assignment.siteId()),
+                            () -> lore.add("Kein Baustellenauftrag"));
+                    lore.add("Status: " + builders.statusLabel(worker.id()));
+                }
             }
+            actions.add(UiAction.of(Material.NAME_TAG, resident.displayLabel(),
+                    () -> openResident(player, village, resident), lore.toArray(new String[0])));
         }
-        residents.living(village.id()).forEach(resident -> actions.add(UiAction.of(Material.NAME_TAG,
-                resident.displayLabel(), () -> openResident(player, village, resident),
-                resident.hasBed() ? "Bett vorhanden · Details" : "Bett fehlt · Details")));
         if (!residents.dead(village.id()).isEmpty()) {
             actions.add(UiAction.of(Material.SKELETON_SKULL, "Verlorene · " + residents.dead(village.id()).size(),
                     () -> openDeadResidents(player, village), "Verlorene Bewohner anzeigen und entfernen."));
         }
-        workers.workers(village.id()).forEach(worker -> {
-            Resident resident = residents.living(village.id()).stream()
-                    .filter(candidate -> candidate.villager().equals(worker.villager())).findFirst().orElse(null);
-            if (resident != null) {
-                actions.add(UiAction.of(Material.NAME_TAG, resident.displayLabel() + " · Arbeiter",
-                        () -> openResident(player, village, resident),
-                        "Arbeiter #" + worker.id() + " · " + worker.job() + " · Gebäude #" + worker.buildingId()));
-            }
-        });
+        if (safePage > 0) {
+            actions.add(UiAction.of(Material.ARROW, "Vorherige Seite",
+                    () -> openWorkersPage(player, village, safePage - 1)));
+        }
+        if (end < living.size()) {
+            actions.add(UiAction.of(Material.ARROW, "Nächste Seite",
+                    () -> openWorkersPage(player, village, safePage + 1)));
+        }
         actions.add(UiAction.of(Material.BELL, "Versammlung läuten", () -> residents.assemble(player, village),
                 "Bestätigt Anwesende und meldet neue sowie bettlose Bewohner."));
         actions.add(UiAction.of(Material.ARROW, "Zurück", () -> openVillage(player, village)));
-        String content = "Register: " + residents.living(village.id()).size() + " lebende Bewohner · "
+        String content = "Register: " + living.size() + " lebende Bewohner · "
                 + residents.confirmed(village.id()) + " bestätigt · " + residents.unconfirmed(village.id()) + " unbestätigt · "
                 + residents.free(village.id(), workers.workers(village.id())).size() + " frei · "
                 + residents.dead(village.id()).size() + " verloren.\n"
                 + "Sneak + Rechtsklick auf die Dorfglocke startet ebenfalls die Versammlung.";
-        openActions(player, "Bewohner · " + village.name(), content, actions);
+        openActions(player, "Bewohner · " + village.name() + " · " + (safePage + 1) + "/"
+                + Math.max(1, (living.size() + pageSize - 1) / pageSize), content, actions);
+    }
+
+    private String jobLabel(Worker.Job job) {
+        return switch (job) {
+            case FARMER -> "Bauer";
+            case MINER -> "Minenarbeiter";
+            case BUILDER -> "Builder";
+            default -> job.name();
+        };
     }
 
     public void openDeadResidents(Player player, Village village) {
@@ -617,6 +749,14 @@ public final class UiService {
         Worker assigned = workers.workers(village.id()).stream().filter(worker -> worker.villager().equals(resident.villager()))
                 .findFirst().orElse(null);
         if (assigned != null) {
+            construction.building(assigned.buildingId()).ifPresentOrElse(building ->
+                    actions.add(UiAction.of(Material.ANVIL,
+                            "Arbeitsplatz öffnen: " + building.type().displayName() + " #" + building.id(),
+                            () -> openBuildingInfo(player, village, building,
+                                    () -> openResident(player, village, resident, back)),
+                            "Beruf: " + jobLabel(assigned.job()), "Zurück führt zu diesem Bewohner.")),
+                    () -> actions.add(UiAction.of(Material.BOOK, "Arbeitsplatz nicht mehr vorhanden", () -> { },
+                            "Gebäude #" + assigned.buildingId())));
             actions.add(UiAction.of(Material.BARRIER, "Arbeitszuweisung aufheben",
                     () -> workers.unassign(player, village, assigned.id())));
         }
@@ -679,6 +819,10 @@ public final class UiService {
     }
 
     public void openBuildingInfo(Player player, Village village, Building building) {
+        openBuildingInfo(player, village, building, () -> openVillage(player, village));
+    }
+
+    public void openBuildingInfo(Player player, Village village, Building building, Runnable back) {
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
         actions.add(UiAction.of(Material.BOOK, "Gebäudeinformationen", () -> { },
                 "Typ: " + building.type().displayName(), "Gebäude-Level: " + building.level(),
@@ -687,7 +831,7 @@ public final class UiService {
             boolean enabled = builders.autoEnabled(building.id());
             actions.add(UiAction.of(Material.LEVER, "Build auto: " + (enabled ? "ON" : "OFF"),
                     () -> builders.setAuto(player, village, building.id(), !enabled,
-                            () -> openBuildingInfo(player, village, building)),
+                            () -> openBuildingInfo(player, village, building, back)),
                     "Steuert alle Angestellten dieser Bauhütte.",
                     "Befehl: /bl build auto " + building.id() + " " + !enabled));
         }
@@ -715,15 +859,16 @@ public final class UiService {
                         builders.assignmentForWorker(worker.id()).ifPresentOrElse(
                                 assignment -> lore.add("Auftrag: Baustelle #" + assignment.siteId()),
                                 () -> lore.add("Noch kein Baustellenauftrag"));
-                        lore.add("Status: " + builders.status(worker.id()));
+                        lore.add("Status: " + builders.statusLabel(worker.id()));
                     }
                     actions.add(UiAction.of(Material.NAME_TAG, itemName,
-                            () -> openResident(player, village, resident, () -> openBuildingInfo(player, village, building)),
+                            () -> openResident(player, village, resident,
+                                    () -> openBuildingInfo(player, village, building, back)),
                             lore.toArray(new String[0])));
                 }
             }
         }
-        actions.add(UiAction.of(Material.ARROW, "Zurück zum Dorf", () -> openVillage(player, village)));
+        actions.add(UiAction.of(Material.ARROW, "Zurück", back::run));
         openActions(player, building.type().displayName() + " · " + village.name(),
                 "Baustelle abgeschlossen. Die Kiste bleibt als Informations- und Restmaterialpunkt erhalten.", actions);
     }

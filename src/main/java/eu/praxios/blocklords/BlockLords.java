@@ -119,6 +119,7 @@ public final class BlockLords extends JavaPlugin {
             residents.loadInitial(villages.all());
             WorkerService workers = new WorkerService(workerRepository, storageRepository, construction, villages, residents, tasks, audit, this::settings);
             workers.loadInitial(villages.all());
+            residents.setWorkplaceLocator(workers::workplaceLocation);
             builderService = new BuilderService(this, this::settings, new BuilderAssignmentRepository(database),
                     new BuilderWorkplaceRepository(database), workers, residents, construction, activeConstruction,
                     villages, audit, tasks);
