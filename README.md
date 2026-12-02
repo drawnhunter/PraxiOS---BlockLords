@@ -33,13 +33,13 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
-### Neuerungen in 0.3.5-alpha.1 (in Prüfung, #253)
+### Neuerungen in 0.3.5-alpha.1 (produktiv, Live-Abnahme #253 ausstehend)
 
 - **Builder-only-Sneak:** Sneak+Rechtsklick mit dem universellen Hammer wählt zuerst die eindeutig fokussierte Baustelle. Ohne zugewiesenen Builder gibt es nur einen Hinweis; kein FAWE-Batch und keine Welt-/Materialänderung. Mit Builder pausiert beziehungsweise setzt erneutes Sneak ausschließlich diesen NPC-Auftrag fort.
 - **Kein Auto-Bypass:** Parameterloses `/bl build auto` benötigt eine ausgewählte Baustelle mit Builder und besitzt keinen FAWE-Fallback mehr. `/bl build auto <Bauhütten-ID> true|false` bleibt unverändert; `false` kann weder per Befehl noch per Sneak umgangen werden.
 - **FAWE nur ausdrücklich privilegiert:** `/bl build fawe` verlangt `blocklords.fawe` (`default: op`), prüft die Permission auch im Service und protokolliert `ADMIN_FAWE_AUTOBUILD`. Der normale Menüpunkt „Automatisch bauen“ ist entfernt; `fawe` erscheint nur mit Permission in der Tab-Vervollständigung.
 - **Unverändert:** Rezept neben Steinspitzhacke, bestätigter Nahbereichsfokus, Überlappungssperre, Alt-Hämmer, Werker-/Tür-Normalisierung, Queue, Kiste, Materialformel, NPC-Einzelblöcke, Schutz, V13 und beide vorhandenen Schematic-Piloten. Keine neue Migration, Abhängigkeit oder Schematic-Integration.
-- **Prüfstand:** Finaler Java-21-Clean-Build mit **205 Tests ohne Failure/Error/Skip**; JAR-SHA256 `852d85da7998bfb01d2d12d40ac7b03238ee3b0b0c0ab8cc162f072893d03d8a`, Build/Dist hashgleich. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte mit 99 Blöcken/125 Positionen. V13 ohne neue Migration. Die Live-Abnahme durch Alexander in **#253** steht aus; Release- und Produktivergebnisse werden erst nach ihrem tatsächlichen Nachweis ergänzt. Details in `verifier/v27/acceptance.md`.
+- **Prüfstand und Produktiv:** Finaler Java-21-Clean-Build mit **205 Tests ohne Failure/Error/Skip**; JAR-SHA256 `852d85da7998bfb01d2d12d40ac7b03238ee3b0b0c0ab8cc162f072893d03d8a`. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte mit 99 Blöcken/125 Positionen. CI `46838586032` und Prerelease auf Commit `5e0abfdc231adcedf688020dbcdf5cb964334b80` erfolgreich; Build/Dist/Download/Produktiv hashgleich. Beide Dörfer ACTIVE, TPS 20,1/20,1/20,1, V13 ohne neue Migration. Config und alle 24 Bewohnerdatensätze erhalten, keine offenen Bau-/Builderaufträge. +2 Nahrung/−2 Unterhalt/+3 Stein exakt abgeglichen. Die Java-Abnahme in **#253** steht aus. Details in `verifier/v27/acceptance.md` und `verifier/runs/2026-12-02-v27-production.log`.
 
 ### Neuerungen in 0.3.4-alpha.3 (produktiv, Live-Abnahme in #252 bestätigt)
 
