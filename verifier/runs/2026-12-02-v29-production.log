@@ -1,0 +1,33 @@
+2026-12-02 — BlockLords 0.3.7-alpha.1 Produktivnachweis (ohne Zugangsdaten)
+
+Code, CI und Release
+- Code-Commit: 5888b574d79491063a88f8528fe68c1ac35980d7.
+- GitHub-CI 46888628384 erfolgreich auf exakt diesem Commit.
+- Prerelease v0.3.7-alpha.1 zeigt auf denselben Commit.
+- SHA256 von Build, dist, öffentlichem Download, Remote-Upload und Produktiv-JAR: c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132.
+
+Vor Deployment
+- Konsistenter Online-Snapshot per node:sqlite backup nach plugins/BlockLords/backups/deploy-v0371-20261202-final.db; Integrität ok, Foreign Keys frei, Schema V13.
+- Aktuelle Fachdaten und Baustellen-/Builderstände aus diesem unmittelbaren Pre-Snapshot gesichert.
+- 0.3.6-alpha.1-JAR und Original-Config separat gesichert; bisheriger SHA256 675f453319ced4b2adbbcf22b57823dff60385cdc82f3c79085508d17f1e88b7.
+
+Deployment
+- Neustart 60 Sekunden vorher im Spiel angekündigt, danach save-all.
+- Upload als BlockLords-0.3.7-alpha.1.jar, erneuter Remote-Download und SHA256-Prüfung vor dem Wechsel.
+- 0.3.6-alpha.1 als BlockLords-0.3.6-alpha.1.jar.bak-20261202-v0371 deaktiviert erhalten; neues JAR gestuft über BlockLords.jar.uploading aktiviert. Keine Restdatei.
+
+Nach Deployment
+- Paper 26.3/Java 25 lädt BlockLords 0.3.7-alpha.1; Version, beide Dörfer und TPS per echtem RCON bestätigt: TPS from last 1m, 5m, 15m: 20.2, 20.2, 20.2.
+- Beide Schematic-Piloten aktiv, keine neue Migration, kein Unsupported key, kein Legacy-Fallback und keine neue BlockLords-Exception.
+- Produktiv-JAR und Config erneut heruntergeladen; JAR hashgleich, Config bytegleich.
+- Post-Snapshot plugins/BlockLords/backups/post-v0371-20261202.db: Integrität ok, Foreign Keys frei, V13, Migrationszeilen und Tabellen unverändert.
+- Alle nicht zur Laufzeit gehörenden Tabellen einschließlich Baustellen, Queue, Builder-Zuweisungen/-Schalter, Lagerbuchungen bis Pre-ID und Fachdaten bleiben zeilenidentisch.
+- Neue PRODUCTION/WORKER_UPKEEP-Buchungen: 0; Nettobewegungen: {}. Produktions-/Lager-/Transaktionsdeltas gleich; Berichte bestätigt für Dörfer [].
+- Alle alten Auditzeilen bleiben zeilenidentisch. Neue automatische Audits: 0, ausschließlich RESIDENT_WANDER_RETURN; Details: [].
+- Bewohner-UUIDs, Namen, Nummern, Betten, first_seen und dead-Flags exakt erhalten. 0 Bewohner mit ausgewiesenen POI-/Status-/last_seen-Änderungen: []. Kein bytegleiches Bewohnerregister behauptet.
+- Keine Fach- oder Testaktion auf Produktivdaten; kein externer Verifier auf dem Produktivserver.
+
+Dörfer: [(1, 'Silberbrück', 7, 'ACTIVE'), (2, 'Nebelbrück', 2, 'ACTIVE')]
+Chunks: [(1, 40), (2, 41)]
+
+Die sichtbare Java-Abnahme erfolgt durch Alexander in #256 und direkt im Chat. #254/#253/#252/#251/#246 bleiben geschlossen.

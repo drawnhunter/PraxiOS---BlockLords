@@ -236,4 +236,5 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Finaler Java-21-Clean-Build in 7m 13s mit **217 Tests ohne Failure/Error/Skip**, JAR-SHA256 `c6281442…5132`, Fat-JAR, V13 ohne V14 und unveränderte Schematics geprüft.
 - Paper 1.21.11 nach verworfenem Tool-Timeout bestanden: `PASTE-9c783b1d`, 99 Blöcke/125 Positionen, 5434 ms/TPS 17,9 und sauberer Shutdown. CI `46888628384` auf Commit `5888b574…80d7` erfolgreich.
 - Paper 26.3 bestanden: `PASTE-255d26fc`, 99 Blöcke/125 Positionen, 1601 ms/TPS 18,3 und sauberer Shutdown. Prerelease und Tag auf Code-Commit `5888b574…80d7`.
-- Öffentlicher Download-Hash, Produktivnachweis und Java-Abnahme in **#256** werden erst nach ihren tatsächlichen Ergebnissen ergänzt.
+- Öffentlicher Download und Produktiv hashgleich `c6281442…5132`. Produktiv Paper 26.3/Java25, beide Dörfer ACTIVE, TPS 20,2, V13 ohne neue Migration, Config bytegleich, alte Fach-/Auditdaten erhalten, Auto=true #18 unverändert. Keine neuen Produktions-/Audit-/Bewohneränderungen. Details: `verifier/runs/2026-12-02-v29-production.log`.
+- Die sichtbare Java-Abnahme in **#256** steht aus; #254/#253/#252/#251/#246 bleiben geschlossen.

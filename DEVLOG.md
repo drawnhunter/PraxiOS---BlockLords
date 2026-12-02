@@ -1098,4 +1098,12 @@
 ### Release
 
 - Prerelease `v0.3.7-alpha.1` und Tag zeigen auf Code-Commit `5888b574d79491063a88f8528fe68c1ac35980d7`; CI `46888628384` grün.
-- Öffentlicher Download-Hash, Produktivdeployment und Java-Abnahme werden erst nach tatsächlichem Ergebnis ergänzt.
+- Öffentlicher Download ist mit Build/Dist hashgleich: `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`.
+
+### Produktivdeployment
+
+- Neustart nach 60 Sekunden Ankündigung bei einem online Spieler und `save-all`. Frischer V13-Snapshot integer/Foreign-Key-frei, keine offenen BUILDING-/Queue-/Builderaufträge, Auto=true #18 erhalten. 0.3.6-JAR und Original-Config gesichert.
+- 0.3.6-alpha.1 als `BlockLords-0.3.6-alpha.1.jar.bak-20261202-v0371` erhalten; gestufter Wechsel ohne Restdatei. Build/Dist/Download/Remote-Upload/Produktiv SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`.
+- Paper 26.3/Java 25 lädt 0.3.7-alpha.1, beide Dörfer ACTIVE, TPS 20,2/20,2/20,2 per echtem RCON. Beide Piloten aktiv; keine neue Migration, kein `Unsupported key`, kein Legacy-Fallback und keine BlockLords-Exception.
+- Post-Snapshot V13 integral/Foreign-Key-frei, Config bytegleich, alte Fach-/Auditdaten zeilenidentisch. Keine neuen Produktions-/Upkeep-Buchungen, keine neuen Audits und keine Bewohneränderungen. Auto=true #18 unverändert.
+- Die Java-Abnahme in **#256** steht aus; #254/#253/#252/#251/#246 bleiben geschlossen. Details: `verifier/runs/2026-12-02-v29-production.log`.

@@ -33,7 +33,7 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
-### Neuerungen in 0.3.7-alpha.1 (in Umsetzung, #256)
+### Neuerungen in 0.3.7-alpha.1 (produktiv, Live-Abnahme #256 ausstehend)
 
 - **Aufgeräumte Menüs:** Produktion wandert aus dem Hauptmenü in den Dorfvorrat; `/bl production` bleibt. Neuer Hauptbereich **Gebäude** mit seitenweiser Übersicht und echter Rücknavigation. Bewohnermenü ohne Gebäude oder doppelte Arbeiter, ebenfalls seitenweise.
 - **Echte Hover-Daten:** Bewohner zeigen Bett, arbeitslos oder Beruf/Gebäude sowie Builder-Auftrag/Status. Gebäude zeigen Arbeitsplatzkapazität und zugewiesene Namen sowie reale Schlafplätze aus Bauplan und physischen Betten. Keine Behauptung aktueller physischer Anwesenheit.
@@ -42,7 +42,7 @@ Enthalten:
 - **Schlafstatus-Hotfix:** `isSleeping` oder Pose SLEEPING verhindert Weg-Timeouts und Materialverbrauch. Auftrag/Auto-Schalter bleiben erhalten, nach dem Aufwachen setzt derselbe Builder fort; Auto=false bleibt pausiert.
 - **Wanderbegrenzung:** Nur registrierte lebende Villager, Distanz zu realen Claim-Chunks, konfigurierbare Soft-/Hard-Grenze, sichere Rückziele und auditierte Notfallrückholung mit Cooldown. Kein Chunk-Laden, keine Bewegung schlafender/unregistrierter Entities.
 - **Unverändert:** V13 ohne V14, keine neue Abhängigkeit, Schematic-, Kosten- oder Produktionsformeländerung. Kein Builderwechsel nach manuellem Stopp. Holzfäller/Forstwirtschaft folgt separat nach 0.3.7 und vor Militär.
-- **Prüfstand:** Finaler Java-21-Clean-Build mit **217 Tests ohne Failure/Error/Skip** in 7m 13s bestanden; JAR-SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`. Ein früherer Gesamtlauf mit einem Skip wurde verworfen. V13 ohne V14, Fat-JAR und Schematics geprüft. Paper 1.21.11 und CI `46888628384` auf Commit `5888b574d79491063a88f8528fe68c1ac35980d7` bestanden; Paper 26.3, Release und Produktivstand folgen nach tatsächlichem Ergebnis. Details in `verifier/v29/acceptance.md`.
+- **Prüfstand und Produktiv:** Finaler Java-21-Clean-Build mit **217 Tests ohne Failure/Error/Skip**; JAR-SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`, Build/Dist/Download/Produktiv hashgleich. Beide Paper-Generationen und CI `46888628384` auf Commit `5888b574d79491063a88f8528fe68c1ac35980d7` bestanden. Produktiv 0.3.7-alpha.1, beide Dörfer ACTIVE, TPS 20,2/20,2/20,2, V13 ohne neue Migration, Config/alte Fach-/Auditdaten erhalten, Auto=true #18 unverändert. Keine neuen Produktions-/Audit-/Bewohneränderungen. Live-Abnahme #256 ausstehend. Details in `verifier/v29/acceptance.md` und `verifier/runs/2026-12-02-v29-production.log`.
 
 ### Neuerungen in 0.3.6-alpha.1 (produktiv, scoped abgenommen, #254 geschlossen)
 
