@@ -1091,4 +1091,11 @@
 - Der Mock-Abbruch wurde zur Diagnose in einen AssertionError umgewandelt und zeigte `BlockMock.isPassable()` im Wake-Navigationstest. Die Schlafbedingung ist nun intern testbar; nach Aufwachen prüft der Test einen realen Folgeblock über denselben `builderStep` wie der NPC-Tick, ohne nicht implementierte Mock-Navigation.
 - Der gezielte Schlaftest bestand anschließend mit **1 Test, 0 Failures, 0 Errors, 0 Skips**. Weitere Tests decken Config-Defaults/Validierung, reale Chunk-Distanz, FOOT-/HEAD-Betten, schlafende Villager in der Wanderlogik, Menü-/Bett-/Job-Hover und Navigation ab.
 - Finaler Java-21-Clean-Build in 7m 13s mit **217 Tests, 0 Failures, 0 Errors, 0 Skips** bestanden; `git diff --check` grün. JAR-SHA256 `c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132`. Fat-JAR/Version/Permission, V13 ohne V14, `BuildingBed` und unveränderte Schematic-Ressourcen geprüft. Details: `verifier/runs/2026-12-02-v29-build.log` und `verifier/v29/check.sh`.
-- Beide Paper-Läufe, CI, Prerelease, Produktivdeployment und Java-Abnahme werden erst nach tatsächlichem Ergebnis ergänzt.
+- Erster Paper-1.21.11-Versuch durch 300-Sekunden-Tool-Timeout im normalen Minecraft-Registry-Start verworfen; kein BlockLords-Fehler im Log/Thread-Dump. Wiederholung mit ausreichendem Timeout bestanden: `PASTE-9c783b1d`, 99 Blöcke/125 Positionen in 5434 ms, TPS 17,9/17,9/17,9, komplette Rezept-/Event-/Blockdatenmatrix und sauberer Shutdown; V13 integral/Foreign-Key-frei.
+- GitHub-CI `46888628384` auf Code-Commit `5888b574d79491063a88f8528fe68c1ac35980d7` erfolgreich.
+- Paper 26.3/Java 25 bestanden: `PASTE-255d26fc`, 99 Blöcke/125 Positionen in 1601 ms, TPS 18,3/18,3/18,3, komplette Matrix und sauberer Shutdown; V13 integral/Foreign-Key-frei.
+
+### Release
+
+- Prerelease `v0.3.7-alpha.1` und Tag zeigen auf Code-Commit `5888b574d79491063a88f8528fe68c1ac35980d7`; CI `46888628384` grün.
+- Öffentlicher Download-Hash, Produktivdeployment und Java-Abnahme werden erst nach tatsächlichem Ergebnis ergänzt.
