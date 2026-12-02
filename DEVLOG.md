@@ -1043,4 +1043,14 @@
 - Verworfene Testaufbauten: zunächst READY statt BUILDING im Repositorytest sowie ein nicht abgewarteter asynchroner Gebäude-Cache im Offline-Kettentest. Keine Spielregeländerung durch diese Testkorrekturen.
 - Vollständiger Java-21-Clean-Build in 3m 29s mit **210 Tests, 0 Failures, 0 Errors, 0 Skipped** bestanden; `git diff --check` grün. JAR-SHA256 `675f453319ced4b2adbbcf22b57823dff60385cdc82f3c79085508d17f1e88b7`, Build/Dist hashgleich. Fat-JAR, Version, FAWE-Permission, V13/keine V14 und unveränderte Schematic-Ressourcen geprüft. Details: `verifier/runs/2026-12-02-v28-build.log` und `verifier/v28/check.sh`.
 - Paper 1.21.11/Java 21 bestanden: `PASTE-42654dde`, 99 Blöcke/125 Positionen in 4541 ms, TPS 18,5/18,5/18,5, sauberer Shutdown. Paper 26.3/Java 25 bestanden: `PASTE-9909d80a`, 99 Blöcke/125 Positionen in 1647 ms, TPS 19,7/19,7/19,7, sauberer Shutdown. Beide V13-Datenbanken integral/Foreign-Key-frei, keine unerlaubten Fachdatenänderungen.
-- CI, Prerelease, Produktivdeployment und Java-Abnahme in **#254** werden erst nach tatsächlichem Ergebnis ergänzt. Keine Client-/Sichtabnahme aus dem externen Paper-Verifier abgeleitet.
+### Release
+
+- GitHub-CI `46856091032` auf Code-Commit `1e5b5ac2bb5179b3f5bfacea45d55d40464b6010` erfolgreich. Prerelease `v0.3.6-alpha.1` und Tag zeigen auf denselben Commit; Build/Dist/öffentlicher Download haben SHA256 `675f453319ced4b2adbbcf22b57823dff60385cdc82f3c79085508d17f1e88b7`.
+### Produktivdeployment
+
+- Neustart nach 60 Sekunden Ankündigung und `save-all`, null Spieler. Frischer V13-Pre-Snapshot integer/Foreign-Key-frei, Farm #6 COLLECTING, keine BUILDING-/Queue-/Builderaufträge, Auto=false #18 erhalten. 0.3.5-JAR und Original-Config gesichert.
+- 0.3.5-alpha.1 als `BlockLords-0.3.5-alpha.1.jar.bak-20261202-v0361` erhalten; gestufter Wechsel ohne Restdatei. Build/Dist/Download/Remote-Upload/Produktiv SHA256 `675f453319ced4b2adbbcf22b57823dff60385cdc82f3c79085508d17f1e88b7`.
+- Paper 26.3/Java 25 lädt 0.3.6-alpha.1, beide Dörfer ACTIVE, TPS 20,1/20,1/20,1 per echtem RCON. Beide Piloten aktiv; keine neue Migration, kein `Unsupported key`, kein Legacy-Fallback und keine BlockLords-Exception. Bekannte OSHI-/JNA-/Essentials-Meldungen unverändert.
+- Post-Snapshot V13 integral/Foreign-Key-frei, Config bytegleich, nicht zur Laufzeit gehörende Tabellen zeilenidentisch. Alle 24 Bewohnerdatensätze einschließlich POI-/Status-/last_seen erhalten; Farm #6 und Auto=false #18 unverändert.
+- Vier reguläre Buchungen (+2 Nahrung, −2 Unterhalt, +3 Stein, +1 Kohle) exakt gegen Bericht, Produktionssummen und Lager geprüft. Keine Testaktion mit Produktivdaten und kein externer Verifier produktiv installiert. Details: `verifier/runs/2026-12-02-v28-production.log`.
+- Die sichtbare Java-Abnahme in **#254** steht aus; #253/#252/#251/#246 bleiben geschlossen. Keine Client-/Sichtabnahme aus dem externen Paper-Verifier abgeleitet.
