@@ -102,6 +102,7 @@ public final class EconomyCommand {
             case "contribute" -> construction.contribute(player, village);
             case "fund" -> construction.fund(player, village);
             case "start" -> construction.start(player, village);
+            case "fawe" -> construction.startFaweAutomatic(player, village);
             case "auto" -> {
                 if (args.length == 2) {
                     construction.startAutomatic(player, village);

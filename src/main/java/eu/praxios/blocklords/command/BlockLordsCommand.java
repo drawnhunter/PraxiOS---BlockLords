@@ -391,8 +391,10 @@ public final class BlockLordsCommand implements CommandExecutor, TabCompleter {
                 "missions", "immigration", "production", "level", "members", "invitations", "invite", "accept", "decline",
                 "role", "remove", "leave", "chat", "claim", "plot", "border", "admin"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("build")) {
-            return filter(List.of("list", "preview", "tools", "move", "left", "right", "confirm", "cancel",
-                    "contribute", "fund", "start", "auto", "builder", "pause", "hammer", "sites", "select"), args[1]);
+            java.util.List<String> options = new java.util.ArrayList<>(List.of("list", "preview", "tools", "move", "left", "right", "confirm", "cancel",
+                    "contribute", "fund", "start", "auto", "builder", "pause", "hammer", "sites", "select"));
+            if (sender.hasPermission("blocklords.fawe")) options.add("fawe");
+            return filter(options, args[1]);
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("build") && args[1].equalsIgnoreCase("builder")) {
             return filter(List.of("off"), args[2]);

@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.4-alpha.3 (Phase 2)
+## Aktueller Stand: 0.3.5-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -21,7 +21,7 @@ Enthalten:
 - Ruhezustand bei Inaktivität ohne Schutzverlust; `decay.enabled: false` deaktiviert Zerfall vollständig,
 - Java-Chest-GUI, native Floodgate-Formulare und Befehle als Fallback,
 - gestaffelte Dorfvermessung für Bewohner und Betten in geladenen Chunks,
-- clientseitige Blaupausen-Vorschau, Materialbeiträge mehrerer Spieler und echter FAWE-Bau,
+- clientseitige Blaupausen-Vorschau, Materialbeiträge mehrerer Spieler und berechtigter FAWE-Test-/Notfallbau,
 - Rathaus, Wohnhaus, Farm, Mine, Lagerhaus, Bibliothek, Schmiede und Wohnhaus II,
 - virtueller Vorrat mit physischer Ein-/Auszahlung, Kapazitätsgrenzen ohne Ressourcenverfall,
 - Arbeiterzuweisung für Farm und Mine mit zeitbasierter Online-/Offline-Produktion,
@@ -33,12 +33,20 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
-### Neuerungen in 0.3.4-alpha.3 (produktiv, Live-Abnahme in #252)
+### Neuerungen in 0.3.5-alpha.1 (in Prüfung, #253)
+
+- **Builder-only-Sneak:** Sneak+Rechtsklick mit dem universellen Hammer wählt zuerst die eindeutig fokussierte Baustelle. Ohne zugewiesenen Builder gibt es nur einen Hinweis; kein FAWE-Batch und keine Welt-/Materialänderung. Mit Builder pausiert beziehungsweise setzt erneutes Sneak ausschließlich diesen NPC-Auftrag fort.
+- **Kein Auto-Bypass:** Parameterloses `/bl build auto` benötigt eine ausgewählte Baustelle mit Builder und besitzt keinen FAWE-Fallback mehr. `/bl build auto <Bauhütten-ID> true|false` bleibt unverändert; `false` kann weder per Befehl noch per Sneak umgangen werden.
+- **FAWE nur ausdrücklich privilegiert:** `/bl build fawe` verlangt `blocklords.fawe` (`default: op`), prüft die Permission auch im Service und protokolliert `ADMIN_FAWE_AUTOBUILD`. Der normale Menüpunkt „Automatisch bauen“ ist entfernt; `fawe` erscheint nur mit Permission in der Tab-Vervollständigung.
+- **Unverändert:** Rezept neben Steinspitzhacke, bestätigter Nahbereichsfokus, Überlappungssperre, Alt-Hämmer, Werker-/Tür-Normalisierung, Queue, Kiste, Materialformel, NPC-Einzelblöcke, Schutz, V13 und beide vorhandenen Schematic-Piloten. Keine neue Migration, Abhängigkeit oder Schematic-Integration.
+- **Prüfstand:** Finaler Java-21-Clean-Build mit **205 Tests ohne Failure/Error/Skip**; JAR-SHA256 `852d85da7998bfb01d2d12d40ac7b03238ee3b0b0c0ab8cc162f072893d03d8a`, Build/Dist hashgleich. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte mit 99 Blöcken/125 Positionen. V13 ohne neue Migration. Die Live-Abnahme durch Alexander in **#253** steht aus; Release- und Produktivergebnisse werden erst nach ihrem tatsächlichen Nachweis ergänzt. Details in `verifier/v27/acceptance.md`.
+
+### Neuerungen in 0.3.4-alpha.3 (produktiv, Live-Abnahme in #252 bestätigt)
 
 - **Fokus bei verfehltem Clientziel:** Direkte Baustellen-Treffer und der bestehende Hologramm-PDC-Pfad bleiben vorrangig. Wenn der Client kein Planziel liefert oder nicht zum Plan gehörenden Untergrund trifft, wird die eindeutig nächstgelegene aktive Baustelle bis **8 Blöcke zur vollständigen 3D-Planfläche** verwendet.
 - **Keine zufällige Zielwahl:** Bei gleich nahen Baustellen oder außerhalb der Reichweite werden Auswahl, Welt und Material nicht verändert. Die Actionbar zeigt `Baustelle #ID · Verbaut: x/y`.
 - **Unverändert:** Korrigiertes Rezept, Steinspitzhacke, Überlappungssperre, Sneak-Pause/Fortsetzen, Alt-Hämmer, Werker-/Tür-Normalisierung, Queue, Kosten, NPC-/FAWE-Bau und V13. Keine neue Migration oder Abhängigkeit.
-- **Prüfstand und Produktiv:** 33 gezielte Tests und finaler Clean Build mit **202 Tests ohne Failure/Error/Skip**; beide Paper-Generationen bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte. CI `46753564758` und Prerelease auf Commit `1ae8eccd955cb65df2082932117a2663b86768fe` erfolgreich. Build/Dist/Download/Produktiv hashgleich (`a6669646…18ba`). Beide BUILDING-Baustellen/204 Queue-Zeilen, Auto-Schalter und Config erhalten; keine neuen Produktionsbuchungen. Fünf Bewohner mit POI-/Status-/last_seen-Änderungen sind ausgewiesen, Identitäten/Betten/Todesflags erhalten. Die erneute Java-Abnahme in **#252** steht noch aus. Details in `verifier/v26/acceptance.md` und `verifier/runs/2026-12-01-v26-production.log`.
+- **Prüfstand und Produktiv:** 33 gezielte Tests und finaler Clean Build mit **202 Tests ohne Failure/Error/Skip**; beide Paper-Generationen bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte. CI `46753564758` und Prerelease auf Commit `1ae8eccd955cb65df2082932117a2663b86768fe` erfolgreich. Build/Dist/Download/Produktiv hashgleich (`a6669646…18ba`). Beide BUILDING-Baustellen/204 Queue-Zeilen, Auto-Schalter und Config blieben beim Deployment erhalten; keine neuen Produktionsbuchungen. Fünf Bewohner mit POI-/Status-/last_seen-Änderungen sind ausgewiesen, Identitäten/Betten/Todesflags erhalten. Alexander bestätigte den Hammerumfang anschließend in **#252**, das scoped geschlossen ist. Der nicht abgenommene Sneak-FAWE-Pfad schloss dabei real Wohnhaus #26/#27 ab und wird in 0.3.5 ersetzt. Details in `verifier/v26/acceptance.md` und `verifier/runs/2026-12-02-v26-acceptance.log`.
 
 ### Neuerungen in 0.3.4-alpha.2 (produktiv, Live-Abnahme in #252)
 

@@ -430,8 +430,47 @@ public final class ConstructionService {
             Msg.error(player, "Die aktive Baustelle ist nicht initialisiert.");
             return;
         }
+        if (selectedSite(player, village).isEmpty()) {
+            Msg.error(player, "Wähle zuerst eine Baustelle aus.");
+            return;
+        }
         if (builders != null && builders.startSelectedAutomatic(player, village)) return;
+        Msg.error(player, "Dieser Baustelle ist kein Builder zugewiesen. Weise zuerst einen Builder zu; FAWE ist nur über den berechtigten Testbefehl verfügbar.");
+    }
+
+    public void startFaweAutomatic(Player player, Village village) {
+        if (!player.hasPermission("blocklords.fawe")) {
+            Msg.error(player, "Dafür fehlt dir die Berechtigung blocklords.fawe.");
+            return;
+        }
+        if (active == null) {
+            Msg.error(player, "Die aktive Baustelle ist nicht initialisiert.");
+            return;
+        }
+        long siteId = selectedSite(player, village).map(BuildSite::id).orElse(-1L);
+        audit.log(player, "ADMIN_FAWE_AUTOBUILD", "Baustelle #" + siteId);
         active.startAutomatic(player, village);
+    }
+
+    public void toggleBuilderFromHammer(Player player, Village village, long siteId) {
+        Role role = villages.role(village.id(), player.getUniqueId());
+        if (role != Role.LANDHERR && role != Role.GEFOLGSMANN) {
+            Msg.error(player, "Nur Landherr oder Gefolgsmann dürfen den Builder pausieren oder fortsetzen.");
+            return;
+        }
+        BuilderAssignment assignment = builders == null ? null : builders.assignmentForSite(siteId).orElse(null);
+        if (assignment == null) {
+            Msg.error(player, "Sneak+Rechtsklick steuert nur Builder. Dieser Baustelle ist kein Builder zugewiesen.");
+            return;
+        }
+        if (active != null && active.isBuilderActive(siteId)) {
+            active.pauseBuilder(siteId);
+            Msg.success(player, "Builder für Baustelle #" + siteId + " pausiert. Der Bauhütten-Auto-Schalter bleibt unverändert.");
+            return;
+        }
+        if (!builders.startSelectedAutomatic(player, village)) {
+            Msg.error(player, "Wähle die Baustelle erneut aus, um den Builder fortzusetzen.");
+        }
     }
 
     public void pause(Player player, Village village) {

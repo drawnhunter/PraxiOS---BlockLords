@@ -16,6 +16,9 @@ permissions:
   blocklords.admin:
     description: BlockLords-Administration, Altparzellen und Audit
     default: op
+  blocklords.fawe:
+    description: Ausdrücklicher FAWE-Test-/Notfall-Autobau mit Audit
+    default: op
   blocklords.admin.bypass:
     description: Ausdrücklich umschaltbarer Schutz-Bypass mit Audit
     default: op

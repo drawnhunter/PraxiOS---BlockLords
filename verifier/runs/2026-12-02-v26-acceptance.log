@@ -1,0 +1,17 @@
+2026-12-02 — BlockLords 0.3.4-alpha.3, scoped Abschlussabnahme #252
+
+Bestätigt durch Alexander
+- Nach der Nahbereichs-Korrektur erscheinen erfolgreiche `CONSTRUCTION_HAMMER`-Blöcke an beiden benachbarten Baustellen #30 und #31.
+- Der Fokus wechselt tatsächlich zwischen beiden Baustellen; Materialabgleiche folgen jeweils der richtigen Baustelle.
+- Alexander: „uff, sehr sehr stark Brix!“, „klappt clean af mit dem bauhammer jetzt“ und „sauber sauber, auch mit de nabständen, so haben wir toleranz, die gern gesehen ist. sehr stark.“
+- Zwei Meldungen über keine eindeutige Baustelle führten zu keinem Block-/Materialereignis; danach funktionierte der eindeutige Fokus wieder. Der Nahbereichs-Hotfix ist damit live bestätigt.
+- Aus den vorherigen Runden bleiben bestätigt: korrigiertes Rezept neben der Steinspitzhacke, Überlappungssperre, Werker-Normalisierung, beide manuellen Türhälften ohne Materialschuld und Alt-Hammer-Meldung.
+- Abschlusskontrolle: 0.3.4-alpha.3 aktiv, TPS 20,0/20,0/19,9; keine neue BlockLords-Exception.
+
+Ausdrücklich nicht mit abgenommen
+- Sneak+Rechtsklick startete in alpha.3 ohne zugewiesenen Builder den allgemeinen FAWE-Autobau. Dadurch wurden Baustelle #31 als WOHNHAUS #26 und #30 als WOHNHAUS #27 über mehrere FAWE-Batches abgeschlossen. Diese beiden Abschlüsse sind reale Ereignisse, aber keine Bestätigung des gewünschten Sneak-Verhaltens.
+- Alexander präzisiert: Sneak soll ausschließlich steuern, ob der Villager weiterarbeitet. FAWE soll für normale Spieler nirgends erreichbar sein; ein ausdrücklicher Befehl mit OP-Recht beziehungsweise eigener Permission bleibt für Entwicklung/Notfälle erhalten.
+
+Ergebnis
+- #252 wird mit dem bestätigten Rezept-, Fokus-, Überlappungs-, Werker-/Tür- und Alt-Hammer-Umfang geschlossen.
+- FAWE-Rechte und Builder-only-Sneak werden in 0.3.5-alpha.1 und einem neuen Bus-Thema umgesetzt. Keine Behauptung, dass der alte Sneak-/FAWE-Pfad akzeptiert wurde.

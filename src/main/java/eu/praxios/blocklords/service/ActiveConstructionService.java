@@ -370,8 +370,7 @@ public final class ActiveConstructionService {
         Village village = villages.byId(state.site.villageId()).orElse(null);
         if (village == null) return;
         if (hammerRecipe.isUniversal(item) && player.isSneaking()) {
-            if (isPaused(state.site.id())) construction.startAutomatic(player, village);
-            else construction.pause(player, village);
+            construction.toggleBuilderFromHammer(player, village, state.site.id());
             return;
         }
         long now = player.getWorld().getGameTime();

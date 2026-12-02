@@ -207,4 +207,12 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Gezielte Prüfungen: 33 Tests bestehen nach Korrektur eines fehlenden Java-Imports. Finaler Build mit **202 Tests ohne Failure/Error/Skip** in 10m 54s, JAR-SHA256 `a6669646…18ba`, Build/Dist hashgleich.
 - Paper: `verifier/runs/2026-12-01-v26-paper121-server.log` und `2026-12-01-v26-paper263-server.log`. `PASTE-782aaf50` 4421 ms/TPS 19,0 beziehungsweise `PASTE-6644bc1b` 2517 ms/TPS 18,6; beide 99 Blöcke/125 Positionen, Rezept-/Event-/Blockdatenprüfung und sauberer Shutdown. V13 integral/Foreign-Key-frei.
 - CI/Release/Produktiv: CI `46753564758` und Prerelease auf Commit `1ae8ecc…68fe` erfolgreich; Build-/Dist-/Download-/Produktiv-Hash `a6669646…18ba`. Paper 26.3/Java 25, beide Dörfer ACTIVE, TPS 20,3/20,3/20,3, V13 ohne neue Migration. Baustellen #30/#31 und 204 Queue-Zeilen zeilenidentisch erhalten; Auto-Schalter/Config erhalten, keine neuen Transaktionen. Fünf Bewohner mit geänderten POI-/Status-/last_seen-Feldern sind ausdrücklich ausgewiesen; Identitäten/Betten/Todesflags erhalten. Details in `verifier/runs/2026-12-01-v26-production.log`.
-- Erneute Live-Abnahme in **#252** steht noch aus; #251/#246 bleiben geschlossen.
+- Erneute Live-Abnahme in **#252 bestätigt und scoped geschlossen**; #251/#246 bleiben geschlossen. Nahbereichsfokus und vorherige Rezept-/Überlappungs-/Werker-/Tür-/Alt-Hammer-Funktionen bestätigt. Der alte Sneak-FAWE-Pfad ist ausdrücklich nicht abgenommen und wird in v27 ersetzt; die dadurch abgeschlossenen Wohnhäuser #26/#27 bleiben reale Ereignisse. Abnahmeakte: `verifier/runs/2026-12-02-v26-acceptance.log`.
+
+## v27 — 2026-12-02
+
+- Datei: `verifier/v27/acceptance.md`
+- Zweck: FAWE ausschließlich über `/bl build fawe` mit `blocklords.fawe` und Audit; normaler Autobau ohne FAWE-Fallback, Sneak+Rechtsklick nur für zugewiesene Builder einschließlich Auto=false. Keine neue Migration, Abhängigkeit, Materialformel- oder Schematic-Änderung.
+- Prüfungen: gezielte echte Builder-/Bauhütten-/Auftragstests, finaler Java-21-Clean-Build mit **205 Tests ohne Failure/Error/Skip**, JAR-SHA256 `852d85da…d03d8a`, Build/Dist hashgleich, V13, fehlende V14 und Permission im Fat-JAR.
+- Paper: `verifier/runs/2026-12-02-v27-paper121-server.log` und `2026-12-02-v27-paper263-server.log`. `PASTE-8b9852eb` 3651 ms/TPS 19,8 beziehungsweise `PASTE-71b3465c` 908 ms/TPS 20,0; beide 99 Blöcke/125 Positionen, Rezept-/Event-/Blockdatenprüfung und sauberer Shutdown. Keine Client-/Sichtabnahme durch den Verifier.
+- CI, Prerelease, Produktivnachweis und Java-Abnahme in **#253** werden erst nach ihren tatsächlichen Ergebnissen ergänzt.

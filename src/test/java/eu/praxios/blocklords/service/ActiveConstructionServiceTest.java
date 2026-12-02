@@ -357,23 +357,105 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
-    void universalHammerSneakTogglesSelectedConstruction() throws Exception {
+    void universalHammerSneakWithoutBuilderNeverStartsFawe() throws Exception {
         BuildSite site = createPausedSite();
         ItemStack hammer = active.hammerRecipe().create();
         batches.defer = true;
         player.setSneaking(true);
 
         active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
-
-        assertTrue(active.isInFlight(site.id()));
-        assertFalse(active.isPaused(site.id()));
-        assertEquals(0, active.progress(site.id()).built());
-
         active.useHammer(player, hammer, world.getBlockAt(6, 65, 0));
 
+        assertFalse(active.isInFlight(site.id()));
         assertTrue(active.isPaused(site.id()));
-        assertTrue(active.isInFlight(site.id()));
         assertEquals(0, active.progress(site.id()).built());
+        assertEquals(0, batches.calls);
+    }
+
+    @Test
+    void faweCommandRequiresPermissionAndNormalAutoDoesNotFallback() throws Exception {
+        BuildSite site = createPausedSite();
+        var command = new eu.praxios.blocklords.command.EconomyCommand(villages, construction,
+                null, null, null, null, null, null, null);
+        player.setOp(false);
+
+        command.handle(player, new String[]{"build", "auto"});
+        command.handle(player, new String[]{"build", "fawe"});
+
+        assertEquals(0, batches.calls);
+        assertTrue(active.isPaused(site.id()));
+
+        player.addAttachment(plugin, "blocklords.fawe", true);
+        batches.defer = true;
+        command.handle(player, new String[]{"build", "fawe"});
+
+        assertEquals(1, batches.calls);
+        assertTrue(active.isInFlight(site.id()));
+        assertFalse(active.isPaused(site.id()));
+    }
+
+    @Test
+    void sneakControlsOnlyAssignedBuilderAndRespectsHutAuto() throws Exception {
+        village = villageRepository.addXp(village.id(), VillageRepository.xpForNextLevel(village.level()));
+        villages.updateVillage(village);
+        createPausedSite(BlueprintType.BAUHUETTE, new BuildLocation(world.getUID(), 20, 65, 0, 0));
+        active.startAutomatic(player, village);
+        await(() -> construction.buildings(village.id()).size() == 1);
+        Building hut = construction.buildings(village.id()).getFirst();
+        BuildSite site = createPausedSite(BlueprintType.RATHAUS,
+                new BuildLocation(world.getUID(), 50, 65, 0, 0));
+        int batchCalls = batches.calls;
+
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        BlockLordsConfig testSettings = new BlockLordsConfig(yaml);
+        AuditService testAudit = new AuditService(new AuditRepository(database), tasks,
+                new LogService(Logger.getLogger("builder-hammer-test"), () -> testSettings));
+        UUID villagerId = world.spawn(new Location(world, 0, 65, 0), org.bukkit.entity.Villager.class).getUniqueId();
+        ResidentRepository residentRepository = new ResidentRepository(database);
+        residentRepository.touchAll(village.id(), List.of(new Resident(village.id(), villagerId,
+                Resident.Status.CONFIRMED, true, new BlockLink(world.getUID(), 0, 64, 0),
+                new BlockLink(world.getUID(), 0, 64, 0), 1, 1, "Testbuilder", 1, false)));
+        ResidentService residents = new ResidentService(plugin, () -> testSettings, residentRepository,
+                villages, tasks, testAudit);
+        residents.loadInitial(villages.all());
+        WorkerRepository workerRepository = new WorkerRepository(database);
+        Worker worker = workerRepository.assign(village.id(), villagerId, hut.id(), Worker.Job.BUILDER);
+        WorkerService workers = new WorkerService(workerRepository, new StorageRepository(database), construction,
+                villages, residents, tasks, testAudit, () -> testSettings);
+        workers.loadInitial(villages.all());
+        BuilderWorkplaceRepository workplaceRepository = new BuilderWorkplaceRepository(database);
+        workplaceRepository.setAuto(hut.id(), true, player.getUniqueId());
+        BuilderAssignmentRepository assignmentRepository = new BuilderAssignmentRepository(database);
+        assignmentRepository.assign(site.id(), worker.id(), player.getUniqueId());
+        BuilderService builderService = new BuilderService(plugin, () -> testSettings, assignmentRepository,
+                workplaceRepository, workers, residents, construction, active, villages, testAudit, tasks);
+        builderService.loadInitial();
+        construction.setBuilderService(builderService);
+        ItemStack hammer = active.hammerRecipe().create();
+        player.setSneaking(true);
+        try {
+            active.useHammer(player, hammer, world.getBlockAt(50, 65, 0));
+            assertTrue(active.isBuilderActive(site.id()));
+            assertFalse(active.isPaused(site.id()));
+            assertEquals(batchCalls, batches.calls);
+
+            active.useHammer(player, hammer, world.getBlockAt(50, 65, 0));
+            assertFalse(active.isBuilderActive(site.id()));
+            assertTrue(active.isPaused(site.id()));
+            assertTrue(builderService.assignmentForSite(site.id()).isPresent());
+            assertEquals(batchCalls, batches.calls);
+
+            builderService.setAuto(player, village, hut.id(), false, () -> { });
+            await(() -> !builderService.autoEnabled(hut.id()));
+            active.useHammer(player, hammer, world.getBlockAt(50, 65, 0));
+
+            assertFalse(active.isBuilderActive(site.id()));
+            assertTrue(active.isPaused(site.id()));
+            assertEquals(batchCalls, batches.calls);
+        } finally {
+            builderService.close();
+        }
     }
 
     @Test
@@ -525,29 +607,20 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
-    void pausedMenuSeparatesGuidedAndAutomaticBuild() throws Exception {
+    void pausedMenuOffersGuideWithoutFaweAction() throws Exception {
         BuildSite site = createPausedSite();
         ui.openSite(player, village, site);
         var holder = (eu.praxios.blocklords.ui.ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
         var guide = holder.actions().stream().filter(action -> action.name().equals("Anleitung anzeigen"))
                 .findFirst().orElseThrow();
-        assertTrue(holder.actions().stream().anyMatch(action -> action.name().equals("Automatisch bauen")));
+        assertFalse(holder.actions().stream().anyMatch(action -> action.name().equals("Automatisch bauen")));
         assertFalse(holder.actions().stream().anyMatch(action -> action.name().equals("Bau fortsetzen")));
 
         guide.action().run();
+
         assertEquals(0, batches.calls);
         assertTrue(active.isPaused(site.id()));
         assertEquals(25, guides.count(site.id()));
-
-        ui.openSite(player, village, site);
-        holder = (eu.praxios.blocklords.ui.ActionMenuHolder) player.getOpenInventory().getTopInventory().getHolder();
-        var automatic = holder.actions().stream().filter(action -> action.name().equals("Automatisch bauen"))
-                .findFirst().orElseThrow();
-        batches.defer = true;
-        automatic.action().run();
-        assertEquals(1, batches.calls);
-        assertFalse(active.isPaused(site.id()));
-        assertTrue(active.isInFlight(site.id()));
     }
 
     @Test

@@ -74,6 +74,13 @@ class BlockLordsCommandTest {
     }
 
     @Test
+    void faweSuggestionRequiresPermission() {
+        assertTrue(command.onTabComplete(player, null, "bl", new String[]{"build", "fa"}).isEmpty());
+        player.addAttachment(MockBukkit.createMockPlugin(), "blocklords.fawe", true);
+        assertEquals(List.of("fawe"), command.onTabComplete(player, null, "bl", new String[]{"build", "fa"}));
+    }
+
+    @Test
     void adminValuesRequirePermissionAndSupportDepth() {
         assertTrue(command.onTabComplete(player, null, "bl", new String[]{"admin", "selftest", ""}).isEmpty());
         player.addAttachment(MockBukkit.createMockPlugin(), "blocklords.admin", true);

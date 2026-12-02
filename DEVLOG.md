@@ -982,4 +982,29 @@
 - alpha.2 bleibt als `BlockLords-0.3.4-alpha.2.jar.bak-20261201-v0343` erhalten. Remote-Hash vor dem Wechsel, gestufte Umbenennung, `save-all` und Neustart.
 - Paper 26.3/Java 25 lädt alpha.3, beide Dörfer ACTIVE, TPS 20,3/20,3/20,3. Keine neue Migration oder BlockLords-Exception; Config bytegleich und JAR erneut hashgeprüft. Beide Baustellen und alle 204 Queue-Zeilen sind zeilenidentisch erhalten; keine neuen Produktionsbuchungen.
 - Der vorhandene periodische POI-Abgleich änderte bei fünf Bewohnern Status/Meeting-Point/last_seen. Alle 24 Identitäten, Namen, Nummern, Betten, first_seen und Todesflags bleiben erhalten; kein Löschen und keine neuen Todesfälle. Diese Laufzeitaktivität wird ausdrücklich ausgewiesen und für die spätere Villager-Lebenszyklusverbesserung getrennt. Details in `verifier/runs/2026-12-01-v26-production.log`.
-- Die erneute sichtbare Java-Abnahme erfolgt in **#252** und steht noch aus; #251/#246 bleiben geschlossen.
+- Die Java-Abnahme des Nahbereichs-Fokus ist in **#252** bestätigt; #252 ist scoped geschlossen, #251/#246 bleiben geschlossen. Der alte Sneak-FAWE-Pfad ist dagegen nicht abgenommen und wird in 0.3.5-alpha.1/#253 ersetzt. Abnahmeakte: `verifier/runs/2026-12-02-v26-acceptance.log`.
+
+
+## 2026-12-02 — 0.3.5-alpha.1, FAWE-Rechte und Builder-only-Sneak (in Prüfung)
+
+### Anlass und bestätigte Ausgestaltung
+
+- Alexander bestätigt den 0.3.4-Hammerumfang einschließlich Nahbereichs-Toleranz ausdrücklich; #252 wird mit diesem Umfang geschlossen. Die erfolgreichen FAWE-Abschlüsse der Wohnhäuser #26/#27 sind reale Ereignisse, aber keine Bestätigung des alten Sneak-Verhaltens und werden nicht zurückgerollt.
+- FAWE soll für normale Spieler nicht erreichbar sein. Für Entwicklung und Notfälle bleibt ein ausdrücklicher Befehl mit OP-Recht oder eigener Permission erhalten. Sneak+Rechtsklick steuert ausschließlich den zugewiesenen Builder.
+
+### Implementiert
+
+- `/bl build fawe` verlangt `blocklords.fawe` (`default: op`). `ConstructionService.startFaweAutomatic` prüft die Permission selbst, auditiert `ADMIN_FAWE_AUTOBUILD` und verwendet danach den vorhandenen aktiven FAWE-Batchpfad samt Rollen-/Schutzprüfungen.
+- Parameterloses `/bl build auto` hat keinen FAWE-Fallback mehr. Es benötigt eine ausgewählte Baustelle und deren Builder und startet ausschließlich über `BuilderService.startSelectedAutomatic`. Ohne Builder erscheint nur ein Hinweis.
+- Sneak+Rechtsklick mit dem universellen Hammer fokussiert zunächst wie bisher die eindeutige Baustelle. Ohne Zuweisung bleibt es ohne Welt-/Materialänderung beim Hinweis. Ein aktiver Builder-Auftrag wird pausiert; erneutes Sneak setzt ausschließlich den Builder fort. Der persistente Bauhütten-Schalter bleibt erhalten und `auto=false` kann nicht umgangen werden.
+- `/bl build auto <Bauhütten-ID> true|false` bleibt unverändert. Der normale Menüpunkt „Automatisch bauen“ ist entfernt, `fawe` erscheint nur mit Permission in der Tab-Vervollständigung. Hammer- und Rezepttexte benennen die Builder-Steuerung.
+- Keine neue Migration, Abhängigkeit, Schematic-, Materialformel- oder NPC-Einzelblockänderung. Rezept, Nahbereichsfokus, Überlappungssperre, Alt-Hämmer, Werker/Türen und V13 bleiben unverändert.
+
+### Verifikation bisher
+
+- Gezielte Tests bestehen mit echtem BUILDER-Arbeiter, echter Bauhütte und echter Auftragszuweisung für Sneak-Pause/Fortsetzen, Auto=false, fehlenden Builder, FAWE-Permission/-Audit, Menüentfernung und Tab-Sichtbarkeit.
+- Java-21-Clean-Build in 2m 11s mit **205 Tests, 0 Failures, 0 Errors, 0 Skipped** bestanden; `git diff --check` grün. JAR-SHA256 `852d85da7998bfb01d2d12d40ac7b03238ee3b0b0c0ab8cc162f072893d03d8a`, Build/Dist hashgleich. Fat-JAR enthält Version/Permission, V13, keine V14 und unveränderte Schematic-Ressourcen. Details: `verifier/runs/2026-12-02-v27-build.log` und `verifier/v27/check.sh`.
+- Paper 1.21.11/Java 21 bestanden: Rezept-/Event-/Blockdatenprüfung, `PASTE-8b9852eb` mit 99 Blöcken in 3651 ms, alle 125 Positionen, TPS 19,8/19,8/19,8, sauberer Shutdown.
+- Paper 26.3/Java 25 bestanden: dieselbe Matrix, `PASTE-71b3465c` mit 99 Blöcken in 908 ms, 125 Positionen, TPS 20,0/20,0/20,0, sauberer Shutdown. Beide Datenbanken bleiben V13, integral und Foreign-Key-frei; keine unerlaubten Fachdatenänderungen.
+- Vorab-Sichtung Produktivserver: alpha.3-Hash `a6669646…18ba`, null Spieler, TPS 20,0/20,0/20,0, V13-Snapshot integer/Foreign-Key-frei, beide Dörfer ACTIVE, Chunks 40/41. Keine offenen Baustellen, Queue-Zeilen oder Builder-Aufträge; Bauhütten-Auto #18 bleibt aktiviert. Dieser Stand wird unmittelbar vor dem Deployment erneut geprüft.
+- CI, Prerelease, Produktivdeployment und sichtbare Java-Abnahme in **#253** werden erst nach tatsächlichem Ergebnis ergänzt. Keine Client-/Sichtabnahme aus Unit-Tests oder dem externen Paper-Verifier abgeleitet.

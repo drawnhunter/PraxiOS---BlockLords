@@ -425,7 +425,7 @@ public final class UiService {
             compact.add(UiAction.of(Material.OAK_PLANKS, "Oben: Holzbretter – Bruchstein – Holzbretter", () -> { }));
             compact.add(UiAction.of(Material.STICK, "Mitte und unten mittig: je 1 Stock", () -> { }));
             compact.add(UiAction.glowing(Material.STICK, "Universeller Bauhammer", () -> { },
-                    "Rechtsklick auf eine Baustelle: auswählen und bauen.", "Sneak+Rechtsklick: pausieren/fortsetzen."));
+                    "Rechtsklick auf eine Baustelle: auswählen und bauen.", "Sneak+Rechtsklick · Builder: pausieren/fortsetzen."));
             compact.add(UiAction.of(Material.ARROW, "Zurück", back));
             openActions(player, "Bauhammer · Rezept",
                     "2 Holzbretter + 1 Bruchstein + 2 Stöcke. Das Rezept wurde freigeschaltet.", compact);
@@ -440,7 +440,7 @@ public final class UiService {
         grid.set(29, UiAction.of(Material.STICK, "Stock", () -> { }, "Untere Reihe · Mitte"));
         grid.set(24, UiAction.glowing(Material.STICK, "Universeller Bauhammer", () -> { },
                 "Rechtsklick: Baustelle direkt oder eindeutig bis 8 Blöcke fokussieren.",
-                "Sneak+Rechtsklick: Bauprozess pausieren oder fortsetzen.",
+                "Sneak+Rechtsklick · Builder: Bauprozess pausieren oder fortsetzen.",
                 "Builder respektieren weiterhin den Bauhütten-Auto-Schalter."));
         grid.set(40, UiAction.of(Material.ARROW, "Zurück", back));
         openActions(player, "Bauhammer · Rezept", "2 Holzbretter + 1 Bruchstein + 2 Stöcke", grid);
@@ -468,9 +468,6 @@ public final class UiService {
             if (construction.isConstructionPaused(site.id())) {
                 actions.add(UiAction.of(Material.OAK_SIGN, "Anleitung anzeigen", () -> construction.start(player, village),
                         "Kein automatischer Materialverbrauch."));
-                actions.add(UiAction.of(Material.ANVIL, "Automatisch bauen", () -> construction.startAutomatic(player, village),
-                        assignedBuilder == null ? "FAWE verwendet denselben Fortschritt und dieselbe Kiste."
-                                : "Der zugewiesene Builder folgt dem Auto-Schalter seiner Bauhütte."));
             } else {
                 actions.add(UiAction.of(Material.PAPER, "Pause", () -> construction.pause(player, village)));
             }
