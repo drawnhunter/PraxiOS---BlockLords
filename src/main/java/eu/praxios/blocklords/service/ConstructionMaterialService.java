@@ -27,7 +27,7 @@ public final class ConstructionMaterialService {
         reconcile(builder, "Builder " + builder, site, chest, baseline, autoBuilt, totalBlocks);
     }
 
-    private void reconcile(UUID actorId, String actorName, BuildSite site, Chest chest, Map<ResourceType, Integer> baseline,
+    public void reconcile(UUID actorId, String actorName, BuildSite site, Chest chest, Map<ResourceType, Integer> baseline,
                            int autoBuilt, int totalBlocks) {
         if (chest == null || totalBlocks <= 0) return;
         Map<ResourceType, Integer> removed = new EnumMap<>(ResourceType.class);

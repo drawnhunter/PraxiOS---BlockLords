@@ -216,4 +216,13 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - Prüfungen: gezielte echte Builder-/Bauhütten-/Auftragstests, finaler Java-21-Clean-Build mit **205 Tests ohne Failure/Error/Skip**, JAR-SHA256 `852d85da…d03d8a`, Build/Dist hashgleich, V13, fehlende V14 und Permission im Fat-JAR.
 - Paper: `verifier/runs/2026-12-02-v27-paper121-server.log` und `2026-12-02-v27-paper263-server.log`. `PASTE-8b9852eb` 3651 ms/TPS 19,8 beziehungsweise `PASTE-71b3465c` 908 ms/TPS 20,0; beide 99 Blöcke/125 Positionen, Rezept-/Event-/Blockdatenprüfung und sauberer Shutdown. Keine Client-/Sichtabnahme durch den Verifier.
 - CI/Release/Produktiv: CI `46838586032` und Prerelease auf Commit `5e0abfd…4b80` erfolgreich; Build-/Dist-/Download-/Produktiv-Hash `852d85da…d03d8a`. Paper 26.3/Java 25, beide Dörfer ACTIVE, TPS 20,1/20,1/20,1, V13 ohne neue Migration, Config bytegleich und alle 24 Bewohnerdatensätze erhalten. Keine offenen Bau-/Builderaufträge; +2 Nahrung/−2 Unterhalt/+3 Stein exakt abgeglichen. Rollback alpha.3 erhalten. Details in `verifier/runs/2026-12-02-v27-production.log`.
-- Die sichtbare Java-Abnahme in **#253** steht aus; #252/#251/#246 bleiben geschlossen.
+- Die sichtbare Java-Abnahme in **#253 ist scoped bestätigt und geschlossen**: Punkte 2/3/5 und Auto-Stopp ohne FAWE-Bypass; Punkt 1 bewusst ausgelassen. MINE #28 aus 15 NPC- plus 87 FAWE-Blöcken mit exakten 16 Holz/32 Stein/4 Smaragd. Abnahmeakte: `verifier/runs/2026-12-02-v27-acceptance.log`. #252/#251/#246 bleiben geschlossen.
+
+## v28 — 2026-12-02
+
+- Datei: `verifier/v28/acceptance.md`
+- Zweck: transaktionale automatische Builder-Vergabe beim geführten Start, ausdrücklichem Auto und Auto-Schalter sowie FIFO-Auftragskette nach gespeichertem NPC-Abschluss; offline-sicherer UUID-/Auditpfad. Keine neue Migration, Abhängigkeit, Materialformel- oder Schematic-Änderung.
+- Gezielte Prüfungen: **29 Tests** für automatischen Start, Dorf-Trennung, Auto=false, freie/belegte Worker, zwei Sites/Builder, FIFO-Stabilität überlappender Anfragen, offline Folgevergabe und FAWE ohne NPC-Doppelzuweisung bestanden. Eine reale FIFO-Race wurde durch serielle Vergabe pro Dorf mit erneuter Priorisierung nach jedem Callback behoben.
+- Finaler Java-21-Clean-Build mit **210 Tests ohne Failure/Error/Skip** in 3m 29s, JAR-SHA256 `675f4533…e88b7`, Build/Dist hashgleich, V13/keine V14 und unveränderte Schematic-Ressourcen.
+- Paper: `verifier/runs/2026-12-02-v28-paper121-server.log` und `2026-12-02-v28-paper263-server.log`; `PASTE-42654dde` 4541 ms/TPS 18,5 beziehungsweise `PASTE-9909d80a` 1647 ms/TPS 19,7. Beide 99 Blöcke/125 Positionen, Rezept-/Event-/Blockdatenprüfung und sauberer Shutdown. Keine Client-/Sichtabnahme durch den Verifier.
+- CI, Prerelease, Produktivnachweis und Java-Abnahme in **#254** werden erst nach ihren tatsächlichen Ergebnissen ergänzt.

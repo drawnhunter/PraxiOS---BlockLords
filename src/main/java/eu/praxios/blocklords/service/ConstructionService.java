@@ -425,6 +425,10 @@ public final class ConstructionService {
         active.start(player, village);
     }
 
+    void onGuidedConstructionReady(Player player, Village village) {
+        if (builders != null) builders.dispatchAutomatic(player, player.getUniqueId(), village, true);
+    }
+
     public void startAutomatic(Player player, Village village) {
         if (active == null) {
             Msg.error(player, "Die aktive Baustelle ist nicht initialisiert.");

@@ -639,6 +639,164 @@ class ActiveConstructionServiceTest {
         assertEquals(16, count(site, ResourceType.STEIN));
     }
 
+    @Test
+    void guidedStartAutomaticallyAssignsFreeAutoBuilderWithoutFawe() throws Exception {
+        Building hut = createBuilderHut();
+        BuildSite site = createReadySite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 50, 65, 0, 0));
+        BuilderFixture fixture = installBuilders(hut, true, 1);
+        int batchCalls = batches.calls;
+        try {
+            construction.selectSite(player, site);
+            construction.start(player, village);
+
+            await(() -> fixture.service().assignmentForSite(site.id()).isPresent() && active.isBuilderActive(site.id()));
+
+            BuilderAssignment assignment = fixture.service().assignmentForSite(site.id()).orElseThrow();
+            assertEquals(fixture.workers().getFirst().id(), assignment.workerId());
+            assertEquals(assignment.workerId(), fixture.service().assignmentForWorker(assignment.workerId()).orElseThrow().workerId());
+            assertTrue(active.hasQueue(site.id()));
+            assertEquals(batchCalls, batches.calls);
+            assertEquals(32, count(site, ResourceType.HOLZ));
+            assertEquals(16, count(site, ResourceType.STEIN));
+        } finally {
+            fixture.service().close();
+        }
+    }
+
+    @Test
+    void enablingAutoAssignsOldestSitesInWorkerOrderWithoutBypass() throws Exception {
+        Building hut = createBuilderHut();
+        BuildSite oldest = createPausedSite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 50, 65, 0, 0));
+        BuildSite next = createPausedSite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), -10, 65, 0, 0));
+        BuilderFixture fixture = installBuilders(hut, false, 2);
+        int batchCalls = batches.calls;
+        try {
+            construction.selectSite(player, next);
+            construction.startAutomatic(player, village);
+            assertTrue(fixture.service().assignmentForSite(oldest.id()).isEmpty());
+            assertTrue(fixture.service().assignmentForSite(next.id()).isEmpty());
+            assertEquals(batchCalls, batches.calls);
+
+            fixture.service().setAuto(player, village, hut.id(), true, () -> { });
+            await(() -> fixture.service().assignmentForSite(oldest.id()).isPresent()
+                    && fixture.service().assignmentForSite(next.id()).isPresent());
+
+            assertEquals(fixture.workers().get(0).id(), fixture.service().assignmentForSite(oldest.id()).orElseThrow().workerId());
+            assertEquals(fixture.workers().get(1).id(), fixture.service().assignmentForSite(next.id()).orElseThrow().workerId());
+            assertTrue(active.isBuilderActive(oldest.id()));
+            assertTrue(active.isBuilderActive(next.id()));
+            assertEquals(batchCalls, batches.calls);
+        } finally {
+            fixture.service().close();
+        }
+    }
+
+    @Test
+    void savedOfflineBuilderCompletionAssignsNextWaitingSite() throws Exception {
+        Building hut = createBuilderHut();
+        BuildSite first = createPausedSite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 50, 65, 0, 0));
+        BuildSite next = createPausedSite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), -10, 65, 0, 0));
+        BuilderFixture fixture = installBuilders(hut, true, 1);
+        int batchCalls = batches.calls;
+        try {
+            UUID responsible = UUID.randomUUID();
+            fixture.service().dispatchAutomatic(null, responsible, village, false);
+            await(() -> fixture.service().assignmentForSite(first.id()).isPresent());
+            assertTrue(fixture.service().assignmentForSite(next.id()).isEmpty());
+            BuilderAssignment assignment = fixture.service().assignmentForSite(first.id()).orElseThrow();
+            Worker worker = fixture.workers().getFirst();
+            org.bukkit.entity.Villager villager = (org.bukkit.entity.Villager) org.bukkit.Bukkit.getEntity(worker.villager());
+            assertNotNull(villager);
+            int total = active.progress(first.id()).total();
+            while (active.progress(first.id()).built() < total) {
+                ActiveConstructionService.BuilderStep step = active.builderStep(first.id(), worker.villager());
+                assertTrue(step == ActiveConstructionService.BuilderStep.BUILT
+                        || step == ActiveConstructionService.BuilderStep.COMPLETE, step::toString);
+            }
+
+            fixture.service().completeAssignment(first, worker, villager, assignment);
+            await(() -> fixture.service().assignmentForSite(next.id()).isPresent() && !active.hasQueue(first.id())
+                    && construction.buildings(village.id()).size() == 2);
+
+            assertEquals(responsible, assignment.assignedBy());
+            assertEquals(worker.id(), fixture.service().assignmentForSite(next.id()).orElseThrow().workerId());
+            assertTrue(active.isBuilderActive(next.id()));
+            assertTrue(fixture.service().assignmentForSite(first.id()).isEmpty());
+            assertEquals(2, construction.buildings(village.id()).size());
+            assertEquals(0, count(first, ResourceType.HOLZ));
+            assertEquals(0, count(first, ResourceType.STEIN));
+            assertEquals(batchCalls, batches.calls);
+        } finally {
+            fixture.service().close();
+        }
+    }
+
+    @Test
+    void explicitFaweDoesNotAutoAssignNpc() throws Exception {
+        Building hut = createBuilderHut();
+        BuildSite site = createPausedSite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 50, 65, 0, 0));
+        BuilderFixture fixture = installBuilders(hut, true, 1);
+        try {
+            player.addAttachment(plugin, "blocklords.fawe", true);
+            construction.selectSite(player, site);
+            construction.startFaweAutomatic(player, village);
+            await(() -> construction.buildings(village.id()).size() == 2);
+
+            assertTrue(fixture.service().assignmentForSite(site.id()).isEmpty());
+            assertTrue(fixture.service().assignmentForWorker(fixture.workers().getFirst().id()).isEmpty());
+            assertFalse(active.hasQueue(site.id()));
+        } finally {
+            fixture.service().close();
+        }
+    }
+
+    private Building createBuilderHut() throws Exception {
+        village = villageRepository.addXp(village.id(), VillageRepository.xpForNextLevel(village.level()));
+        villages.updateVillage(village);
+        createPausedSite(BlueprintType.BAUHUETTE, new BuildLocation(world.getUID(), 20, 65, 0, 0));
+        active.startAutomatic(player, village);
+        await(() -> construction.buildings(village.id()).size() == 1);
+        return construction.buildings(village.id()).getFirst();
+    }
+
+    private BuilderFixture installBuilders(Building hut, boolean auto, int count) throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File("src/main/resources/config.yml"));
+        BlockLordsConfig testSettings = new BlockLordsConfig(yaml);
+        AuditService testAudit = new AuditService(new AuditRepository(database), tasks,
+                new LogService(Logger.getLogger("automatic-builder-test"), () -> testSettings));
+        ResidentRepository residentRepository = new ResidentRepository(database);
+        List<UUID> villagers = new java.util.ArrayList<>();
+        for (int index = 0; index < count; index++) {
+            UUID villager = world.spawn(new Location(world, 0, 65, 0), org.bukkit.entity.Villager.class).getUniqueId();
+            villagers.add(villager);
+            residentRepository.touchAll(village.id(), List.of(new Resident(village.id(), villager,
+                    Resident.Status.CONFIRMED, true, new BlockLink(world.getUID(), 0, 64, 0),
+                    new BlockLink(world.getUID(), 0, 64, 0), 1, 1, "Autobuilder" + index, index + 1, false)));
+        }
+        ResidentService residents = new ResidentService(plugin, () -> testSettings, residentRepository,
+                villages, tasks, testAudit);
+        residents.loadInitial(villages.all());
+        WorkerRepository workerRepository = new WorkerRepository(database);
+        List<Worker> assignedWorkers = new java.util.ArrayList<>();
+        for (UUID villager : villagers) {
+            assignedWorkers.add(workerRepository.assign(village.id(), villager, hut.id(), Worker.Job.BUILDER));
+        }
+        WorkerService workerService = new WorkerService(workerRepository, new StorageRepository(database), construction,
+                villages, residents, tasks, testAudit, () -> testSettings);
+        workerService.loadInitial(villages.all());
+        BuilderWorkplaceRepository workplaceRepository = new BuilderWorkplaceRepository(database);
+        workplaceRepository.setAuto(hut.id(), auto, player.getUniqueId());
+        BuilderService builderService = new BuilderService(plugin, () -> testSettings, new BuilderAssignmentRepository(database),
+                workplaceRepository, workerService, residents, construction, active, villages, testAudit, tasks);
+        builderService.loadInitial();
+        construction.setBuilderService(builderService);
+        return new BuilderFixture(builderService, List.copyOf(assignedWorkers));
+    }
+
+    private record BuilderFixture(BuilderService service, List<Worker> workers) {
+    }
+
     private BuildSite createReadySite() throws Exception {
         return createReadySite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 6, 65, 0, 0));
     }

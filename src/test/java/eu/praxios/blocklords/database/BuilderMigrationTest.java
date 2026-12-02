@@ -104,6 +104,62 @@ class BuilderMigrationTest {
         }
     }
 
+    @Test
+    void automaticAssignmentUsesOnlyFreeEnabledBuildersInSameVillage() throws Exception {
+        try (Database database = new Database(temp.resolve("automatic-builder-assignment.db"))) {
+            new MigrationRunner(database, Logger.getLogger("test")).migrate();
+            VillageRepository villages = new VillageRepository(database);
+            UUID owner = UUID.randomUUID();
+            UUID world = UUID.randomUUID();
+            Village village = villages.createVillage("Autobau", owner,
+                    new ClaimRegion(world, 0, 64, 0, 48), 4, 20, false, 21);
+            Village other = villages.createVillage("Fremddorf", UUID.randomUUID(),
+                    new ClaimRegion(world, 200, 64, 200, 48), 4, 20, false, 21);
+            long enabledHut = insertBuilding(database, village.id(), world);
+            long disabledHut = insertBuilding(database, village.id(), world);
+            long foreignHut = insertBuilding(database, other.id(), world);
+            WorkerRepository workers = new WorkerRepository(database);
+            Worker first = workers.assign(village.id(), UUID.randomUUID(), enabledHut, Worker.Job.BUILDER);
+            Worker second = workers.assign(village.id(), UUID.randomUUID(), enabledHut, Worker.Job.BUILDER);
+            Worker busy = workers.assign(village.id(), UUID.randomUUID(), enabledHut, Worker.Job.BUILDER);
+            Worker disabled = workers.assign(village.id(), UUID.randomUUID(), disabledHut, Worker.Job.BUILDER);
+            workers.assign(other.id(), UUID.randomUUID(), foreignHut, Worker.Job.BUILDER);
+            ConstructionRepository construction = new ConstructionRepository(database);
+            BuildSite occupied = construction.createSite(village.id(), BlueprintType.RATHAUS,
+                    new BuildLocation(world, 0, 64, 0, 0), owner, null);
+            BuildSite firstSite = construction.createSite(village.id(), BlueprintType.RATHAUS,
+                    new BuildLocation(world, 20, 64, 0, 0), owner, null);
+            BuildSite secondSite = construction.createSite(village.id(), BlueprintType.RATHAUS,
+                    new BuildLocation(world, 40, 64, 0, 0), owner, null);
+            BuildSite waitingSite = construction.createSite(village.id(), BlueprintType.RATHAUS,
+                    new BuildLocation(world, 60, 64, 0, 0), owner, null);
+            for (BuildSite site : List.of(occupied, firstSite, secondSite, waitingSite)) {
+                construction.reconcileFromChest(site.id(), site.required());
+                database.inTransaction(connection -> {
+                    try (PreparedStatement statement = connection.prepareStatement(
+                            "UPDATE build_sites SET status = 'BUILDING' WHERE id = ?")) {
+                        statement.setLong(1, site.id());
+                        statement.executeUpdate();
+                    }
+                    return null;
+                });
+            }
+            BuilderWorkplaceRepository workplaces = new BuilderWorkplaceRepository(database);
+            workplaces.setAuto(enabledHut, true, owner);
+            workplaces.setAuto(foreignHut, true, owner);
+            BuilderAssignmentRepository assignments = new BuilderAssignmentRepository(database);
+            assignments.assign(occupied.id(), busy.id(), owner);
+
+            assertEquals(first.id(), assignments.assignAutomatic(firstSite.id(), owner).orElseThrow().workerId());
+            assertEquals(second.id(), assignments.assignAutomatic(secondSite.id(), owner).orElseThrow().workerId());
+            assertTrue(assignments.assignAutomatic(secondSite.id(), owner).isEmpty());
+            assertTrue(assignments.assignAutomatic(waitingSite.id(), owner).isEmpty());
+            workplaces.setAuto(disabledHut, true, owner);
+            assertEquals(disabled.id(), assignments.assignAutomatic(waitingSite.id(), owner).orElseThrow().workerId());
+            assertEquals(4, assignments.all().size());
+        }
+    }
+
     private long insertBuilding(Database database, long villageId, UUID world) throws Exception {
         return database.inTransaction(connection -> {
             try (PreparedStatement statement = connection.prepareStatement(

@@ -41,8 +41,16 @@ public final class BuilderService {
     private final Map<Long, BuilderWorkplace> workplaces = new HashMap<>();
     private final Map<Long, Status> statuses = new HashMap<>();
     private final Map<Long, RuntimeState> runtime = new HashMap<>();
+    private final Map<Long, AutomaticDispatch> automaticDispatches = new HashMap<>();
     private BukkitTask task;
     private boolean closing;
+
+    private static final class AutomaticDispatch {
+        private Player feedback;
+        private UUID responsible;
+        private boolean notifyUnavailable;
+        private boolean running;
+    }
 
     public BuilderService(JavaPlugin plugin, Supplier<BlockLordsConfig> config,
                           BuilderAssignmentRepository assignmentRepository,
@@ -169,6 +177,7 @@ public final class BuilderService {
             audit.log(player, enabled ? "BUILDER_AUTO_ENABLED" : "BUILDER_AUTO_DISABLED", "Bauhütte #" + buildingId);
             Msg.success(player, "Build auto " + (enabled ? "aktiviert" : "deaktiviert") + " für Bauhütte #" + buildingId
                     + " · Aufträge: " + affected + ".");
+            if (enabled) dispatchAutomatic(player, player.getUniqueId(), village, true);
             refreshed.run();
         }, error -> Msg.error(player, "Build auto konnte nicht geändert werden: " + error.getMessage()));
     }
@@ -177,19 +186,96 @@ public final class BuilderService {
         BuildSite site = construction.selectedSite(player, village).orElse(null);
         if (site == null) return false;
         BuilderAssignment assignment = bySite.get(site.id());
-        if (assignment == null) return false;
+        if (assignment == null) {
+            if (!active.hasQueue(site.id())) {
+                Msg.error(player, "Starte zuerst die geführte Baustelle.");
+            } else if (!active.canAssignBuilder(site.id())) {
+                Msg.error(player, "Diese Baustelle kann derzeit keinen neuen Builder-Auftrag aufnehmen.");
+            } else {
+                dispatchAutomatic(player, player.getUniqueId(), village, true);
+            }
+            return true;
+        }
         Worker worker = worker(village.id(), assignment.workerId());
         if (worker == null) {
             Msg.error(player, "Der zugewiesene Builder ist nicht mehr vorhanden.");
             return true;
         }
         if (!autoEnabled(worker.buildingId())) {
-            Msg.error(player, "Build auto ist in Bauhütte #" + worker.buildingId()
-                    + " aus. Kistenschalter oder /bl build auto " + worker.buildingId() + " true verwenden.");
+            Msg.error(player, "Der zugewiesene Builder gehört zu Bauhütte #" + worker.buildingId()
+                    + "; deren Build auto ist aus. Kistenschalter oder /bl build auto " + worker.buildingId() + " true verwenden.");
             return true;
         }
         startAssignment(player, village, assignment);
         return true;
+    }
+
+    public void dispatchAutomatic(Player feedback, UUID responsible, Village village, boolean notifyUnavailable) {
+        AutomaticDispatch dispatch = automaticDispatches.computeIfAbsent(village.id(), ignored -> new AutomaticDispatch());
+        dispatch.feedback = feedback;
+        dispatch.responsible = responsible;
+        dispatch.notifyUnavailable |= notifyUnavailable;
+        if (dispatch.running) return;
+        dispatch.running = true;
+        dispatchNext(village, dispatch);
+    }
+
+    private void dispatchNext(Village village, AutomaticDispatch dispatch) {
+        if (closing) {
+            automaticDispatches.remove(village.id());
+            return;
+        }
+        BuildSite site = construction.sites(village.id()).stream()
+                .filter(candidate -> !bySite.containsKey(candidate.id()) && active.canAssignBuilder(candidate.id()))
+                .min(java.util.Comparator.comparingLong(BuildSite::id)).orElse(null);
+        if (site == null) {
+            automaticDispatches.remove(village.id());
+            return;
+        }
+        Player feedback = dispatch.feedback;
+        UUID responsible = dispatch.responsible;
+        boolean notifyUnavailable = dispatch.notifyUnavailable;
+        tasks.database(() -> assignmentRepository.assignAutomatic(site.id(), responsible), selected -> {
+            if (closing) {
+                automaticDispatches.remove(village.id());
+                return;
+            }
+            if (selected.isEmpty()) {
+                if (notifyUnavailable && feedback != null) {
+                    dispatch.notifyUnavailable = false;
+                    Msg.info(feedback, "Kein freier Builder mit aktiviertem Bauhütten-Auto verfügbar. "
+                            + "Die Anleitung und manuelle Zuweisung bleiben möglich.");
+                }
+            } else {
+                BuilderAssignment assignment = selected.orElseThrow();
+                putAssignment(assignment);
+                Worker worker = worker(village.id(), assignment.workerId());
+                if (worker == null) {
+                    statuses.put(assignment.workerId(), Status.BEWOHNER_FEHLT);
+                } else {
+                    String actorName = "Builder-Auto " + responsible;
+                    statuses.put(worker.id(), Status.ZUGEWIESEN);
+                    audit.log(responsible, actorName, "BUILDER_AUTO_ASSIGNED", "Baustelle #" + site.id()
+                            + " · Arbeiter #" + worker.id() + " · Bauhütte #" + worker.buildingId());
+                    if (feedback != null) {
+                        Msg.success(feedback, "Builder #" + worker.id() + " aus Bauhütte #" + worker.buildingId()
+                                + " wurde Baustelle #" + site.id() + " automatisch zugewiesen.");
+                    }
+                    if (autoEnabled(worker.buildingId())) {
+                        startAssignment(feedback, responsible, actorName, village, assignment);
+                    } else {
+                        statuses.put(worker.id(), Status.PAUSIERT);
+                    }
+                }
+            }
+            dispatchNext(village, dispatch);
+        }, error -> {
+            automaticDispatches.remove(village.id());
+            String message = "Automatische Builder-Zuweisung für Baustelle #" + site.id()
+                    + " fehlgeschlagen: " + error.getMessage();
+            if (feedback != null) Msg.error(feedback, message);
+            else Bukkit.getLogger().warning("[BlockLords] " + message);
+        });
     }
 
     public void callBuilder(Player player, Village village, long siteId) {
@@ -226,11 +312,19 @@ public final class BuilderService {
     }
 
     private boolean startAssignment(Player player, Village village, BuilderAssignment assignment) {
+        return startAssignment(player, player.getUniqueId(), player.getName(), village, assignment);
+    }
+
+    private boolean startAssignment(Player feedback, UUID responsible, String actorName,
+                                    Village village, BuilderAssignment assignment) {
         if (!active.hasQueue(assignment.siteId())) {
             statuses.put(assignment.workerId(), Status.PAUSIERT);
             return false;
         }
-        if (!active.startBuilder(player, village, assignment.siteId())) return false;
+        boolean started = feedback == null
+                ? active.startBuilderAutomatic(responsible, actorName, village, assignment.siteId())
+                : active.startBuilder(feedback, village, assignment.siteId());
+        if (!started) return false;
         runtime.put(assignment.siteId(), new RuntimeState());
         statuses.put(assignment.workerId(), Status.UNTERWEGS);
         return true;
@@ -336,11 +430,12 @@ public final class BuilderService {
         }
     }
 
-    private void completeAssignment(BuildSite site, Worker worker, Villager villager, BuilderAssignment assignment) {
+    void completeAssignment(BuildSite site, Worker worker, Villager villager, BuilderAssignment assignment) {
         Village village = villages.byId(site.villageId()).orElse(null);
         if (village == null) return;
         Player feedback = Bukkit.getPlayer(assignment.assignedBy());
-        active.completeBuilder(feedback, assignment.assignedBy(), worker.villager(), village, site.id());
+        active.completeBuilder(feedback, assignment.assignedBy(), worker.villager(), village, site.id(),
+                () -> dispatchAutomatic(Bukkit.getPlayer(assignment.assignedBy()), assignment.assignedBy(), village, false));
         statuses.put(worker.id(), Status.FERTIG);
         runtime.remove(site.id());
         removeAssignment(site.id());

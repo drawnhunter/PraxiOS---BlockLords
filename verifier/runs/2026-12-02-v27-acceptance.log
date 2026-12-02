@@ -1,0 +1,22 @@
+2026-12-02 — BlockLords 0.3.5-alpha.1, scoped Live-Abschluss #253
+
+Bestätigt durch Alexander
+- Punkt 1 (Nicht-OP-Menü/Tab/Permission) wird ausdrücklich ausgelassen; dafür wird keine Live-Abnahme behauptet. Automatisierte Tests bleiben bestanden.
+- Punkt 2 bestätigt: Bei Baustelle #32 ohne Builder erschien um 08:44:53 nur „Sneak+Rechtsklick steuert nur Builder …“. Es gab weder FAWE-Audit noch Batch oder Sofortabschluss.
+- Punkt 3 bestätigt: Builder-Arbeiter #12 wurde um 08:45:16 zugewiesen; die NPC-Blöcke sowie Pause/Fortsetzen wurden live geprüft. Alexander: „stark, Läuft!“ und „3 ist ebenfalls bestätigt“.
+- Auto-Stopp: `/bl build auto 18 false` schrieb `BUILDER_AUTO_DISABLED`; parameterloses `/bl build auto` wurde mit Auto=false verweigert. Vor dem ausdrücklichen FAWE-Test erschien kein FAWE-Audit/Batch. Der direkte Sneak-Klick unter Auto=false ist nicht separat aus dem Log belegt und bleibt automatisiert abgedeckt.
+- Punkt 5 bestätigt: `/bl build fawe` schrieb um 08:49:42 `ADMIN_FAWE_AUTOBUILD | HazeHunter | Baustelle #32`; danach liefen fünf erfolgreiche FAWE-Batches mit 10+18+17+17+25 = 87 Blöcken. Alexander: „clean. 5 ist proofed.“
+
+Abschluss und Material
+- 15 CONSTRUCTION_BUILDER-Blöcke plus 87 FAWE-Blöcke ergeben exakt 102 Blöcke für Baustelle #32; genau ein BUILDING_COMPLETED für MINE #28.
+- NPC-Materialabgleiche: 2 Holz + 4 Stein. FAWE-Materialabgleiche: 14 Holz + 28 Stein + 4 Smaragd. Gesamt exakt 16 Holz, 32 Stein, 4 Smaragd; keine unerklärten Rückgaben.
+- Abschlusskontrolle: 0.3.5-alpha.1 aktiv, TPS 20,0/20,0/19,9; keine neue BlockLords-Exception. Bekannte OSHI-/JNA-, Essentials- und Geyser-Meldungen bleiben unverändert.
+- Bauhütten #18/#24/#25 existieren; beide aktuellen Builder (#12/#13) gehören zu #18. Auto-Schalter #18 blieb nach dem Test false, keine Builder-Aufträge offen. Keine automatische Änderung dieses Zustands durch den Agenten.
+
+Folgeauftrag von Alexander
+- Die konkrete Auto=false-Meldung für den zugewiesenen Builder aus #18 soll verständlicher werden; eine pauschale Aussage über alle Bauhütten wäre beim aktuellen Bestand unzutreffend.
+- Freie Builder mit Auto=true sollen beim geführten Start automatisch zugewiesen werden. Alexander bestätigte zusätzlich die Auftragskette: Nach gespeichertem Abschluss übernehmen freie Auto-Builder die älteste wartende Baustelle desselben Dorfs.
+- Umsetzung als 0.3.6-alpha.1 in separatem Bus-Thema. Keine neue Migration, keine Materialformel-/Schematic-Änderung und kein normaler FAWE-Fallback.
+
+Ergebnis
+- #253 wird mit dem tatsächlich bestätigten Umfang scoped geschlossen; #252/#251/#246 bleiben geschlossen.

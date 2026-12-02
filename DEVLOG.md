@@ -1015,4 +1015,32 @@
 - Paper 26.3/Java 25 lädt 0.3.5-alpha.1, beide Dörfer ACTIVE, TPS 20,1/20,1/20,1 per echtem RCON. Beide Piloten aktiv; keine neue Migration, kein `Unsupported key`, kein Legacy-Fallback und keine BlockLords-Exception. Bekannte OSHI-/JNA- und Essentials-Meldungen bleiben unverändert.
 - Post-Snapshot V13 integral/Foreign-Key-frei, Config bytegleich, alle nicht zur Laufzeit gehörenden Tabellen zeilenidentisch. Keine Baustellen-, Queue- oder Builderaufträge verloren; Auto-Schalter #18 erhalten. Alle 24 Bewohnerdatensätze einschließlich POI-/Status-/last_seen-Feldern zeilenidentisch.
 - Drei reguläre Buchungen (+2 Nahrung, −2 Unterhalt, +3 Stein) mit netto +3 Stein exakt gegen Bericht, Produktionssummen und Lager geprüft. Keine Testaktion mit Produktivdaten und kein externer Verifier auf dem Produktivserver. Details: `verifier/runs/2026-12-02-v27-production.log`.
-- Die sichtbare Java-Abnahme erfolgt in **#253** und direkt im Chat und steht noch aus; #252/#251/#246 bleiben geschlossen. Keine Client-/Sichtabnahme aus Unit-Tests oder dem externen Paper-Verifier abgeleitet.
+- Die sichtbare Java-Abnahme in **#253 ist scoped bestätigt und geschlossen**; #252/#251/#246 bleiben geschlossen. Bestätigt wurden Punkte 2/3/5 und der Auto-Stopp ohne FAWE-Bypass; Punkt 1 wurde bewusst ausgelassen. Abnahmeakte: `verifier/runs/2026-12-02-v27-acceptance.log`.
+
+
+## 2026-12-02 — 0.3.6-alpha.1, automatische Builder-Auftragskette (in Prüfung)
+
+### Live-Abschluss 0.3.5 und bestätigter Folgeauftrag
+
+- Baustelle #32 wurde als MINE #28 mit **15 NPC-Blöcken + 87 FAWE-Blöcken = 102 Blöcken** und exakt **16 Holz, 32 Stein, 4 Smaragd** abgeschlossen. `/bl build fawe` schrieb ausdrücklich `ADMIN_FAWE_AUTOBUILD`; keine neue BlockLords-Exception.
+- Alexander bestätigt automatische Builder-Vergabe beim geführten Start und eine **Auftragskette nach gespeichertem Abschluss**: älteste wartende Baustelle desselben Dorfs zuerst, freie Auto-Builder aufsteigend nach Arbeiter-ID. Umsetzung in **#254**.
+- Beide vorhandenen Builder gehören aktuell zu Bauhütte #18; #24/#25 haben keine Builder. Die Auto=false-Meldung nennt deshalb weiterhin konkret die Hütte des zugewiesenen Builders, aber verständlicher. Auto=false von #18 wird nicht heimlich geändert.
+
+### Implementiert
+
+- `BuilderAssignmentRepository.assignAutomatic` wählt und bucht in derselben SQLite-Transaktion: aktive BUILDING-Site, BUILDER desselben Dorfs, Auto=true, freie Worker-/Site-Zuordnung. Bestehende UNIQUE-Regeln bleiben letzte Sperre; manuelle Zuweisungen werden nicht überschrieben.
+- `BuilderService` besitzt einen ereignisbasierten Dispatcher für geführten Start, ausdrückliches Auto ohne Zuweisung, Auto-Schalter auf true und gespeicherten Builder-Abschluss. Pro Dorf läuft eine Sequenz; nach jedem Callback wird die älteste verfügbare Site erneut gewählt. Keine zusätzliche DB-Suche pro Tick.
+- Automatische Zuweisungen aktualisieren bestehende Caches, schreiben `BUILDER_AUTO_ASSIGNED` mit Site/Worker/Hütte und starten denselben NPC-/Queue-/Kistenpfad. Kein Kandidat lässt Anleitung, Kiste und Fortschritt unverändert.
+- Der Builder-Abschluss erhält einen Erfolgs-Callback erst nach persistiertem Gebäudeabschluss und Entfernung des alten SiteState. `completing`/FAWE-inFlight sind ausgeschlossen; kein Doppelabschluss oder vorzeitiger Wechsel.
+- Offline auslösende Spieler bleiben über `feedback=null`, verantwortliche UUID und Auditnamen unterstützt. Welt-/Materialabgleich und NPC-Start besitzen einen null-sicheren UUID-Pfad; kein Offline-/Nachholbau oder neues Neustartverhalten.
+- Auto=false bleibt je Bauhütte verbindlich. Manuelle Zuweisung, Sneak und privilegierter FAWE-Testbau bleiben getrennt; `/bl build fawe` löst keine NPC-Zuweisung aus und es gibt keinen normalen FAWE-Fallback.
+- Keine neue Migration, Abhängigkeit, Schematic-, Materialformel-, Kosten- oder NPC-Einzelblockänderung.
+
+### Verifikation bisher
+
+- **29 gezielte Tests** bestehen: 27 aktive Baustelle/Builder/FAWE/UI sowie 2 Migration/Repository. Neu sind automatischer Start, Auto-Aktivierung mit zwei Sites/Buildern, FIFO-Reihenfolge, offline gespeicherter Abschluss mit Folgeauftrag und FAWE ohne NPC-Doppelzuweisung; Repositorytests decken Auto=false, belegte Worker und Dorf-Trennung ab.
+- Ein erster Testlauf fand eine reale FIFO-Race überlappender Dispatch-Anfragen. Die Vergabe wurde pro Dorf serialisiert und wählt nach jedem Callback erneut die älteste verfügbare Site; derselbe Testlauf ist danach bestanden. UNIQUE-Regeln verhinderten bereits vorher Doppelvergaben.
+- Verworfene Testaufbauten: zunächst READY statt BUILDING im Repositorytest sowie ein nicht abgewarteter asynchroner Gebäude-Cache im Offline-Kettentest. Keine Spielregeländerung durch diese Testkorrekturen.
+- Vollständiger Java-21-Clean-Build in 3m 29s mit **210 Tests, 0 Failures, 0 Errors, 0 Skipped** bestanden; `git diff --check` grün. JAR-SHA256 `675f453319ced4b2adbbcf22b57823dff60385cdc82f3c79085508d17f1e88b7`, Build/Dist hashgleich. Fat-JAR, Version, FAWE-Permission, V13/keine V14 und unveränderte Schematic-Ressourcen geprüft. Details: `verifier/runs/2026-12-02-v28-build.log` und `verifier/v28/check.sh`.
+- Paper 1.21.11/Java 21 bestanden: `PASTE-42654dde`, 99 Blöcke/125 Positionen in 4541 ms, TPS 18,5/18,5/18,5, sauberer Shutdown. Paper 26.3/Java 25 bestanden: `PASTE-9909d80a`, 99 Blöcke/125 Positionen in 1647 ms, TPS 19,7/19,7/19,7, sauberer Shutdown. Beide V13-Datenbanken integral/Foreign-Key-frei, keine unerlaubten Fachdatenänderungen.
+- CI, Prerelease, Produktivdeployment und Java-Abnahme in **#254** werden erst nach tatsächlichem Ergebnis ergänzt. Keine Client-/Sichtabnahme aus dem externen Paper-Verifier abgeleitet.

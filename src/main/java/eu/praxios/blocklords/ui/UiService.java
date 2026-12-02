@@ -467,7 +467,7 @@ public final class UiService {
             BuilderAssignment assignedBuilder = builders == null ? null : builders.assignmentForSite(site.id()).orElse(null);
             if (construction.isConstructionPaused(site.id())) {
                 actions.add(UiAction.of(Material.OAK_SIGN, "Anleitung anzeigen", () -> construction.start(player, village),
-                        "Kein automatischer Materialverbrauch."));
+                        "Geführte Hilfe · freie Auto-Builder können übernehmen."));
             } else {
                 actions.add(UiAction.of(Material.PAPER, "Pause", () -> construction.pause(player, village)));
             }
@@ -497,7 +497,7 @@ public final class UiService {
             }
         } else {
             actions.add(UiAction.of(Material.OAK_SIGN, "Anleitung starten", () -> construction.start(player, village),
-                    site.complete() ? "Hologramme und Hammer · kein sofortiger Autobau." : "Rest: " + remaining(site)));
+                    site.complete() ? "Hologramme/Hammer · freie Auto-Builder werden zugewiesen." : "Rest: " + remaining(site)));
         }
         actions.add(UiAction.of(Material.BARRIER, "Baustelle abbrechen", () -> {
             player.closeInventory();

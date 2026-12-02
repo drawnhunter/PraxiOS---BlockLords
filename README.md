@@ -4,7 +4,7 @@ Kooperatives Dorf-Aufbau-, Claim-, Wirtschafts-, Diplomatie- und Wettkampfsystem
 
 Die verbindliche Spiel- und Architekturentscheidung steht in [KONZEPT.md](KONZEPT.md) **v0.7**. Änderungen und der tatsächliche Verifizierungsstand stehen in [DEVLOG.md](DEVLOG.md).
 
-## Aktueller Stand: 0.3.5-alpha.1 (Phase 2)
+## Aktueller Stand: 0.3.6-alpha.1 (Phase 2)
 
 Enthalten:
 
@@ -33,13 +33,23 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
-### Neuerungen in 0.3.5-alpha.1 (produktiv, Live-Abnahme #253 ausstehend)
+### Neuerungen in 0.3.6-alpha.1 (in Prüfung, #254)
+
+- **Automatische Vergabe:** Geführter Start, `/bl build auto` ohne Zuweisung und das Aktivieren einer Bauhütte suchen freie Builder desselben Dorfs mit Auto=true. Auswahl und Insert sind eine SQLite-Transaktion; manuelle Zuweisungen werden nicht überschrieben.
+- **Feste FIFO-Auftragskette:** Älteste wartende aktive Site zuerst, dann niedrigste freie Arbeiter-ID. Pro Dorf läuft eine serielle Vergabe, die nach jedem Callback neu priorisiert. Nach gespeichertem NPC-Abschluss übernimmt ein freier Auto-Builder die nächste Site; kein Wechsel während `completing`.
+- **Offline-sicherer Abschluss:** `feedback=null` und verantwortliche UUID/Auditnamen unterstützen die Folgevergabe auch ohne online auslösenden Spieler. Kein Offline-/Nachholbau und kein neues Neustartverhalten.
+- **Schalter und Rechte bleiben getrennt:** Auto=false gilt je Hütte; manuelle Zuweisung und Builder-only-Sneak bleiben möglich. Kein normaler FAWE-Fallback; `/bl build fawe` löst keine NPC-Doppelzuweisung aus. `BUILDER_AUTO_ASSIGNED` protokolliert Site, Worker und Hütte.
+- **Verständliche Hinweise:** Kein freier Auto-Builder lässt Anleitung/Kiste/Fortschritt erhalten. Die Auto=false-Meldung nennt konkret die Hütte des zugewiesenen Builders; leere andere Hütten werden nicht als verfügbar dargestellt.
+- **Unverändert:** Queue, Kiste, Materialformel, Kosten, NPC-Einzelblöcke, Hammer/manuelle Hilfe, Rezept, Schutz, V13 und beide Schematic-Piloten. Keine neue Migration, Abhängigkeit oder Schematic-Integration.
+- **Prüfstand:** 29 gezielte Tests und finaler Java-21-Clean-Build mit **210 Tests ohne Failure/Error/Skip** bestanden; JAR-SHA256 `675f453319ced4b2adbbcf22b57823dff60385cdc82f3c79085508d17f1e88b7`, Build/Dist hashgleich. Eine reale FIFO-Race überlappender Anfragen wurde durch serielle Vergabe pro Dorf behoben. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte mit 99 Blöcken/125 Positionen. V13 ohne neue Migration; Release/Produktivstand folgen nach tatsächlichem Nachweis. Java-Abnahme in **#254** ausstehend. Details in `verifier/v28/acceptance.md`.
+
+### Neuerungen in 0.3.5-alpha.1 (produktiv, scoped abgenommen, #253 geschlossen)
 
 - **Builder-only-Sneak:** Sneak+Rechtsklick mit dem universellen Hammer wählt zuerst die eindeutig fokussierte Baustelle. Ohne zugewiesenen Builder gibt es nur einen Hinweis; kein FAWE-Batch und keine Welt-/Materialänderung. Mit Builder pausiert beziehungsweise setzt erneutes Sneak ausschließlich diesen NPC-Auftrag fort.
-- **Kein Auto-Bypass:** Parameterloses `/bl build auto` benötigt eine ausgewählte Baustelle mit Builder und besitzt keinen FAWE-Fallback mehr. `/bl build auto <Bauhütten-ID> true|false` bleibt unverändert; `false` kann weder per Befehl noch per Sneak umgangen werden.
+- **Kein Auto-Bypass:** Parameterloses `/bl build auto` besitzt keinen FAWE-Fallback mehr; ab 0.3.6 kann es freie Auto-Builder zuweisen. `/bl build auto <Bauhütten-ID> true|false` bleibt unverändert; `false` kann weder per Befehl noch per Sneak umgangen werden.
 - **FAWE nur ausdrücklich privilegiert:** `/bl build fawe` verlangt `blocklords.fawe` (`default: op`), prüft die Permission auch im Service und protokolliert `ADMIN_FAWE_AUTOBUILD`. Der normale Menüpunkt „Automatisch bauen“ ist entfernt; `fawe` erscheint nur mit Permission in der Tab-Vervollständigung.
 - **Unverändert:** Rezept neben Steinspitzhacke, bestätigter Nahbereichsfokus, Überlappungssperre, Alt-Hämmer, Werker-/Tür-Normalisierung, Queue, Kiste, Materialformel, NPC-Einzelblöcke, Schutz, V13 und beide vorhandenen Schematic-Piloten. Keine neue Migration, Abhängigkeit oder Schematic-Integration.
-- **Prüfstand und Produktiv:** Finaler Java-21-Clean-Build mit **205 Tests ohne Failure/Error/Skip**; JAR-SHA256 `852d85da7998bfb01d2d12d40ac7b03238ee3b0b0c0ab8cc162f072893d03d8a`. Paper 1.21.11/Java 21 und 26.3/Java 25 bestehen Rezept-/Event-/Blockdatenprüfung und komplette Bauhütte mit 99 Blöcken/125 Positionen. CI `46838586032` und Prerelease auf Commit `5e0abfdc231adcedf688020dbcdf5cb964334b80` erfolgreich; Build/Dist/Download/Produktiv hashgleich. Beide Dörfer ACTIVE, TPS 20,1/20,1/20,1, V13 ohne neue Migration. Config und alle 24 Bewohnerdatensätze erhalten, keine offenen Bau-/Builderaufträge. +2 Nahrung/−2 Unterhalt/+3 Stein exakt abgeglichen. Die Java-Abnahme in **#253** steht aus. Details in `verifier/v27/acceptance.md` und `verifier/runs/2026-12-02-v27-production.log`.
+- **Prüfstand, Produktiv und Abnahme:** Finaler Java-21-Clean-Build mit **205 Tests ohne Failure/Error/Skip**; JAR-SHA256 `852d85da7998bfb01d2d12d40ac7b03238ee3b0b0c0ab8cc162f072893d03d8a`. Beide Paper-Generationen, CI `46838586032`, Prerelease und Produktivhash bestanden. Alexander bestätigte Punkte 2/3/5 und Auto-Stopp ohne FAWE-Bypass; Punkt 1 wurde bewusst ausgelassen. MINE #28 wurde mit 15 NPC- plus 87 FAWE-Blöcken und exakt 16 Holz/32 Stein/4 Smaragd abgeschlossen. **#253 ist scoped geschlossen.** Details in `verifier/runs/2026-12-02-v27-acceptance.log`.
 
 ### Neuerungen in 0.3.4-alpha.3 (produktiv, Live-Abnahme in #252 bestätigt)
 
