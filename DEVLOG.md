@@ -1053,4 +1053,12 @@
 - Paper 26.3/Java 25 lädt 0.3.6-alpha.1, beide Dörfer ACTIVE, TPS 20,1/20,1/20,1 per echtem RCON. Beide Piloten aktiv; keine neue Migration, kein `Unsupported key`, kein Legacy-Fallback und keine BlockLords-Exception. Bekannte OSHI-/JNA-/Essentials-Meldungen unverändert.
 - Post-Snapshot V13 integral/Foreign-Key-frei, Config bytegleich, nicht zur Laufzeit gehörende Tabellen zeilenidentisch. Alle 24 Bewohnerdatensätze einschließlich POI-/Status-/last_seen erhalten; Farm #6 und Auto=false #18 unverändert.
 - Vier reguläre Buchungen (+2 Nahrung, −2 Unterhalt, +3 Stein, +1 Kohle) exakt gegen Bericht, Produktionssummen und Lager geprüft. Keine Testaktion mit Produktivdaten und kein externer Verifier produktiv installiert. Details: `verifier/runs/2026-12-02-v28-production.log`.
-- Die sichtbare Java-Abnahme in **#254** steht aus; #253/#252/#251/#246 bleiben geschlossen. Keine Client-/Sichtabnahme aus dem externen Paper-Verifier abgeleitet.
+### Live-Abnahme
+
+- Alexander bestätigt **„top. für mich gibts nichts zu ändern.“** Auto=true vergab #33→Arbeiter #12 und #34→Arbeiter #13 in fester Reihenfolge; #35 wartete. Auto=false stoppte, erneutes Auto=true setzte ohne Doppelzuweisung fort.
+- Nach gespeichertem WOHNHAUS #29 aus #33 wurde Arbeiter #12 automatisch #35 zugewiesen. Danach entstanden genau einmal WOHNHAUS #30 und FARM #31.
+- Exakte Live-Bilanzen: #33 = 37 BUILDER + 65 HAMMER = 102 Blöcke, 32 Holz/16 Stein; #34 = 89 BUILDER + 13 HAMMER = 102 Blöcke, 32 Holz/16 Stein; #35 = 55 BUILDER + 64 HAMMER = 119 Blöcke, 16 Holz/8 Stein. Keine Rückgaben und keine FAWE-Batches.
+- Abschluss-Snapshot V13 integral/Foreign-Key-frei, keine offenen BUILDING-/Queue-/Builderaufträge; Auto=true #18 als Spielerzustand erhalten. Silberbrück Level 7, Nebelbrück Level 2, Chunks 40/41. 0.3.6-alpha.1 aktiv, TPS 20,0/20,0/19,9, keine neue BlockLords-Exception.
+- Der optionale OP-FAWE-Test wurde nicht erneut live durchgeführt und wird nicht als erneute Sichtabnahme behauptet; #253 und automatisierte Tests bleiben der Nachweis.
+- Schlaf-Erkennung statt Wegfehler und optionaler Builderwechsel nach manuellem Stopp sind nur dokumentierte spätere Ideen. Alexander wünscht dafür jetzt ausdrücklich keine Extrarunde; beides ist nicht implementiert.
+- **#254 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v28-acceptance.log`. #253/#252/#251/#246 bleiben geschlossen.

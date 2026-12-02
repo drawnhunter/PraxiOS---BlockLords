@@ -1,0 +1,33 @@
+2026-12-02 — BlockLords 0.3.6-alpha.1, Live-Abschlussabnahme #254
+
+Bestätigte automatische Vergabe und FIFO-Reihenfolge
+- Baustellen #33 WOHNHAUS, #34 WOHNHAUS und #35 FARM wurden vollständig bestückt und geführt initialisiert.
+- `/bl build auto 18 true` schrieb `BUILDER_AUTO_ENABLED` und unmittelbar danach in fester Reihenfolge:
+  - #33 → Arbeiter #12, Bauhütte #18
+  - #34 → Arbeiter #13, Bauhütte #18
+  - #35 blieb bis zum ersten Abschluss ohne freien Auto-Builder.
+- `/bl build auto 18 false` schrieb `BUILDER_AUTO_DISABLED`; vor dem erneuten Aktivieren wurden keine NPC-Blöcke gebaut. Erneutes Auto=true setzte die vorhandenen Aufträge fort, ohne neue Doppelzuweisung.
+
+Bestätigte Auftragskette
+- Um 10:46:16 wurde WOHNHAUS #29 aus Baustelle #33 gespeichert (`BUILDING_COMPLETED`).
+- Unmittelbar danach erschien `BUILDER_AUTO_ASSIGNED | Baustelle #35 · Arbeiter #12 · Bauhütte #18`. Der frei gewordene Builder übernahm die dritte wartende Site ohne manuellen Zuweisungsklick.
+- Danach wurden WOHNHAUS #30 aus #34 und FARM #31 aus #35 genau einmal abgeschlossen.
+
+Blockquellen und exakte Kosten
+- #33 WOHNHAUS: 37 BUILDER + 65 HAMMER = 102 Blöcke; Materialabgleich exakt 32 Holz/16 Stein, keine Rückgaben.
+- #34 WOHNHAUS: 89 BUILDER + 13 HAMMER = 102 Blöcke; exakt 32 Holz/16 Stein, keine Rückgaben.
+- #35 FARM: 55 BUILDER + 64 HAMMER = 119 Blöcke; exakt 16 Holz/8 Stein, keine Rückgaben.
+- Keine CONSTRUCTION_BATCH-/FAWE-Blöcke in dieser Live-Runde. Hammer und NPC arbeiteten gemeinsam an allen drei Sites. Der optionale OP-FAWE-Regressionstest wurde nicht wiederholt und wird nicht als erneut live abgenommen behauptet; er bleibt durch #253 und automatisierte Tests abgedeckt.
+
+Abnahme und Endzustand
+- Alexander: „top. für mich gibts nichts zu ändern.“ Damit ist #254 scoped abgenommen und wird geschlossen.
+- Konsistenter Abschluss-Snapshot: V13, Integrität ok, Foreign Keys frei; keine BUILDING-Sites, Queue-Zeilen oder Builder-Aufträge offen. Auto=true #18 bleibt als aktueller Spielerzustand erhalten. Silberbrück ist nach den Abschlüssen Level 7, Nebelbrück Level 2; Chunks 40/41.
+- Abschlusskontrolle: 0.3.6-alpha.1 aktiv, TPS 20,0/20,0/19,9; keine neue BlockLords-Exception. Bekannte OSHI-/JNA-/Essentials-/Geyser-Meldungen bleiben unverändert.
+
+Beobachtungen und ausdrücklich zurückgestellte Ideen
+- Vor und nach einer Pause meldete die vorhandene Navigation „Builder findet keinen Weg“. Alexander erkannte die Villager als schlafend; danach arbeiteten beide und schlossen ihre Aufträge ab. Eine spezifische Schlaf-Erkennung und verständlichere Statusmeldung wäre ein späterer UX-Schritt.
+- Alexander notiert optional, dass ein Builder nach manuellem Stopp seiner aktuellen Site automatisch zur nächsten freien aktiven Site gehen könnte. Er wünscht dafür ausdrücklich jetzt keine Extrarunde. Dieses Verhalten ist nicht Bestandteil der Abnahme und nicht implementiert.
+- Beide Ideen werden nur dokumentiert; keine neue Coding-/Deploy-Runde.
+
+Ergebnis
+- #254 scoped geschlossen. #253/#252/#251/#246 bleiben geschlossen.
