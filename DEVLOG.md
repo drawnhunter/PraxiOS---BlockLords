@@ -1064,7 +1064,7 @@
 - **#254 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v28-acceptance.log`. #253/#252/#251/#246 bleiben geschlossen.
 
 
-## 2026-12-02 — 0.3.8-alpha.1, echte Schematics und Stufe-II-Gebäude (Release bereit, Deployment/Live-Abnahme offen)
+## 2026-12-02 — 0.3.8-alpha.1, echte Schematics und Stufe-II-Gebäude (produktiv, Live-Abnahme #257 offen)
 
 ### Bestätigter Umfang
 
@@ -1099,7 +1099,11 @@
 
 ### Produktivdeployment und Live-Abnahme
 
-- Stehen noch aus. Bus **#257** bleibt offen; Deployment nur nach Alexanders ausdrücklicher Freigabe, mit JAR-/DB-/Config-/Blueprint-Backup, Ankündigung, `save-all`, gestuftem Upload sowie Hash-/V14-/Bestandsprüfung.
+- Nach Alexanders Freigabe bei null online Spielern angekündigt, gespeichert und kontrolliert neu gestartet. Altes JAR, Original-Config, Blueprint-Bestand und konsistente V13-Datenbank vorab gesichert; Produktiv-JAR erneut hashgeprüft.
+- Paper 26.3/Java 25 lädt **0.3.8-alpha.1**, V14 integral/Foreign-Key-frei, zehn Modelle als `alexander-2026-12-02-v1`, Schmiede ausdrücklich Legacy. Beide Dörfer ACTIVE, Chunks 40/41, TPS 20,2/20,2/20,2, keine neue BlockLords-Exception.
+- Alle 32 Bestandsgebäude und zwei bereits offene COLLECTING-Baustellen bleiben `legacy-v1`; Kisten-/Bett-/Identitäts-/Dorf-Kerndaten erhalten, Auto=true #18 unverändert. Keine BUILDING-/Queue-/Builderaufträge. Sechs automatische Produktions-/Upkeep-Buchungen stimmen exakt mit Produktions- und Lagerdeltas überein; keine neuen Audits. Vier Bewohner mit regulären POI-/Status-/last_seen-Änderungen ausgewiesen.
+- Produktiv-JAR hashgleich `6b65f08947998887a8c41d83b0a9513d5786708b050b5b38e647c472e6a73fbf`, Config bytegleich. Vollständiger Nachweis: `verifier/runs/2026-12-02-v30-production.log`. **Die sichtbare Live-Abnahme durch Alexander in #257 steht noch aus; kein vorzeitiger Abschluss.**
+- Erste Live-Befunde bleiben offen: Die automatische Zuweisung soll im Text #12 statt des tatsächlich zugewiesenen Olaf #24 nennen; zudem ist die Wegfindung über etwa 20–25 Blöcke unzuverlässig. Keine bestandene Abnahme daraus ableiten; die Befunde sind für einen Builder-Hotfix vorgemerkt.
 
 ## 2026-12-02 — 0.3.7-alpha.1, Bewohner-, Gebäude- und Menü-UX (produktiv, scoped abgenommen, #256 geschlossen)
 

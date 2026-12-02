@@ -1,0 +1,33 @@
+2026-12-02 — BlockLords 0.3.8-alpha.1 Produktivnachweis (ohne Zugangsdaten)
+
+Code, CI und Release
+- Code-Commit: 7e5dcafaf1d141d50cde371e35dd565ecfe70349.
+- GitHub-CI 46971136696 erfolgreich auf exakt diesem Commit; Release-Dokumentationscommit 66d0c2f0426e7b17bfc5a0e692f395b6b8b776b2 mit CI 46972970235 ebenfalls grün.
+- Prerelease v0.3.8-alpha.1 zeigt auf denselben Code-Commit.
+- SHA256 von Build, dist, öffentlichem Download und erneut heruntergeladenem Produktiv-JAR: 6b65f08947998887a8c41d83b0a9513d5786708b050b5b38e647c472e6a73fbf.
+
+Vor Deployment
+- Konsistenter Online-Snapshot per node:sqlite backup nach plugins/BlockLords/backups/deploy-v0381-20261202-pre.db; Integrität ok, Foreign Keys frei, Schema V13.
+- Aktuelle Fachdaten und Baustellen-/Builderstände unmittelbar vorher gesichert; lokale Kopie blocklords-v0381-predeploy.db.
+- 0.3.7-alpha.1-JAR und Original-Config separat gesichert; bisheriger SHA256 c62814424ae58ada0069d91e27571fd1324d56e42921d8ac1199b43f56545132. Blueprint-Bestand remote als blueprints.bak-20261202-v0381 erhalten.
+
+Deployment
+- Neustart 60/30/10 Sekunden vorher im Spiel angekündigt; keine Spieler online; vor dem finalen Stopp erneut save-all.
+- Neues JAR über BlockLords.jar.uploading gestuft und SHA256 vor Aktivierung erneut geprüft. Prozessende abgewartet, dann JAR getauscht und mit start.sh gestartet.
+- 0.3.7-alpha.1 als BlockLords-0.3.7-alpha.1.jar.bak-20261202-v0381 sowie BlockLords.jar.replaced-v0381 erhalten; Original-Config als config.yml.bak-20261202-v0381 gesichert.
+
+Nach Deployment
+- Paper 26.3/Java 25 lädt BlockLords 0.3.8-alpha.1; Version, beide Dörfer und TPS per echtem RCON bestätigt: TPS from last 1m, 5m, 15m: 20.2, 20.2, 20.2.
+- Migration V14 angewendet; alle zehn realen Modelle mit Version alexander-2026-12-02-v1 geladen. SCHMIEDE ausdrücklich Legacy. Kein Unsupported key, kein Legacy-Fallback und keine neue BlockLords-Exception.
+- Produktiv-JAR und Config erneut heruntergeladen; JAR hashgleich, Config bytegleich.
+- Post-Snapshot plugins/BlockLords/backups/deploy-v0381-20261202-post.db: Integrität ok, Foreign Keys frei, V14. Alte 13 Migrationen zeilenidentisch; einzige Schemaänderung blueprint_version in buildings/build_sites.
+- Alle 32 Bestandsgebäude und die beiden bereits vorher offenen COLLECTING-Baustellen bleiben blueprint_version=legacy-v1; übrige Gebäude-/Baustellenspalten zeilenidentisch. Keine BUILDING-Baustellen, Queue- oder Builderaufträge; Auto=true für Bauhütte #18 erhalten.
+- Alle nicht zur Laufzeit gehörenden Tabellen einschließlich Claims, Gebäude, Builder-Schalter und alte Lager-/Auditbuchungen bleiben zeilenidentisch. Dorf-Kerndaten einschließlich Level/XP/Status/Zentrum unverändert; nur Silberbrücks last_activity wurde regulär aktualisiert.
+- Neue PRODUCTION/WORKER_UPKEEP-Buchungen: 6; Nettobewegungen: {'Dorf 1 / KOHLE': 1, 'Dorf 1 / SMARAGD': 1}. Produktions-/Lager-/Transaktionsdeltas gleich; aktueller Bericht für Dorf [1] stimmt mit seinen neuen Lagerbuchungen überein.
+- Keine neuen Auditzeilen. Bewohner-UUIDs, Namen, Nummern, Betten, first_seen und dead-Flags exakt erhalten. 4 Bewohner mit POI-/Status-/last_seen-Änderungen: ['3edc601f-0c7f-4112-9e77-834b7feeb6b9', '6a28b84c-03dd-421d-9138-88999656f5c2', '4ba8cc95-71b1-4d93-b1d4-97a31819cf58', '0137e129-1f8f-4483-8a13-143c36fbcdef']. Kein bytegleiches Bewohnerregister behauptet.
+- Keine Fach- oder Testaktion auf Produktivdaten; kein externer Verifier auf dem Produktivserver.
+
+Dörfer: [(1, 'Silberbrück', 7, 'ACTIVE'), (2, 'Nebelbrück', 2, 'ACTIVE')]
+Chunks: [(1, 40), (2, 41)]
+
+Die sichtbare Java-Abnahme erfolgt durch Alexander in #257 und direkt im Chat. #256/#254/#253/#252/#251/#246 bleiben geschlossen.
