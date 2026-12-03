@@ -1064,7 +1064,7 @@
 - **#254 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v28-acceptance.log`. #253/#252/#251/#246 bleiben geschlossen.
 
 
-## 2026-12-03 — 0.3.8-alpha.2, Builder-/Tür-Hotfix (beide Paper-Matrizen bestanden, CI/Release/Deployment offen)
+## 2026-12-03 — 0.3.8-alpha.2, Builder-/Tür-Hotfix (produktiv, Live-Abnahme #257 offen)
 
 - Livefeedback aus #257: Bibliothek #33, Wohnhaus II #34 und Bauhütte #35 abgeschlossen; Builder-Nummernanzeige, 20–25-Block-Navigation, hohes Dach und geöffnete Tür beim Weltabgleich beanstandet.
 - Spielerhinweise nutzen `Resident.displayLabel()`; Worker-IDs bleiben gekennzeichnete Diagnosewerte. Manuelle/automatische Vergabe und Lösung sind konsistent beschriftet.
@@ -1075,7 +1075,9 @@
 - Finaler Java-21-Clean-Build: **234 Tests, 0 Failures, 0 Errors, 0 Skips**. JAR-SHA256 `60ebbae4bd293b321e1cd03aefaad4245f826f277e5ed560ca9e6a80a2d7db27`; Fat-JAR/Version/V14 ohne V15/zehn Schematics geprüft. Nachweis: `verifier/runs/2026-12-03-v31-build.log`.
 - **Paper 26.3/Java 25 vollständig bestanden:** NPC-Laufweg 21,3036 Blöcke, fester Posten über den gesamten Bau, absichtlich erzeugte Kollision mit sicherer Pause ohne Block/Tod und manuellem Rückruf, Tür open+powered ohne Reset. Bibliothek: 455 normale Builder-Tick-Blöcke, 1452 Positionen plus Reservekiste, exakte Kosten, Goal-Freigabe, V14 integral/Foreign-Key-frei, 455 BUILDER-Audits und genau ein Abschluss. Nachweis: `verifier/runs/2026-12-03-v31-paper263-navigation.log`.
 - **Paper 1.21.11/Java 21 vollständig bestanden:** NPC-Laufweg 21,2980 Blöcke, fester Posten über den gesamten Bau, Kollisionspause ohne Block/Tod mit manuellem Rückruf, Tür open+powered ohne Reset. Bibliothek: 455 normale Builder-Tick-Blöcke, 1452 Positionen plus Reservekiste, exakte Kosten, Goal-Freigabe, V14 integral/Foreign-Key-frei, 455 BUILDER-Audits und genau ein Abschluss. Nachweis: `verifier/runs/2026-12-03-v31-paper121-navigation.log`.
-- **Damit sind beide Paper-Matrizen bestanden.** CI/Release, Produktivdeployment und Live-Abnahme stehen noch aus. Kostenbalance, direkte Arbeitsplatzwahl und echte Gebäude-Upgrades/Bibliothek II sind separate Folgeschritte. **#257 bleibt offen.**
+- **CI/Release bestanden:** Code-Commit `31b1c7588fd1d58c2e3a5396f57577ba4aa0e13b`, CI `47063252177` grün; Prerelease `v0.3.8-alpha.2`; Build/Dist/Download/Produktiv-JAR hashgleich `60ebbae4bd293b321e1cd03aefaad4245f826f277e5ed560ca9e6a80a2d7db27`.
+- **Produktivdeployment bestanden:** Paper 26.3/Java 25, beide Dörfer ACTIVE, Chunks 40/41, V14 integral/Foreign-Key-frei. 24 Bewohner, 35 Gebäude und eine COLLECTING-Baustelle erhalten; keine neuen Audits, Produktionsbuchungen oder Bewohneränderungen. JAR hashgleich, Config bytegleich. Nachweis: `verifier/runs/2026-12-03-v31-production.log`.
+- **Damit sind beide Paper-Matrizen und das Deployment bestanden.** Die sichtbare Live-Abnahme steht noch aus. Kostenbalance, direkte Arbeitsplatzwahl und echte Gebäude-Upgrades/Bibliothek II sind separate Folgeschritte. **#257 bleibt offen.**
 
 ## 2026-12-02 — 0.3.8-alpha.1, echte Schematics und Stufe-II-Gebäude (produktiv, Live-Abnahme #257 offen)
 

@@ -1,0 +1,30 @@
+2026-12-03 — BlockLords 0.3.8-alpha.2 Produktivnachweis (ohne Zugangsdaten)
+
+Code, CI und Release
+- Code-Commit 31b1c7588fd1d58c2e3a5396f57577ba4aa0e13b; GitHub-CI 47063252177 grün auf exakt diesem Commit.
+- Prerelease v0.3.8-alpha.2 auf diesem Commit; Build, dist, öffentlicher Download und erneut heruntergeladenes Produktiv-JAR hashgleich: 60ebbae4bd293b321e1cd03aefaad4245f826f277e5ed560ca9e6a80a2d7db27.
+
+Vor Deployment
+- Konsistenter Online-Snapshot plugins/BlockLords/backups/deploy-v0382-20261203-pre.db; Integrität ok, Foreign Keys frei, V14.
+- Altes JAR, Original-Config und Blueprint-Verzeichnis separat gesichert. Vorgänger-SHA256 6b65f08947998887a8c41d83b0a9513d5786708b050b5b38e647c472e6a73fbf.
+- 24 Bewohner, 35 Gebäude, eine COLLECTING-Baustelle, keine Queue-/Builderaufträge, Auto=true für Bauhütten #18/#35.
+
+Deployment
+- 60/30/10 Sekunden angekündigt, null Spieler online, save-all und kontrollierter Stopp. Java-Prozessende bestätigt, danach JAR getauscht und mit start.sh gestartet.
+- Eine Deploy-Warteschleife matchte zunächst ihre eigene Shell-PID und wurde ohne laufenden Java-Prozess beendet; der anschließende Wechsel erfolgte nach erneuter Prozess-/Hashprüfung.
+- Config blieb unverändert; ohne construction-Abschnitt gilt der neue 600-Tick-Default automatisch.
+
+Nach Deployment
+- Paper 26.3/Java 25 lädt BlockLords 0.3.8-alpha.2; beide Dörfer ACTIVE, TPS per RCON: TPS from last 1m, 5m, 15m: 20.2, 20.2, 20.2.
+- Alle zehn Modelle geladen; Schmiede ausdrücklich Legacy. Kein Legacy-Fallback, kein Unsupported key und keine neue BlockLords-Exception.
+- Produktiv-JAR erneut heruntergeladen und hashgleich; Config bytegleich.
+- Post-Snapshot deploy-v0382-20261203-post.db: Integrität ok, Foreign Keys frei, V14, Migrationszeilen und Tabellen-DDL unverändert.
+- Alle nicht zur Laufzeit gehörenden Tabellen einschließlich Gebäude, COLLECTING-Baustelle, Builder-Schalter und alte Audit-/Lagerbuchungen zeilenidentisch. Dorf-Kerndaten inklusive Level/XP/Status unverändert.
+- Neue PRODUCTION/WORKER_UPKEEP-Buchungen: 0; Nettobewegungen: {}. Produktions-/Lager-/Transaktionsdeltas gleich; aktuelle Berichte für Dörfer [] bestätigt.
+- Neue automatische Audits: 0, ausschließlich RESIDENT_WANDER_RETURN. Bewohner-UUIDs, Namen, Nummern, Betten, first_seen und dead-Flags exakt erhalten. 0 Bewohner mit POI-/Status-/last_seen-Änderungen: [].
+- Keine Fach- oder Testaktion auf Produktivdaten; kein externer Verifier auf dem Produktivserver.
+
+Dörfer: [(1, 'Silberbrück', 7, 'ACTIVE'), (2, 'Nebelbrück', 2, 'ACTIVE')]
+Chunks: [(1, 40), (2, 41)]
+
+Die sichtbare Live-Abnahme erfolgt durch Alexander in #257 und direkt im Chat; #257 bleibt offen.

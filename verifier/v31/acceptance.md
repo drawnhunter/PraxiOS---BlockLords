@@ -29,7 +29,9 @@ Ausgang: Produktivfeedback aus **#257** auf 0.3.8-alpha.1. Bibliothek #33, Wohnh
 - Gezielte Vortests: 49 Tests ohne Failure/Error/Skip. Der Gesamtbuild ist maßgeblich.
 - **Paper 26.3/Java 25 bestanden:** NPC-Laufweg 21,3036 Blöcke, fester Posten über den gesamten Bau, Kollisionspause ohne Block/Tod mit manuellem Rückruf, Tür-Wiederstart, 455 BUILDER-Blöcke/1452 Positionen plus Reservekiste, exakte Kosten, Goal-Freigabe, V14 integral/Foreign-Key-frei, 455 BUILDER-Audits und genau ein Abschluss. Nachweis: `verifier/runs/2026-12-03-v31-paper263-navigation.log`.
 - **Paper 1.21.11/Java 21 bestanden:** NPC-Laufweg 21,2980 Blöcke, fester Posten über den gesamten Bau, Kollisionspause ohne Block/Tod mit manuellem Rückruf, Tür-Wiederstart, 455 BUILDER-Blöcke/1452 Positionen plus Reservekiste, exakte Kosten, Goal-Freigabe, V14 integral/Foreign-Key-frei, 455 BUILDER-Audits und genau ein Abschluss. Nachweis: `verifier/runs/2026-12-03-v31-paper121-navigation.log`.
-- **Damit sind beide Paper-Matrizen bestanden.** CI/Release, Produktivdeployment und Live-Abnahme stehen noch aus.
+- **CI/Release bestanden:** Code-Commit `31b1c7588fd1d58c2e3a5396f57577ba4aa0e13b`, CI `47063252177` grün; Prerelease `v0.3.8-alpha.2` auf diesem Commit; Build/Dist/Download/Produktiv-JAR hashgleich `60ebbae4bd293b321e1cd03aefaad4245f826f277e5ed560ca9e6a80a2d7db27`.
+- **Produktivdeployment bestanden:** Paper 26.3/Java 25, beide Dörfer ACTIVE, Chunks 40/41, V14 integral/Foreign-Key-frei und unverändert. 24 Bewohner, 35 Gebäude und eine COLLECTING-Baustelle erhalten; keine neuen Audits, Produktionsbuchungen oder Bewohneränderungen. JAR hashgleich, Config bytegleich. Nachweis: `verifier/runs/2026-12-03-v31-production.log`.
+- **Damit sind beide Paper-Matrizen und das Produktivdeployment bestanden.** Die sichtbare Live-Abnahme durch Alexander steht noch aus; #257 bleibt offen.
 
 ## Erforderliche echte Paper-Nachweise
 
@@ -52,4 +54,4 @@ Ausgang: Produktivfeedback aus **#257** auf 0.3.8-alpha.1. Bibliothek #33, Wohnh
 
 Arbeitsplatzitems mit direkter Bewohnerwahl, Kostenbalance sowie echte Gebäude-Upgrades/Bibliothek II mit internen Mini-Baustellen sind nicht Bestandteil dieses Hotfixes. Holzfäller 0.3.9 bleibt nach der stabilisierten 0.3.8-Runde und vor Militär geplant.
 
-**Status:** Java-21-Clean-Build und beide Paper-Matrizen bestanden; CI/Release, Produktivdeployment und Live-Abnahme stehen noch aus. #257 bleibt offen.
+**Status:** Java-21-Clean-Build, beide Paper-Matrizen, CI/Release und Produktivdeployment bestanden; sichtbare Live-Abnahme durch Alexander steht noch aus. #257 bleibt offen.
