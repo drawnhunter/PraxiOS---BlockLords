@@ -1064,6 +1064,19 @@
 - **#254 scoped abgenommen und geschlossen.** Abnahmeakte: `verifier/runs/2026-12-02-v28-acceptance.log`. #253/#252/#251/#246 bleiben geschlossen.
 
 
+## 2026-12-03 — 0.3.8-alpha.2, Builder-/Tür-Hotfix (beide Paper-Matrizen bestanden, CI/Release/Deployment offen)
+
+- Livefeedback aus #257: Bibliothek #33, Wohnhaus II #34 und Bauhütte #35 abgeschlossen; Builder-Nummernanzeige, 20–25-Block-Navigation, hohes Dach und geöffnete Tür beim Weltabgleich beanstandet.
+- Spielerhinweise nutzen `Resident.displayLabel()`; Worker-IDs bleiben gekennzeichnete Diagnosewerte. Manuelle/automatische Vergabe und Lösung sind konsistent beschriftet.
+- `BuilderService` verwendet **einen festen sicheren Außenposten je Baustelle** statt wechselnder Arbeitsplätze. Vier Kandidaten um das Queue-Footprint, Auswahl nach sicherer Lage und Nähe. Die Reichweite wird einmal bis zum weitesten Modellblock bestimmt, Zielhöhe unbegrenzt. Ein temporäres priorisiertes Paper-Movement-Goal hält den Posten und wird bei Pause/Schlaf/Auftrag/Abschluss entfernt. Kein Welthöhen-Scan, automatisches Teleportieren oder Chunk-Laden; bewusster Rückruf bleibt erhalten. Timeout-Default 600 Ticks.
+- **NPC-Sicherheit:** Standplatz- und reale Villager-Hitbox werden geprüft. Zielblock-Kontakt oder unsicherer Stand pausiert ohne Blockverbrauch oder Schaden und entfernt das Goal; danach wird bewusst an denselben Posten zurückgerufen und der Bau fortgesetzt.
+- `ActiveConstructionService.matchesTarget` ignoriert ausschließlich `open`/`powered` bei korrekten Türen; Material, Ausrichtung, Hälfte und übrige Blockdaten bleiben verbindlich. Weltabgleich, manuell, Hammer, Builder und FAWE-Batch verwenden denselben Vergleich.
+- Forschung verlangt eine fertige Bibliothek; deren Kiste öffnet denselben Katalog wie das Dorfmenü. Bestehende Projekte, Kosten, Schematics und V14 unverändert; keine V15-Migration.
+- Finaler Java-21-Clean-Build: **234 Tests, 0 Failures, 0 Errors, 0 Skips**. JAR-SHA256 `60ebbae4bd293b321e1cd03aefaad4245f826f277e5ed560ca9e6a80a2d7db27`; Fat-JAR/Version/V14 ohne V15/zehn Schematics geprüft. Nachweis: `verifier/runs/2026-12-03-v31-build.log`.
+- **Paper 26.3/Java 25 vollständig bestanden:** NPC-Laufweg 21,3036 Blöcke, fester Posten über den gesamten Bau, absichtlich erzeugte Kollision mit sicherer Pause ohne Block/Tod und manuellem Rückruf, Tür open+powered ohne Reset. Bibliothek: 455 normale Builder-Tick-Blöcke, 1452 Positionen plus Reservekiste, exakte Kosten, Goal-Freigabe, V14 integral/Foreign-Key-frei, 455 BUILDER-Audits und genau ein Abschluss. Nachweis: `verifier/runs/2026-12-03-v31-paper263-navigation.log`.
+- **Paper 1.21.11/Java 21 vollständig bestanden:** NPC-Laufweg 21,2980 Blöcke, fester Posten über den gesamten Bau, Kollisionspause ohne Block/Tod mit manuellem Rückruf, Tür open+powered ohne Reset. Bibliothek: 455 normale Builder-Tick-Blöcke, 1452 Positionen plus Reservekiste, exakte Kosten, Goal-Freigabe, V14 integral/Foreign-Key-frei, 455 BUILDER-Audits und genau ein Abschluss. Nachweis: `verifier/runs/2026-12-03-v31-paper121-navigation.log`.
+- **Damit sind beide Paper-Matrizen bestanden.** CI/Release, Produktivdeployment und Live-Abnahme stehen noch aus. Kostenbalance, direkte Arbeitsplatzwahl und echte Gebäude-Upgrades/Bibliothek II sind separate Folgeschritte. **#257 bleibt offen.**
+
 ## 2026-12-02 — 0.3.8-alpha.1, echte Schematics und Stufe-II-Gebäude (produktiv, Live-Abnahme #257 offen)
 
 ### Bestätigter Umfang

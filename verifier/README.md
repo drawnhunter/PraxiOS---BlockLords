@@ -250,3 +250,12 @@ Dieser Index ist append-only. Jede Version erhält eigene Kriterien und reproduz
 - 1.21.11-Builder bestanden: 257 echte `builderStep`-Blöcke, exakt 32 Holz/16 Stein/4 Smaragde, 257 BUILDER-Audits, genau ein Abschluss, Version `alexander-2026-12-02-v1` und 258/258 Zielpositionen. Nachweis: `verifier/runs/2026-12-02-v30-paper121-builder.log`.
 - CI/Release bestanden: CI `46971136696` auf Code-Commit `7e5dcafaf1d141d50cde371e35dd565ecfe70349`; Prerelease/Tag `v0.3.8-alpha.1` auf demselben Commit, Build/Dist/Download SHA256 `6b65f089…fbf`.
 - Produktivdeployment bestanden: Paper 26.3/Java25, V14 integral/Foreign-Key-frei, zehn Modelle aktiv, Schmiede Legacy, beide Dörfer ACTIVE, Chunks 40/41, 32 Bestandsgebäude und zwei COLLECTING-Baustellen als `legacy-v1` erhalten. JAR hashgleich, Config bytegleich, sechs Produktions-/Upkeep-Buchungen exakt abgeglichen. Nachweis: `verifier/runs/2026-12-02-v30-production.log`. **Live-Abnahme #257 steht noch aus; das Thema bleibt offen.**
+
+## v31 — 2026-12-03
+
+- Datei: `verifier/v31/acceptance.md`.
+- Zweck: eindeutige Builder-Namen, fester Außenbauposten mit modellabhängiger Reichweite, temporäres priorisiertes Goal, Kollisionspause mit bewusstem Rückruf, Türzustände ohne Fortschrittsreset und Forschung erst mit realer Bibliothek. Keine neue Migration, Kosten- oder Schematic-Änderung.
+- Java-21-Clean-Build mit **234 Tests ohne Failure/Error/Skip**, JAR-SHA256 `60ebbae4…db27`, V14 ohne V15 und Fat-JAR/Schematics geprüft. Nachweis: `verifier/runs/2026-12-03-v31-build.log`.
+- Paper 26.3/Java25 vollständig bestanden: fester Posten, 21,3036 Blöcke Laufweg, Kollisionspause ohne Block/Tod mit Rückruf, Tür-Wiederstart, 455 Builder-Blöcke/1452 Positionen plus Reservekiste, exakte Kosten, Goal-Freigabe, V14 integral/Foreign-Key-frei, 455 BUILDER-Audits und genau ein Abschluss. Nachweis: `verifier/runs/2026-12-03-v31-paper263-navigation.log`.
+- **Paper 1.21.11/Java 21 vollständig bestanden:** fester Posten, 21,2980 Blöcke Laufweg, Kollisionspause ohne Block/Tod mit Rückruf, Tür-Wiederstart, 455 Builder-Blöcke/1452 Positionen plus Reservekiste, exakte Kosten, Goal-Freigabe, V14 integral/Foreign-Key-frei, 455 BUILDER-Audits und genau ein Abschluss. Nachweis: `verifier/runs/2026-12-03-v31-paper121-navigation.log`. **Damit sind beide Paper-Matrizen bestanden.**
+- CI/Release, Produktivdeployment und Live-Abnahme stehen noch aus. Verworfene Verifier-Setup-, AI-Konflikt-, Erstickungs-, Radius- und Timeoutversuche zählen nicht als bestanden. **#257 bleibt offen.**

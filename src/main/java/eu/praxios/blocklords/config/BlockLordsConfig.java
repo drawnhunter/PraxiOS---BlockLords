@@ -154,7 +154,7 @@ public final class BlockLordsConfig {
         hammerCooldownTicks = positiveOrDefault(config, "construction.hammer-cooldown-ticks", 1, 200, 5);
         builderIntervalTicks = positiveOrDefault(config, "construction.builder-interval-ticks", 1, 7_200, 20);
         builderWorkRadius = positiveOrDefault(config, "construction.builder-work-radius", 2, 64, 8);
-        builderPathTimeoutTicks = positiveOrDefault(config, "construction.builder-path-timeout-ticks", 20, 72_000, 100);
+        builderPathTimeoutTicks = positiveOrDefault(config, "construction.builder-path-timeout-ticks", 20, 72_000, 600);
         logLevel = config.getString("logging.level", "INFO").toUpperCase(java.util.Locale.ROOT);
         if (!logLevel.equals("INFO") && !logLevel.equals("DEBUG")) {
             throw new IllegalArgumentException("logging.level muss INFO oder DEBUG sein.");

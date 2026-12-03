@@ -38,6 +38,7 @@ public final class BuilderService {
     private final AuditService audit;
     private final TaskRunner tasks;
     private final Predicate<Villager> sleepDetector;
+    private final PathControl paths;
     private final Map<Long, BuilderAssignment> bySite = new HashMap<>();
     private final Map<Long, BuilderAssignment> byWorker = new HashMap<>();
     private final Map<Long, BuilderWorkplace> workplaces = new HashMap<>();
@@ -46,6 +47,90 @@ public final class BuilderService {
     private final Map<Long, AutomaticDispatch> automaticDispatches = new HashMap<>();
     private BukkitTask task;
     private boolean closing;
+
+    interface PathControl {
+        boolean hasPath(Villager villager);
+        boolean moveTo(Villager villager, Location target);
+        default void target(Villager villager, Location target) { }
+        default void arrived(Villager villager) { stop(villager); }
+        void stop(Villager villager);
+    }
+
+    private static final class PaperPathControl implements PathControl {
+        private final com.destroystokyo.paper.entity.ai.GoalKey<Villager> key;
+        private final Map<UUID, BuilderMovementGoal> goals = new HashMap<>();
+
+        private PaperPathControl(JavaPlugin plugin) {
+            key = com.destroystokyo.paper.entity.ai.GoalKey.of(Villager.class,
+                    new org.bukkit.NamespacedKey(plugin, "builder_work"));
+        }
+
+        public boolean hasPath(Villager villager) { return villager.getPathfinder().hasPath(); }
+        public boolean moveTo(Villager villager, Location target) { return villager.getPathfinder().moveTo(target); }
+
+        public void target(Villager villager, Location target) {
+            BuilderMovementGoal goal = goals.computeIfAbsent(villager.getUniqueId(),
+                    ignored -> new BuilderMovementGoal(villager));
+            goal.target = target.clone();
+            if (!Bukkit.getMobGoals().hasGoal(villager, key)) Bukkit.getMobGoals().addGoal(villager, 0, goal);
+        }
+
+        public void arrived(Villager villager) {
+            villager.getPathfinder().stopPathfinding();
+        }
+
+        public void stop(Villager villager) {
+            BuilderMovementGoal goal = goals.remove(villager.getUniqueId());
+            if (goal != null) {
+                goal.target = null;
+                Bukkit.getMobGoals().removeGoal(villager, goal);
+            }
+            villager.getPathfinder().stopPathfinding();
+        }
+
+        private final class BuilderMovementGoal implements com.destroystokyo.paper.entity.ai.Goal<Villager> {
+            private final Villager villager;
+            private Location target;
+
+            private BuilderMovementGoal(Villager villager) {
+                this.villager = villager;
+            }
+
+            public boolean shouldActivate() {
+                return target != null && !villager.isSleeping() && villager.getPose() != org.bukkit.entity.Pose.SLEEPING;
+            }
+
+            public boolean shouldStayActive() {
+                return shouldActivate();
+            }
+
+            public void start() {
+                if (target != null) villager.getPathfinder().moveTo(target);
+            }
+
+            public void tick() {
+                if (!shouldActivate()) return;
+                if (!villager.getWorld().equals(target.getWorld())
+                        || villager.getLocation().distanceSquared(target) > 4) {
+                    if (!villager.getPathfinder().hasPath()) villager.getPathfinder().moveTo(target);
+                } else if (villager.getPathfinder().hasPath()) {
+                    villager.getPathfinder().stopPathfinding();
+                }
+            }
+
+            public void stop() {
+                villager.getPathfinder().stopPathfinding();
+            }
+
+            public com.destroystokyo.paper.entity.ai.GoalKey<Villager> getKey() {
+                return key;
+            }
+
+            public java.util.EnumSet<com.destroystokyo.paper.entity.ai.GoalType> getTypes() {
+                return java.util.EnumSet.of(com.destroystokyo.paper.entity.ai.GoalType.MOVE);
+            }
+        }
+    }
 
     private static final class AutomaticDispatch {
         private Player feedback;
@@ -61,7 +146,7 @@ public final class BuilderService {
                           AuditService audit, TaskRunner tasks) {
         this(plugin, config, assignmentRepository, workplaceRepository, workers, residents, construction, active,
                 villages, audit, tasks, villager -> villager.isSleeping()
-                        || villager.getPose() == org.bukkit.entity.Pose.SLEEPING);
+                        || villager.getPose() == org.bukkit.entity.Pose.SLEEPING, new PaperPathControl(plugin));
     }
 
     BuilderService(JavaPlugin plugin, Supplier<BlockLordsConfig> config,
@@ -69,6 +154,15 @@ public final class BuilderService {
                    BuilderWorkplaceRepository workplaceRepository, WorkerService workers, ResidentService residents,
                    ConstructionService construction, ActiveConstructionService active, VillageService villages,
                    AuditService audit, TaskRunner tasks, Predicate<Villager> sleepDetector) {
+        this(plugin, config, assignmentRepository, workplaceRepository, workers, residents, construction, active,
+                villages, audit, tasks, sleepDetector, new PaperPathControl(plugin));
+    }
+
+    BuilderService(JavaPlugin plugin, Supplier<BlockLordsConfig> config,
+                   BuilderAssignmentRepository assignmentRepository,
+                   BuilderWorkplaceRepository workplaceRepository, WorkerService workers, ResidentService residents,
+                   ConstructionService construction, ActiveConstructionService active, VillageService villages,
+                   AuditService audit, TaskRunner tasks, Predicate<Villager> sleepDetector, PathControl paths) {
         this.plugin = plugin;
         this.config = config;
         this.assignmentRepository = assignmentRepository;
@@ -81,6 +175,7 @@ public final class BuilderService {
         this.audit = audit;
         this.tasks = tasks;
         this.sleepDetector = sleepDetector;
+        this.paths = paths;
     }
 
     public void loadInitial() throws Exception {
@@ -100,6 +195,7 @@ public final class BuilderService {
             task.cancel();
             task = null;
         }
+        for (BuilderAssignment assignment : List.copyOf(bySite.values())) stopAssignedPath(assignment);
         runtime.clear();
     }
 
@@ -142,11 +238,13 @@ public final class BuilderService {
             Msg.error(player, "Dieser Arbeiter ist kein freier Builder dieses Dorfs.");
             return;
         }
+        String builderLabel = builderLabel(village.id(), worker);
         tasks.database(() -> assignmentRepository.assign(siteId, workerId, player.getUniqueId()), assignment -> {
             putAssignment(assignment);
             statuses.put(workerId, Status.ZUGEWIESEN);
-            audit.log(player, "BUILDER_ASSIGNED", "Baustelle #" + siteId + " · Arbeiter #" + workerId);
-            Msg.success(player, "Builder zugewiesen. Auto wird über die Bauhüttenkiste aktiviert.");
+            audit.log(player, "BUILDER_ASSIGNED", "Baustelle #" + siteId + " · " + builderLabel
+                    + " · Worker-ID #" + workerId);
+            Msg.success(player, builderLabel + " zugewiesen. Auto wird über die Bauhüttenkiste aktiviert.");
             if (autoEnabled(worker.buildingId())) startAssignment(player, village, assignment);
             refreshed.run();
         }, error -> Msg.error(player, "Builder konnte nicht zugewiesen werden: " + error.getMessage()));
@@ -159,12 +257,18 @@ public final class BuilderService {
             Msg.error(player, "Diese Baustelle hat keinen zugewiesenen Builder.");
             return;
         }
+        Worker worker = worker(village.id(), assignment.workerId());
+        String builderLabel = worker == null ? "Builder (Worker-ID #" + assignment.workerId() + ")"
+                : builderLabel(village.id(), worker);
         tasks.database(() -> assignmentRepository.removeSite(siteId), removed -> {
+            stopAssignedPath(assignment);
             active.pauseBuilder(siteId);
+            runtime.remove(siteId);
             removeAssignment(siteId);
             statuses.remove(assignment.workerId());
-            audit.log(player, "BUILDER_UNASSIGNED", "Baustelle #" + siteId + " · Arbeiter #" + assignment.workerId());
-            Msg.success(player, "Builder-Auftrag gelöst. Die Arbeitsstelle in der Bauhütte bleibt erhalten.");
+            audit.log(player, "BUILDER_UNASSIGNED", "Baustelle #" + siteId + " · " + builderLabel
+                    + " · Worker-ID #" + assignment.workerId());
+            Msg.success(player, builderLabel + ": Auftrag gelöst. Die Arbeitsstelle in der Bauhütte bleibt erhalten.");
             refreshed.run();
         }, error -> Msg.error(player, "Builder-Auftrag konnte nicht gelöst werden: " + error.getMessage()));
     }
@@ -186,6 +290,7 @@ public final class BuilderService {
                 if (enabled) {
                     if (startAssignment(player, village, assignment)) affected++;
                 } else {
+                    stopAssignedPath(assignment);
                     active.pauseBuilder(assignment.siteId());
                     runtime.remove(assignment.siteId());
                     statuses.put(worker.id(), Status.PAUSIERT);
@@ -271,12 +376,13 @@ public final class BuilderService {
                 if (worker == null) {
                     statuses.put(assignment.workerId(), Status.BEWOHNER_FEHLT);
                 } else {
+                    String builderLabel = builderLabel(village.id(), worker);
                     String actorName = "Builder-Auto " + responsible;
                     statuses.put(worker.id(), Status.ZUGEWIESEN);
                     audit.log(responsible, actorName, "BUILDER_AUTO_ASSIGNED", "Baustelle #" + site.id()
-                            + " · Arbeiter #" + worker.id() + " · Bauhütte #" + worker.buildingId());
+                            + " · " + builderLabel + " · Worker-ID #" + worker.id() + " · Bauhütte #" + worker.buildingId());
                     if (feedback != null) {
-                        Msg.success(feedback, "Builder #" + worker.id() + " aus Bauhütte #" + worker.buildingId()
+                        Msg.success(feedback, builderLabel + " aus Bauhütte #" + worker.buildingId()
                                 + " wurde Baustelle #" + site.id() + " automatisch zugewiesen.");
                     }
                     if (autoEnabled(worker.buildingId())) {
@@ -315,18 +421,18 @@ public final class BuilderService {
         }
         if (!active.isBuilderActive(siteId) && !active.startBuilder(player, village, siteId)) return;
         BlockLink target = active.builderTarget(siteId);
-        Location stand = target == null ? null : workStand(location(target));
+        Location stand = target == null ? null : builderPost(site(siteId), villager, null);
         if (stand == null) {
-            Msg.error(player, "Kein sicherer Arbeitsplatz gefunden. Räume den Eingang und die Umgebung frei.");
+            Msg.error(player, "Kein sicherer Bauposten außerhalb des Gebäudes gefunden. Halte den Bodenbereich frei.");
             return;
         }
         if (!villager.teleport(stand)) {
-            Msg.error(player, "Der Builder konnte nicht zum Arbeitsplatz teleportiert werden.");
+            Msg.error(player, "Der Builder konnte nicht zum Bauposten teleportiert werden.");
             return;
         }
         runtime.put(siteId, new RuntimeState());
         statuses.put(worker.id(), Status.UNTERWEGS);
-        Msg.success(player, "Builder wurde zum Arbeitsplatz gerufen.");
+        Msg.success(player, "Builder wurde zum Bauposten gerufen.");
     }
 
     private boolean startAssignment(Player player, Village village, BuilderAssignment assignment) {
@@ -355,6 +461,8 @@ public final class BuilderService {
             if (!active.isBuilderActive(siteId)) {
                 if (statuses.get(assignment.workerId()) == Status.BAUT
                         || statuses.get(assignment.workerId()) == Status.UNTERWEGS) {
+                    stopAssignedPath(assignment);
+                    runtime.remove(siteId);
                     statuses.put(assignment.workerId(), Status.PAUSIERT);
                 }
                 continue;
@@ -376,15 +484,21 @@ public final class BuilderService {
                 continue;
             }
             if (!autoEnabled(worker.buildingId())) {
+                stopAssignedPath(assignment);
                 active.pauseBuilder(siteId);
+                runtime.remove(siteId);
                 statuses.put(worker.id(), Status.PAUSIERT);
                 continue;
             }
             if (sleepDetector.test(villager)) {
                 RuntimeState state = runtime.computeIfAbsent(siteId, ignored -> new RuntimeState());
+                if (state.pathTarget != null) stopAssignedPath(assignment);
                 state.pathStarted = 0;
                 state.nextBlock = 0;
                 state.lastPath = 0;
+                state.pathTarget = null;
+                state.stand = null;
+                state.target = null;
                 state.notified = false;
                 statuses.put(worker.id(), Status.SCHLAEFT);
                 continue;
@@ -401,28 +515,44 @@ public final class BuilderService {
                 statuses.put(worker.id(), Status.BEWOHNER_FEHLT);
                 continue;
             }
-            Location stand = workStand(targetLocation);
+            RuntimeState state = runtime.computeIfAbsent(siteId, ignored -> new RuntimeState());
+            if (!target.equals(state.target)) {
+                state.target = target;
+                state.pathStarted = 0;
+                state.lastPath = 0;
+                state.nextBlock = 0;
+            }
+            if (intersectsTarget(villager, target)) {
+                blockPath(siteId, worker.id(), assignment,
+                        "Der Builder steht im nächsten Zielblock. Bitte freiräumen oder den Builder an seinen Bauposten rufen.");
+                continue;
+            }
+            Location stand = builderPost(site, villager, state);
             if (stand == null) {
-                blockPath(siteId, worker.id(), assignment, "Kein sicherer Arbeitsplatz an der Baustelle gefunden.");
+                blockPath(siteId, worker.id(), assignment,
+                        "Kein sicherer Bauposten außerhalb des Gebäudes gefunden. Halte den Bodenbereich frei oder rufe den Builder erneut.");
                 continue;
             }
             long now = targetLocation.getWorld().getGameTime();
-            RuntimeState state = runtime.computeIfAbsent(siteId, ignored -> new RuntimeState());
-            if (!villager.getWorld().equals(stand.getWorld())
-                    || villager.getLocation().distanceSquared(stand) > config.get().builderWorkRadius() * config.get().builderWorkRadius()) {
+            paths.target(villager, stand);
+            if (!atStand(villager, stand) || !usableStand(centered(villager.getLocation()), target, site, state)) {
                 if (state.pathStarted == 0) state.pathStarted = now;
                 if (now - state.pathStarted >= config.get().builderPathTimeoutTicks()) {
-                    blockPath(siteId, worker.id(), assignment, "Der Builder findet keinen Weg zur Baustelle. Bitte freiräumen oder rufen.");
+                    blockPath(siteId, worker.id(), assignment, "Der Builder findet keinen Weg zu seinem Bauposten. Bitte freiräumen oder rufen.");
                     continue;
                 }
-                if (now - state.lastPath >= 20) {
-                    villager.getPathfinder().moveTo(stand);
+                if (!followingOwnPath(villager, stand, state) && now - state.lastPath >= 20) {
+                    boolean started = paths.moveTo(villager, stand);
+                    state.pathTarget = started ? stand.clone() : null;
                     state.lastPath = now;
                 }
                 statuses.put(worker.id(), Status.UNTERWEGS);
                 continue;
             }
+            paths.arrived(villager);
             state.pathStarted = 0;
+            state.lastPath = 0;
+            state.pathTarget = null;
             if (state.nextBlock == 0) {
                 state.nextBlock = now + config.get().builderIntervalTicks();
                 statuses.put(worker.id(), Status.BAUT);
@@ -430,6 +560,12 @@ public final class BuilderService {
             }
             if (now < state.nextBlock) {
                 statuses.put(worker.id(), Status.BAUT);
+                continue;
+            }
+            if (intersectsTarget(villager, target)
+                    || !usableStand(centered(villager.getLocation()), target, site, state)) {
+                blockPath(siteId, worker.id(), assignment,
+                        "Der Builder steht im Zielblock oder an einem unsicheren Ort. Bitte freiräumen oder den Builder rufen.");
                 continue;
             }
             ActiveConstructionService.BuilderStep step = active.builderStep(siteId, worker.villager());
@@ -460,6 +596,7 @@ public final class BuilderService {
     void completeAssignment(BuildSite site, Worker worker, Villager villager, BuilderAssignment assignment) {
         Village village = villages.byId(site.villageId()).orElse(null);
         if (village == null) return;
+        paths.stop(villager);
         Player feedback = Bukkit.getPlayer(assignment.assignedBy());
         active.completeBuilder(feedback, assignment.assignedBy(), worker.villager(), village, site.id(),
                 () -> dispatchAutomatic(Bukkit.getPlayer(assignment.assignedBy()), assignment.assignedBy(), village, false));
@@ -469,6 +606,7 @@ public final class BuilderService {
     }
 
     private void blockPath(long siteId, long workerId, BuilderAssignment assignment, String message) {
+        stopAssignedPath(assignment);
         active.pauseBuilder(siteId);
         statuses.put(workerId, Status.WEG_BLOCKIERT);
         notifyOnce(assignment, message);
@@ -479,18 +617,104 @@ public final class BuilderService {
         return world == null ? null : new Location(world, link.x() + 0.5, link.y() + 0.5, link.z() + 0.5);
     }
 
-    private Location workStand(Location target) {
-        int[][] offsets = {{0, -2}, {0, 2}, {-2, 0}, {2, 0}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}};
-        for (int dy : new int[]{0, 1, -1}) {
-            for (int[] offset : offsets) {
-                Location feet = target.clone().add(offset[0], dy, offset[1]);
-                Block body = feet.getBlock();
-                Block head = body.getRelative(0, 1, 0);
-                Block ground = body.getRelative(0, -1, 0);
-                if (body.isPassable() && head.isPassable() && ground.getType().isSolid()) return feet;
+    private Location builderPost(BuildSite site, Villager villager, RuntimeState state) {
+        RuntimeState actual = state == null ? new RuntimeState() : state;
+        if (actual.stand != null) return safePost(actual.stand, site) ? actual.stand : null;
+        List<Location> candidates = new ArrayList<>();
+        for (BlockLink post : active.outsidePostCandidates(site.id())) {
+            for (int dy : new int[]{0, 1, -1, 2, -2, 3, -3}) {
+                Location feet = location(post);
+                if (feet == null) continue;
+                feet.setY(feet.getY() + dy);
+                if (safePost(feet, site)) candidates.add(feet);
             }
         }
-        return null;
+        Location villagerLocation = villager.getLocation();
+        candidates.sort(java.util.Comparator.comparingDouble((Location candidate) ->
+                        candidate.getWorld().equals(villager.getWorld()) ? candidate.distanceSquared(villagerLocation) : Double.MAX_VALUE)
+                .thenComparingDouble(Location::getX).thenComparingDouble(Location::getY).thenComparingDouble(Location::getZ));
+        actual.stand = candidates.isEmpty() ? null : candidates.getFirst();
+        if (actual.stand != null) {
+            actual.reach = Math.max(config.get().builderWorkRadius(), active.horizontalReach(site.id(), actual.stand));
+        }
+        actual.pathStarted = 0;
+        actual.lastPath = 0;
+        actual.pathTarget = null;
+        return actual.stand;
+    }
+
+    private boolean safePost(Location feet, BuildSite site) {
+        return feet != null && feet.getWorld() != null
+                && !active.isInsideFootprint(site.id(), feet.getBlockX(), feet.getBlockZ())
+                && safeBody(feet);
+    }
+
+    private boolean usableStand(Location feet, BlockLink target, BuildSite site, RuntimeState state) {
+        return withinWorkingArea(feet, target, site, state.reach)
+                && !active.isInsideFootprint(site.id(), feet.getBlockX(), feet.getBlockZ())
+                && !standIntersectsTarget(feet, target)
+                && safeBody(feet);
+    }
+
+    private boolean safeBody(Location feet) {
+        World world = feet.getWorld();
+        if (!world.isChunkLoaded(feet.getBlockX() >> 4, feet.getBlockZ() >> 4)) return false;
+        Block body = feet.getBlock();
+        Block head = body.getRelative(0, 1, 0);
+        Block ground = body.getRelative(0, -1, 0);
+        return body.isPassable() && head.isPassable() && ground.getType().isSolid();
+    }
+
+    static boolean withinWorkingArea(Location feet, BlockLink target, BuildSite site, int horizontalRadius) {
+        if (feet == null || feet.getWorld() == null || !feet.getWorld().getUID().equals(target.world())
+                || Math.abs(feet.getBlockY() - site.location().y()) > 3) return false;
+        double dx = feet.getX() - (target.x() + 0.5);
+        double dz = feet.getZ() - (target.z() + 0.5);
+        return dx * dx + dz * dz <= horizontalRadius * horizontalRadius;
+    }
+
+    private static org.bukkit.util.BoundingBox targetBounds(BlockLink target) {
+        return new org.bukkit.util.BoundingBox(target.x(), target.y(), target.z(),
+                target.x() + 1, target.y() + 1, target.z() + 1);
+    }
+
+    static boolean standIntersectsTarget(Location feet, BlockLink target) {
+        org.bukkit.util.BoundingBox body = new org.bukkit.util.BoundingBox(
+                feet.getX() - 0.35, feet.getY(), feet.getZ() - 0.35,
+                feet.getX() + 0.35, feet.getY() + 1.95, feet.getZ() + 0.35);
+        return body.overlaps(targetBounds(target));
+    }
+
+    private boolean intersectsTarget(Villager villager, BlockLink target) {
+        return villager.getWorld().getUID().equals(target.world())
+                && villager.getBoundingBox().clone().expand(0.05).overlaps(targetBounds(target));
+    }
+
+    private Location centered(Location location) {
+        return new Location(location.getWorld(), location.getBlockX() + 0.5, location.getBlockY(),
+                location.getBlockZ() + 0.5);
+    }
+
+    private boolean atStand(Villager villager, Location stand) {
+        return villager.getWorld().equals(stand.getWorld()) && villager.getLocation().distanceSquared(stand) <= 4;
+    }
+
+    private boolean followingOwnPath(Villager villager, Location stand, RuntimeState state) {
+        return state.pathTarget != null && paths.hasPath(villager)
+                && state.pathTarget.getWorld().equals(stand.getWorld())
+                && state.pathTarget.distanceSquared(stand) <= 4;
+    }
+
+    private String builderLabel(long villageId, Worker worker) {
+        return residents.living(villageId).stream().filter(resident -> resident.villager().equals(worker.villager()))
+                .findFirst().map(Resident::displayLabel).orElse("Builder (Worker-ID #" + worker.id() + ")");
+    }
+
+    private void stopAssignedPath(BuilderAssignment assignment) {
+        BuildSite site = site(assignment.siteId());
+        Worker worker = site == null ? null : worker(site.villageId(), assignment.workerId());
+        Villager villager = worker == null ? null : villager(worker);
+        if (villager != null) paths.stop(villager);
     }
 
     private void notifyOnce(BuilderAssignment assignment, String message) {
@@ -551,5 +775,9 @@ public final class BuilderService {
         private long pathStarted;
         private long lastPath;
         private boolean notified;
+        private BlockLink target;
+        private Location stand;
+        private Location pathTarget;
+        private int reach;
     }
 }

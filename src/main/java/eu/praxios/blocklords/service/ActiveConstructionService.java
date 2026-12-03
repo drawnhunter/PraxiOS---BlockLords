@@ -258,6 +258,41 @@ public final class ActiveConstructionService {
         return target == null ? null : target.link();
     }
 
+    public boolean isInsideFootprint(long siteId, int x, int z) {
+        return isInsideFootprint(siteId, x, z, 0);
+    }
+
+    public boolean isInsideFootprint(long siteId, int x, int z, int margin) {
+        SiteState state = states.get(siteId);
+        return state != null && state.insideFootprint(x, z, margin);
+    }
+
+    public List<BlockLink> outsidePostCandidates(long siteId) {
+        SiteState state = states.get(siteId);
+        if (state == null) return List.of();
+        int centerX = (state.minX + state.maxX) / 2;
+        int centerZ = (state.minZ + state.maxZ) / 2;
+        int y = state.site.location().y();
+        return List.of(
+                new BlockLink(state.site.location().world(), centerX, y, state.minZ - 2),
+                new BlockLink(state.site.location().world(), centerX, y, state.maxZ + 2),
+                new BlockLink(state.site.location().world(), state.minX - 2, y, centerZ),
+                new BlockLink(state.site.location().world(), state.maxX + 2, y, centerZ));
+    }
+
+    public int horizontalReach(long siteId, Location post) {
+        SiteState state = states.get(siteId);
+        if (state == null || post.getWorld() == null || !post.getWorld().getUID().equals(state.site.location().world())) {
+            return -1;
+        }
+        double farthest = state.blocks.stream().mapToDouble(block -> {
+            double dx = post.getX() - (block.link().x() + 0.5);
+            double dz = post.getZ() - (block.link().z() + 0.5);
+            return dx * dx + dz * dz;
+        }).max().orElse(0);
+        return (int) Math.ceil(Math.sqrt(farthest) + 2);
+    }
+
     public enum BuilderStep { BUILT, WAITING, PAUSED, COMPLETE, BLOCKED, MATERIAL }
 
     public BuilderStep builderStep(long siteId, UUID builderUuid) {
@@ -281,7 +316,7 @@ public final class ActiveConstructionService {
         }
         BlockData previous = block.getBlockData();
         block.setBlockData(target.data().clone());
-        if (!block.getBlockData().equals(target.data())) {
+        if (!matchesTarget(block.getBlockData(), target.data())) {
             block.setBlockData(previous);
             return BuilderStep.BLOCKED;
         }
@@ -422,7 +457,7 @@ public final class ActiveConstructionService {
         }
         BlockData previous = block.getBlockData();
         block.setBlockData(target.data().clone());
-        if (!block.getBlockData().equals(target.data())) {
+        if (!matchesTarget(block.getBlockData(), target.data())) {
             block.setBlockData(previous);
             Msg.error(player, "Der Block konnte nicht gesetzt werden. Die Position wurde nicht verändert.");
             return;
@@ -525,7 +560,7 @@ public final class ActiveConstructionService {
 
     private boolean normalizeManualPlacement(Block block, BlockData target) {
         BlockData actual = block.getBlockData();
-        if (actual.equals(target)) return true;
+        if (matchesTarget(actual, target)) return true;
         if (actual.getMaterial() != target.getMaterial()) return false;
         boolean supported = target.getMaterial() == Material.CRAFTER
                 || target instanceof org.bukkit.block.data.type.Door
@@ -536,7 +571,18 @@ public final class ActiveConstructionService {
                 || target instanceof org.bukkit.block.data.type.Stairs;
         if (!supported) return false;
         block.setBlockData(target.clone(), false);
-        return block.getBlockData().equals(target);
+        return matchesTarget(block.getBlockData(), target);
+    }
+
+    static boolean matchesTarget(BlockData actual, BlockData target) {
+        if (actual.equals(target)) return true;
+        if (!(actual instanceof org.bukkit.block.data.type.Door actualDoor)
+                || !(target instanceof org.bukkit.block.data.type.Door targetDoor)
+                || actual.getMaterial() != target.getMaterial()) return false;
+        org.bukkit.block.data.type.Door normalized = (org.bukkit.block.data.type.Door) actualDoor.clone();
+        normalized.setOpen(targetDoor.isOpen());
+        normalized.setPowered(targetDoor.isPowered());
+        return normalized.equals(targetDoor);
     }
 
     private void normalizeConnectedNeighbors(SiteState state, ConstructionBlock placed) {
@@ -623,7 +669,7 @@ public final class ActiveConstructionService {
         if (!state.inFlight) return;
         state.inFlight = false;
         for (ConstructionBlock target : pending) {
-            if (!block(target).getBlockData().equals(target.data())) {
+            if (!matchesTarget(block(target).getBlockData(), target.data())) {
                 state.paused = true;
                 markBlocked(player, village, state, target, block(target).getBlockData());
                 return;
@@ -678,7 +724,7 @@ public final class ActiveConstructionService {
     private void reconcileWorld(UUID responsible, String actorName, Player feedback, SiteState state) {
         for (ConstructionBlock target : List.copyOf(state.blocks)) {
             BlockData actual = block(target).getBlockData();
-            if (actual.equals(target.data())) {
+            if (matchesTarget(actual, target.data())) {
                 if (target.state() != ConstructionBlock.State.BUILT) {
                     ConstructionBlock.Source source = target.source() == null ? ConstructionBlock.Source.MANUAL : target.source();
                     replace(state, target.withState(ConstructionBlock.State.BUILT, source, target.actor()));
@@ -910,6 +956,10 @@ public final class ActiveConstructionService {
         private final BuildSite site;
         private final List<ConstructionBlock> blocks;
         private final Map<ResourceType, Integer> baseline;
+        private final int minX;
+        private final int maxX;
+        private final int minZ;
+        private final int maxZ;
         private boolean paused = true;
         private boolean builderActive;
         private boolean inFlight;
@@ -921,6 +971,14 @@ public final class ActiveConstructionService {
             this.blocks = new ArrayList<>(blocks);
             this.baseline = new EnumMap<>(ResourceType.class);
             this.baseline.putAll(baseline);
+            minX = this.blocks.stream().mapToInt(block -> block.link().x()).min().orElse(site.location().x());
+            maxX = this.blocks.stream().mapToInt(block -> block.link().x()).max().orElse(site.location().x());
+            minZ = this.blocks.stream().mapToInt(block -> block.link().z()).min().orElse(site.location().z());
+            maxZ = this.blocks.stream().mapToInt(block -> block.link().z()).max().orElse(site.location().z());
+        }
+
+        private boolean insideFootprint(int x, int z, int margin) {
+            return x >= minX - margin && x <= maxX + margin && z >= minZ - margin && z <= maxZ + margin;
         }
 
         private int builtCount() {

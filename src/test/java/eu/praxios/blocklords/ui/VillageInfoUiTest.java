@@ -84,7 +84,10 @@ class VillageInfoUiTest {
                 new eu.praxios.blocklords.repository.ConstructionRepository(database), storageRepository,
                 villages, storage, tasks, new ProductionReportRepository(database));
         borders = new ChunkBorderService(plugin, villages, () -> settings);
-        ui = new UiService(() -> settings, villages, null, scanner, tasks, this.construction, storage, workers, null,
+        ResearchService research = new ResearchService(plugin, () -> settings, new ResearchRepository(database),
+                villageRepository, storageRepository, villages, this.construction, tasks, audit);
+        research.loadInitial(villages.all());
+        ui = new UiService(() -> settings, villages, null, scanner, tasks, this.construction, storage, workers, research,
                 residents, null, null, null, production, null, null, null, borders);
         builderService = new BuilderService(plugin, () -> settings, new BuilderAssignmentRepository(database),
                 new BuilderWorkplaceRepository(database), workers, residents, this.construction, null,
@@ -123,6 +126,49 @@ class VillageInfoUiTest {
         assertFalse(borders.enabledFor(player));
         assertNotNull(action("Dorfgrenze anzeigen"));
         assertNotNull(action("Dorf vermessen"));
+    }
+
+    @Test
+    void researchRequiresLibraryAndChestOpensSameCatalog() throws Exception {
+        ui.openVillage(player, village);
+        UiAction locked = action("Bibliothek & Forschung");
+        assertNotNull(locked);
+        assertTrue(locked.lore().contains("Gesperrt: Baue zuerst eine Bibliothek."));
+        locked.action().run();
+        var rejection = player.nextComponentMessage();
+        assertNotNull(rejection);
+        assertTrue(net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                .serialize(rejection).contains("Baue zuerst eine Bibliothek"));
+
+        long libraryId = insertBuilding(eu.praxios.blocklords.model.BlueprintType.BIBLIOTHEK);
+        database.inTransaction(connection -> {
+            try (var statement = connection.prepareStatement("UPDATE buildings SET chest_world=?, chest_x=20, "
+                    + "chest_y=65, chest_z=20 WHERE id=?")) {
+                statement.setString(1, player.getWorld().getUID().toString());
+                statement.setLong(2, libraryId);
+                statement.executeUpdate();
+            }
+            return null;
+        });
+        construction.refresh(village.id());
+        await(() -> construction.buildings(village.id()).stream().anyMatch(building -> building.id() == libraryId
+                && building.chest() != null));
+
+        ui.openVillage(player, village);
+        action("Bibliothek & Forschung").action().run();
+        String menuTitle = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                .serialize(player.getOpenInventory().title());
+        assertTrue(menuTitle.startsWith("Forschung · "));
+
+        org.bukkit.block.Block chest = player.getWorld().getBlockAt(20, 65, 20);
+        chest.setType(org.bukkit.Material.CHEST);
+        var event = new org.bukkit.event.player.PlayerInteractEvent(player, org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK,
+                null, chest, org.bukkit.block.BlockFace.UP, org.bukkit.inventory.EquipmentSlot.HAND);
+        new eu.praxios.blocklords.listener.BuilderChestListener(construction, villages, ui).onInteract(event);
+        assertEquals(org.bukkit.event.Event.Result.DENY, event.useInteractedBlock());
+        String chestTitle = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                .serialize(player.getOpenInventory().title());
+        assertEquals(menuTitle, chestTitle);
     }
 
     @Test

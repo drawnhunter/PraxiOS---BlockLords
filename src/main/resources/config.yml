@@ -83,7 +83,7 @@ construction:
   hammer-cooldown-ticks: 5
   builder-interval-ticks: 20
   builder-work-radius: 8
-  builder-path-timeout-ticks: 100
+  builder-path-timeout-ticks: 600
 
 logging:
   # INFO: wichtige Aktionen und Fehler. DEBUG: zusätzlich Pakete, DB- und Queue-Details.

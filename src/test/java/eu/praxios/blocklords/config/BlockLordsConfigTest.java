@@ -116,7 +116,7 @@ class BlockLordsConfigTest {
         assertEquals(5, config.hammerCooldownTicks());
         assertEquals(20, config.builderIntervalTicks());
         assertEquals(8, config.builderWorkRadius());
-        assertEquals(100, config.builderPathTimeoutTicks());
+        assertEquals(600, config.builderPathTimeoutTicks());
     }
 
     @Test

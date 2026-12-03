@@ -1,0 +1,2749 @@
+=== V31 ECHTER NPC: LAUFWEG, TÜR-WIEDERSTART, UNBEGRENZTE ZIELHÖHE ===
+Starting org.bukkit.craftbukkit.Main
+[08:50:33 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Windows 11 10.0 (amd64)
+[08:50:33 INFO]: [bootstrap] Loading Paper 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) for Minecraft 26.3
+[08:50:33 INFO]: [PluginInitializerManager] Initializing plugins...
+[08:50:34 INFO]: [PluginInitializerManager] Initialized 3 plugins
+[08:50:34 INFO]: [PluginInitializerManager] Bukkit plugins (3):
+ - BlockLords (0.3.8-alpha.2), BlockLordsV31Verifier (0.1.0), FastAsyncWorldEdit (2.16.3+44adc13)
+[08:50:52 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[08:50:53 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[08:50:56 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 3.402,4ms
+[08:51:06 INFO]: Loaded 1866 advancements
+[08:51:06 INFO]: Starting minecraft server version 26.3
+[08:51:06 INFO]: Loading properties
+[08:51:06 INFO]: This server is running Paper version 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) (Implementing API version 26.3.build.258-stable)
+[08:51:06 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[08:51:07 INFO]: Using 4 threads for Netty based IO
+[08:51:07 INFO]: Server Ping Player Sample Count: 12
+[08:51:08 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[08:51:09 INFO]: Default game type: SURVIVAL
+[08:51:09 INFO]: Generating keypair
+> 
+  
+[08:51:09 INFO]: Starting Minecraft server on *:25567
+> 
+  
+[08:51:09 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[08:51:09 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[08:51:09 INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[08:51:13 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@1ea436dd]
+> 
+  
+[08:51:13 INFO]: [BlockLords] Loading server plugin BlockLords v0.3.8-alpha.2
+> 
+  
+[08:51:13 INFO]: [BlockLordsV31Verifier] Loading server plugin BlockLordsV31Verifier v0.1.0
+> 
+  
+[08:51:13 INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[08:51:14 INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+> 
+  
+[08:51:14 INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+> 
+  
+[08:51:14 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[08:51:14 INFO]: WEPIF: Using the Bukkit Permissions API.
+> 
+  
+[08:51:15 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_3.PaperweightFaweAdapter as the Bukkit adapter
+> 
+  
+[33;1m[08:51:19 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[08:51:19 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[08:51:19 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[08:51:19 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[08:51:19 INFO]: Preparing level "world"
+> 
+  
+[08:51:22 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: false as determined by performance comparison test
+> 
+  
+[08:51:24 INFO]: Loading 309 persistent chunks for level 'minecraft:overworld'...
+> 
+  
+[08:51:24 INFO]: Preparing spawn area: 3%
+> 
+  
+[08:51:24 INFO]: Preparing spawn area: 3%
+> 
+  
+[08:51:25 INFO]: Preparing spawn area: 3%
+> 
+  
+[08:51:25 INFO]: Preparing spawn area: 3%
+> 
+  
+[08:51:26 INFO]: Preparing spawn area: 3%
+> 
+  
+[08:51:26 INFO]: Preparing spawn area: 9%
+> 
+  
+[08:51:29 INFO]: Prepared spawn area in 4888 ms
+> 
+  
+[08:51:29 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+> 
+  
+[08:51:29 INFO]: Prepared spawn area in 2 ms
+> 
+  
+[08:51:29 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+> 
+  
+[08:51:29 INFO]: Prepared spawn area in 2 ms
+> 
+  
+[08:51:29 INFO]: Done preparing level "world" (9.662s)
+> 
+  
+[08:51:29 INFO]: [BlockLords] Enabling BlockLords v0.3.8-alpha.2
+> WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by com.fastasyncworldedit.core.extent.clipboard.DiskOptimizedClipboard (file:/C:/Kimi%20Code/.tools/blocklords-v0382-paper263/plugins/FastAsyncWorldEdit-Paper-2.16.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.fastasyncworldedit.core.extent.clipboard.DiskOptimizedClipboard
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: RATHAUS � 485 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS � 244 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: BAUHUETTE � 258 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: FARM � 288 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: FARM_II � 498 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: MINE � 220 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: MINE_II � 280 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: LAGERHAUS � 295 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: BIBLIOTHEK � 455 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Schematic-Blaupause aktiviert: WOHNHAUS_II � 392 Bl�cke � alexander-2026-12-02-v1
+> 
+  
+[08:51:30 INFO]: [BlockLords] Legacy-Bauplan ausdr�cklich erhalten: SCHMIEDE (Schematic-Export steht noch aus)
+> 
+  
+[08:51:31 INFO]: [BlockLords] BlockLords 0.3.8-alpha.2 aktiviert: Phase 2, 1 D�rfer, Java 25.0.5.1.
+> 
+  
+[08:51:31 INFO]: [BlockLordsV31Verifier] Enabling BlockLordsV31Verifier v0.1.0
+> 
+  
+[08:51:31 INFO]: [BlockLordsV31Verifier] V30_VERIFIER | READY
+> 
+  
+[08:51:32 INFO]: [spark] Starting background profiler...
+> 
+  
+[08:51:32 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[08:51:32 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[08:51:35 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> 
+  
+[08:51:35 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> 
+  
+[08:51:35 INFO]: Running delayed init tasks
+> 
+  
+[08:51:35 INFO]: Done (65.485s)! For help, type "help"
+> > 
+  
+[08:51:36 INFO]: [BlockLordsV31Verifier] V30_CHEST | live size=27
+> 
+  
+[08:51:36 INFO]: [BlockLordsV31Verifier] V30_BASELINE | {HOLZ=32, STEIN=16, SMARAGD=4}
+> 
+  
+[08:51:36 INFO]: *** Currently you are 15 builds behind ***
+> 
+  
+[08:51:36 INFO]: *** It is highly recommended to download the latest build from https://papermc.io/downloads/paper ***
+> 
+  
+[08:51:36 INFO]: System chat: [91mNo chunks were marked for force loading[0m
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-6901e008] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/240/97 OAK_LOG
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-0092cba2] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/240/98 OAK_FENCE
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-94ff32a8] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/240/99 OAK_FENCE
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-730c34fd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/240/100 OAK_FENCE
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-475d7020] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/240/101 OAK_FENCE
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-d0714ca0] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/240/102 OAK_LOG
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-0a2e3f74] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/240/97 OAK_FENCE
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-4d00f21a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/240/102 OAK_FENCE
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-3ec238b8] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-b10d7d87] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/240/97 OAK_FENCE
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-8c55b222] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/240/99 CRAFTER
+> 
+  
+[08:51:36 INFO]: [BlockLords] [BlockLords][AUDIT-d9af6bc3] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/240/100 CRAFTING_TABLE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-5df018b6] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/240/102 OAK_FENCE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-cc3d6adb] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/240/96 COBBLESTONE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-9f180fcf] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/240/97 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-f9628f2d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/240/98 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-e78d211c] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/240/99 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-9cf5aaff] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-86a559b5] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/240/100 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-60df2af5] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/240/101 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-8688881b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/240/102 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-789a42b2] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/240/96 COBBLESTONE_STAIRS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-0d304705] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/240/97 COBBLESTONE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-43415ec9] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/240/98 COBBLESTONE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-c7e59ccd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/240/99 COBBLESTONE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-58091ee4] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/240/100 COBBLESTONE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-8b5b3310] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-59dd58da] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/240/101 COBBLESTONE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-7ffc5b52] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/240/102 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-d90347d7] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/240/96 COBBLESTONE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-8ad42ba9] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/240/97 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-88103c5f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/240/98 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-b89b34f2] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/240/99 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-a29fa35e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/240/100 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-959e16d7] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/240/101 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-eb01a77e] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-55ed578e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/240/102 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-07a91972] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/241/97 OAK_FENCE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-8eaf200d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/241/102 OAK_FENCE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-ac10d8ab] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/241/97 WALL_TORCH
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-80d220d1] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/241/102 WALL_TORCH
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-53b9e993] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/241/97 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-4379e41d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/241/98 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-8dc25e93] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/241/99 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-3c2b7f40] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-47076f49] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/241/100 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-4b76db75] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/241/101 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-2971e3f0] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/241/102 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-d7e146ac] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/241/97 OAK_DOOR
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-c2bb6156] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/241/99 COBBLESTONE_STAIRS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-65fb8b7f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/241/102 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-9f920b97] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/241/97 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-84eb443d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/241/98 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-7be39a66] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-a2f5d3fd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/241/99 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-96f68e1e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/241/100 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-eb3fd34b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/241/101 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-1e88bd0e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/241/102 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-b7b98159] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/242/97 OAK_FENCE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-d4ba5093] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/242/102 OAK_FENCE
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-f95e6ec0] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/242/97 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-d6b4f481] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/242/98 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-17168099] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-130300cf] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/242/99 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-16c62b1c] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/242/100 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-5fffec6b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/242/101 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-b4cea9c7] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/242/102 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-68418b8b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/242/97 OAK_DOOR
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-5730ec23] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/242/100 COBBLESTONE_STAIRS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-179af6e3] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/242/102 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-3eb03656] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/242/97 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-eea032b7] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-33edf2e4] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/242/98 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-7e9be7e3] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/242/99 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-08cf9442] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/242/100 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-19e430ce] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/242/101 OAK_PLANKS
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-592459e1] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/242/102 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-bc1141ba] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/243/97 OAK_LOG
+> 
+  
+[08:51:37 INFO]: [BlockLords] [BlockLords][AUDIT-6ce43523] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/243/98 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-372367e1] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/243/99 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-83260f5e] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-e073fc9a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/243/100 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-32ea3308] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/243/101 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-f7d37869] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/243/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-b6c4c89c] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/243/97 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-31a650ce] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/243/98 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-ba2dda43] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/243/99 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-3c678cf5] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/243/100 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9d12d120] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/243/101 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-bda80387] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-257c7794] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/243/102 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-252f7608] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/243/97 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-5a33bb52] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/243/98 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9688cb0f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/243/99 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-ae177472] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/243/100 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-e2eb75a3] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/243/101 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-d28cca18] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/243/102 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-1ac9c34e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/243/97 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-b91a7939] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-5b71d3d6] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/243/98 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-ff3c9eb7] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/243/99 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-b196f92a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/243/100 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-a7a158dc] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/243/101 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-c0a5b371] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/243/102 COBBLESTONE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-dabb8465] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/243/97 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-b0aa38b1] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/243/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-7bbef5a5] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/243/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9b1f3529] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-2790dbab] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/243/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-30789f0b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/243/101 COBBLESTONE_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-2de46a13] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/243/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-95a38208] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/243/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-cd20da02] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/243/101 COBBLESTONE_SLAB
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-08e91a0d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/243/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-88b9d825] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/243/97 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-764a8fdf] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/243/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-6851ba32] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-f68ae08e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/243/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-bfabf0fa] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/243/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-dd07d6bd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/243/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-c42781ad] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/243/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-8ff81d6a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/244/97 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-43afd57a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/244/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-c121c794] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/244/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-678fa760] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/244/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-75c7a9e6] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-55bbc9f0] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/244/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-8d3fed9a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/244/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-44d0ae42] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/244/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-a57f96f2] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/244/98 RED_BED
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-48753fa5] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/244/99 RED_BED
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-113327f1] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/244/101 CRAFTING_TABLE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-614d606b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/244/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-d5ce5475] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/244/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-2e0cb7e3] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-8992305c] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/244/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-cdce289b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/244/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-e4f4a53a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/244/98 RED_BED
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-403a56b7] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/244/99 RED_BED
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-fc0f0b13] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/244/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-82a80fed] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/244/97 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-badacf68] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/244/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-96547e5f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/244/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-54d503de] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-b3027e86] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/244/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-2c8831ee] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/244/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-66691267] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/244/97 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-7e849a4c] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/244/98 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-7adf501b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/244/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-68cf3f4f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/244/97 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-cf861233] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/244/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-a9b37b4c] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/244/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-2d3650b4] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-44b76025] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/244/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-50fb3559] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/244/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-97e5568d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/244/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-8c21e7fe] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/245/97 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-5373966b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/245/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-07687969] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/245/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-84bcba4f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/245/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-1e702f4a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/245/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-e3899a3e] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-4a01d256] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/245/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-c3431dac] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/245/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-4bc70db2] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/245/101 FURNACE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-a7873160] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/245/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-ad3bf7df] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/245/97 OAK_FENCE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-d7624117] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/245/102 OAK_FENCE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-ab8dae42] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/245/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-04286feb] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/245/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-363b6b56] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-6c81ff76] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/245/97 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-86d6995b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/245/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-f82f8e04] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/245/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-cc3d8742] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/245/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9556102a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/245/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-ad18a12e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/245/98 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-3d429fea] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/245/99 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-a2ff7f4d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/245/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-fb8bec65] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-be7252c6] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/245/98 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-052a68b8] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/245/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-88ba8004] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/245/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-d4898209] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/245/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-df1ef8a6] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/245/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-39aa45ad] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/246/97 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-cc09eb9b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/246/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-e7fc6bdc] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/246/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-76053a02] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9dd390e9] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/246/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-3530ad50] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/246/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-5dc77942] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/246/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-14c54919] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/246/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-16d3c01a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/246/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-dcd8f60c] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/246/97 OAK_FENCE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-873f0f3b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/246/102 OAK_FENCE
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-d9c4f1f8] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/246/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-99ee3524] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-7c0f13d3] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/246/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-b6564d72] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/246/97 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-0e59f5aa] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/246/98 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-792feeb2] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/246/99 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-75378d12] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/246/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-a777e650] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/246/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-5999b52d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/246/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-76b9d5c7] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/246/99 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-2c5939e8] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-64d08140] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/246/100 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-4000fb9a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/246/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-d89ad650] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/246/99 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-60c46b16] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/246/100 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-77ed2d50] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/246/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-5b962dac] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/246/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-371868bd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/247/96 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9ce8b953] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/247/97 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-a58a520f] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-fd3616bb] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/247/98 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-e09e98fd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/247/99 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-c4330f85] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/247/100 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-0b21996d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/247/101 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-684c4410] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/247/102 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-06bbafeb] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 96/247/103 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-7fb45d62] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/247/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-463d8e79] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/247/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-db38d7f4] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-7a20a142] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/247/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-32dca2c6] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/247/98 WALL_TORCH
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9b0f834f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/247/101 WALL_TORCH
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-07c7dadc] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/247/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-15b99dd1] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/247/97 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9f6358a2] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/247/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-1a02f5c1] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/247/96 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-56496e90] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/247/97 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-87184601] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-002950f8] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/247/98 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-458b73ff] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/247/99 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-45ac50cc] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/247/100 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-c79439db] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/247/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-88d658f0] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/247/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-6baba10e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/247/100 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-63e80122] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/247/101 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-ac913813] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/247/102 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-45ddea03] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-c99444d9] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/247/100 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-f2516374] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/247/101 OAK_PLANKS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-78f9fdbc] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/247/102 OAK_LOG
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-9dd84e08] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/248/96 OAK_STAIRS
+> 
+  
+[08:51:38 INFO]: [BlockLords] [BlockLords][AUDIT-51019b9a] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/248/97 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-55b07570] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/248/98 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-38146116] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/248/99 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-8c54601f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/248/100 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-b73921e8] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-d827f249] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/248/101 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-28f675bd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/248/102 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-32294ab3] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 97/248/103 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-10bd56fe] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/248/97 OAK_PLANKS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-45da3c71] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/248/102 OAK_PLANKS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-18a27fe9] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/248/96 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-282dcddc] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/248/97 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-4be0b4b0] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/248/98 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-d64c75d5] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-549dc686] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/248/99 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-be7201dd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/248/100 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-ac266062] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/248/101 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-47443fe4] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/248/102 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-db13904f] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 99/248/103 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-52c0ac54] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/248/101 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-3a413586] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/248/102 OAK_LOG
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-03f08b14] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/248/101 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-07637d08] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-77a08782] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/248/102 OAK_PLANKS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-90c44f9d] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/248/101 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-0e8a477c] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/248/102 OAK_LOG
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-18deda14] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/249/96 OAK_SLAB
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-5c550b30] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/249/97 OAK_SLAB
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-cd30cb77] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/249/98 OAK_SLAB
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-1c6190fe] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/249/99 OAK_SLAB
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-20236003] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/249/100 OAK_SLAB
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-1a903d77] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-25a36010] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/249/101 OAK_SLAB
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-fd41a27e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/249/102 OAK_SLAB
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-40aa3eb2] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 98/249/103 OAK_SLAB
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-7d3a3bcd] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/249/102 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-efc63b6e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 100/249/103 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-cea0d27b] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/249/102 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-201a4b2e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 101/249/103 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-e9dd475e] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/249/102 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-7a4aa4f8] CONSTRUCTION_MATERIAL_RECONCILE | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-463e0d03] CONSTRUCTION_BUILDER | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | Baustelle #2 � 102/249/103 OAK_STAIRS
+> 
+  
+[08:51:39 INFO]: [BlockLords] [BlockLords][AUDIT-9cfd81a7] BUILDING_COMPLETED | Builder 931040e7-441c-46c7-9ae4-c7ee9e54c110 | BAUHUETTE #2
+> 
+  
+[08:51:42 INFO]: [BlockLordsV31Verifier] V30_BUILDER | OK | 257 blocks | exact costs | alexander-2026-12-02-v1
+> 
+  
+[08:51:42 INFO]: [BlockLordsV31Verifier] V30_CHECK | BAUHUETTE | 0 | OK | 258 blocks | 560 positions
+> > 
+  
+[08:51:42 INFO]: [BlockLordsV31Verifier] V31_WORKER | Olaf #24 | Worker-ID #1 | hut #1
+> 
+  
+[08:51:42 INFO]: [BlockLordsV31Verifier] V31_SETUP | OK | distance=26.504716561397142 | queue=455 | resident=Olaf #24
+> 
+  
+[08:51:42 INFO]: [BlockLords] [BlockLords][AUDIT-9d76edc2] BUILDER_AUTO_ASSIGNED | Builder-Auto 77ba1443-f191-4442-a22a-62a10c96816d | Baustelle #3 � Olaf #24 � Worker-ID #1 � Bauh�tte #1
+> 
+  
+[08:51:47 INFO]: [BlockLords] [BlockLords][AUDIT-b597ecc0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/65/99 OAK_LOG
+> 
+  
+[08:51:47 INFO]: [BlockLordsV31Verifier] V31_WALK | OK | approached=21.248020758736665 | npc=93/65/100 | standY=65 | goal=active
+> 
+  
+[08:51:47 INFO]: [BlockLords] [BlockLords][AUDIT-87630ef7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/65/100 COBBLESTONE
+> 
+  
+[08:51:48 INFO]: [BlockLords] [BlockLords][AUDIT-6bda59ea] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/65/101 COBBLESTONE
+> 
+  
+[08:51:48 INFO]: [BlockLords] [BlockLords][AUDIT-dd11161d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/65/102 COBBLESTONE
+> 
+  
+[08:51:49 INFO]: [BlockLords] [BlockLords][AUDIT-382e7544] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/65/103 OAK_LOG
+> 
+  
+[08:51:49 INFO]: [BlockLords] [BlockLords][AUDIT-c0eec147] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/65/98 COBBLESTONE
+> 
+  
+[08:51:50 INFO]: [BlockLords] [BlockLords][AUDIT-21332941] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/65/99 COBBLESTONE
+> 
+  
+[08:51:50 INFO]: [BlockLords] [BlockLords][AUDIT-04a8f6f6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/65/100 COBBLESTONE
+> 
+  
+[08:51:51 INFO]: [BlockLords] [BlockLords][AUDIT-72fc8166] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/65/101 COBBLESTONE
+> 
+  
+[08:51:51 INFO]: [BlockLords] [BlockLords][AUDIT-6ea1102f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/65/102 COBBLESTONE
+> 
+  
+[08:51:52 INFO]: [BlockLords] [BlockLords][AUDIT-b6b647bd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/65/103 COBBLESTONE
+> 
+  
+[08:51:52 INFO]: [BlockLords] [BlockLords][AUDIT-59fe3232] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/65/104 COBBLESTONE
+> 
+  
+[08:51:52 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=12/455 | npc=93/65/100 | distance=5.256695802660477 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=98, y=65, z=97] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:51:53 INFO]: [BlockLords] [BlockLords][AUDIT-afedd66e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/97 COBBLESTONE
+> 
+  
+[08:51:53 INFO]: [BlockLords] [BlockLords][AUDIT-13dac7d3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/98 COBBLESTONE
+> 
+  
+[08:51:54 INFO]: [BlockLords] [BlockLords][AUDIT-c86f8f75] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:51:54 INFO]: [BlockLords] [BlockLords][AUDIT-793cbbac] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/99 COBBLESTONE
+> 
+  
+[08:51:54 INFO]: [BlockLords] [BlockLords][AUDIT-88b829a6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/100 COBBLESTONE
+> 
+  
+[08:51:55 INFO]: [BlockLords] [BlockLords][AUDIT-63ab4fb2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/101 COBBLESTONE
+> 
+  
+[08:51:55 INFO]: [BlockLords] [BlockLords][AUDIT-ab91b55b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/102 COBBLESTONE
+> 
+  
+[08:51:56 INFO]: [BlockLords] [BlockLords][AUDIT-6b6090da] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/103 COBBLESTONE
+> 
+  
+[08:51:56 INFO]: [BlockLords] [BlockLords][AUDIT-4b5a21a6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/104 COBBLESTONE
+> 
+  
+[08:51:57 INFO]: [BlockLords] [BlockLords][AUDIT-a2b8bff2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/65/105 COBBLESTONE
+> 
+  
+[08:51:57 INFO]: [BlockLords] [BlockLords][AUDIT-6a3e536c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/96 OAK_LOG
+> 
+  
+[08:51:58 INFO]: [BlockLords] [BlockLords][AUDIT-9c119816] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/97 COBBLESTONE
+> 
+  
+[08:51:58 INFO]: [BlockLords] [BlockLords][AUDIT-51139508] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/98 COBBLESTONE
+> 
+  
+[08:51:59 INFO]: [BlockLords] [BlockLords][AUDIT-aca7304d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/99 COBBLESTONE
+> 
+  
+[08:51:59 INFO]: [BlockLords] [BlockLords][AUDIT-934bf006] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/100 COBBLESTONE
+> 
+  
+[08:52:00 INFO]: [BlockLords] [BlockLords][AUDIT-52b67213] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/101 COBBLESTONE
+> 
+  
+[08:52:00 INFO]: [BlockLords] [BlockLords][AUDIT-7d59c448] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/102 COBBLESTONE
+> 
+  
+[08:52:01 INFO]: [BlockLords] [BlockLords][AUDIT-27941ef0] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:52:01 INFO]: [BlockLords] [BlockLords][AUDIT-3ecfb3ed] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/103 COBBLESTONE
+> 
+  
+[08:52:01 INFO]: [BlockLords] [BlockLords][AUDIT-9f6971da] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/104 COBBLESTONE
+> 
+  
+[08:52:02 INFO]: [BlockLords] [BlockLords][AUDIT-6bb655d6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/105 COBBLESTONE
+> 
+  
+[08:52:02 INFO]: [BlockLords] [BlockLords][AUDIT-d9108020] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/65/106 OAK_LOG
+> 
+  
+[08:52:02 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=32/455 | npc=93/65/100 | distance=5.256695802660477 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=100, y=65, z=96] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:52:03 INFO]: [BlockLords] [BlockLords][AUDIT-aaa70597] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/96 COBBLESTONE
+> 
+  
+[08:52:03 INFO]: [BlockLords] [BlockLords][AUDIT-0345462c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/97 COBBLESTONE
+> 
+  
+[08:52:04 INFO]: [BlockLords] [BlockLords][AUDIT-632cf551] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/98 COBBLESTONE
+> 
+  
+[08:52:04 INFO]: [BlockLords] [BlockLords][AUDIT-9df947da] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/99 COBBLESTONE
+> 
+  
+[08:52:05 INFO]: [BlockLords] [BlockLords][AUDIT-ff517842] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/100 COBBLESTONE
+> 
+  
+[08:52:05 INFO]: [BlockLords] [BlockLords][AUDIT-30b04794] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/101 COBBLESTONE
+> 
+  
+[08:52:06 INFO]: [BlockLords] [BlockLords][AUDIT-bc7d8f1d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/102 COBBLESTONE
+> 
+  
+[08:52:06 INFO]: [BlockLords] [BlockLords][AUDIT-c9b24d1e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/103 COBBLESTONE
+> 
+  
+[08:52:07 INFO]: [BlockLords] [BlockLords][AUDIT-20d15f16] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/104 COBBLESTONE
+> 
+  
+[08:52:07 INFO]: [BlockLords] [BlockLords][AUDIT-abe3867f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/105 COBBLESTONE
+> 
+  
+[08:52:08 INFO]: [BlockLords] [BlockLords][AUDIT-9d16de7c] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:52:08 INFO]: [BlockLords] [BlockLords][AUDIT-c1044fe7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/65/106 COBBLESTONE
+> 
+  
+[08:52:08 INFO]: [BlockLords] [BlockLords][AUDIT-d6bb1602] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/96 COBBLESTONE
+> 
+  
+[08:52:09 INFO]: [BlockLords] [BlockLords][AUDIT-2949adc1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/97 COBBLESTONE
+> 
+  
+[08:52:09 INFO]: [BlockLords] [BlockLords][AUDIT-94549be3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/98 COBBLESTONE
+> 
+  
+[08:52:10 INFO]: [BlockLords] [BlockLords][AUDIT-ae2f48bb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/99 COBBLESTONE
+> 
+  
+[08:52:10 INFO]: [BlockLords] [BlockLords][AUDIT-44e2b2e3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/100 COBBLESTONE
+> 
+  
+[08:52:11 INFO]: [BlockLords] [BlockLords][AUDIT-da816cd5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/101 OAK_LOG
+> 
+  
+[08:52:11 INFO]: [BlockLords] [BlockLords][AUDIT-55cf9603] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/102 COBBLESTONE
+> 
+  
+[08:52:12 INFO]: [BlockLords] [BlockLords][AUDIT-ec69ff36] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/103 COBBLESTONE
+> 
+  
+[08:52:12 INFO]: [BlockLords] [BlockLords][AUDIT-a503e9a0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/104 COBBLESTONE
+> 
+  
+[08:52:12 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=52/455 | npc=93/65/100 | distance=5.256695802660477 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=101, y=65, z=105] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:52:13 INFO]: [BlockLords] [BlockLords][AUDIT-f43a35e3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/105 COBBLESTONE
+> 
+  
+[08:52:13 INFO]: [BlockLords] [BlockLords][AUDIT-c3b96dc7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/65/106 COBBLESTONE
+> 
+  
+[08:52:14 INFO]: [BlockLords] [BlockLords][AUDIT-0815cdab] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/96 COBBLESTONE
+> 
+  
+[08:52:14 INFO]: [BlockLords] [BlockLords][AUDIT-72bfcb80] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/97 COBBLESTONE
+> 
+  
+[08:52:15 INFO]: [BlockLords] [BlockLords][AUDIT-79b4d638] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:52:15 INFO]: [BlockLords] [BlockLords][AUDIT-b8863fb9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/98 COBBLESTONE
+> 
+  
+[08:52:15 INFO]: [BlockLords] [BlockLords][AUDIT-c7c5b6e9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/99 COBBLESTONE
+> 
+  
+[08:52:16 INFO]: [BlockLords] [BlockLords][AUDIT-78d6e806] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/100 COBBLESTONE
+> 
+  
+[08:52:16 INFO]: [BlockLords] [BlockLords][AUDIT-222bab91] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/101 COBBLESTONE
+> 
+  
+[08:52:17 INFO]: [BlockLords] [BlockLords][AUDIT-55994626] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/102 COBBLESTONE
+> 
+  
+[08:52:17 INFO]: [BlockLords] [BlockLords][AUDIT-4830b144] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/103 COBBLESTONE
+> 
+  
+[08:52:18 INFO]: [BlockLords] [BlockLords][AUDIT-25ebb802] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/104 COBBLESTONE
+> 
+  
+[08:52:18 INFO]: [BlockLords] [BlockLords][AUDIT-ba71095d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/105 COBBLESTONE
+> 
+  
+[08:52:19 INFO]: [BlockLords] [BlockLords][AUDIT-f13d26f3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/65/106 COBBLESTONE
+> 
+  
+[08:52:19 INFO]: [BlockLords] [BlockLords][AUDIT-cb5b17b0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/96 OAK_LOG
+> 
+  
+[08:52:20 INFO]: [BlockLords] [BlockLords][AUDIT-d795ceea] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/97 COBBLESTONE
+> 
+  
+[08:52:20 INFO]: [BlockLords] [BlockLords][AUDIT-c28e46f8] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/98 COBBLESTONE
+> 
+  
+[08:52:21 INFO]: [BlockLords] [BlockLords][AUDIT-40e11cde] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/99 COBBLESTONE
+> 
+  
+[08:52:21 INFO]: [BlockLords] [BlockLords][AUDIT-460e2492] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/100 COBBLESTONE
+> 
+  
+[08:52:22 INFO]: [BlockLords] [BlockLords][AUDIT-c824418f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/101 COBBLESTONE
+> 
+  
+[08:52:22 INFO]: [BlockLords] [BlockLords][AUDIT-bb481273] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:52:22 INFO]: [BlockLords] [BlockLords][AUDIT-812bba53] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/102 COBBLESTONE
+> 
+  
+[08:52:22 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=72/455 | npc=93/65/100 | distance=5.256695802660477 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=103, y=65, z=103] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:52:23 INFO]: [BlockLords] [BlockLords][AUDIT-3400d33c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/103 COBBLESTONE
+> 
+  
+[08:52:23 INFO]: [BlockLords] [BlockLords][AUDIT-ba2ec6c0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/104 COBBLESTONE
+> 
+  
+[08:52:24 INFO]: [BlockLords] [BlockLords][AUDIT-e56ab4a7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/105 COBBLESTONE
+> 
+  
+[08:52:24 INFO]: [BlockLords] [BlockLords][AUDIT-a5e04b20] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/65/106 OAK_LOG
+> 
+  
+[08:52:25 INFO]: [BlockLords] [BlockLords][AUDIT-5f8989da] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/97 COBBLESTONE
+> 
+  
+[08:52:25 INFO]: [BlockLords] [BlockLords][AUDIT-f41dc177] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/98 COBBLESTONE
+> 
+  
+[08:52:26 INFO]: [BlockLords] [BlockLords][AUDIT-4ade1bc5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/99 COBBLESTONE
+> 
+  
+[08:52:26 INFO]: [BlockLords] [BlockLords][AUDIT-82ce866f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/100 COBBLESTONE
+> 
+  
+[08:52:26 INFO]: [BlockLordsV31Verifier] V31_COLLISION | SETUP | NPC deliberately inside next target | built=80
+> 
+  
+[33;1m[08:52:26 WARN]: [BlockLords] Der Builder steht im n�chsten Zielblock. Bitte freir�umen oder den Builder an seinen Bauposten rufen.
+[m> 
+  
+[08:52:26 INFO]: [BlockLordsV31Verifier] V31_COLLISION | OK | paused without build/death | manual post recall | checks=1
+> 
+  
+[08:52:27 INFO]: [BlockLords] [BlockLords][AUDIT-c57858c1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/101 COBBLESTONE
+> 
+  
+[08:52:27 INFO]: [BlockLords] [BlockLords][AUDIT-4bbaccd2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/102 COBBLESTONE
+> 
+  
+[08:52:28 INFO]: [BlockLords] [BlockLords][AUDIT-4cf83061] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/103 COBBLESTONE
+> 
+  
+[08:52:28 INFO]: [BlockLords] [BlockLords][AUDIT-293fc40c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/104 COBBLESTONE
+> 
+  
+[08:52:29 INFO]: [BlockLords] [BlockLords][AUDIT-7d2cd5b6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/65/105 COBBLESTONE
+> 
+  
+[08:52:29 INFO]: [BlockLords] [BlockLords][AUDIT-6d7b4fb5] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:52:29 INFO]: [BlockLords] [BlockLords][AUDIT-b4dc1ba4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/65/98 COBBLESTONE
+> 
+  
+[08:52:30 INFO]: [BlockLords] [BlockLords][AUDIT-4305981d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/65/99 COBBLESTONE
+> 
+  
+[08:52:30 INFO]: [BlockLords] [BlockLords][AUDIT-b59782ac] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/65/100 COBBLESTONE
+> 
+  
+[08:52:31 INFO]: [BlockLords] [BlockLords][AUDIT-8d329568] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/65/101 COBBLESTONE
+> 
+  
+[08:52:31 INFO]: [BlockLords] [BlockLords][AUDIT-6dd867b3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/65/102 COBBLESTONE
+> 
+  
+[08:52:32 INFO]: [BlockLords] [BlockLords][AUDIT-697643de] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/65/103 COBBLESTONE
+> 
+  
+[08:52:32 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=91/455 | npc=94/65/101 | distance=5.4363620329366436 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=105, y=65, z=104] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:52:32 INFO]: [BlockLords] [BlockLords][AUDIT-c777f0cc] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/65/104 COBBLESTONE
+> 
+  
+[08:52:33 INFO]: [BlockLords] [BlockLords][AUDIT-ea176172] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/65/99 OAK_LOG
+> 
+  
+[08:52:33 INFO]: [BlockLords] [BlockLords][AUDIT-b7007449] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/65/100 COBBLESTONE
+> 
+  
+[08:52:34 INFO]: [BlockLords] [BlockLords][AUDIT-414897c0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/65/101 COBBLESTONE
+> 
+  
+[08:52:34 INFO]: [BlockLords] [BlockLords][AUDIT-24b92feb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/65/102 COBBLESTONE
+> 
+  
+[08:52:35 INFO]: [BlockLords] [BlockLords][AUDIT-405bb3cf] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/65/103 OAK_LOG
+> 
+  
+[08:52:35 INFO]: [BlockLords] [BlockLords][AUDIT-1bb78ac5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/66/99 OAK_LOG
+> 
+  
+[08:52:36 INFO]: [BlockLords] [BlockLords][AUDIT-bc020fde] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/66/100 OAK_PLANKS
+> 
+  
+[08:52:36 INFO]: [BlockLords] [BlockLords][AUDIT-23919517] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:52:36 INFO]: [BlockLords] [BlockLords][AUDIT-e9e57c33] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/66/101 OAK_PLANKS
+> 
+  
+[08:52:37 INFO]: [BlockLords] [BlockLords][AUDIT-43721438] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/66/102 OAK_PLANKS
+> 
+  
+[08:52:37 INFO]: [BlockLords] [BlockLords][AUDIT-f3df5cef] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/66/103 OAK_LOG
+> 
+  
+[08:52:38 INFO]: [BlockLords] [BlockLords][AUDIT-2ae03340] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/66/98 OAK_PLANKS
+> 
+  
+[08:52:38 INFO]: [BlockLords] [BlockLords][AUDIT-742086b1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/66/99 BOOKSHELF
+> 
+  
+[08:52:39 INFO]: [BlockLords] [BlockLords][AUDIT-f1b0bddc] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/66/103 BOOKSHELF
+> 
+  
+[08:52:39 INFO]: [BlockLords] [BlockLords][AUDIT-ff5424dd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/66/104 OAK_PLANKS
+> 
+  
+[08:52:40 INFO]: [BlockLords] [BlockLords][AUDIT-25819944] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/66/97 OAK_PLANKS
+> 
+  
+[08:52:40 INFO]: [BlockLords] [BlockLords][AUDIT-3a2d4cc3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/66/105 OAK_PLANKS
+> 
+  
+[08:52:41 INFO]: [BlockLords] [BlockLords][AUDIT-bb739a89] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/66/96 OAK_LOG
+> 
+  
+[08:52:41 INFO]: [BlockLords] [BlockLords][AUDIT-cad5caa0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/66/97 BOOKSHELF
+> 
+  
+[08:52:42 INFO]: [BlockLords] [BlockLords][AUDIT-3be75f83] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/66/99 OAK_LOG
+> 
+  
+[08:52:42 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=111/455 | npc=94/65/101 | distance=5.4363620329366436 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=99, y=66, z=100] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:52:42 INFO]: [BlockLords] [BlockLords][AUDIT-ec31a5cb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/66/100 BOOKSHELF
+> 
+  
+[08:52:43 INFO]: [BlockLords] [BlockLords][AUDIT-0449e122] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/66/102 BOOKSHELF
+> 
+  
+[08:52:43 INFO]: [BlockLords] [BlockLords][AUDIT-36aa7aad] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:52:43 INFO]: [BlockLords] [BlockLords][AUDIT-dd330179] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/66/103 OAK_LOG
+> 
+  
+[08:52:44 INFO]: [BlockLords] [BlockLords][AUDIT-c4c6ceaa] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/66/105 BOOKSHELF
+> 
+  
+[08:52:44 INFO]: [BlockLords] [BlockLords][AUDIT-3eff2c54] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/66/106 OAK_LOG
+> 
+  
+[08:52:45 INFO]: [BlockLords] [BlockLords][AUDIT-4a6fc475] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/66/97 OAK_PLANKS
+> 
+  
+[08:52:45 INFO]: [BlockLords] [BlockLords][AUDIT-fde0893a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/66/99 BOOKSHELF
+> 
+  
+[08:52:46 INFO]: [BlockLords] [BlockLords][AUDIT-e2185673] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/66/103 BOOKSHELF
+> 
+  
+[08:52:46 INFO]: [BlockLords] [BlockLords][AUDIT-89482b00] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/66/106 OAK_PLANKS
+> 
+  
+[08:52:47 INFO]: [BlockLords] [BlockLords][AUDIT-ef69273e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/66/97 OAK_DOOR
+> 
+  
+[08:52:47 INFO]: [BlockLords] [BlockLords][AUDIT-3f00790a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/66/105 LECTERN
+> 
+  
+[08:52:48 INFO]: [BlockLords] [BlockLords][AUDIT-a5983670] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/66/106 OAK_PLANKS
+> 
+  
+[08:52:48 INFO]: [BlockLords] [BlockLords][AUDIT-99091b7d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/66/97 OAK_PLANKS
+> 
+  
+[08:52:49 INFO]: [BlockLords] [BlockLords][AUDIT-332479c1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/66/99 BOOKSHELF
+> 
+  
+[08:52:49 INFO]: [BlockLords] [BlockLords][AUDIT-56b59c6b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/66/103 BOOKSHELF
+> 
+  
+[08:52:50 INFO]: [BlockLords] [BlockLords][AUDIT-898c0071] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/66/106 OAK_PLANKS
+> 
+  
+[08:52:50 INFO]: [BlockLords] [BlockLords][AUDIT-f570ab0a] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:52:50 INFO]: [BlockLords] [BlockLords][AUDIT-93f7109d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/66/96 OAK_LOG
+> 
+  
+[08:52:51 INFO]: [BlockLords] [BlockLords][AUDIT-b93f72bb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/66/97 BOOKSHELF
+> 
+  
+[08:52:51 INFO]: [BlockLords] [BlockLords][AUDIT-60d05deb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/66/99 OAK_LOG
+> 
+  
+[08:52:52 INFO]: [BlockLords] [BlockLords][AUDIT-a1c979b8] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/66/100 BOOKSHELF
+> 
+  
+[08:52:52 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=131/455 | npc=94/65/101 | distance=5.4363620329366436 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=103, y=66, z=102] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:52:52 INFO]: [BlockLords] [BlockLords][AUDIT-ac53d546] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/66/102 BOOKSHELF
+> 
+  
+[08:52:53 INFO]: [BlockLords] [BlockLords][AUDIT-c7285409] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/66/103 OAK_LOG
+> 
+  
+[08:52:53 INFO]: [BlockLords] [BlockLords][AUDIT-90a15546] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/66/105 BOOKSHELF
+> 
+  
+[08:52:54 INFO]: [BlockLords] [BlockLords][AUDIT-41e333c2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/66/106 OAK_LOG
+> 
+  
+[08:52:54 INFO]: [BlockLords] [BlockLords][AUDIT-72f69962] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/66/97 OAK_PLANKS
+> 
+  
+[08:52:55 INFO]: [BlockLords] [BlockLords][AUDIT-ce8b4fee] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/66/105 OAK_PLANKS
+> 
+  
+[08:52:55 INFO]: [BlockLords] [BlockLords][AUDIT-bfa64aa2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/66/98 OAK_PLANKS
+> 
+  
+[08:52:56 INFO]: [BlockLords] [BlockLords][AUDIT-412659bd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/66/99 BOOKSHELF
+> 
+  
+[08:52:56 INFO]: [BlockLords] [BlockLords][AUDIT-0c5a5d0c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/66/103 BOOKSHELF
+> 
+  
+[08:52:57 INFO]: [BlockLords] [BlockLords][AUDIT-2caabc28] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/66/104 OAK_PLANKS
+> 
+  
+[08:52:57 INFO]: [BlockLords] [BlockLords][AUDIT-916e153e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/66/99 OAK_LOG
+> 
+  
+[08:52:58 INFO]: [BlockLords] [BlockLords][AUDIT-0bcad90c] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:52:58 INFO]: [BlockLords] [BlockLords][AUDIT-23c1ab21] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/66/100 OAK_PLANKS
+> 
+  
+[08:52:58 INFO]: [BlockLords] [BlockLords][AUDIT-a10d4da5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/66/101 OAK_PLANKS
+> 
+  
+[08:52:59 INFO]: [BlockLords] [BlockLords][AUDIT-ef74eaec] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/66/102 OAK_PLANKS
+> 
+  
+[08:52:59 INFO]: [BlockLords] [BlockLords][AUDIT-3015dc5a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/66/103 OAK_LOG
+> 
+  
+[08:53:00 INFO]: [BlockLords] [BlockLords][AUDIT-c470ccb1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/67/99 OAK_LOG
+> 
+  
+[08:53:00 INFO]: [BlockLords] [BlockLords][AUDIT-318042a7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/67/100 OAK_PLANKS
+> 
+  
+[08:53:01 INFO]: [BlockLords] [BlockLords][AUDIT-6f243a5f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/67/101 OAK_PLANKS
+> 
+  
+[08:53:01 INFO]: [BlockLords] [BlockLords][AUDIT-7b8c6c0e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/67/102 OAK_PLANKS
+> 
+  
+[08:53:02 INFO]: [BlockLords] [BlockLords][AUDIT-8d11c7e9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/67/103 OAK_LOG
+> 
+  
+[08:53:02 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=151/455 | npc=94/65/101 | distance=5.4363620329366436 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=97, y=67, z=98] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:53:02 INFO]: [BlockLords] [BlockLords][AUDIT-0ac4da3a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/67/98 OAK_PLANKS
+> 
+  
+[08:53:03 INFO]: [BlockLords] [BlockLords][AUDIT-5405e23a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/67/99 BOOKSHELF
+> 
+  
+[08:53:03 INFO]: [BlockLords] [BlockLords][AUDIT-b630200a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/67/103 BOOKSHELF
+> 
+  
+[08:53:04 INFO]: [BlockLords] [BlockLords][AUDIT-750ca1c4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/67/104 OAK_PLANKS
+> 
+  
+[08:53:04 INFO]: [BlockLords] [BlockLords][AUDIT-1b4706b7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/67/97 OAK_PLANKS
+> 
+  
+[08:53:05 INFO]: [BlockLords] [BlockLords][AUDIT-700ff1a6] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:53:05 INFO]: [BlockLords] [BlockLords][AUDIT-a2991c3a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/67/105 OAK_PLANKS
+> 
+  
+[08:53:05 INFO]: [BlockLords] [BlockLords][AUDIT-ba7b2358] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/67/96 OAK_LOG
+> 
+  
+[08:53:06 INFO]: [BlockLords] [BlockLords][AUDIT-42612056] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/67/97 BOOKSHELF
+> 
+  
+[08:53:06 INFO]: [BlockLords] [BlockLords][AUDIT-4e3ce66e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/67/99 OAK_LOG
+> 
+  
+[08:53:07 INFO]: [BlockLords] [BlockLords][AUDIT-4fa65639] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/67/103 OAK_LOG
+> 
+  
+[08:53:07 INFO]: [BlockLords] [BlockLords][AUDIT-2bc961e9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/67/105 BOOKSHELF
+> 
+  
+[08:53:08 INFO]: [BlockLords] [BlockLords][AUDIT-d95bb8c7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/67/106 OAK_LOG
+> 
+  
+[08:53:08 INFO]: [BlockLords] [BlockLords][AUDIT-7b531a32] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/67/97 OAK_PLANKS
+> 
+  
+[08:53:09 INFO]: [BlockLords] [BlockLords][AUDIT-98a05631] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/67/106 OAK_PLANKS
+> 
+  
+[08:53:09 INFO]: [BlockLords] [BlockLords][AUDIT-c4bfb2a5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/67/97 OAK_DOOR
+> 
+  
+[08:53:10 INFO]: [BlockLords] [BlockLords][AUDIT-ba90f12a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/67/106 OAK_PLANKS
+> 
+  
+[08:53:10 INFO]: [BlockLordsV31Verifier] V31_DOOR | OK | open+powered survived restart | no duplicate target
+> 
+  
+[08:53:10 INFO]: [BlockLords] [BlockLords][AUDIT-9d4f9326] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/67/97 OAK_PLANKS
+> 
+  
+[08:53:11 INFO]: [BlockLords] [BlockLords][AUDIT-e9a25279] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/67/106 OAK_PLANKS
+> 
+  
+[08:53:11 INFO]: [BlockLords] [BlockLords][AUDIT-2f3f1719] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/67/96 OAK_LOG
+> 
+  
+[08:53:12 INFO]: [BlockLords] [BlockLords][AUDIT-9087994a] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:53:12 INFO]: [BlockLords] [BlockLords][AUDIT-71483b70] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/67/97 BOOKSHELF
+> 
+  
+[08:53:12 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=171/455 | npc=94/65/101 | distance=5.4363620329366436 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=103, y=67, z=99] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=true | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:53:12 INFO]: [BlockLords] [BlockLords][AUDIT-781553a0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/67/99 OAK_LOG
+> 
+  
+[08:53:13 INFO]: [BlockLords] [BlockLords][AUDIT-4a11539e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/67/103 OAK_LOG
+> 
+  
+[08:53:13 INFO]: [BlockLords] [BlockLords][AUDIT-cf4b5649] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/67/105 BOOKSHELF
+> 
+  
+[08:53:14 INFO]: [BlockLords] [BlockLords][AUDIT-d9c4bb99] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/67/106 OAK_LOG
+> 
+  
+[08:53:14 INFO]: [BlockLords] [BlockLords][AUDIT-304b367f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/67/97 OAK_PLANKS
+> 
+  
+[08:53:15 INFO]: [BlockLords] [BlockLords][AUDIT-8d60321c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/67/105 OAK_PLANKS
+> 
+  
+[08:53:15 INFO]: [BlockLords] [BlockLords][AUDIT-99e68c1b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/67/98 OAK_PLANKS
+> 
+  
+[08:53:16 INFO]: [BlockLords] [BlockLords][AUDIT-d6e09367] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/67/99 BOOKSHELF
+> 
+  
+[08:53:16 INFO]: [BlockLords] [BlockLords][AUDIT-dec936d0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/67/103 BOOKSHELF
+> 
+  
+[08:53:17 INFO]: [BlockLords] [BlockLords][AUDIT-10a32abf] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/67/104 OAK_PLANKS
+> 
+  
+[08:53:17 INFO]: [BlockLords] [BlockLords][AUDIT-13292977] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/67/99 OAK_LOG
+> 
+  
+[08:53:18 INFO]: [BlockLords] [BlockLords][AUDIT-358962f1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/67/100 OAK_PLANKS
+> 
+  
+[08:53:18 INFO]: [BlockLords] [BlockLords][AUDIT-729008e4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/67/101 OAK_PLANKS
+> 
+  
+[08:53:19 INFO]: [BlockLords] [BlockLords][AUDIT-1067f168] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:53:19 INFO]: [BlockLords] [BlockLords][AUDIT-ed1a26bc] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/67/102 OAK_PLANKS
+> 
+  
+[08:53:19 INFO]: [BlockLords] [BlockLords][AUDIT-94e9d933] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/67/103 OAK_LOG
+> 
+  
+[08:53:20 INFO]: [BlockLords] [BlockLords][AUDIT-12d1bdad] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/68/99 OAK_LOG
+> 
+  
+[08:53:20 INFO]: [BlockLords] [BlockLords][AUDIT-085879be] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/68/100 OAK_PLANKS
+> 
+  
+[08:53:21 INFO]: [BlockLords] [BlockLords][AUDIT-b46b951f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/68/101 OAK_PLANKS
+> 
+  
+[08:53:21 INFO]: [BlockLords] [BlockLords][AUDIT-acc89478] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/68/102 OAK_PLANKS
+> 
+  
+[08:53:22 INFO]: [BlockLords] [BlockLords][AUDIT-80a54efb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/68/103 OAK_LOG
+> 
+  
+[08:53:22 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=191/455 | npc=94/65/101 | distance=5.4363620329366436 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=97, y=68, z=98] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:53:22 INFO]: [BlockLords] [BlockLords][AUDIT-9f68fe69] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/68/98 OAK_PLANKS
+> 
+  
+[08:53:23 INFO]: [BlockLords] [BlockLords][AUDIT-5b7a185d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/68/104 OAK_PLANKS
+> 
+  
+[08:53:23 INFO]: [BlockLords] [BlockLords][AUDIT-c7d3404f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/68/97 OAK_PLANKS
+> 
+  
+[08:53:24 INFO]: [BlockLords] [BlockLords][AUDIT-2fe5f4a2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/68/105 OAK_PLANKS
+> 
+  
+[08:53:24 INFO]: [BlockLords] [BlockLords][AUDIT-e443c132] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/68/96 OAK_LOG
+> 
+  
+[08:53:25 INFO]: [BlockLords] [BlockLords][AUDIT-d7002353] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/68/99 OAK_LOG
+> 
+  
+[08:53:25 INFO]: [BlockLords] [BlockLords][AUDIT-78eba18e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/68/103 OAK_LOG
+> 
+  
+[08:53:26 INFO]: [BlockLords] [BlockLords][AUDIT-362884af] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/68/106 OAK_LOG
+> 
+  
+[08:53:26 INFO]: [BlockLords] [BlockLords][AUDIT-e61327bd] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:53:26 INFO]: [BlockLords] [BlockLords][AUDIT-56aff316] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/68/96 OAK_STAIRS
+> 
+  
+[08:53:27 INFO]: [BlockLords] [BlockLords][AUDIT-5a24d5b6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/68/97 OAK_PLANKS
+> 
+  
+[08:53:27 INFO]: [BlockLords] [BlockLords][AUDIT-84abace3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/68/106 OAK_PLANKS
+> 
+  
+[08:53:28 INFO]: [BlockLords] [BlockLords][AUDIT-53e5cf64] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/68/97 OAK_PLANKS
+> 
+  
+[08:53:28 INFO]: [BlockLords] [BlockLords][AUDIT-325eca9b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/68/98 WALL_TORCH
+> 
+  
+[08:53:29 INFO]: [BlockLords] [BlockLords][AUDIT-0e87afda] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/68/105 WALL_TORCH
+> 
+  
+[08:53:29 INFO]: [BlockLords] [BlockLords][AUDIT-d50e60a9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/68/106 OAK_PLANKS
+> 
+  
+[08:53:30 INFO]: [BlockLords] [BlockLords][AUDIT-01725cbd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/68/96 OAK_STAIRS
+> 
+  
+[08:53:30 INFO]: [BlockLords] [BlockLords][AUDIT-59521e93] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/68/97 OAK_PLANKS
+> 
+  
+[08:53:31 INFO]: [BlockLords] [BlockLords][AUDIT-e1b79e8f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/68/106 OAK_PLANKS
+> 
+  
+[08:53:31 INFO]: [BlockLords] [BlockLords][AUDIT-541940ed] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/68/96 OAK_LOG
+> 
+  
+[08:53:32 INFO]: [BlockLords] [BlockLords][AUDIT-210f47da] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/68/99 OAK_LOG
+> 
+  
+[08:53:32 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=211/455 | npc=94/65/101 | distance=5.4363620329366436 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=103, y=68, z=103] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:53:32 INFO]: [BlockLords] [BlockLords][AUDIT-e2ea2e63] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/68/103 OAK_LOG
+> 
+  
+[08:53:33 INFO]: [BlockLords] [BlockLords][AUDIT-6370617b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/68/106 OAK_LOG
+> 
+  
+[08:53:33 INFO]: [BlockLords] [BlockLords][AUDIT-d89d2d9d] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:53:33 INFO]: [BlockLords] [BlockLords][AUDIT-921ebc60] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/68/97 OAK_PLANKS
+> 
+  
+[08:53:34 INFO]: [BlockLords] [BlockLords][AUDIT-edb161b4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/68/105 OAK_PLANKS
+> 
+  
+[08:53:34 INFO]: [BlockLords] [BlockLords][AUDIT-3e97e2cf] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/68/98 OAK_PLANKS
+> 
+  
+[08:53:35 INFO]: [BlockLords] [BlockLords][AUDIT-1df4c165] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/68/104 OAK_PLANKS
+> 
+  
+[08:53:35 INFO]: [BlockLords] [BlockLords][AUDIT-4aeaa918] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/68/99 OAK_LOG
+> 
+  
+[08:53:36 INFO]: [BlockLords] [BlockLords][AUDIT-2cc6c747] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/68/100 OAK_PLANKS
+> 
+  
+[08:53:36 INFO]: [BlockLords] [BlockLords][AUDIT-cdd96289] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/68/101 OAK_PLANKS
+> 
+  
+[08:53:37 INFO]: [BlockLords] [BlockLords][AUDIT-9bb3593c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/68/102 OAK_PLANKS
+> 
+  
+[08:53:37 INFO]: [BlockLords] [BlockLords][AUDIT-64d7c029] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/68/103 OAK_LOG
+> 
+  
+[08:53:38 INFO]: [BlockLords] [BlockLords][AUDIT-5078f5b1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/69/99 OAK_LOG
+> 
+  
+[08:53:38 INFO]: [BlockLords] [BlockLords][AUDIT-931edd8b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/69/100 OAK_PLANKS
+> 
+  
+[08:53:39 INFO]: [BlockLords] [BlockLords][AUDIT-5f4f04e5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/69/101 OAK_PLANKS
+> 
+  
+[08:53:39 INFO]: [BlockLords] [BlockLords][AUDIT-b0725f31] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/69/102 OAK_PLANKS
+> 
+  
+[08:53:40 INFO]: [BlockLords] [BlockLords][AUDIT-7e1eaa6e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/69/103 OAK_LOG
+> 
+  
+[08:53:40 INFO]: [BlockLords] [BlockLords][AUDIT-fe122d60] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:53:40 INFO]: [BlockLords] [BlockLords][AUDIT-6207316d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/69/98 OAK_PLANKS
+> 
+  
+[08:53:41 INFO]: [BlockLords] [BlockLords][AUDIT-4da872c3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/69/104 OAK_PLANKS
+> 
+  
+[08:53:41 INFO]: [BlockLords] [BlockLords][AUDIT-92339f77] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/69/97 OAK_PLANKS
+> 
+  
+[08:53:42 INFO]: [BlockLords] [BlockLords][AUDIT-b49807e2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/69/105 OAK_PLANKS
+> 
+  
+[08:53:42 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=231/455 | npc=94/65/101 | distance=5.3184152664481825 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=99, y=69, z=96] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=true | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:53:42 INFO]: [BlockLords] [BlockLords][AUDIT-7750b92c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/69/96 OAK_LOG
+> 
+  
+[08:53:43 INFO]: [BlockLords] [BlockLords][AUDIT-fc6c962f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/69/99 OAK_LOG
+> 
+  
+[08:53:43 INFO]: [BlockLords] [BlockLords][AUDIT-2b3ba1af] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/69/103 OAK_LOG
+> 
+  
+[08:53:44 INFO]: [BlockLords] [BlockLords][AUDIT-27cab2ee] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/69/106 OAK_LOG
+> 
+  
+[08:53:44 INFO]: [BlockLords] [BlockLords][AUDIT-8014d601] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/69/96 OAK_PLANKS
+> 
+  
+[08:53:45 INFO]: [BlockLords] [BlockLords][AUDIT-cfeec9d7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/69/97 OAK_PLANKS
+> 
+  
+[08:53:45 INFO]: [BlockLords] [BlockLords][AUDIT-a9fd0af1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/69/106 OAK_PLANKS
+> 
+  
+[08:53:46 INFO]: [BlockLords] [BlockLords][AUDIT-6c2a4a21] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/69/96 OAK_PLANKS
+> 
+  
+[08:53:46 INFO]: [BlockLords] [BlockLords][AUDIT-61944c05] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/69/97 OAK_PLANKS
+> 
+  
+[08:53:47 INFO]: [BlockLords] [BlockLords][AUDIT-490c0ff4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/69/106 OAK_PLANKS
+> 
+  
+[08:53:47 INFO]: [BlockLords] [BlockLords][AUDIT-6ab91eb2] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:53:47 INFO]: [BlockLords] [BlockLords][AUDIT-54ccec29] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/69/96 OAK_PLANKS
+> 
+  
+[08:53:48 INFO]: [BlockLords] [BlockLords][AUDIT-4b2cdbe2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/69/97 OAK_PLANKS
+> 
+  
+[08:53:48 INFO]: [BlockLords] [BlockLords][AUDIT-2f627223] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/69/106 OAK_PLANKS
+> 
+  
+[08:53:49 INFO]: [BlockLords] [BlockLords][AUDIT-2718260b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/69/96 OAK_LOG
+> 
+  
+[08:53:49 INFO]: [BlockLords] [BlockLords][AUDIT-5585abed] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/69/99 OAK_LOG
+> 
+  
+[08:53:50 INFO]: [BlockLords] [BlockLords][AUDIT-6b999f2e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/69/103 OAK_LOG
+> 
+  
+[08:53:50 INFO]: [BlockLords] [BlockLords][AUDIT-bbd3d990] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/69/106 OAK_LOG
+> 
+  
+[08:53:51 INFO]: [BlockLords] [BlockLords][AUDIT-f4263ba2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/69/97 OAK_PLANKS
+> 
+  
+[08:53:51 INFO]: [BlockLords] [BlockLords][AUDIT-ea63611e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/69/105 OAK_PLANKS
+> 
+  
+[08:53:52 INFO]: [BlockLords] [BlockLords][AUDIT-86bb95cd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/69/98 OAK_PLANKS
+> 
+  
+[08:53:52 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=251/455 | npc=94/65/101 | distance=5.3184152664481825 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=105, y=69, z=104] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:53:52 INFO]: [BlockLords] [BlockLords][AUDIT-f44adadd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/69/104 OAK_PLANKS
+> 
+  
+[08:53:53 INFO]: [BlockLords] [BlockLords][AUDIT-96c552b5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/69/99 OAK_LOG
+> 
+  
+[08:53:53 INFO]: [BlockLords] [BlockLords][AUDIT-2318897a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/69/100 OAK_PLANKS
+> 
+  
+[08:53:54 INFO]: [BlockLords] [BlockLords][AUDIT-4a62718c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/69/101 OAK_PLANKS
+> 
+  
+[08:53:54 INFO]: [BlockLords] [BlockLords][AUDIT-b58350e5] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:53:54 INFO]: [BlockLords] [BlockLords][AUDIT-f5190517] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/69/102 OAK_PLANKS
+> 
+  
+[08:53:55 INFO]: [BlockLords] [BlockLords][AUDIT-74288574] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/69/103 OAK_LOG
+> 
+  
+[08:53:55 INFO]: [BlockLords] [BlockLords][AUDIT-ef2459d0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/70/98 COBBLESTONE_SLAB
+> 
+  
+[08:53:56 INFO]: [BlockLords] [BlockLords][AUDIT-7bc45c71] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/70/99 COBBLESTONE_SLAB
+> 
+  
+[08:53:56 INFO]: [BlockLords] [BlockLords][AUDIT-678aefe7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/70/100 COBBLESTONE_SLAB
+> 
+  
+[08:53:57 INFO]: [BlockLords] [BlockLords][AUDIT-164ea338] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/70/101 COBBLESTONE_SLAB
+> 
+  
+[08:53:57 INFO]: [BlockLords] [BlockLords][AUDIT-77dfbc6d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/70/102 COBBLESTONE_SLAB
+> 
+  
+[08:53:58 INFO]: [BlockLords] [BlockLords][AUDIT-3992433d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/70/103 COBBLESTONE_SLAB
+> 
+  
+[08:53:58 INFO]: [BlockLords] [BlockLords][AUDIT-934ae60b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 96/70/104 COBBLESTONE_SLAB
+> 
+  
+[08:53:59 INFO]: [BlockLords] [BlockLords][AUDIT-6079edf2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:53:59 INFO]: [BlockLords] [BlockLords][AUDIT-16483316] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:00 INFO]: [BlockLords] [BlockLords][AUDIT-39579aa9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/99 COBBLESTONE_SLAB
+> 
+  
+[08:54:00 INFO]: [BlockLords] [BlockLords][AUDIT-617e3d41] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/100 COBBLESTONE_SLAB
+> 
+  
+[08:54:01 INFO]: [BlockLords] [BlockLords][AUDIT-b05fb4bb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/101 COBBLESTONE_SLAB
+> 
+  
+[08:54:01 INFO]: [BlockLords] [BlockLords][AUDIT-9ab3d008] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/102 COBBLESTONE_SLAB
+> 
+  
+[08:54:02 INFO]: [BlockLords] [BlockLords][AUDIT-22d9f223] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:54:02 INFO]: [BlockLords] [BlockLords][AUDIT-cf8e22cb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/103 COBBLESTONE_SLAB
+> 
+  
+[08:54:02 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=271/455 | npc=94/65/101 | distance=5.3184152664481825 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=97, y=70, z=104] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:54:02 INFO]: [BlockLords] [BlockLords][AUDIT-2fa0cb0d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:03 INFO]: [BlockLords] [BlockLords][AUDIT-5db0cf31] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 97/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:03 INFO]: [BlockLords] [BlockLords][AUDIT-256e42cb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/70/96 COBBLESTONE_SLAB
+> 
+  
+[08:54:04 INFO]: [BlockLords] [BlockLords][AUDIT-81ecf030] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:54:04 INFO]: [BlockLords] [BlockLords][AUDIT-05aa6042] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/70/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:05 INFO]: [BlockLords] [BlockLords][AUDIT-bbe738ae] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/70/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:05 INFO]: [BlockLords] [BlockLords][AUDIT-61fba3a3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:06 INFO]: [BlockLords] [BlockLords][AUDIT-0fbeda3a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/70/106 COBBLESTONE_SLAB
+> 
+  
+[08:54:06 INFO]: [BlockLords] [BlockLords][AUDIT-d9196ea6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/70/96 COBBLESTONE_SLAB
+> 
+  
+[08:54:07 INFO]: [BlockLords] [BlockLords][AUDIT-abe09ab4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:54:07 INFO]: [BlockLords] [BlockLords][AUDIT-1bb30a64] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/70/99 OAK_LOG
+> 
+  
+[08:54:08 INFO]: [BlockLords] [BlockLords][AUDIT-6827d56e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/70/103 OAK_LOG
+> 
+  
+[08:54:08 INFO]: [BlockLords] [BlockLords][AUDIT-ee20020a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:09 INFO]: [BlockLords] [BlockLords][AUDIT-d8b3829f] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:54:09 INFO]: [BlockLords] [BlockLords][AUDIT-dec8af00] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/70/106 COBBLESTONE_SLAB
+> 
+  
+[08:54:09 INFO]: [BlockLords] [BlockLords][AUDIT-474016ba] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/70/96 COBBLESTONE_SLAB
+> 
+  
+[08:54:10 INFO]: [BlockLords] [BlockLords][AUDIT-36b21f26] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:54:10 INFO]: [BlockLords] [BlockLords][AUDIT-51caabe2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:11 INFO]: [BlockLords] [BlockLords][AUDIT-819299fd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/70/106 COBBLESTONE_SLAB
+> 
+  
+[08:54:11 INFO]: [BlockLords] [BlockLords][AUDIT-1a57e5b1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/70/96 COBBLESTONE_SLAB
+> 
+  
+[08:54:12 INFO]: [BlockLords] [BlockLords][AUDIT-7110eeea] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:54:12 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=291/455 | npc=94/65/101 | distance=5.3184152664481825 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=101, y=70, z=105] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=true | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:54:12 INFO]: [BlockLords] [BlockLords][AUDIT-6f9c0d2f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:13 INFO]: [BlockLords] [BlockLords][AUDIT-5e1c965e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/70/106 COBBLESTONE_SLAB
+> 
+  
+[08:54:13 INFO]: [BlockLords] [BlockLords][AUDIT-bb253e72] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/70/96 COBBLESTONE_SLAB
+> 
+  
+[08:54:14 INFO]: [BlockLords] [BlockLords][AUDIT-2d580472] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:54:14 INFO]: [BlockLords] [BlockLords][AUDIT-bdd7bfaa] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:15 INFO]: [BlockLords] [BlockLords][AUDIT-7d946c64] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/70/106 COBBLESTONE_SLAB
+> 
+  
+[08:54:15 INFO]: [BlockLords] [BlockLords][AUDIT-b1071752] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/70/96 COBBLESTONE_SLAB
+> 
+  
+[08:54:16 INFO]: [BlockLords] [BlockLords][AUDIT-a1b5847d] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:54:16 INFO]: [BlockLords] [BlockLords][AUDIT-c978ee9f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:54:16 INFO]: [BlockLords] [BlockLords][AUDIT-cec91988] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/70/99 OAK_LOG
+> 
+  
+[08:54:17 INFO]: [BlockLords] [BlockLords][AUDIT-d3b8e8ef] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/70/103 OAK_LOG
+> 
+  
+[08:54:17 INFO]: [BlockLords] [BlockLords][AUDIT-54eab9a1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:18 INFO]: [BlockLords] [BlockLords][AUDIT-6c60d488] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/70/106 COBBLESTONE_SLAB
+> 
+  
+[08:54:18 INFO]: [BlockLords] [BlockLords][AUDIT-38021a74] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/70/96 COBBLESTONE_SLAB
+> 
+  
+[08:54:19 INFO]: [BlockLords] [BlockLords][AUDIT-276b9adf] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:54:19 INFO]: [BlockLords] [BlockLords][AUDIT-a84ccb0e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/70/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:20 INFO]: [BlockLords] [BlockLords][AUDIT-455b3252] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/70/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:20 INFO]: [BlockLords] [BlockLords][AUDIT-0466540c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:21 INFO]: [BlockLords] [BlockLords][AUDIT-d0e72d38] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/70/106 COBBLESTONE_SLAB
+> 
+  
+[08:54:21 INFO]: [BlockLords] [BlockLords][AUDIT-98bab064] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/97 COBBLESTONE_SLAB
+> 
+  
+[08:54:22 INFO]: [BlockLords] [BlockLords][AUDIT-8d74317b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:22 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=311/455 | npc=94/65/101 | distance=5.3184152664481825 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=105, y=70, z=99] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:54:22 INFO]: [BlockLords] [BlockLords][AUDIT-4c5b83c4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/99 COBBLESTONE_SLAB
+> 
+  
+[08:54:23 INFO]: [BlockLords] [BlockLords][AUDIT-7b3a7a25] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:54:23 INFO]: [BlockLords] [BlockLords][AUDIT-48fc7a27] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/100 COBBLESTONE_SLAB
+> 
+  
+[08:54:23 INFO]: [BlockLords] [BlockLords][AUDIT-e52b863f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/101 COBBLESTONE_SLAB
+> 
+  
+[08:54:24 INFO]: [BlockLords] [BlockLords][AUDIT-d0602959] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/102 COBBLESTONE_SLAB
+> 
+  
+[08:54:24 INFO]: [BlockLords] [BlockLords][AUDIT-a350ae84] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/103 COBBLESTONE_SLAB
+> 
+  
+[08:54:25 INFO]: [BlockLords] [BlockLords][AUDIT-a654f350] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:25 INFO]: [BlockLords] [BlockLords][AUDIT-c9bcdca1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 105/70/105 COBBLESTONE_SLAB
+> 
+  
+[08:54:26 INFO]: [BlockLords] [BlockLords][AUDIT-6f87df23] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/70/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:26 INFO]: [BlockLords] [BlockLords][AUDIT-20963427] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/70/99 COBBLESTONE_SLAB
+> 
+  
+[08:54:27 INFO]: [BlockLords] [BlockLords][AUDIT-916fcf4f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/70/100 COBBLESTONE_SLAB
+> 
+  
+[08:54:27 INFO]: [BlockLords] [BlockLords][AUDIT-e925a705] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/70/101 COBBLESTONE_SLAB
+> 
+  
+[08:54:28 INFO]: [BlockLords] [BlockLords][AUDIT-a96e80e3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/70/102 COBBLESTONE_SLAB
+> 
+  
+[08:54:28 INFO]: [BlockLords] [BlockLords][AUDIT-0e473dd0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/70/103 COBBLESTONE_SLAB
+> 
+  
+[08:54:29 INFO]: [BlockLords] [BlockLords][AUDIT-ebad6829] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 106/70/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:29 INFO]: [BlockLords] [BlockLords][AUDIT-fa0be6a4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/71/99 COBBLESTONE_SLAB
+> 
+  
+[08:54:30 INFO]: [BlockLords] [BlockLords][AUDIT-16d32f77] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/71/100 COBBLESTONE_SLAB
+> 
+  
+[08:54:30 INFO]: [BlockLords] [BlockLords][AUDIT-de52c137] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:54:30 INFO]: [BlockLords] [BlockLords][AUDIT-ec038f1d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/71/101 COBBLESTONE_SLAB
+> 
+  
+[08:54:31 INFO]: [BlockLords] [BlockLords][AUDIT-9a8342c5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/71/102 COBBLESTONE_SLAB
+> 
+  
+[08:54:31 INFO]: [BlockLords] [BlockLords][AUDIT-3a28002f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/71/103 COBBLESTONE_SLAB
+> 
+  
+[08:54:32 INFO]: [BlockLords] [BlockLords][AUDIT-c7f8bef1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/71/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:32 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=331/455 | npc=94/65/101 | distance=5.3184152664481825 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=99, y=71, z=99] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:54:32 INFO]: [BlockLords] [BlockLords][AUDIT-8187914c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/71/99 OAK_LOG
+> 
+  
+[08:54:33 INFO]: [BlockLords] [BlockLords][AUDIT-741bcb5a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/71/100 OAK_LOG
+> 
+  
+[08:54:33 INFO]: [BlockLords] [BlockLords][AUDIT-28407ce4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/71/101 COBBLESTONE_SLAB
+> 
+  
+[08:54:34 INFO]: [BlockLords] [BlockLords][AUDIT-f2c3a824] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/71/102 OAK_LOG
+> 
+  
+[08:54:34 INFO]: [BlockLords] [BlockLords][AUDIT-72d379d5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/71/103 OAK_LOG
+> 
+  
+[08:54:35 INFO]: [BlockLords] [BlockLords][AUDIT-e6fd492d] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/71/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:35 INFO]: [BlockLords] [BlockLords][AUDIT-4c621006] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/71/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:36 INFO]: [BlockLords] [BlockLords][AUDIT-93b1704b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/71/99 OAK_LOG
+> 
+  
+[08:54:36 INFO]: [BlockLords] [BlockLords][AUDIT-06281839] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/71/103 OAK_LOG
+> 
+  
+[08:54:37 INFO]: [BlockLords] [BlockLords][AUDIT-4c054807] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/71/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:37 INFO]: [BlockLords] [BlockLords][AUDIT-f1cd3cd6] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:54:37 INFO]: [BlockLords] [BlockLords][AUDIT-0f734086] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/71/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:38 INFO]: [BlockLords] [BlockLords][AUDIT-bdea6918] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/71/99 COBBLESTONE_SLAB
+> 
+  
+[08:54:38 INFO]: [BlockLords] [BlockLords][AUDIT-ed570343] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/71/103 COBBLESTONE_SLAB
+> 
+  
+[08:54:39 INFO]: [BlockLords] [BlockLords][AUDIT-9f87f5d6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/71/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:39 INFO]: [BlockLords] [BlockLords][AUDIT-76e93d1e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/71/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:40 INFO]: [BlockLords] [BlockLords][AUDIT-11406715] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/71/99 OAK_LOG
+> 
+  
+[08:54:40 INFO]: [BlockLords] [BlockLords][AUDIT-2332ac27] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/71/103 OAK_LOG
+> 
+  
+[08:54:41 INFO]: [BlockLords] [BlockLords][AUDIT-027f30e3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/71/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:41 INFO]: [BlockLords] [BlockLords][AUDIT-1dda0c25] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/71/98 COBBLESTONE_SLAB
+> 
+  
+[08:54:42 INFO]: [BlockLords] [BlockLords][AUDIT-1c4b87e5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/71/99 OAK_LOG
+> 
+  
+[08:54:42 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=351/455 | npc=94/65/101 | distance=5.3184152664481825 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=103, y=71, z=100] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=true | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:54:42 INFO]: [BlockLords] [BlockLords][AUDIT-fdfa0142] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/71/100 OAK_LOG
+> 
+  
+[08:54:43 INFO]: [BlockLords] [BlockLords][AUDIT-a6258890] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/71/101 COBBLESTONE_SLAB
+> 
+  
+[08:54:43 INFO]: [BlockLords] [BlockLords][AUDIT-73146cd2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/71/102 OAK_LOG
+> 
+  
+[08:54:44 INFO]: [BlockLords] [BlockLords][AUDIT-238561d5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/71/103 OAK_LOG
+> 
+  
+[08:54:44 INFO]: [BlockLords] [BlockLords][AUDIT-b15c261e] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:54:44 INFO]: [BlockLords] [BlockLords][AUDIT-002a6c53] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/71/104 COBBLESTONE_SLAB
+> 
+  
+[08:54:45 INFO]: [BlockLords] [BlockLords][AUDIT-be56bdf6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/71/99 COBBLESTONE_SLAB
+> 
+  
+[08:54:45 INFO]: [BlockLords] [BlockLords][AUDIT-cc151d3a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/71/100 COBBLESTONE_SLAB
+> 
+  
+[08:54:46 INFO]: [BlockLords] [BlockLords][AUDIT-cb7b670b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/71/101 COBBLESTONE_SLAB
+> 
+  
+[08:54:46 INFO]: [BlockLords] [BlockLords][AUDIT-be81a700] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/71/102 COBBLESTONE_SLAB
+> 
+  
+[08:54:47 INFO]: [BlockLords] [BlockLords][AUDIT-35817001] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/71/103 COBBLESTONE_SLAB
+> 
+  
+[08:54:47 INFO]: [BlockLords] [BlockLords][AUDIT-8976a0a5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/72/99 OAK_LOG
+> 
+  
+[08:54:48 INFO]: [BlockLords] [BlockLords][AUDIT-db587fec] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/72/100 OAK_PLANKS
+> 
+  
+[08:54:48 INFO]: [BlockLords] [BlockLords][AUDIT-224d9ea5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/72/101 OAK_FENCE
+> 
+  
+[08:54:49 INFO]: [BlockLords] [BlockLords][AUDIT-e607da07] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/72/102 OAK_PLANKS
+> 
+  
+[08:54:49 INFO]: [BlockLords] [BlockLords][AUDIT-b057e737] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/72/103 OAK_LOG
+> 
+  
+[08:54:50 INFO]: [BlockLords] [BlockLords][AUDIT-d55fe1e4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/72/99 OAK_PLANKS
+> 
+  
+[08:54:50 INFO]: [BlockLords] [BlockLords][AUDIT-4ce7b2cf] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/72/103 OAK_PLANKS
+> 
+  
+[08:54:51 INFO]: [BlockLords] [BlockLords][AUDIT-9ebebdc9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/72/99 OAK_FENCE
+> 
+  
+[08:54:51 INFO]: [BlockLords] [BlockLords][AUDIT-eed55949] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:54:51 INFO]: [BlockLords] [BlockLords][AUDIT-cd4ac307] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/72/103 OAK_FENCE
+> 
+  
+[08:54:52 INFO]: [BlockLords] [BlockLords][AUDIT-41ff6cfd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/72/99 OAK_PLANKS
+> 
+  
+[08:54:52 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=371/455 | npc=94/65/101 | distance=5.201092568393404 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=102, y=72, z=103] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=true | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:54:52 INFO]: [BlockLords] [BlockLords][AUDIT-0226f7a1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/72/103 OAK_PLANKS
+> 
+  
+[08:54:53 INFO]: [BlockLords] [BlockLords][AUDIT-4748a162] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/72/99 OAK_LOG
+> 
+  
+[08:54:53 INFO]: [BlockLords] [BlockLords][AUDIT-dcc6e73c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/72/100 OAK_PLANKS
+> 
+  
+[08:54:54 INFO]: [BlockLords] [BlockLords][AUDIT-b3d450f9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/72/101 OAK_FENCE
+> 
+  
+[08:54:54 INFO]: [BlockLords] [BlockLords][AUDIT-e2159d32] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/72/102 OAK_PLANKS
+> 
+  
+[08:54:55 INFO]: [BlockLords] [BlockLords][AUDIT-6ed215d2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/72/103 OAK_LOG
+> 
+  
+[08:54:55 INFO]: [BlockLords] [BlockLords][AUDIT-57ffb534] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/73/99 OAK_LOG
+> 
+  
+[08:54:56 INFO]: [BlockLords] [BlockLords][AUDIT-362a02fe] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/73/100 OAK_PLANKS
+> 
+  
+[08:54:56 INFO]: [BlockLords] [BlockLords][AUDIT-53ae5213] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/73/101 OAK_FENCE
+> 
+  
+[08:54:57 INFO]: [BlockLords] [BlockLords][AUDIT-42ed761e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/73/102 OAK_PLANKS
+> 
+  
+[08:54:57 INFO]: [BlockLords] [BlockLords][AUDIT-fcf234bf] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/73/103 OAK_LOG
+> 
+  
+[08:54:58 INFO]: [BlockLords] [BlockLords][AUDIT-dd61d8c3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/73/99 OAK_PLANKS
+> 
+  
+[08:54:58 INFO]: [BlockLords] [BlockLords][AUDIT-3a3d464d] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:54:58 INFO]: [BlockLords] [BlockLords][AUDIT-9639ace5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/73/103 OAK_PLANKS
+> 
+  
+[08:54:59 INFO]: [BlockLords] [BlockLords][AUDIT-e54b58c0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/73/99 OAK_FENCE
+> 
+  
+[08:54:59 INFO]: [BlockLords] [BlockLords][AUDIT-9711bd9f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/73/103 OAK_FENCE
+> 
+  
+[08:55:00 INFO]: [BlockLords] [BlockLords][AUDIT-24a49f91] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/73/99 OAK_PLANKS
+> 
+  
+[08:55:00 INFO]: [BlockLords] [BlockLords][AUDIT-9ce5cc94] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/73/103 OAK_PLANKS
+> 
+  
+[08:55:01 INFO]: [BlockLords] [BlockLords][AUDIT-7506fe4e] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/73/99 OAK_LOG
+> 
+  
+[08:55:01 INFO]: [BlockLords] [BlockLords][AUDIT-ef76ce23] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/73/100 OAK_PLANKS
+> 
+  
+[08:55:02 INFO]: [BlockLords] [BlockLords][AUDIT-533b48ec] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/73/101 OAK_FENCE
+> 
+  
+[08:55:02 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=391/455 | npc=94/65/101 | distance=5.201092568393404 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=103, y=73, z=102] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:55:02 INFO]: [BlockLords] [BlockLords][AUDIT-3d24d3b1] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/73/102 OAK_PLANKS
+> 
+  
+[08:55:03 INFO]: [BlockLords] [BlockLords][AUDIT-efe43d82] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/73/103 OAK_LOG
+> 
+  
+[08:55:03 INFO]: [BlockLords] [BlockLords][AUDIT-ed90e029] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/74/99 OAK_LOG
+> 
+  
+[08:55:04 INFO]: [BlockLords] [BlockLords][AUDIT-315ef193] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/74/100 OAK_PLANKS
+> 
+  
+[08:55:04 INFO]: [BlockLords] [BlockLords][AUDIT-018fac87] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/74/101 OAK_FENCE
+> 
+  
+[08:55:05 INFO]: [BlockLords] [BlockLords][AUDIT-703ca302] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/74/102 OAK_PLANKS
+> 
+  
+[08:55:05 INFO]: [BlockLords] [BlockLords][AUDIT-313f6346] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/74/103 OAK_LOG
+> 
+  
+[08:55:06 INFO]: [BlockLords] [BlockLords][AUDIT-96a6f6c0] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:55:06 INFO]: [BlockLords] [BlockLords][AUDIT-fcd92b85] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/74/99 OAK_PLANKS
+> 
+  
+[08:55:06 INFO]: [BlockLords] [BlockLords][AUDIT-7e4b8aba] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/74/103 OAK_PLANKS
+> 
+  
+[08:55:07 INFO]: [BlockLords] [BlockLords][AUDIT-8d738383] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/74/99 OAK_FENCE
+> 
+  
+[08:55:07 INFO]: [BlockLords] [BlockLords][AUDIT-91dc0b8c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/74/103 OAK_FENCE
+> 
+  
+[08:55:08 INFO]: [BlockLords] [BlockLords][AUDIT-4659a9e4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/74/99 OAK_PLANKS
+> 
+  
+[08:55:08 INFO]: [BlockLords] [BlockLords][AUDIT-c60056e4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/74/103 OAK_PLANKS
+> 
+  
+[08:55:09 INFO]: [BlockLords] [BlockLords][AUDIT-636671ac] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/74/99 OAK_LOG
+> 
+  
+[08:55:09 INFO]: [BlockLords] [BlockLords][AUDIT-09976127] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/74/100 OAK_PLANKS
+> 
+  
+[08:55:10 INFO]: [BlockLords] [BlockLords][AUDIT-44a3f099] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/74/101 OAK_FENCE
+> 
+  
+[08:55:10 INFO]: [BlockLords] [BlockLords][AUDIT-8bb91ad9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/74/102 OAK_PLANKS
+> 
+  
+[08:55:11 INFO]: [BlockLords] [BlockLords][AUDIT-c707a8f6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/74/103 OAK_LOG
+> 
+  
+[08:55:11 INFO]: [BlockLords] [BlockLords][AUDIT-8615a3b4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/75/99 COBBLESTONE_SLAB
+> 
+  
+[08:55:12 INFO]: [BlockLords] [BlockLords][AUDIT-07ed8c96] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/75/100 COBBLESTONE_SLAB
+> 
+  
+[08:55:12 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=411/455 | npc=94/65/101 | distance=5.201092568393404 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=98, y=75, z=101] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=true | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:55:12 INFO]: [BlockLords] [BlockLords][AUDIT-78db2b40] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/75/101 COBBLESTONE_SLAB
+> 
+  
+[08:55:13 INFO]: [BlockLords] [BlockLords][AUDIT-f7b62441] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:55:13 INFO]: [BlockLords] [BlockLords][AUDIT-b75889f5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/75/102 COBBLESTONE_SLAB
+> 
+  
+[08:55:13 INFO]: [BlockLords] [BlockLords][AUDIT-5914cb5f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 98/75/103 COBBLESTONE_SLAB
+> 
+  
+[08:55:14 INFO]: [BlockLords] [BlockLords][AUDIT-dac44864] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/75/98 COBBLESTONE_SLAB
+> 
+  
+[08:55:14 INFO]: [BlockLords] [BlockLords][AUDIT-8ccf5587] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/75/99 COBBLESTONE_SLAB
+> 
+  
+[08:55:15 INFO]: [BlockLords] [BlockLords][AUDIT-e7e1dffb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/75/100 COBBLESTONE_SLAB
+> 
+  
+[08:55:15 INFO]: [BlockLords] [BlockLords][AUDIT-efdc1e4f] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/75/101 COBBLESTONE_SLAB
+> 
+  
+[08:55:16 INFO]: [BlockLords] [BlockLords][AUDIT-80b38945] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/75/102 COBBLESTONE_SLAB
+> 
+  
+[08:55:16 INFO]: [BlockLords] [BlockLords][AUDIT-785e9653] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/75/103 COBBLESTONE_SLAB
+> 
+  
+[08:55:17 INFO]: [BlockLords] [BlockLords][AUDIT-ebdfeb50] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 99/75/104 COBBLESTONE_SLAB
+> 
+  
+[08:55:17 INFO]: [BlockLords] [BlockLords][AUDIT-cb8602a3] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/75/98 COBBLESTONE_SLAB
+> 
+  
+[08:55:18 INFO]: [BlockLords] [BlockLords][AUDIT-8671f66c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/75/99 COBBLESTONE_SLAB
+> 
+  
+[08:55:18 INFO]: [BlockLords] [BlockLords][AUDIT-95c70eba] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/75/100 COBBLESTONE_SLAB
+> 
+  
+[08:55:19 INFO]: [BlockLords] [BlockLords][AUDIT-8342a2c6] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/75/101 COBBLESTONE_SLAB
+> 
+  
+[08:55:19 INFO]: [BlockLords] [BlockLords][AUDIT-045fe352] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/75/102 COBBLESTONE_SLAB
+> 
+  
+[08:55:20 INFO]: [BlockLords] [BlockLords][AUDIT-5408d1da] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1} zur�ckgegeben={}
+> 
+  
+[08:55:20 INFO]: [BlockLords] [BlockLords][AUDIT-524a1e00] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/75/103 COBBLESTONE_SLAB
+> 
+  
+[08:55:20 INFO]: [BlockLords] [BlockLords][AUDIT-841ca41c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 100/75/104 COBBLESTONE_SLAB
+> 
+  
+[08:55:21 INFO]: [BlockLords] [BlockLords][AUDIT-4b70d6db] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/75/98 COBBLESTONE_SLAB
+> 
+  
+[08:55:21 INFO]: [BlockLords] [BlockLords][AUDIT-79990d55] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/75/99 COBBLESTONE_SLAB
+> 
+  
+[08:55:22 INFO]: [BlockLords] [BlockLords][AUDIT-d43e5550] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/75/100 COBBLESTONE_SLAB
+> 
+  
+[08:55:22 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=431/455 | npc=94/65/101 | distance=5.201092568393404 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=101, y=75, z=101] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:55:22 INFO]: [BlockLords] [BlockLords][AUDIT-58f7d007] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/75/101 COBBLESTONE_SLAB
+> 
+  
+[08:55:23 INFO]: [BlockLords] [BlockLords][AUDIT-49ff2e7a] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/75/102 COBBLESTONE_SLAB
+> 
+  
+[08:55:23 INFO]: [BlockLords] [BlockLords][AUDIT-c6857cbd] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/75/103 COBBLESTONE_SLAB
+> 
+  
+[08:55:24 INFO]: [BlockLords] [BlockLords][AUDIT-fcb07718] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/75/104 COBBLESTONE_SLAB
+> 
+  
+[08:55:24 INFO]: [BlockLords] [BlockLords][AUDIT-0bb09978] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/75/98 COBBLESTONE_SLAB
+> 
+  
+[08:55:25 INFO]: [BlockLords] [BlockLords][AUDIT-28a833cb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/75/99 COBBLESTONE_SLAB
+> 
+  
+[08:55:25 INFO]: [BlockLords] [BlockLords][AUDIT-3d63ff1b] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/75/100 COBBLESTONE_SLAB
+> 
+  
+[08:55:26 INFO]: [BlockLords] [BlockLords][AUDIT-cd19b5c2] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/75/101 COBBLESTONE_SLAB
+> 
+  
+[08:55:26 INFO]: [BlockLords] [BlockLords][AUDIT-e4e6b9c0] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/75/102 COBBLESTONE_SLAB
+> 
+  
+[08:55:27 INFO]: [BlockLords] [BlockLords][AUDIT-6c34652b] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1} zur�ckgegeben={}
+> 
+  
+[08:55:27 INFO]: [BlockLords] [BlockLords][AUDIT-e893c58c] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/75/103 COBBLESTONE_SLAB
+> 
+  
+[08:55:27 INFO]: [BlockLords] [BlockLords][AUDIT-6cd29070] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 102/75/104 COBBLESTONE_SLAB
+> 
+  
+[08:55:28 INFO]: [BlockLords] [BlockLords][AUDIT-df140fb5] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/75/98 COBBLESTONE_SLAB
+> 
+  
+[08:55:28 INFO]: [BlockLords] [BlockLords][AUDIT-e2ae9dd4] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/75/99 COBBLESTONE_SLAB
+> 
+  
+[08:55:29 INFO]: [BlockLords] [BlockLords][AUDIT-5a4b2193] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/75/100 COBBLESTONE_SLAB
+> 
+  
+[08:55:29 INFO]: [BlockLords] [BlockLords][AUDIT-d8ac65e8] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/75/101 COBBLESTONE_SLAB
+> 
+  
+[08:55:30 INFO]: [BlockLords] [BlockLords][AUDIT-d73672ae] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/75/102 COBBLESTONE_SLAB
+> 
+  
+[08:55:30 INFO]: [BlockLords] [BlockLords][AUDIT-b09477d8] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/75/103 COBBLESTONE_SLAB
+> 
+  
+[08:55:31 INFO]: [BlockLords] [BlockLords][AUDIT-db554c22] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 103/75/104 COBBLESTONE_SLAB
+> 
+  
+[08:55:31 INFO]: [BlockLords] [BlockLords][AUDIT-3d41fb31] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/75/99 COBBLESTONE_SLAB
+> 
+  
+[08:55:32 INFO]: [BlockLords] [BlockLords][AUDIT-01e94db7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/75/100 COBBLESTONE_SLAB
+> 
+  
+[08:55:32 INFO]: [BlockLordsV31Verifier] V31_PROGRESS | built=451/455 | npc=94/65/101 | distance=5.201092568393404 | active=true | target=BlockLink[world=3ca78364-f5a2-4650-99ee-e10432539292, x=104, y=75, z=101] | stand=Location{world=CraftWorld{key=minecraft:overworld},x=94.5,y=65.5,z=101.5,pitch=0.0,yaw=0.0} | pathTarget=null | hasPath=false | goal=true | status=BAUT | assignment=true
+> 
+  
+[08:55:32 INFO]: [BlockLords] [BlockLords][AUDIT-e59115d7] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/75/101 COBBLESTONE_SLAB
+> 
+  
+[08:55:33 INFO]: [BlockLords] [BlockLords][AUDIT-b8adf3be] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/75/102 COBBLESTONE_SLAB
+> 
+  
+[08:55:33 INFO]: [BlockLords] [BlockLords][AUDIT-d412d2eb] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 104/75/103 COBBLESTONE_SLAB
+> 
+  
+[08:55:34 INFO]: [BlockLords] [BlockLords][AUDIT-363285ad] CONSTRUCTION_MATERIAL_RECONCILE | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 entnommen={HOLZ=1, STEIN=1, SMARAGD=1} zur�ckgegeben={}
+> 
+  
+[08:55:34 INFO]: [BlockLords] [BlockLords][AUDIT-f72429a9] CONSTRUCTION_BUILDER | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | Baustelle #3 � 101/76/101 COBBLESTONE_SLAB
+> 
+  
+[08:55:34 INFO]: [BlockLords] [BlockLords][AUDIT-8ac3a3df] BUILDING_COMPLETED | Builder 9d139a73-4a5d-4298-b53a-3271186587e0 | BIBLIOTHEK #3
+> 
+  
+[08:55:34 INFO]: [BlockLordsV31Verifier] V31_NAVIGATION | OK | walked=21.30362399300374 | unlimited-height queue=455 | exact costs | door restart | goal=released | alexander-2026-12-02-v1
+> 
+  
+[08:55:34 INFO]: [BlockLordsV31Verifier] V30_CHECK | BIBLIOTHEK | 0 | OK | 455 blocks | 1452 positions | reserved chest and door usage verified
+> > 
+  
+[08:55:34 INFO]: [33mTPS from last 1m, 5m, 15m: [0m[92m20,0[0m, [92m19,7[0m, [92m19,7[0m
+> > 
+  
+[08:55:34 INFO]: System chat: Stopping the server
+> 
+  
+[08:55:34 INFO]: Stopping server
+> 
+  
+[08:55:34 INFO]: [BlockLordsV31Verifier] Disabling BlockLordsV31Verifier v0.1.0
+> 
+  
+[08:55:34 INFO]: [BlockLords] Disabling BlockLords v0.3.8-alpha.2
+> 
+  
+[08:55:39 INFO]: [BlockLords] BlockLords deaktiviert.
+> 
+  
+[08:55:39 INFO]: [FastAsyncWorldEdit] Disabling FastAsyncWorldEdit v2.16.3+44adc13
+> 
+  
+[08:55:39 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[08:55:40 INFO]: Saving players
+> 
+  
+[08:55:40 INFO]: Saving worlds
+> 
+  
+[08:55:40 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Saved 163 block chunks, 9 entity chunks, 1 poi chunks in world 'minecraft:overworld' in 0,42s
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+> 
+  
+[08:55:40 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0,00s
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+> 
+  
+[08:55:40 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0,00s
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+> 
+  
+[08:55:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+> 
+  
+[08:55:40 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[08:55:40 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[08:55:40 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[08:55:40 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== DATENBANK ===
+V14 integral, Foreign Keys frei, Bibliothek #3 Version alexander-2026-12-02-v1, 455 echte BUILDER-Audits, genau ein Abschluss, Laufweg 21.30362399300374, Queue 455.

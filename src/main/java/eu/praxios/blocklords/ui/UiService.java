@@ -249,7 +249,10 @@ public final class UiService {
                 "Wanderer, Voraussetzungen und Aufnahme ab Level 2."));
         actions.add(UiAction.of(Material.OAK_DOOR, "Gebäude", () -> openBuildings(player, village),
                 "Arbeitsplätze, Schlafplätze und zugewiesene Bewohner."));
-        actions.add(UiAction.of(Material.ENCHANTED_BOOK, "Bibliothek & Forschung", () -> openResearch(player, village)));
+        actions.add(UiAction.of(Material.ENCHANTED_BOOK, "Bibliothek & Forschung", () -> openResearch(player, village),
+                construction.buildings(village.id()).stream().anyMatch(building -> building.type() == BlueprintType.BIBLIOTHEK)
+                        ? "Forschung der vorhandenen Bibliothek · auch über deren Kiste erreichbar."
+                        : "Gesperrt: Baue zuerst eine Bibliothek."));
         actions.add(UiAction.of(Material.BOOK, "Dorf Infos", () -> openVillageInfo(player, village), levelLore(village)));
         actions.add(UiAction.of(Material.PLAYER_HEAD, "Mitglieder", () -> openMembers(player, village),
                 "Rollen, Einladungen, Austritt und Entfernung."));
@@ -809,6 +812,10 @@ public final class UiService {
     }
 
     public void openResearch(Player player, Village village) {
+        if (construction.buildings(village.id()).stream().noneMatch(building -> building.type() == BlueprintType.BIBLIOTHEK)) {
+            Msg.error(player, "Baue zuerst eine Bibliothek. Danach öffnest du die Forschung über ihr Kistenmenü oder das Dorfmenü.");
+            return;
+        }
         java.util.List<UiAction> actions = new java.util.ArrayList<>();
         for (ResearchService.ResearchDefinition definition : research.definitions()) {
             eu.praxios.blocklords.model.ResearchProject project = research.projects(village.id()).stream()

@@ -33,6 +33,15 @@ Enthalten:
 
 **Bewusste Grenzen:** Mehr-Dorf-Claims bleiben vorerst gesperrt. Persönliche Parzellen verwenden zugewiesene Claim-Chunks; keine automatische Block-/Gebäude-Beanspruchung. Militär, Diplomatie, reguläre Kriege und der bestätigte Herrschaftskampf folgen in Phasen 3–4.
 
+### Neuerungen in 0.3.8-alpha.2 (Build und beide Paper-Matrizen bestanden, CI/Release/Deployment offen)
+
+- **Eindeutige Builder-Namen:** Spielermeldungen verwenden Name und Bewohnernummer wie Olaf #24; interne Worker-IDs erscheinen nur noch ausdrücklich gekennzeichnet im Audit.
+- **Fester Bauposten:** Ein sicherer Außenposten je Baustelle statt wechselnder Standplätze. Die horizontale Reichweite wird einmal aus dem weitesten Modellblock bestimmt, Zielhöhe ist unbegrenzt. Ein temporäres priorisiertes Paper-Movement-Goal hält den Posten und wird bei Pause/Schlaf/Abschluss entfernt. Kein Welthöhen-Scan oder automatisches Teleportieren; bewusstes Rufen bleibt möglich. Path-Timeout standardmäßig 600 Ticks.
+- **NPC-Kollisionsschutz:** Standplatz-Hitbox und reale Villager-Hitbox werden gegen den nächsten Zielblock geprüft. Bei Überschneidung oder unsicherem Stand wird ohne Blockverbrauch oder Schaden pausiert; danach erfolgt ein bewusster Rückruf an denselben Posten.
+- **Türfix:** Öffnen und Redstone-Power einer korrekt gebauten Tür setzen Fortschritt und Hologramme nicht mehr zurück; falsche strukturelle Blockdaten bleiben blockiert.
+- **Forschung mit Bibliothek:** Der Katalog ist erst nach dem Bibliotheksbau erreichbar; Bibliothekskiste und Dorfmenü öffnen denselben Katalog. Bestehende Projekte und V14 bleiben unverändert.
+- **Prüfstand:** Java-21-Clean-Build mit **234 Tests ohne Failure/Error/Skip**, JAR-SHA256 `60ebbae4bd293b321e1cd03aefaad4245f826f277e5ed560ca9e6a80a2d7db27`. **Beide Paper-Matrizen bestanden:** 26.3/Java25 mit 21,3036 und 1.21.11/Java21 mit 21,2980 Blöcken echtem NPC-Laufweg. Fester Posten über den gesamten Bau, Kollisionspause ohne Block/Tod mit manuellem Rückruf, Tür-Wiederstart, jeweils 455 BUILDER-Blöcke/1452 Positionen plus Reservekiste, exakte Kosten und Goal-Freigabe; V14 integral/Foreign-Key-frei und genau ein Abschluss je Lauf. CI/Release, Produktivdeployment und Live-Abnahme folgen als Nächstes. Details in `verifier/v31/acceptance.md`.
+
 ### Neuerungen in 0.3.8-alpha.1 (produktiv, Live-Abnahme #257 offen)
 
 - **Zehn echte Modelle:** Rathaus, Wohnhaus I/II, Bauhütte, Farm I/II, Mine I/II, Lagerhaus und Bibliothek werden aus Alexanders Sponge-v3-Schematics mit Original-/Content-Hashes geladen. Das elfte Modell folgt als Holzfäller in 0.3.9; die Schmiede bleibt bis zu ihrem Export ausdrücklich Legacy.

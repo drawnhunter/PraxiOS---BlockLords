@@ -429,7 +429,8 @@ class ActiveConstructionServiceTest {
         BuilderAssignmentRepository assignmentRepository = new BuilderAssignmentRepository(database);
         assignmentRepository.assign(site.id(), worker.id(), player.getUniqueId());
         BuilderService builderService = new BuilderService(plugin, () -> testSettings, assignmentRepository,
-                workplaceRepository, workers, residents, construction, active, villages, testAudit, tasks);
+                workplaceRepository, workers, residents, construction, active, villages, testAudit, tasks,
+                villager -> false, new PathControlStub());
         builderService.loadInitial();
         construction.setBuilderService(builderService);
         ItemStack hammer = active.hammerRecipe().create();
@@ -515,6 +516,22 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
+    void doorComparisonOnlyIgnoresUsageStates() {
+        org.bukkit.block.data.type.Door target = (org.bukkit.block.data.type.Door) org.bukkit.Bukkit.createBlockData(
+                "minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]");
+        org.bukkit.block.data.type.Door used = (org.bukkit.block.data.type.Door) target.clone();
+        used.setOpen(true);
+        used.setPowered(true);
+        assertTrue(ActiveConstructionService.matchesTarget(used, target));
+        assertFalse(ActiveConstructionService.matchesTarget(org.bukkit.Bukkit.createBlockData(
+                "minecraft:oak_door[facing=east,half=lower,hinge=right,open=true,powered=true]"), target));
+        assertFalse(ActiveConstructionService.matchesTarget(org.bukkit.Bukkit.createBlockData(
+                "minecraft:oak_door[facing=south,half=upper,hinge=right,open=true,powered=true]"), target));
+        assertFalse(ActiveConstructionService.matchesTarget(org.bukkit.Bukkit.createBlockData(
+                "minecraft:iron_door[facing=south,half=lower,hinge=right,open=true,powered=true]"), target));
+    }
+
+    @Test
     void manualDoorNormalizesAndCountsBothHalvesOnce() throws Exception {
         BuildSite site = createPausedSite();
         ConstructionBlock lower = queues.findBlocks(site.id()).stream()
@@ -544,6 +561,20 @@ class ActiveConstructionServiceTest {
                 .allMatch(block -> block.state() == ConstructionBlock.State.BUILT
                         && block.source() == ConstructionBlock.Source.MANUAL
                         && player.getUniqueId().equals(block.actor())));
+
+        for (Block doorBlock : List.of(lowerBlock, upperBlock)) {
+            org.bukkit.block.data.type.Door used = (org.bukkit.block.data.type.Door) doorBlock.getBlockData();
+            used.setOpen(true);
+            used.setPowered(true);
+            doorBlock.setBlockData(used, false);
+        }
+        assertTrue(active.startBuilder(player, village, site.id()));
+        assertEquals(2, active.progress(site.id()).built());
+        assertNotEquals(lower.link(), active.builderTarget(site.id()));
+        assertNotEquals(upper.link(), active.builderTarget(site.id()));
+        assertTrue(queues.findBlocks(site.id()).stream()
+                .filter(block -> block.ordinal() == lower.ordinal() || block.ordinal() == upper.ordinal())
+                .allMatch(block -> block.state() == ConstructionBlock.State.BUILT));
     }
 
     @Test
@@ -640,6 +671,45 @@ class ActiveConstructionServiceTest {
     }
 
     @Test
+    void builderStandNeverOverlapsTargetBodyOrHead() {
+        Location feet = new Location(world, 0.5, 65, 0.5);
+        assertTrue(BuilderService.standIntersectsTarget(feet, new BlockLink(world.getUID(), 0, 65, 0)));
+        assertTrue(BuilderService.standIntersectsTarget(feet, new BlockLink(world.getUID(), 0, 66, 0)));
+        assertFalse(BuilderService.standIntersectsTarget(feet, new BlockLink(world.getUID(), 2, 65, 0)));
+    }
+
+    @Test
+    void builderUsesSafeBaseStandForUnlimitedHeightButLimitedHorizontalReach() throws Exception {
+        BuildSite site = createPausedSite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 6, 65, 0, 0));
+        Location stand = new Location(world, 0.5, 65, 0.5);
+        BlockLink high = new BlockLink(world.getUID(), 2, 150, 0);
+        assertTrue(BuilderService.withinWorkingArea(stand, high, site, 8));
+        assertTrue(BuilderService.withinWorkingArea(stand, new BlockLink(world.getUID(), 3, 220, 1), site, 8));
+        assertFalse(BuilderService.withinWorkingArea(stand, new BlockLink(world.getUID(), 20, 150, 0), site, 8));
+        assertFalse(BuilderService.withinWorkingArea(stand.clone().subtract(0, 20, 0), high, site, 8));
+        ConstructionBlock planned = queues.findBlocks(site.id()).getFirst();
+        assertTrue(active.isInsideFootprint(site.id(), planned.link().x(), planned.link().z()));
+        assertFalse(active.isInsideFootprint(site.id(), planned.link().x() + 100, planned.link().z()));
+        int minX = queues.findBlocks(site.id()).stream().mapToInt(block -> block.link().x()).min().orElseThrow();
+        assertTrue(active.isInsideFootprint(site.id(), minX - 1, planned.link().z(), 2));
+        assertFalse(active.isInsideFootprint(site.id(), minX - 3, planned.link().z(), 2));
+        List<BlockLink> posts = active.outsidePostCandidates(site.id());
+        assertEquals(4, posts.size());
+        for (BlockLink post : posts) {
+            assertFalse(active.isInsideFootprint(site.id(), post.x(), post.z()));
+        }
+        BlockLink post = posts.getFirst();
+        Location postLocation = new Location(world, post.x() + 0.5, post.y(), post.z() + 0.5);
+        int reach = active.horizontalReach(site.id(), postLocation);
+        assertTrue(reach >= 8);
+        for (ConstructionBlock block : queues.findBlocks(site.id())) {
+            double dx = postLocation.getX() - (block.link().x() + 0.5);
+            double dz = postLocation.getZ() - (block.link().z() + 0.5);
+            assertTrue(dx * dx + dz * dz <= reach * reach);
+        }
+    }
+
+    @Test
     void guidedStartAutomaticallyAssignsFreeAutoBuilderWithoutFawe() throws Exception {
         Building hut = createBuilderHut();
         BuildSite site = createReadySite(BlueprintType.RATHAUS, new BuildLocation(world.getUID(), 50, 65, 0, 0));
@@ -658,6 +728,17 @@ class ActiveConstructionServiceTest {
             assertEquals(batchCalls, batches.calls);
             assertEquals(32, count(site, ResourceType.HOLZ));
             assertEquals(16, count(site, ResourceType.STEIN));
+            boolean namedBuilder = false;
+            try {
+                while (true) {
+                    var message = player.nextComponentMessage();
+                    if (message == null) break;
+                    String text = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(message);
+                    namedBuilder |= text.contains("Autobuilder0 #1 aus Bauhütte #" + hut.id());
+                }
+            } catch (java.util.NoSuchElementException ignored) {
+            }
+            assertTrue(namedBuilder);
         } finally {
             fixture.service().close();
         }
@@ -832,10 +913,27 @@ class ActiveConstructionServiceTest {
         java.util.concurrent.atomic.AtomicBoolean sleeping = new java.util.concurrent.atomic.AtomicBoolean();
         BuilderService builderService = new BuilderService(plugin, () -> testSettings, new BuilderAssignmentRepository(database),
                 workplaceRepository, workerService, residents, construction, active, villages, testAudit, tasks,
-                villager -> sleeping.get());
+                villager -> sleeping.get(), new PathControlStub());
         builderService.loadInitial();
         construction.setBuilderService(builderService);
         return new BuilderFixture(builderService, List.copyOf(assignedWorkers), sleeping);
+    }
+
+    private static final class PathControlStub implements BuilderService.PathControl {
+        private boolean hasPath;
+
+        public boolean hasPath(org.bukkit.entity.Villager villager) {
+            return hasPath;
+        }
+
+        public boolean moveTo(org.bukkit.entity.Villager villager, Location target) {
+            hasPath = true;
+            return true;
+        }
+
+        public void stop(org.bukkit.entity.Villager villager) {
+            hasPath = false;
+        }
     }
 
     private record BuilderFixture(BuilderService service, List<Worker> workers,

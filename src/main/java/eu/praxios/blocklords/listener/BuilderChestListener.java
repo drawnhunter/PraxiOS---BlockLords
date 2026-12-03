@@ -38,7 +38,13 @@ public final class BuilderChestListener implements Listener {
         if (event.useInteractedBlock() == Event.Result.DENY) return;
         construction.buildingAtChest(block).ifPresent(building -> {
             event.setCancelled(true);
-            villages.byId(building.villageId()).ifPresent(village -> ui.openBuildingInfo(player, village, building));
+            villages.byId(building.villageId()).ifPresent(village -> {
+                if (building.type() == eu.praxios.blocklords.model.BlueprintType.BIBLIOTHEK) {
+                    ui.openResearch(player, village);
+                } else {
+                    ui.openBuildingInfo(player, village, building);
+                }
+            });
         });
     }
 }
